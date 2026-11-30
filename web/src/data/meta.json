@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-11-29T17:01:26.060915+00:00",
+ "generatedAt": "2026-11-30T00:28:03.337011+00:00",
  "currentRound": 15,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 87,
  "lastPriceCapture": "2026-11-26T11:04:02.567121+00:00",
- "lastPriceCheck": "2026-11-29T17:00:51.479225+00:00",
+ "lastPriceCheck": "2026-11-30T00:27:29.215661+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.53
  },
  "modelBacktest": {
-  "generatedAt": "2026-11-29T17:00:55.576694+00:00",
+  "generatedAt": "2026-11-30T00:27:32.724820+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1042,7 +1042,7 @@
  },
  "formulaCheck": {
   "ok": true,
-  "checkedAt": "2026-11-29T17:01:23.159501+00:00",
+  "checkedAt": "2026-11-30T00:28:00.477353+00:00",
   "capturedAt": "2026-11-26T11:04:02.567121+00:00",
   "players": 290,
   "exact": 249,
@@ -1072,7 +1072,7 @@
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
   "updatedAt": "2026-11-26T07:42:00",
-  "fetchedAt": "2026-11-29T17:00:25.547932+00:00",
+  "fetchedAt": "2026-11-30T00:27:28.310227+00:00",
   "rows": 146,
   "matched": 99,
   "unmatched": [
@@ -1091,7 +1091,7 @@
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
     "updatedAt": "2026-11-26T07:42:00",
-    "fetchedAt": "2026-11-29T07:41:30.158110+00:00",
+    "fetchedAt": "2026-11-30T00:27:27.945016+00:00",
     "rows": 107,
     "matched": 98,
     "flagged": 98
@@ -1100,7 +1100,7 @@
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-11-29T17:00:25.547932+00:00",
+    "fetchedAt": "2026-11-30T00:27:28.310227+00:00",
     "rows": 39,
     "matched": 39,
     "flagged": 1
