@@ -309,7 +309,7 @@
   "valuePerCredit": 0.853,
   "valueProjected": 0.671,
   "valueMarket": 0.857,
-  "bargainScore": 21.2,
+  "bargainScore": 20.9,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -648,7 +648,7 @@
   "valuePerCredit": 0.991,
   "valueProjected": 0.749,
   "valueMarket": 0.993,
-  "bargainScore": 27.6,
+  "bargainScore": 27.3,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -874,7 +874,7 @@
   "valuePerCredit": 1.093,
   "valueProjected": 0.724,
   "valueMarket": 1.092,
-  "bargainScore": 26.7,
+  "bargainScore": 26.5,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -1556,9 +1556,9 @@
    "plusMinusAvg": 3.2,
    "minutesPrior": null
   },
-  "projectedFp": 1.53,
+  "projectedFp": 5.72,
   "projectedIfPlays": 7.63,
-  "playProb": 0.2,
+  "playProb": 0.75,
   "expectedMinutes": 15.2,
   "matchup": {
    "opponentFactor": 1.04,
@@ -1566,9 +1566,9 @@
    "calibration": 1.038
   },
   "valuePerCredit": 0.787,
-  "valueProjected": 0.17,
+  "valueProjected": 0.636,
   "valueMarket": 0.789,
-  "bargainScore": 5.5,
+  "bargainScore": 31.4,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -1591,25 +1591,25 @@
   },
   "registered": true,
   "availability": {
-   "level": "doubt",
+   "level": "probable",
    "kind": "injury",
-   "label": "Duda",
+   "label": "Se espera que juegue",
    "untilRound": null,
-   "detail": "DNP in Round 14 (knee swelling)",
-   "reported": "Uncertain · Round 15",
+   "detail": "DNP in Round 14 (knee swelling). Returned to team practices",
+   "reported": "Expected · Round 15",
    "source": "BasketNews"
   },
   "outlook": {
    "breakEven": 9.8,
-   "expectedChange": -0.1,
-   "riseProb": 0.063,
-   "sd": 4.39,
+   "expectedChange": -0.09,
+   "riseProb": 0.237,
+   "sd": 6.95,
    "floor": 2.3,
    "ceiling": 12.1,
    "p90": 17.9,
    "bandIfPlays": true
   },
-  "valueOverPrice": -7.3,
+  "valueOverPrice": -3.11,
   "thumb": "/fotos/3779.webp?v=f450d820",
   "clubCrestThumb": "/escudos/PAN.webp?v=d697b66c"
  },
@@ -1802,7 +1802,7 @@
   "valuePerCredit": 0.709,
   "valueProjected": 0.46,
   "valueMarket": 0.712,
-  "bargainScore": 8.4,
+  "bargainScore": 8.1,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -2149,7 +2149,7 @@
   "valuePerCredit": 0.779,
   "valueProjected": 0.54,
   "valueMarket": 0.779,
-  "bargainScore": 28.8,
+  "bargainScore": 28.5,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -2262,7 +2262,7 @@
   "valuePerCredit": 0.913,
   "valueProjected": 0.496,
   "valueMarket": 0.924,
-  "bargainScore": 11.6,
+  "bargainScore": 11.3,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -3295,7 +3295,7 @@
   "valuePerCredit": -0.149,
   "valueProjected": 0.0,
   "valueMarket": -0.149,
-  "bargainScore": 8.7,
+  "bargainScore": 8.4,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -4223,7 +4223,7 @@
   "valuePerCredit": 0.707,
   "valueProjected": 0.155,
   "valueMarket": 0.711,
-  "bargainScore": 7.7,
+  "bargainScore": 7.4,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -4933,7 +4933,7 @@
   "valuePerCredit": 0.836,
   "valueProjected": 0.641,
   "valueMarket": 0.835,
-  "bargainScore": 29.1,
+  "bargainScore": 28.8,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -5841,9 +5841,9 @@
    "plusMinusAvg": 3.1,
    "minutesPrior": null
   },
-  "projectedFp": 1.24,
+  "projectedFp": 0.0,
   "projectedIfPlays": 6.2,
-  "playProb": 0.2,
+  "playProb": 0.0,
   "expectedMinutes": 10.6,
   "matchup": {
    "opponentFactor": 1.021,
@@ -5851,9 +5851,9 @@
    "calibration": 1.117
   },
   "valuePerCredit": 1.298,
-  "valueProjected": 0.21,
+  "valueProjected": 0.0,
   "valueMarket": 1.305,
-  "bargainScore": 18.3,
+  "bargainScore": 12.2,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -5876,25 +5876,25 @@
   },
   "registered": true,
   "availability": {
-   "level": "doubt",
+   "level": "out",
    "kind": "injury",
-   "label": "Duda",
-   "untilRound": null,
-   "detail": "Injured in game vs. Georgia (11.26). DNP vs. Spain (01.29)",
-   "reported": "Uncertain · Round 15",
+   "label": "Baja en la J15",
+   "untilRound": 15,
+   "detail": "Injured in FIBA game vs. Georgia (11.26). Out for 2-3 weeks with a left hamstring injury",
+   "reported": "Out · Round 15",
    "source": "BasketNews"
   },
   "outlook": {
    "breakEven": 6.4,
-   "expectedChange": -0.08,
-   "riseProb": 0.082,
-   "sd": 3.77,
+   "expectedChange": -0.1,
+   "riseProb": 0.0,
+   "sd": 0.0,
    "floor": 1.3,
    "ceiling": 10.5,
    "p90": 16.1,
    "bandIfPlays": true
   },
-  "valueOverPrice": -4.44,
+  "valueOverPrice": -5.68,
   "thumb": "/fotos/3836.webp?v=ffeb3261",
   "clubCrestThumb": "/escudos/PAN.webp?v=d697b66c"
  },
@@ -6426,7 +6426,7 @@
   "valuePerCredit": 0.077,
   "valueProjected": 0.0,
   "valueMarket": 0.083,
-  "bargainScore": 11.9,
+  "bargainScore": 11.6,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -7701,7 +7701,7 @@
   "valuePerCredit": 1.101,
   "valueProjected": 0.201,
   "valueMarket": 1.104,
-  "bargainScore": 10.8,
+  "bargainScore": 10.5,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -8740,7 +8740,7 @@
   "valuePerCredit": 1.048,
   "valueProjected": 0.288,
   "valueMarket": 1.054,
-  "bargainScore": 9.3,
+  "bargainScore": 9.0,
   "schedule": {
    "difficulty": 32.0,
    "next": {
@@ -8853,7 +8853,7 @@
   "valuePerCredit": 0.821,
   "valueProjected": 0.088,
   "valueMarket": 0.821,
-  "bargainScore": 11.0,
+  "bargainScore": 10.8,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -8974,7 +8974,7 @@
   "valuePerCredit": 1.04,
   "valueProjected": 0.211,
   "valueMarket": 1.034,
-  "bargainScore": 8.1,
+  "bargainScore": 7.8,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -10437,9 +10437,9 @@
    "plusMinusAvg": null,
    "minutesPrior": null
   },
-  "projectedFp": 0.0,
+  "projectedFp": 0.07,
   "projectedIfPlays": 5.78,
-  "playProb": 0.0,
+  "playProb": 0.012,
   "expectedMinutes": 14.5,
   "matchup": {
    "opponentFactor": 1.018,
@@ -10447,9 +10447,9 @@
    "calibration": 1.149
   },
   "valuePerCredit": 0.0,
-  "valueProjected": 0.0,
+  "valueProjected": 0.014,
   "valueMarket": 0.0,
-  "bargainScore": 15.8,
+  "bargainScore": 16.1,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -10471,26 +10471,18 @@
    "confidence": 99.0
   },
   "registered": true,
-  "availability": {
-   "level": "out",
-   "kind": "injury",
-   "label": "Baja en la J15",
-   "untilRound": 15,
-   "detail": "Ruled out for Round 14 after DNP in Rounds 1-13 (hamstring, might leave the team)",
-   "reported": "Out · Round 15",
-   "source": "BasketNews"
-  },
+  "availability": null,
   "outlook": {
    "breakEven": 5.5,
    "expectedChange": -0.1,
-   "riseProb": 0.0,
-   "sd": 0.0,
+   "riseProb": 0.005,
+   "sd": 1.01,
    "floor": 1.1,
    "ceiling": 9.9,
    "p90": 15.4,
    "bandIfPlays": true
   },
-  "valueOverPrice": -4.87,
+  "valueOverPrice": -4.8,
   "thumb": "/fotos/3904.webp?v=f8b2efe4",
   "clubCrestThumb": "/escudos/DUB.webp?v=2efdf9e3"
  },
@@ -10570,7 +10562,7 @@
   "valuePerCredit": 1.049,
   "valueProjected": 0.0,
   "valueMarket": 1.069,
-  "bargainScore": 6.8,
+  "bargainScore": 6.5,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -11142,7 +11134,7 @@
   "valuePerCredit": 0.756,
   "valueProjected": 0.194,
   "valueMarket": 0.756,
-  "bargainScore": 9.6,
+  "bargainScore": 9.3,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -11827,7 +11819,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.218,
   "valueMarket": 0.0,
-  "bargainScore": 22.4,
+  "bargainScore": 22.1,
   "schedule": {
    "difficulty": 89.0,
    "next": {
@@ -12286,7 +12278,7 @@
   "valuePerCredit": 0.717,
   "valueProjected": 0.204,
   "valueMarket": 0.708,
-  "bargainScore": 25.9,
+  "bargainScore": 25.6,
   "schedule": {
    "difficulty": 84.0,
    "next": {
@@ -16501,7 +16493,7 @@
   "valuePerCredit": 0.924,
   "valueProjected": 0.219,
   "valueMarket": 0.932,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 84.0,
    "next": {
@@ -16960,7 +16952,7 @@
   "valuePerCredit": -0.15,
   "valueProjected": 0.152,
   "valueMarket": -0.15,
-  "bargainScore": 31.0,
+  "bargainScore": 30.7,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -17879,7 +17871,7 @@
   "valuePerCredit": -0.25,
   "valueProjected": 0.13,
   "valueMarket": -0.25,
-  "bargainScore": 29.7,
+  "bargainScore": 29.4,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -18112,7 +18104,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.092,
   "valueMarket": 0.0,
-  "bargainScore": 28.3,
+  "bargainScore": 28.1,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -18233,7 +18225,7 @@
   "valuePerCredit": 0.465,
   "valueProjected": 0.16,
   "valueMarket": 0.475,
-  "bargainScore": 31.4,
+  "bargainScore": 31.1,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -18475,7 +18467,7 @@
   "valuePerCredit": -0.225,
   "valueProjected": 0.14,
   "valueMarket": 0.0,
-  "bargainScore": 30.2,
+  "bargainScore": 29.9,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -20080,7 +20072,7 @@
   "valuePerCredit": 0.273,
   "valueProjected": 0.104,
   "valueMarket": 0.268,
-  "bargainScore": 16.3,
+  "bargainScore": 16.1,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -20652,7 +20644,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 22.4,
+  "bargainScore": 22.1,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -20773,7 +20765,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 22.4,
+  "bargainScore": 22.1,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -21354,7 +21346,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.227,
   "valueMarket": 0.0,
-  "bargainScore": 19.8,
+  "bargainScore": 19.5,
   "schedule": {
    "difficulty": 42.0,
    "next": {
@@ -21709,7 +21701,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 20.1,
+  "bargainScore": 19.8,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -21830,7 +21822,7 @@
   "valuePerCredit": 0.537,
   "valueProjected": 0.0,
   "valueMarket": 0.537,
-  "bargainScore": 20.6,
+  "bargainScore": 20.3,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -22749,7 +22741,7 @@
   "valuePerCredit": 0.225,
   "valueProjected": 0.116,
   "valueMarket": 0.232,
-  "bargainScore": 11.3,
+  "bargainScore": 11.0,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -23209,7 +23201,7 @@
   "valuePerCredit": 0.225,
   "valueProjected": 0.147,
   "valueMarket": 0.225,
-  "bargainScore": 30.5,
+  "bargainScore": 30.2,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -23790,7 +23782,7 @@
   "valuePerCredit": 1.413,
   "valueProjected": 0.66,
   "valueMarket": 1.429,
-  "bargainScore": 20.3,
+  "bargainScore": 20.1,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -25275,7 +25267,7 @@
   "valuePerCredit": 0.403,
   "valueProjected": 0.122,
   "valueMarket": 0.408,
-  "bargainScore": 9.0,
+  "bargainScore": 8.7,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -25396,7 +25388,7 @@
   "valuePerCredit": 1.395,
   "valueProjected": 0.252,
   "valueMarket": 1.407,
-  "bargainScore": 10.2,
+  "bargainScore": 9.9,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -26324,7 +26316,7 @@
   "valuePerCredit": 0.554,
   "valueProjected": 0.149,
   "valueMarket": 0.557,
-  "bargainScore": 12.2,
+  "bargainScore": 11.9,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -27131,7 +27123,7 @@
   "valuePerCredit": 0.786,
   "valueProjected": 0.193,
   "valueMarket": 0.786,
-  "bargainScore": 31.0,
+  "bargainScore": 30.7,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -27478,7 +27470,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.235,
   "valueMarket": 0.0,
-  "bargainScore": 25.0,
+  "bargainScore": 24.7,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -27711,7 +27703,7 @@
   "valuePerCredit": 0.968,
   "valueProjected": 0.172,
   "valueMarket": 0.967,
-  "bargainScore": 5.8,
+  "bargainScore": 5.5,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -28292,7 +28284,7 @@
   "valuePerCredit": 0.018,
   "valueProjected": 0.0,
   "valueMarket": 0.025,
-  "bargainScore": 22.4,
+  "bargainScore": 22.1,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -28526,7 +28518,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 22.4,
+  "bargainScore": 22.1,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -29228,7 +29220,7 @@
   "valuePerCredit": 0.44,
   "valueProjected": 0.262,
   "valueMarket": 0.44,
-  "bargainScore": 27.3,
+  "bargainScore": 27.0,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -30374,7 +30366,7 @@
   "valuePerCredit": 0.665,
   "valueProjected": 0.536,
   "valueMarket": 0.662,
-  "bargainScore": 29.7,
+  "bargainScore": 29.4,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -31052,7 +31044,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 22.4,
+  "bargainScore": 22.1,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -31399,7 +31391,7 @@
   "valuePerCredit": 1.166,
   "valueProjected": 0.0,
   "valueMarket": 1.164,
-  "bargainScore": 6.1,
+  "bargainScore": 5.8,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -32230,7 +32222,7 @@
   "valuePerCredit": 0.042,
   "valueProjected": 0.13,
   "valueMarket": 0.05,
-  "bargainScore": 29.7,
+  "bargainScore": 29.4,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -32351,7 +32343,7 @@
   "valuePerCredit": -0.276,
   "valueProjected": 0.248,
   "valueMarket": -0.28,
-  "bargainScore": 26.5,
+  "bargainScore": 26.2,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -32690,7 +32682,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.018,
   "valueMarket": 0.0,
-  "bargainScore": 24.3,
+  "bargainScore": 24.0,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -33279,7 +33271,7 @@
   "valuePerCredit": 0.824,
   "valueProjected": 0.261,
   "valueMarket": 0.824,
-  "bargainScore": 26.2,
+  "bargainScore": 25.9,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -34078,7 +34070,7 @@
   "valuePerCredit": 0.583,
   "valueProjected": 0.13,
   "valueMarket": 0.578,
-  "bargainScore": 6.4,
+  "bargainScore": 6.1,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -34320,7 +34312,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.015,
   "valueMarket": 0.0,
-  "bargainScore": 23.5,
+  "bargainScore": 23.3,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -34433,7 +34425,7 @@
   "valuePerCredit": 0.511,
   "valueProjected": 0.183,
   "valueMarket": 0.532,
-  "bargainScore": 25.6,
+  "bargainScore": 25.3,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -34554,7 +34546,7 @@
   "valuePerCredit": 0.836,
   "valueProjected": 0.182,
   "valueMarket": 0.838,
-  "bargainScore": 9.9,
+  "bargainScore": 9.6,
   "schedule": {
    "difficulty": 42.0,
    "next": {
@@ -35466,7 +35458,7 @@
   "valuePerCredit": 0.624,
   "valueProjected": 0.588,
   "valueMarket": 0.625,
-  "bargainScore": 20.9,
+  "bargainScore": 20.6,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -37169,7 +37161,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 19.2,
+  "bargainScore": 18.9,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -37403,7 +37395,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 15.8,
+  "bargainScore": 15.7,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -38097,7 +38089,7 @@
   "valuePerCredit": 0.84,
   "valueProjected": 0.185,
   "valueMarket": 0.837,
-  "bargainScore": 7.7,
+  "bargainScore": 7.4,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -38339,7 +38331,7 @@
   "valuePerCredit": 0.646,
   "valueProjected": 0.153,
   "valueMarket": 0.649,
-  "bargainScore": 10.5,
+  "bargainScore": 10.2,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -38807,7 +38799,7 @@
   "valuePerCredit": 0.272,
   "valueProjected": 0.286,
   "valueMarket": 0.277,
-  "bargainScore": 18.6,
+  "bargainScore": 18.3,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -39146,7 +39138,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 22.4,
+  "bargainScore": 22.1,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -39606,7 +39598,7 @@
   "valuePerCredit": 0.87,
   "valueProjected": 0.185,
   "valueMarket": 0.885,
-  "bargainScore": 7.3,
+  "bargainScore": 7.0,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -40292,7 +40284,7 @@
   "valuePerCredit": 0.874,
   "valueProjected": 0.474,
   "valueMarket": 0.9,
-  "bargainScore": 27.0,
+  "bargainScore": 26.7,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -40647,7 +40639,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.018,
   "valueMarket": 0.0,
-  "bargainScore": 24.3,
+  "bargainScore": 24.0,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -40760,7 +40752,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.018,
   "valueMarket": 0.0,
-  "bargainScore": 24.3,
+  "bargainScore": 24.0,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -41228,7 +41220,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.09,
   "valueMarket": 0.0,
-  "bargainScore": 27.9,
+  "bargainScore": 27.6,
   "schedule": {
    "difficulty": 42.0,
    "next": {
@@ -41349,7 +41341,7 @@
   "valuePerCredit": 1.234,
   "valueProjected": 0.629,
   "valueMarket": 1.245,
-  "bargainScore": 25.3,
+  "bargainScore": 25.0,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -41462,7 +41454,7 @@
   "valuePerCredit": 0.363,
   "valueProjected": 0.429,
   "valueMarket": 0.365,
-  "bargainScore": 28.3,
+  "bargainScore": 28.1,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -41688,7 +41680,7 @@
   "valuePerCredit": 0.922,
   "valueProjected": 0.46,
   "valueMarket": 0.927,
-  "bargainScore": 19.5,
+  "bargainScore": 19.2,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -41801,7 +41793,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.194,
   "valueMarket": 0.0,
-  "bargainScore": 6.8,
+  "bargainScore": 6.5,
   "schedule": {
    "difficulty": 42.0,
    "next": {
@@ -41922,7 +41914,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.018,
   "valueMarket": 0.0,
-  "bargainScore": 24.3,
+  "bargainScore": 24.0,
   "schedule": {
    "difficulty": 5.0,
    "next": {
