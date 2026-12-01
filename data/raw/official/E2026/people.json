@@ -1,6 +1,66 @@
 [
  {
   "person": {
+   "code": "015557",
+   "name": "ONYEMA, ZE'RIK",
+   "alias": "ONYEMA, ZE'RIK",
+   "aliasRaw": "ONYEMA, ZE'RIK",
+   "passportName": "ZE'RIK UGONNA",
+   "passportSurname": "ONYEMA",
+   "jerseyName": "Onyema",
+   "abbreviatedName": null,
+   "country": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "height": 206,
+   "weight": 107,
+   "birthDate": "2001-10-31T00:00:00",
+   "birthCountry": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "twitterAccount": "",
+   "instagramAccount": "",
+   "facebookAccount": "",
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "J",
+  "typeName": "Player",
+  "active": true,
+  "startDate": "2026-12-01T09:30:43.169",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "12",
+  "dorsalRaw": "12",
+  "position": 3,
+  "positionName": "Center",
+  "lastTeam": "LONGOBARDI SCAFATI BASKET ACQUISTA BIGLIETTI",
+  "externalId": 57469,
+  "images": {},
+  "club": {
+   "code": "MIL",
+   "name": "Armani Olimpia Milan",
+   "abbreviatedName": "Milan",
+   "editorialName": "Milan",
+   "tvCode": "MIL",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
    "code": "003527",
    "name": "ABASS, AWUDU",
    "alias": "Abass",
@@ -14871,9 +14931,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-09-02T11:49:35.338",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-01T08:49:00.674",
   "order": 0,
   "dorsal": "11",
   "dorsalRaw": "11",

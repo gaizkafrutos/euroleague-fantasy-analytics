@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-01T02:35:56.224764+00:00",
+ "generatedAt": "2026-12-01T22:51:08.225876+00:00",
  "currentRound": 15,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 87,
  "lastPriceCapture": "2026-11-26T11:04:02.567121+00:00",
- "lastPriceCheck": "2026-12-01T02:35:22.466619+00:00",
+ "lastPriceCheck": "2026-12-01T22:50:29.542993+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.53
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-01T02:35:26.091499+00:00",
+  "generatedAt": "2026-12-01T22:50:33.684657+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1042,7 +1042,7 @@
  },
  "formulaCheck": {
   "ok": true,
-  "checkedAt": "2026-12-01T02:35:53.415403+00:00",
+  "checkedAt": "2026-12-01T22:51:04.980857+00:00",
   "capturedAt": "2026-11-26T11:04:02.567121+00:00",
   "players": 290,
   "exact": 249,
@@ -1071,8 +1071,8 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-11-26T07:42:00",
-  "fetchedAt": "2026-12-01T02:34:57.201060+00:00",
+  "updatedAt": "2026-12-01T15:19:00",
+  "fetchedAt": "2026-12-01T22:50:28.344921+00:00",
   "rows": 145,
   "matched": 98,
   "unmatched": [
@@ -1090,8 +1090,8 @@
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-11-26T07:42:00",
-    "fetchedAt": "2026-12-01T02:34:56.851932+00:00",
+    "updatedAt": "2026-12-01T15:19:00",
+    "fetchedAt": "2026-12-01T22:50:27.821700+00:00",
     "rows": 106,
     "matched": 97,
     "flagged": 97
@@ -1100,18 +1100,18 @@
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-01T02:34:57.201060+00:00",
+    "fetchedAt": "2026-12-01T22:50:28.344921+00:00",
     "rows": 39,
     "matched": 39,
     "flagged": 1
    }
   ],
   "nextRound": 15,
-  "unregistered": 7,
+  "unregistered": 8,
   "flagged": {
-   "out": 28,
-   "doubt": 72,
-   "probable": 5
+   "out": 27,
+   "doubt": 73,
+   "probable": 6
   }
  },
  "warnings": [],
