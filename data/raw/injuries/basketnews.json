@@ -1,8 +1,8 @@
 {
  "source": "BasketNews",
  "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
- "fetchedAt": "2026-12-01T22:50:27.821700+00:00",
- "updatedAt": "2026-12-01T15:19:00",
+ "fetchedAt": "2026-12-02T21:43:33.588320+00:00",
+ "updatedAt": "2026-12-02T17:26:00",
  "rows": [
   {
    "team": "Anadolu Efes Istanbul",
@@ -96,7 +96,7 @@
    "team": "Barça",
    "position": "SF",
    "name": "Tosan Evbuomwan",
-   "status": "Uncertain",
+   "status": "Doubtful",
    "round": "Round 15",
    "comment": "Suffered oblique muscle tear (11.09)"
   },
@@ -104,7 +104,7 @@
    "team": "Barça",
    "position": "PG",
    "name": "Umoja Gibson",
-   "status": "Uncertain",
+   "status": "Doubtful",
    "round": "Round 15",
    "comment": "Suffered a muscle strain of his left abdominal wall in Round 11. Out for around three weeks until Round 15"
   },
@@ -112,7 +112,7 @@
    "team": "Barça",
    "position": "SG",
    "name": "Killian Hayes",
-   "status": "Uncertain",
+   "status": "Expected",
    "round": "Round 15",
    "comment": "DNP in Round 14 (dealing with discomfort, new signing)"
   },
@@ -128,9 +128,9 @@
    "team": "Barça",
    "position": "PF",
    "name": "Yoan Makoundou",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "Was included in 12-man roster for Round 14, but did not play after left knee injury"
+   "comment": "Was included in 12-man roster for Round 14, but did not play because of left knee injury, as he continues recovering away from the team and will be out indefinitely"
   },
   {
    "team": "Barça",
@@ -216,9 +216,9 @@
    "team": "Crvena zvezda Meridianbet",
    "position": "SG",
    "name": "Nikola Djurisic",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 13-14 (coach's decision)"
+   "comment": "Out for around a month after suffering a quadriceps muscle injury in a national team game last week (12.02)"
   },
   {
    "team": "Crvena zvezda Meridianbet",
@@ -227,6 +227,14 @@
    "status": "Uncertain",
    "round": "Round 15",
    "comment": "DNP in Round 14 (undisclosed)"
+  },
+  {
+   "team": "Crvena zvezda Meridianbet",
+   "position": "PG",
+   "name": "Chris Jones",
+   "status": "Out",
+   "round": "Round 15",
+   "comment": "Doesn't travel with the team for Round 15 due to tendonitis, set to undergo treatment in Belgrade to attempt a return for the next games"
   },
   {
    "team": "Crvena zvezda Meridianbet",
@@ -434,13 +442,21 @@
    "name": "Kenneth Faried",
    "status": "Out",
    "round": "Round 15",
-   "comment": "Out indefinitely with a left thigh injury"
+   "comment": "Out for Round 15 with a left thigh injury, expected to be back on Monday (12.07)"
+  },
+  {
+   "team": "Kosner Baskonia",
+   "position": "SF",
+   "name": "Rodions Kurucs",
+   "status": "Out",
+   "round": "Round 15",
+   "comment": "Ruled out for Round 15 with a virus"
   },
   {
    "team": "Kosner Baskonia",
    "position": "C",
    "name": "Marcio Santos",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 15",
    "comment": "Rejoined training after being out, expected to return in Round 15 (left calf tear)"
   },
@@ -448,9 +464,9 @@
    "team": "Kosner Baskonia",
    "position": "PF",
    "name": "Tadas Sedekerskis",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "Out after suffering a right thigh muscle injury in Round 7. Expected return in late November. DNP in the domestic league (11.22)"
+   "comment": "Out for Round 15 after suffering a right thigh muscle injury in Round 7. Expected to be back on Monday (12.07)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
@@ -718,9 +734,17 @@
   },
   {
    "team": "Real Madrid",
+   "position": "SF",
+   "name": "Alberto Abalde",
+   "status": "Out",
+   "round": "Round 15",
+   "comment": "Left big toe flexor injury"
+  },
+  {
+   "team": "Real Madrid",
    "position": "PG",
    "name": "Facundo Campazzo",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 15",
    "comment": "Ruled out for Round 14 but is reportedly expected to return for Round 15 (left hamstring injury)"
   },
@@ -747,6 +771,14 @@
    "status": "Out",
    "round": "Round 15",
    "comment": "Out indefinitely after a complete rupture of the plantar fascia in left foot (10.30)"
+  },
+  {
+   "team": "Real Madrid",
+   "position": "PG",
+   "name": "Theo Maledon",
+   "status": "Out",
+   "round": "Round 15",
+   "comment": "Diagnosed with right hamstring tendinosis; also dealing with recurring knee problems (missed rounds 10-11 due to a right knee strain)"
   },
   {
    "team": "Real Madrid",
@@ -832,9 +864,9 @@
    "team": "Žalgiris",
    "position": "SG",
    "name": "Dovydas Giedraitis",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "Ruled out for Round 14 (national team duties) after DNP in Rounds 8-13 (coach's decision)"
+   "comment": "Set to undergo knee surgery after an injury playing for national team. Will miss several months"
   },
   {
    "team": "Žalgiris",

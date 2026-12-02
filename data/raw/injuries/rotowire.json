@@ -1,14 +1,22 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-01T22:50:28.344921+00:00",
+ "fetchedAt": "2026-12-02T21:43:34.057186+00:00",
  "updatedAt": null,
  "rows": [
+  {
+   "team": "RMB",
+   "position": "F",
+   "name": "Alberto Abalde",
+   "status": "Out",
+   "round": "",
+   "comment": "Foot"
+  },
   {
    "team": "ASV",
    "position": "F",
    "name": "Juhann Begarin",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": ""
   },
@@ -16,17 +24,9 @@
    "team": "DUB",
    "position": "F",
    "name": "Davis Bertans",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Hamstring"
-  },
-  {
-   "team": "MIL",
-   "position": "G",
-   "name": "Leandro Bolmaro",
-   "status": "Out",
-   "round": "",
-   "comment": "Groin"
   },
   {
    "team": "MIL",
@@ -35,14 +35,6 @@
    "status": "Out",
    "round": "",
    "comment": "Thigh"
-  },
-  {
-   "team": "RMB",
-   "position": "G",
-   "name": "Facundo Campazzo",
-   "status": "Out",
-   "round": "",
-   "comment": "Hamstring"
   },
   {
    "team": "VIR",
@@ -56,7 +48,7 @@
    "team": "EFS",
    "position": "G",
    "name": "Isaia Cordinier",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Knee"
   },
@@ -69,10 +61,18 @@
    "comment": "Shoulder"
   },
   {
+   "team": "CZV",
+   "position": "G",
+   "name": "Nikola Djurisic",
+   "status": "Out",
+   "round": "",
+   "comment": "Quadriceps"
+  },
+  {
    "team": "OLY",
    "position": "G",
    "name": "Tyler Dorsey",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Not Injury Related"
   },
@@ -133,18 +133,18 @@
    "comment": "Abdomen"
   },
   {
-   "team": "BAR",
+   "team": "ZAL",
    "position": "G",
-   "name": "Killian Hayes",
+   "name": "Dovydas Giedraitis",
    "status": "Out",
    "round": "",
-   "comment": ""
+   "comment": "Knee"
   },
   {
    "team": "DUB",
    "position": "C",
    "name": "Mam Jaiteh",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Achilles"
   },
@@ -165,6 +165,14 @@
    "comment": "Foot"
   },
   {
+   "team": "CZV",
+   "position": "G",
+   "name": "Chris Jones",
+   "status": "Out",
+   "round": "",
+   "comment": ""
+  },
+  {
    "team": "FBT",
    "position": "F",
    "name": "Braxton Key",
@@ -173,12 +181,36 @@
    "comment": "Finger"
   },
   {
+   "team": "KBA",
+   "position": "F",
+   "name": "Rodions Kurucs",
+   "status": "Out",
+   "round": "",
+   "comment": "Illness"
+  },
+  {
    "team": "MTA",
    "position": "G",
    "name": "Iffe Lundberg",
    "status": "Out",
    "round": "",
    "comment": "Knee"
+  },
+  {
+   "team": "BAR",
+   "position": "C",
+   "name": "Yoan Makoundou",
+   "status": "Out",
+   "round": "",
+   "comment": "Knee"
+  },
+  {
+   "team": "RMB",
+   "position": "G",
+   "name": "Theo Maledon",
+   "status": "Out",
+   "round": "",
+   "comment": "Hamstring"
   },
   {
    "team": "FBT",
@@ -192,7 +224,7 @@
    "team": "CZV",
    "position": "G",
    "name": "Stefan Miljenovic",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Ankle"
   },
@@ -216,7 +248,7 @@
    "team": "BJK",
    "position": "G",
    "name": "Jaylen Nowell",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Nose"
   },
@@ -224,9 +256,17 @@
    "team": "BJK",
    "position": "C",
    "name": "Eugene Omoruyi",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Foot"
+  },
+  {
+   "team": "MIL",
+   "position": "F",
+   "name": "Alec Peters",
+   "status": "Out",
+   "round": "",
+   "comment": ""
   },
   {
    "team": "BAR",
@@ -248,17 +288,9 @@
    "team": "VBC",
    "position": "F",
    "name": "Jasiel Rivero",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Foot"
-  },
-  {
-   "team": "KBA",
-   "position": "C",
-   "name": "Marcio Santos",
-   "status": "Out",
-   "round": "",
-   "comment": ""
   },
   {
    "team": "KBA",
@@ -272,7 +304,7 @@
    "team": "PAO",
    "position": "G",
    "name": "Kostas Sloukas",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Knee"
   },
@@ -280,7 +312,7 @@
    "team": "PAR",
    "position": "F",
    "name": "Lamar Stevens",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Calf"
   },
@@ -288,7 +320,7 @@
    "team": "PAR",
    "position": "F",
    "name": "Ethan Thompson",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Back"
   },
@@ -296,7 +328,7 @@
    "team": "PBB",
    "position": "F",
    "name": "TJ Warren",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": ""
   },
@@ -304,7 +336,7 @@
    "team": "ZAL",
    "position": "G",
    "name": "Nigel Williams-Goss",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Hamstring"
   },
@@ -312,7 +344,7 @@
    "team": "PAR",
    "position": "C",
    "name": "Derek Willis",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Ankle"
   }

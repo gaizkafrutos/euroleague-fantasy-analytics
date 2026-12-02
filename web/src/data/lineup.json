@@ -1,22 +1,22 @@
 {
  "method": "ilp",
- "totalPrice": 100.0,
- "totalProjection": 108.36,
- "scoredProjection": 140.86,
+ "totalPrice": 99.9,
+ "totalProjection": 108.92,
+ "scoredProjection": 140.15,
  "captain": "3766",
  "starters": [
   "3766",
-  "3850",
   "7424",
   "3851",
+  "3838",
   "3846"
  ],
- "sixth": "3991",
+ "sixth": "7229",
  "bench": [
   "3975",
+  "11521",
   "11541",
-  "3867",
-  "3984"
+  "3867"
  ],
  "coach": {
   "key": "3885",
@@ -27,14 +27,6 @@
   "projection": 18.69
  },
  "players": [
-  {
-   "key": "3850",
-   "name": "MALEDON, THEO",
-   "position": "G",
-   "club": "MAD",
-   "price": 13.9,
-   "projection": 15.64
-  },
   {
    "key": "3851",
    "name": "FELIZ, ANDRES",
@@ -50,6 +42,14 @@
    "club": "PRS",
    "price": 6.5,
    "projection": 8.29
+  },
+  {
+   "key": "11521",
+   "name": "FODZO DADA, MARC-OWEN",
+   "position": "G",
+   "club": "ASV",
+   "price": 5.1,
+   "projection": 5.71
   },
   {
    "key": "11541",
@@ -68,20 +68,20 @@
    "projection": 24.49
   },
   {
+   "key": "3838",
+   "name": "MALCOLM, COLLIN",
+   "position": "F",
+   "club": "IST",
+   "price": 10.2,
+   "projection": 11.93
+  },
+  {
    "key": "3846",
    "name": "WARD, TYSON",
    "position": "F",
    "club": "OLY",
    "price": 8.3,
    "projection": 10.54
-  },
-  {
-   "key": "3991",
-   "name": "ABALDE, ALBERTO",
-   "position": "F",
-   "club": "MAD",
-   "price": 6.0,
-   "projection": 8.51
   },
   {
    "key": "3867",
@@ -100,12 +100,12 @@
    "projection": 14.63
   },
   {
-   "key": "3984",
-   "name": "SANLI, SERTAC",
+   "key": "7229",
+   "name": "FAYE, MOUHAMED",
    "position": "C",
-   "club": "ULK",
-   "price": 4.0,
-   "projection": 3.18
+   "club": "PRS",
+   "price": 8.5,
+   "projection": 10.25
   }
  ],
  "available": true,
