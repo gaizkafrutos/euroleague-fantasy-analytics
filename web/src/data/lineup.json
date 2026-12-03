@@ -1,22 +1,22 @@
 {
  "method": "ilp",
  "totalPrice": 99.9,
- "totalProjection": 108.92,
- "scoredProjection": 140.15,
+ "totalProjection": 107.86,
+ "scoredProjection": 141.8,
  "captain": "3766",
  "starters": [
   "3766",
+  "3843",
   "7424",
   "3851",
-  "3838",
-  "3846"
+  "3925"
  ],
- "sixth": "7229",
+ "sixth": "3975",
  "bench": [
-  "3975",
-  "11521",
+  "3867",
   "11541",
-  "3867"
+  "3933",
+  "3985"
  ],
  "coach": {
   "key": "3885",
@@ -24,7 +24,7 @@
   "position": "E",
   "club": "OLY",
   "price": 10.6,
-  "projection": 18.69
+  "projection": 18.57
  },
  "players": [
   {
@@ -33,23 +33,23 @@
    "position": "G",
    "club": "MAD",
    "price": 10.1,
-   "projection": 13.18
+   "projection": 13.23
+  },
+  {
+   "key": "3925",
+   "name": "HALL, DEVON",
+   "position": "G",
+   "club": "MIL",
+   "price": 8.7,
+   "projection": 10.83
   },
   {
    "key": "3975",
    "name": "HERRERA, SEBASTIAN",
    "position": "G",
    "club": "PRS",
-   "price": 6.5,
-   "projection": 8.29
-  },
-  {
-   "key": "11521",
-   "name": "FODZO DADA, MARC-OWEN",
-   "position": "G",
-   "club": "ASV",
-   "price": 5.1,
-   "projection": 5.71
+   "price": 6.2,
+   "projection": 7.8
   },
   {
    "key": "11541",
@@ -57,7 +57,7 @@
    "position": "G",
    "club": "PAM",
    "price": 4.4,
-   "projection": 4.95
+   "projection": 4.85
   },
   {
    "key": "3766",
@@ -65,23 +65,7 @@
    "position": "F",
    "club": "OLY",
    "price": 20.1,
-   "projection": 24.49
-  },
-  {
-   "key": "3838",
-   "name": "MALCOLM, COLLIN",
-   "position": "F",
-   "club": "IST",
-   "price": 10.2,
-   "projection": 11.93
-  },
-  {
-   "key": "3846",
-   "name": "WARD, TYSON",
-   "position": "F",
-   "club": "OLY",
-   "price": 8.3,
-   "projection": 10.54
+   "projection": 24.73
   },
   {
    "key": "3867",
@@ -89,7 +73,31 @@
    "position": "F",
    "club": "OLY",
    "price": 4.0,
-   "projection": 4.95
+   "projection": 4.88
+  },
+  {
+   "key": "3933",
+   "name": "CAVALIERE, LEOPOLD",
+   "position": "F",
+   "club": "PRS",
+   "price": 4.1,
+   "projection": 4.85
+  },
+  {
+   "key": "3985",
+   "name": "LIGHTY, DAVID",
+   "position": "F",
+   "club": "ASV",
+   "price": 4.1,
+   "projection": 4.14
+  },
+  {
+   "key": "3843",
+   "name": "WRIGHT, MOSES",
+   "position": "C",
+   "club": "MIL",
+   "price": 15.5,
+   "projection": 17.85
   },
   {
    "key": "7424",
@@ -97,15 +105,7 @@
    "position": "C",
    "club": "VIR",
    "price": 12.1,
-   "projection": 14.63
-  },
-  {
-   "key": "7229",
-   "name": "FAYE, MOUHAMED",
-   "position": "C",
-   "club": "PRS",
-   "price": 8.5,
-   "projection": 10.25
+   "projection": 14.7
   }
  ],
  "available": true,

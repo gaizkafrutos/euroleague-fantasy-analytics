@@ -5,27 +5,20 @@
   "short": "Efes",
   "country": "TUR",
   "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
-  "offense": 86.3,
-  "defense": 86.4,
+  "offense": 85.7,
+  "defense": 85.9,
   "netRating": -0.6,
-  "winRate": 0.429,
-  "games": 14,
+  "winRate": 0.4,
+  "games": 15,
   "ratingSource": "temporada en curso",
-  "difficulty": 95.0,
+  "difficulty": 63.0,
   "fixtures": [
-   {
-    "round": 15,
-    "opponent": "PAM",
-    "home": true,
-    "date": "2026-12-03T17:30:00Z",
-    "opponent_rating": 8.5
-   },
    {
     "round": 16,
     "opponent": "ULK",
     "home": false,
     "date": "2026-12-10T17:45:00Z",
-    "opponent_rating": 8.2
+    "opponent_rating": 8.3
    },
    {
     "round": 17,
@@ -39,7 +32,7 @@
     "opponent": "MIL",
     "home": true,
     "date": "2026-12-18T17:30:00Z",
-    "opponent_rating": -7.3
+    "opponent_rating": -6.4
    },
    {
     "round": 19,
@@ -47,24 +40,31 @@
     "home": false,
     "date": "2026-12-23T19:05:00Z",
     "opponent_rating": -10.0
+   },
+   {
+    "round": 20,
+    "opponent": "BAR",
+    "home": true,
+    "date": "2026-12-30T17:30:00Z",
+    "opponent_rating": 1.8
    }
   ],
   "box": {
-   "games": 14.0,
+   "games": 15.0,
    "wins": 6.0,
-   "losses": 8.0,
-   "ppg": 86.3,
-   "papg": 86.4,
-   "offRating": 113.3,
-   "defRating": 114.0,
+   "losses": 9.0,
+   "ppg": 85.7,
+   "papg": 85.9,
+   "offRating": 112.6,
+   "defRating": 113.2,
    "netRating": -0.6,
    "pace": 76.1,
-   "efg": 53.8,
-   "tovRate": 16.4,
-   "orbRate": 28.4,
-   "ftRate": 31.6,
-   "astPerGame": 20.6,
-   "threeRate": 39.4
+   "efg": 53.5,
+   "tovRate": 16.8,
+   "orbRate": 29.0,
+   "ftRate": 31.1,
+   "astPerGame": 20.7,
+   "threeRate": 39.0
   },
   "colors": {
    "halo": "#002070",
@@ -72,25 +72,19 @@
    "statLight": "#006b98"
   },
   "allowed": {
-   "games": 14,
-   "G": 47.3,
-   "F": 30.37,
-   "C": 19.21,
-   "all": 96.89,
+   "games": 15,
+   "G": 46.95,
+   "F": 30.51,
+   "C": 18.48,
+   "all": 95.94,
    "index": {
-    "G": 1.094,
-    "F": 0.907,
-    "C": 0.895,
-    "all": 0.987
+    "G": 1.091,
+    "F": 0.912,
+    "C": 0.862,
+    "all": 0.98
    }
   },
   "upcoming": [
-   {
-    "round": 15,
-    "opponent": "PAM",
-    "home": true,
-    "date": "2026-12-03T17:30:00Z"
-   },
    {
     "round": 16,
     "opponent": "ULK",
@@ -118,18 +112,18 @@
   ],
   "quarters": {
    "current": {
-    "games": 14,
+    "games": 15,
     "for": [
-     23.3,
-     21.8,
+     23.2,
+     21.7,
      19.7,
-     21.5
+     21.1
     ],
     "against": [
-     20.3,
-     22.1,
-     22.4,
-     21.6
+     20.4,
+     21.7,
+     22.5,
+     21.2
     ],
     "overtimes": 0
    },
@@ -146,12 +140,12 @@
      "013667",
      "014213"
     ],
-    "minutes": 37.5,
-    "games": 5,
-    "pointsFor": 92,
-    "pointsAgainst": 88,
-    "possessions": 69.9,
-    "net": 5.7,
+    "minutes": 47.5,
+    "games": 6,
+    "pointsFor": 108,
+    "pointsAgainst": 108,
+    "possessions": 91.5,
+    "net": 0.0,
     "names": [
      "Saric",
      "Loyd",
@@ -321,26 +315,19 @@
   "country": "ITA",
   "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
   "offense": 82.7,
-  "defense": 87.1,
-  "netRating": -7.3,
-  "winRate": 0.286,
-  "games": 14,
+  "defense": 86.3,
+  "netRating": -6.4,
+  "winRate": 0.333,
+  "games": 15,
   "ratingSource": "temporada en curso",
-  "difficulty": 26.0,
+  "difficulty": 21.0,
   "fixtures": [
-   {
-    "round": 15,
-    "opponent": "HTA",
-    "home": false,
-    "date": "2026-12-03T18:45:00Z",
-    "opponent_rating": 2.2
-   },
    {
     "round": 16,
     "opponent": "MUN",
     "home": true,
     "date": "2026-12-10T19:30:00Z",
-    "opponent_rating": -7.8
+    "opponent_rating": -7.9
    },
    {
     "round": 17,
@@ -361,24 +348,31 @@
     "opponent": "PRS",
     "home": true,
     "date": "2026-12-23T19:30:00Z",
-    "opponent_rating": -1.9
+    "opponent_rating": -1.1
+   },
+   {
+    "round": 20,
+    "opponent": "VIR",
+    "home": false,
+    "date": "2026-12-30T19:30:00Z",
+    "opponent_rating": -2.3
    }
   ],
   "box": {
-   "games": 14.0,
-   "wins": 4.0,
+   "games": 15.0,
+   "wins": 5.0,
    "losses": 10.0,
    "ppg": 82.7,
-   "papg": 87.1,
-   "offRating": 110.9,
-   "defRating": 118.2,
-   "netRating": -7.3,
-   "pace": 74.6,
+   "papg": 86.3,
+   "offRating": 111.0,
+   "defRating": 117.4,
+   "netRating": -6.4,
+   "pace": 74.5,
    "efg": 52.2,
-   "tovRate": 18.6,
-   "orbRate": 32.8,
-   "ftRate": 30.7,
-   "astPerGame": 18.9,
+   "tovRate": 18.3,
+   "orbRate": 32.6,
+   "ftRate": 30.6,
+   "astPerGame": 19.0,
    "threeRate": 43.3
   },
   "colors": {
@@ -387,25 +381,19 @@
    "statLight": "#bb0022"
   },
   "allowed": {
-   "games": 14,
-   "G": 45.34,
-   "F": 34.25,
-   "C": 22.05,
-   "all": 101.64,
+   "games": 15,
+   "G": 45.53,
+   "F": 33.24,
+   "C": 22.04,
+   "all": 100.8,
    "index": {
-    "G": 1.049,
-    "F": 1.023,
-    "C": 1.027,
-    "all": 1.035
+    "G": 1.058,
+    "F": 0.993,
+    "C": 1.028,
+    "all": 1.029
    }
   },
   "upcoming": [
-   {
-    "round": 15,
-    "opponent": "HTA",
-    "home": false,
-    "date": "2026-12-03T18:45:00Z"
-   },
    {
     "round": 16,
     "opponent": "MUN",
@@ -433,18 +421,18 @@
   ],
   "quarters": {
    "current": {
-    "games": 14,
+    "games": 15,
     "for": [
-     21.6,
+     21.4,
      20.5,
      20.9,
-     19.8
+     19.9
     ],
     "against": [
-     22.2,
-     22.4,
-     21.8,
-     20.7
+     21.9,
+     22.5,
+     21.4,
+     20.5
     ],
     "overtimes": 0
    },
@@ -506,6 +494,35 @@
     "ids": [
      3820,
      3881,
+     3831,
+     3925,
+     3843
+    ]
+   },
+   {
+    "players": [
+     "001518",
+     "004004",
+     "011078",
+     "011205",
+     "012878"
+    ],
+    "minutes": 24.2,
+    "games": 2,
+    "pointsFor": 54,
+    "pointsAgainst": 55,
+    "possessions": 42.2,
+    "net": -2.4,
+    "names": [
+     "Ricci",
+     "Guduric",
+     "Thompson",
+     "Hall",
+     "Wright"
+    ],
+    "ids": [
+     4012,
+     3875,
      3831,
      3925,
      3843
@@ -597,35 +614,6 @@
      3831,
      11489
     ]
-   },
-   {
-    "players": [
-     "008985",
-     "011205",
-     "012878",
-     "013929",
-     "014782"
-    ],
-    "minutes": 15.3,
-    "games": 4,
-    "pointsFor": 22,
-    "pointsAgainst": 38,
-    "possessions": 27.2,
-    "net": -58.7,
-    "names": [
-     "Bolmaro",
-     "Hall",
-     "Wright",
-     "Cole",
-     "Burnell"
-    ],
-    "ids": [
-     3881,
-     3925,
-     3843,
-     7268,
-     11489
-    ]
    }
   ]
  },
@@ -641,7 +629,7 @@
   "winRate": 0.429,
   "games": 14,
   "ratingSource": "temporada en curso",
-  "difficulty": 68.0,
+  "difficulty": 58.0,
   "fixtures": [
    {
     "round": 15,
@@ -662,21 +650,21 @@
     "opponent": "MIL",
     "home": true,
     "date": "2026-12-16T17:00:00Z",
-    "opponent_rating": -7.3
+    "opponent_rating": -6.4
    },
    {
     "round": 18,
     "opponent": "RED",
     "home": false,
     "date": "2026-12-18T19:30:00Z",
-    "opponent_rating": 2.8
+    "opponent_rating": 2.0
    },
    {
     "round": 19,
     "opponent": "ULK",
     "home": true,
     "date": "2026-12-22T17:00:00Z",
-    "opponent_rating": 8.2
+    "opponent_rating": 8.3
    }
   ],
   "box": {
@@ -703,15 +691,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 47.19,
+   "G": 47.15,
    "F": 35.1,
-   "C": 22.96,
-   "all": 105.26,
+   "C": 22.95,
+   "all": 105.2,
    "index": {
-    "G": 1.092,
+    "G": 1.096,
     "F": 1.049,
-    "C": 1.069,
-    "all": 1.072
+    "C": 1.071,
+    "all": 1.074
    }
   },
   "upcoming": [
@@ -951,26 +939,19 @@
   "country": "SRB",
   "crest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
   "offense": 84.3,
-  "defense": 82.4,
-  "netRating": 2.8,
-  "winRate": 0.571,
-  "games": 14,
+  "defense": 83.3,
+  "netRating": 2.0,
+  "winRate": 0.533,
+  "games": 15,
   "ratingSource": "temporada en curso",
-  "difficulty": 100.0,
+  "difficulty": 95.0,
   "fixtures": [
-   {
-    "round": 15,
-    "opponent": "ULK",
-    "home": false,
-    "date": "2026-12-03T17:45:00Z",
-    "opponent_rating": 8.2
-   },
    {
     "round": 16,
     "opponent": "PAM",
     "home": false,
     "date": "2026-12-10T19:30:00Z",
-    "opponent_rating": 8.5
+    "opponent_rating": 8.0
    },
    {
     "round": 17,
@@ -992,24 +973,31 @@
     "home": true,
     "date": "2026-12-23T19:00:00Z",
     "opponent_rating": -14.7
+   },
+   {
+    "round": 20,
+    "opponent": "PRS",
+    "home": false,
+    "date": "2026-12-30T19:45:00Z",
+    "opponent_rating": -1.1
    }
   ],
   "box": {
-   "games": 14.0,
+   "games": 15.0,
    "wins": 8.0,
-   "losses": 6.0,
+   "losses": 7.0,
    "ppg": 84.3,
-   "papg": 82.4,
-   "offRating": 112.0,
-   "defRating": 109.2,
-   "netRating": 2.8,
-   "pace": 75.3,
-   "efg": 54.0,
-   "tovRate": 17.8,
+   "papg": 83.3,
+   "offRating": 112.1,
+   "defRating": 110.1,
+   "netRating": 2.0,
+   "pace": 75.2,
+   "efg": 53.7,
+   "tovRate": 17.6,
    "orbRate": 31.8,
-   "ftRate": 26.4,
-   "astPerGame": 20.4,
-   "threeRate": 42.1
+   "ftRate": 27.1,
+   "astPerGame": 19.9,
+   "threeRate": 42.5
   },
   "colors": {
    "halo": "#e00010",
@@ -1017,25 +1005,19 @@
    "statLight": "#0c0f16"
   },
   "allowed": {
-   "games": 14,
-   "G": 37.42,
-   "F": 35.17,
-   "C": 21.01,
-   "all": 93.6,
+   "games": 15,
+   "G": 37.46,
+   "F": 36.22,
+   "C": 20.86,
+   "all": 94.53,
    "index": {
-    "G": 0.866,
-    "F": 1.051,
-    "C": 0.979,
-    "all": 0.954
+    "G": 0.871,
+    "F": 1.082,
+    "C": 0.973,
+    "all": 0.965
    }
   },
   "upcoming": [
-   {
-    "round": 15,
-    "opponent": "ULK",
-    "home": false,
-    "date": "2026-12-03T17:45:00Z"
-   },
    {
     "round": 16,
     "opponent": "PAM",
@@ -1063,18 +1045,18 @@
   ],
   "quarters": {
    "current": {
-    "games": 14,
+    "games": 15,
     "for": [
-     20.9,
-     21.4,
-     20.4,
-     19.8
+     20.7,
+     21.6,
+     20.3,
+     20.1
     ],
     "against": [
-     22.9,
-     17.1,
-     21.2,
-     19.4
+     23.0,
+     17.3,
+     21.6,
+     19.7
     ],
     "overtimes": 2
    },
@@ -1292,7 +1274,7 @@
     "opponent": "PAM",
     "home": false,
     "date": "2026-12-15T19:30:00Z",
-    "opponent_rating": 8.5
+    "opponent_rating": 8.0
    },
    {
     "round": 18,
@@ -1333,15 +1315,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 43.3,
-   "F": 25.77,
-   "C": 22.61,
-   "all": 91.68,
+   "G": 43.26,
+   "F": 25.76,
+   "C": 22.6,
+   "all": 91.62,
    "index": {
-    "G": 1.002,
+    "G": 1.005,
     "F": 0.77,
-    "C": 1.053,
-    "all": 0.934
+    "C": 1.054,
+    "all": 0.936
    }
   },
   "upcoming": [
@@ -1586,7 +1568,7 @@
   "winRate": 0.571,
   "games": 14,
   "ratingSource": "temporada en curso",
-  "difficulty": 42.0,
+  "difficulty": 47.0,
   "fixtures": [
    {
     "round": 15,
@@ -1648,15 +1630,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 42.16,
+   "G": 42.11,
    "F": 35.0,
-   "C": 20.39,
-   "all": 97.55,
+   "C": 20.38,
+   "all": 97.49,
    "index": {
-    "G": 0.976,
+    "G": 0.979,
     "F": 1.046,
-    "C": 0.95,
-    "all": 0.994
+    "C": 0.951,
+    "all": 0.996
    }
   },
   "upcoming": [
@@ -1895,27 +1877,20 @@
   "short": "Bayern",
   "country": "GER",
   "crest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
-  "offense": 89.1,
-  "defense": 95.1,
-  "netRating": -7.8,
-  "winRate": 0.286,
-  "games": 14,
+  "offense": 88.3,
+  "defense": 94.6,
+  "netRating": -7.9,
+  "winRate": 0.267,
+  "games": 15,
   "ratingSource": "temporada en curso",
-  "difficulty": 47.0,
+  "difficulty": 89.0,
   "fixtures": [
-   {
-    "round": 15,
-    "opponent": "PRS",
-    "home": true,
-    "date": "2026-12-03T19:00:00Z",
-    "opponent_rating": -1.9
-   },
    {
     "round": 16,
     "opponent": "MIL",
     "home": false,
     "date": "2026-12-10T19:30:00Z",
-    "opponent_rating": -7.3
+    "opponent_rating": -6.4
    },
    {
     "round": 17,
@@ -1937,24 +1912,31 @@
     "home": true,
     "date": "2026-12-22T19:00:00Z",
     "opponent_rating": 12.0
+   },
+   {
+    "round": 20,
+    "opponent": "BES",
+    "home": true,
+    "date": "2026-12-30T19:00:00Z",
+    "opponent_rating": -4.0
    }
   ],
   "box": {
-   "games": 14.0,
+   "games": 15.0,
    "wins": 4.0,
-   "losses": 10.0,
-   "ppg": 89.1,
-   "papg": 95.1,
-   "offRating": 116.8,
-   "defRating": 124.7,
-   "netRating": -7.8,
-   "pace": 76.3,
-   "efg": 56.9,
-   "tovRate": 18.2,
-   "orbRate": 32.1,
-   "ftRate": 30.5,
+   "losses": 11.0,
+   "ppg": 88.3,
+   "papg": 94.6,
+   "offRating": 115.2,
+   "defRating": 123.2,
+   "netRating": -7.9,
+   "pace": 76.6,
+   "efg": 55.9,
+   "tovRate": 18.3,
+   "orbRate": 32.2,
+   "ftRate": 30.4,
    "astPerGame": 20.2,
-   "threeRate": 39.9
+   "threeRate": 39.4
   },
   "colors": {
    "halo": "#e00030",
@@ -1962,25 +1944,19 @@
    "statLight": "#bc0019"
   },
   "allowed": {
-   "games": 14,
-   "G": 50.78,
-   "F": 34.42,
-   "C": 25.95,
-   "all": 111.15,
+   "games": 15,
+   "G": 50.84,
+   "F": 33.63,
+   "C": 26.4,
+   "all": 110.88,
    "index": {
-    "G": 1.175,
-    "F": 1.028,
-    "C": 1.209,
+    "G": 1.181,
+    "F": 1.005,
+    "C": 1.232,
     "all": 1.132
    }
   },
   "upcoming": [
-   {
-    "round": 15,
-    "opponent": "PRS",
-    "home": true,
-    "date": "2026-12-03T19:00:00Z"
-   },
    {
     "round": 16,
     "opponent": "MIL",
@@ -2008,18 +1984,18 @@
   ],
   "quarters": {
    "current": {
-    "games": 14,
+    "games": 15,
     "for": [
      20.1,
-     23.0,
-     23.1,
-     21.9
+     23.2,
+     22.7,
+     21.5
     ],
     "against": [
-     24.3,
-     24.0,
-     21.3,
-     24.4
+     24.4,
+     24.2,
+     20.9,
+     24.0
     ],
     "overtimes": 1
    },
@@ -2065,12 +2041,12 @@
      "007519",
      "011244"
     ],
-    "minutes": 16.5,
-    "games": 3,
-    "pointsFor": 38,
-    "pointsAgainst": 37,
-    "possessions": 28.5,
-    "net": 3.5,
+    "minutes": 17.5,
+    "games": 4,
+    "pointsFor": 40,
+    "pointsAgainst": 40,
+    "possessions": 31.0,
+    "net": 0.0,
     "names": [
      "Lucic",
      "Thiemann",
@@ -2146,6 +2122,35 @@
    },
    {
     "players": [
+     "004508",
+     "011244",
+     "013290",
+     "013370",
+     "014134"
+    ],
+    "minutes": 12.9,
+    "games": 4,
+    "pointsFor": 25,
+    "pointsAgainst": 26,
+    "possessions": 25.5,
+    "net": -3.9,
+    "names": [
+     "Obst",
+     "Da Silva",
+     "Jessup",
+     "Washington",
+     "Norris"
+    ],
+    "ids": [
+     3946,
+     3957,
+     4195,
+     3806,
+     7203
+    ]
+   },
+   {
+    "players": [
      "003958",
      "004508",
      "007519",
@@ -2172,35 +2177,6 @@
      3957,
      11503
     ]
-   },
-   {
-    "players": [
-     "001288",
-     "003958",
-     "004508",
-     "012597",
-     "013278"
-    ],
-    "minutes": 11.7,
-    "games": 1,
-    "pointsFor": 22,
-    "pointsAgainst": 21,
-    "possessions": 21.8,
-    "net": 4.6,
-    "names": [
-     "Lucic",
-     "Thiemann",
-     "Obst",
-     "Baldwin",
-     "Wiley"
-    ],
-    "ids": [
-     3859,
-     11504,
-     3946,
-     3917,
-     7269
-    ]
    }
   ]
  },
@@ -2210,21 +2186,14 @@
   "short": "Fenerbahce",
   "country": "TUR",
   "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png",
-  "offense": 84.3,
-  "defense": 78.6,
-  "netRating": 8.2,
-  "winRate": 0.643,
-  "games": 14,
+  "offense": 85.0,
+  "defense": 79.1,
+  "netRating": 8.3,
+  "winRate": 0.667,
+  "games": 15,
   "ratingSource": "temporada en curso",
-  "difficulty": 58.0,
+  "difficulty": 13.0,
   "fixtures": [
-   {
-    "round": 15,
-    "opponent": "RED",
-    "home": true,
-    "date": "2026-12-03T17:45:00Z",
-    "opponent_rating": 2.8
-   },
    {
     "round": 16,
     "opponent": "IST",
@@ -2237,7 +2206,7 @@
     "opponent": "HTA",
     "home": true,
     "date": "2026-12-15T19:15:00Z",
-    "opponent_rating": 2.2
+    "opponent_rating": 1.7
    },
    {
     "round": 18,
@@ -2252,24 +2221,31 @@
     "home": false,
     "date": "2026-12-22T17:00:00Z",
     "opponent_rating": -4.0
+   },
+   {
+    "round": 20,
+    "opponent": "PAN",
+    "home": true,
+    "date": "2026-12-29T17:45:00Z",
+    "opponent_rating": 9.7
    }
   ],
   "box": {
-   "games": 14.0,
-   "wins": 9.0,
+   "games": 15.0,
+   "wins": 10.0,
    "losses": 5.0,
-   "ppg": 84.3,
-   "papg": 78.6,
-   "offRating": 114.0,
-   "defRating": 105.7,
-   "netRating": 8.2,
-   "pace": 74.0,
-   "efg": 54.3,
-   "tovRate": 18.3,
-   "orbRate": 33.5,
-   "ftRate": 28.0,
-   "astPerGame": 17.9,
-   "threeRate": 44.5
+   "ppg": 85.0,
+   "papg": 79.1,
+   "offRating": 114.6,
+   "defRating": 106.3,
+   "netRating": 8.3,
+   "pace": 74.2,
+   "efg": 54.5,
+   "tovRate": 18.5,
+   "orbRate": 33.9,
+   "ftRate": 30.3,
+   "astPerGame": 17.6,
+   "threeRate": 44.4
   },
   "colors": {
    "halo": "#807040",
@@ -2277,25 +2253,19 @@
    "statLight": "#6e6500"
   },
   "allowed": {
-   "games": 14,
-   "G": 36.29,
-   "F": 28.35,
-   "C": 22.48,
-   "all": 87.13,
+   "games": 15,
+   "G": 35.48,
+   "F": 28.48,
+   "C": 22.2,
+   "all": 86.16,
    "index": {
-    "G": 0.84,
-    "F": 0.847,
-    "C": 1.047,
-    "all": 0.888
+    "G": 0.825,
+    "F": 0.851,
+    "C": 1.036,
+    "all": 0.88
    }
   },
   "upcoming": [
-   {
-    "round": 15,
-    "opponent": "RED",
-    "home": true,
-    "date": "2026-12-03T17:45:00Z"
-   },
    {
     "round": 16,
     "opponent": "IST",
@@ -2323,18 +2293,18 @@
   ],
   "quarters": {
    "current": {
-    "games": 14,
+    "games": 15,
     "for": [
-     21.6,
-     18.6,
-     21.5,
-     21.3
+     21.8,
+     18.7,
+     21.9,
+     21.5
     ],
     "against": [
-     19.4,
-     19.6,
-     17.7,
-     20.6
+     19.3,
+     19.9,
+     17.8,
+     20.9
     ],
     "overtimes": 1
    },
@@ -2370,6 +2340,35 @@
      3815,
      8567,
      8727
+    ]
+   },
+   {
+    "players": [
+     "004888",
+     "007200",
+     "007831",
+     "014124",
+     "015405"
+    ],
+    "minutes": 21.8,
+    "games": 2,
+    "pointsFor": 58,
+    "pointsAgainst": 37,
+    "possessions": 40.6,
+    "net": 51.7,
+    "names": [
+     "Clyburn",
+     "Larkin",
+     "Shields",
+     "Horton Tucker",
+     "Powell"
+    ],
+    "ids": [
+     3777,
+     3767,
+     3775,
+     8567,
+     13948
     ]
    },
    {
@@ -2487,35 +2486,6 @@
      8567,
      8727
     ]
-   },
-   {
-    "players": [
-     "002849",
-     "004888",
-     "007200",
-     "007831",
-     "009863"
-    ],
-    "minutes": 11.1,
-    "games": 2,
-    "pointsFor": 30,
-    "pointsAgainst": 23,
-    "possessions": 19.2,
-    "net": 36.4,
-    "names": [
-     "Melli",
-     "Clyburn",
-     "Larkin",
-     "Shields",
-     "Baldwin Iv"
-    ],
-    "ids": [
-     3801,
-     3777,
-     3767,
-     3775,
-     3771
-    ]
    }
   ]
  },
@@ -2525,21 +2495,14 @@
   "short": "Hapoel",
   "country": "ISR",
   "crest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
-  "offense": 89.6,
-  "defense": 88.7,
-  "netRating": 2.2,
-  "winRate": 0.5,
-  "games": 14,
+  "offense": 88.5,
+  "defense": 88.3,
+  "netRating": 1.7,
+  "winRate": 0.467,
+  "games": 15,
   "ratingSource": "temporada en curso",
-  "difficulty": 16.0,
+  "difficulty": 42.0,
   "fixtures": [
-   {
-    "round": 15,
-    "opponent": "MIL",
-    "home": true,
-    "date": "2026-12-03T18:45:00Z",
-    "opponent_rating": -7.3
-   },
    {
     "round": 16,
     "opponent": "ASV",
@@ -2552,7 +2515,7 @@
     "opponent": "ULK",
     "home": false,
     "date": "2026-12-15T19:15:00Z",
-    "opponent_rating": 8.2
+    "opponent_rating": 8.3
    },
    {
     "round": 18,
@@ -2567,24 +2530,31 @@
     "home": true,
     "date": "2026-12-22T18:45:00Z",
     "opponent_rating": 2.5
+   },
+   {
+    "round": 20,
+    "opponent": "TEL",
+    "home": true,
+    "date": "2026-12-29T19:00:00Z",
+    "opponent_rating": -10.0
    }
   ],
   "box": {
-   "games": 14.0,
+   "games": 15.0,
    "wins": 7.0,
-   "losses": 7.0,
-   "ppg": 89.6,
-   "papg": 88.7,
-   "offRating": 118.6,
-   "defRating": 116.4,
-   "netRating": 2.2,
-   "pace": 75.5,
-   "efg": 57.1,
+   "losses": 8.0,
+   "ppg": 88.5,
+   "papg": 88.3,
+   "offRating": 117.8,
+   "defRating": 116.2,
+   "netRating": 1.7,
+   "pace": 75.1,
+   "efg": 56.7,
    "tovRate": 15.0,
-   "orbRate": 26.9,
-   "ftRate": 30.8,
-   "astPerGame": 17.1,
-   "threeRate": 39.9
+   "orbRate": 26.4,
+   "ftRate": 32.1,
+   "astPerGame": 17.0,
+   "threeRate": 39.6
   },
   "colors": {
    "halo": "#d01020",
@@ -2592,25 +2562,19 @@
    "statLight": "#bc0018"
   },
   "allowed": {
-   "games": 14,
-   "G": 43.09,
-   "F": 30.77,
-   "C": 23.22,
-   "all": 97.08,
+   "games": 15,
+   "G": 43.53,
+   "F": 29.72,
+   "C": 23.76,
+   "all": 97.01,
    "index": {
-    "G": 0.997,
-    "F": 0.919,
-    "C": 1.081,
-    "all": 0.989
+    "G": 1.012,
+    "F": 0.888,
+    "C": 1.108,
+    "all": 0.991
    }
   },
   "upcoming": [
-   {
-    "round": 15,
-    "opponent": "MIL",
-    "home": true,
-    "date": "2026-12-03T18:45:00Z"
-   },
    {
     "round": 16,
     "opponent": "ASV",
@@ -2638,18 +2602,18 @@
   ],
   "quarters": {
    "current": {
-    "games": 14,
+    "games": 15,
     "for": [
-     24.4,
-     20.6,
-     21.6,
-     23.1
+     23.9,
+     20.7,
+     21.2,
+     22.7
     ],
     "against": [
-     23.0,
+     22.7,
      21.3,
-     22.8,
-     21.6
+     22.7,
+     21.7
     ],
     "overtimes": 0
    },
@@ -2776,18 +2740,47 @@
    },
    {
     "players": [
+     "002580",
+     "009846",
+     "012788",
+     "013284",
+     "013402"
+    ],
+    "minutes": 24.6,
+    "games": 8,
+    "pointsFor": 40,
+    "pointsAgainst": 56,
+    "possessions": 42.7,
+    "net": -37.5,
+    "names": [
+     "Micic",
+     "Bryant",
+     "Oturu",
+     "Wainright",
+     "Blakeney"
+    ],
+    "ids": [
+     7193,
+     3903,
+     3857,
+     4167,
+     4675
+    ]
+   },
+   {
+    "players": [
      "002939",
      "008987",
      "009846",
      "012788",
      "013402"
     ],
-    "minutes": 20.8,
-    "games": 6,
-    "pointsFor": 57,
-    "pointsAgainst": 49,
-    "possessions": 38.2,
-    "net": 21.0,
+    "minutes": 21.3,
+    "games": 7,
+    "pointsFor": 58,
+    "pointsAgainst": 50,
+    "possessions": 38.8,
+    "net": 20.6,
     "names": [
      "Satoransky",
      "Leday",
@@ -2801,35 +2794,6 @@
      3903,
      3857,
      4675
-    ]
-   },
-   {
-    "players": [
-     "002580",
-     "009846",
-     "012788",
-     "013284",
-     "015153"
-    ],
-    "minutes": 18.3,
-    "games": 3,
-    "pointsFor": 39,
-    "pointsAgainst": 37,
-    "possessions": 37.9,
-    "net": 5.3,
-    "names": [
-     "Micic",
-     "Bryant",
-     "Oturu",
-     "Wainright",
-     "Coffey"
-    ],
-    "ids": [
-     7193,
-     3903,
-     3857,
-     4167,
-     11507
     ]
    }
   ]
@@ -2874,14 +2838,14 @@
     "opponent": "PRS",
     "home": true,
     "date": "2026-12-18T19:30:00Z",
-    "opponent_rating": -1.9
+    "opponent_rating": -1.1
    },
    {
     "round": 19,
     "opponent": "RED",
     "home": false,
     "date": "2026-12-23T19:00:00Z",
-    "opponent_rating": 2.8
+    "opponent_rating": 2.0
    }
   ],
   "box": {
@@ -2908,15 +2872,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 47.18,
+   "G": 47.13,
    "F": 34.15,
-   "C": 26.72,
-   "all": 108.06,
+   "C": 26.71,
+   "all": 108.0,
    "index": {
-    "G": 1.092,
-    "F": 1.02,
-    "C": 1.245,
-    "all": 1.101
+    "G": 1.095,
+    "F": 1.021,
+    "C": 1.246,
+    "all": 1.103
    }
   },
   "upcoming": [
@@ -3161,7 +3125,7 @@
   "winRate": 0.286,
   "games": 14,
   "ratingSource": "temporada en curso",
-  "difficulty": 89.0,
+  "difficulty": 100.0,
   "fixtures": [
    {
     "round": 15,
@@ -3175,7 +3139,7 @@
     "opponent": "HTA",
     "home": false,
     "date": "2026-12-10T18:45:00Z",
-    "opponent_rating": 2.2
+    "opponent_rating": 1.7
    },
    {
     "round": 17,
@@ -3223,15 +3187,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 45.88,
+   "G": 45.83,
    "F": 40.72,
-   "C": 25.85,
-   "all": 112.45,
+   "C": 25.84,
+   "all": 112.39,
    "index": {
-    "G": 1.062,
-    "F": 1.216,
-    "C": 1.204,
-    "all": 1.146
+    "G": 1.065,
+    "F": 1.217,
+    "C": 1.206,
+    "all": 1.148
    }
   },
   "upcoming": [
@@ -3476,7 +3440,7 @@
   "winRate": 0.286,
   "games": 14,
   "ratingSource": "temporada en curso",
-  "difficulty": 11.0,
+  "difficulty": 13.0,
   "fixtures": [
    {
     "round": 15,
@@ -3504,7 +3468,7 @@
     "opponent": "ULK",
     "home": false,
     "date": "2026-12-17T19:00:00Z",
-    "opponent_rating": 8.2
+    "opponent_rating": 8.3
    },
    {
     "round": 19,
@@ -3538,15 +3502,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 45.42,
-   "F": 38.45,
-   "C": 19.27,
-   "all": 103.13,
+   "G": 45.46,
+   "F": 38.35,
+   "C": 19.26,
+   "all": 103.07,
    "index": {
-    "G": 1.051,
-    "F": 1.149,
-    "C": 0.898,
-    "all": 1.051
+    "G": 1.056,
+    "F": 1.146,
+    "C": 0.899,
+    "all": 1.052
    }
   },
   "upcoming": [
@@ -3812,7 +3776,7 @@
     "opponent": "PRS",
     "home": false,
     "date": "2026-12-15T19:45:00Z",
-    "opponent_rating": -1.9
+    "opponent_rating": -1.1
    },
    {
     "round": 18,
@@ -3826,7 +3790,7 @@
     "opponent": "MUN",
     "home": false,
     "date": "2026-12-22T19:00:00Z",
-    "opponent_rating": -7.8
+    "opponent_rating": -7.9
    }
   ],
   "box": {
@@ -3853,15 +3817,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 39.09,
+   "G": 39.04,
    "F": 30.65,
-   "C": 16.36,
-   "all": 86.1,
+   "C": 16.35,
+   "all": 86.04,
    "index": {
-    "G": 0.904,
+    "G": 0.907,
     "F": 0.916,
-    "C": 0.762,
-    "all": 0.877
+    "C": 0.763,
+    "all": 0.879
    }
   },
   "upcoming": [
@@ -4127,14 +4091,14 @@
     "opponent": "RED",
     "home": true,
     "date": "2026-12-16T19:15:00Z",
-    "opponent_rating": 2.8
+    "opponent_rating": 2.0
    },
    {
     "round": 18,
     "opponent": "MUN",
     "home": false,
     "date": "2026-12-18T19:00:00Z",
-    "opponent_rating": -7.8
+    "opponent_rating": -7.9
    },
    {
     "round": 19,
@@ -4168,15 +4132,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 33.73,
-   "F": 29.68,
-   "C": 21.6,
-   "all": 85.01,
+   "G": 33.36,
+   "F": 29.99,
+   "C": 21.59,
+   "all": 84.94,
    "index": {
-    "G": 0.78,
-    "F": 0.887,
-    "C": 1.006,
-    "all": 0.866
+    "G": 0.775,
+    "F": 0.896,
+    "C": 1.007,
+    "all": 0.867
    }
   },
   "upcoming": [
@@ -4415,21 +4379,14 @@
   "short": "Paris",
   "country": "FRA",
   "crest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
-  "offense": 91.1,
-  "defense": 92.4,
-  "netRating": -1.9,
-  "winRate": 0.571,
-  "games": 14,
+  "offense": 90.8,
+  "defense": 91.3,
+  "netRating": -1.1,
+  "winRate": 0.6,
+  "games": 15,
   "ratingSource": "temporada en curso",
-  "difficulty": 84.0,
+  "difficulty": 68.0,
   "fixtures": [
-   {
-    "round": 15,
-    "opponent": "MUN",
-    "home": false,
-    "date": "2026-12-03T19:00:00Z",
-    "opponent_rating": -7.8
-   },
    {
     "round": 16,
     "opponent": "MAD",
@@ -4456,25 +4413,32 @@
     "opponent": "MIL",
     "home": false,
     "date": "2026-12-23T19:30:00Z",
-    "opponent_rating": -7.3
+    "opponent_rating": -6.4
+   },
+   {
+    "round": 20,
+    "opponent": "RED",
+    "home": true,
+    "date": "2026-12-30T19:45:00Z",
+    "opponent_rating": 2.0
    }
   ],
   "box": {
-   "games": 14.0,
-   "wins": 8.0,
+   "games": 15.0,
+   "wins": 9.0,
    "losses": 6.0,
-   "ppg": 91.1,
-   "papg": 92.4,
-   "offRating": 115.8,
-   "defRating": 117.7,
-   "netRating": -1.9,
-   "pace": 78.6,
-   "efg": 55.2,
-   "tovRate": 16.9,
-   "orbRate": 34.8,
-   "ftRate": 22.6,
-   "astPerGame": 19.6,
-   "threeRate": 47.0
+   "ppg": 90.8,
+   "papg": 91.3,
+   "offRating": 115.0,
+   "defRating": 116.1,
+   "netRating": -1.1,
+   "pace": 79.0,
+   "efg": 54.7,
+   "tovRate": 16.8,
+   "orbRate": 34.4,
+   "ftRate": 23.5,
+   "astPerGame": 19.8,
+   "threeRate": 46.7
   },
   "colors": {
    "halo": "#f00000",
@@ -4482,25 +4446,19 @@
    "statLight": "#bc0000"
   },
   "allowed": {
-   "games": 14,
-   "G": 48.09,
-   "F": 34.99,
-   "C": 23.19,
-   "all": 106.27,
+   "games": 15,
+   "G": 47.24,
+   "F": 34.54,
+   "C": 22.92,
+   "all": 104.7,
    "index": {
-    "G": 1.113,
-    "F": 1.045,
-    "C": 1.08,
-    "all": 1.083
+    "G": 1.098,
+    "F": 1.032,
+    "C": 1.069,
+    "all": 1.069
    }
   },
   "upcoming": [
-   {
-    "round": 15,
-    "opponent": "MUN",
-    "home": false,
-    "date": "2026-12-03T19:00:00Z"
-   },
    {
     "round": 16,
     "opponent": "MAD",
@@ -4528,18 +4486,18 @@
   ],
   "quarters": {
    "current": {
-    "games": 14,
+    "games": 15,
     "for": [
-     21.7,
-     21.1,
-     23.2,
-     23.6
+     22.0,
+     21.5,
+     22.7,
+     23.3
     ],
     "against": [
-     22.2,
-     21.0,
-     25.7,
-     22.2
+     22.1,
+     21.3,
+     25.1,
+     21.7
     ],
     "overtimes": 1
    },
@@ -4556,12 +4514,12 @@
      "012640",
      "015168"
     ],
-    "minutes": 21.8,
-    "games": 4,
-    "pointsFor": 61,
-    "pointsAgainst": 37,
-    "possessions": 41.4,
-    "net": 57.9,
+    "minutes": 30.9,
+    "games": 5,
+    "pointsFor": 79,
+    "pointsAgainst": 47,
+    "possessions": 56.4,
+    "net": 56.8,
     "names": [
      "Faye",
      "Tarpey",
@@ -4666,6 +4624,35 @@
    },
    {
     "players": [
+     "012403",
+     "012611",
+     "012640",
+     "014178",
+     "015168"
+    ],
+    "minutes": 12.5,
+    "games": 5,
+    "pointsFor": 26,
+    "pointsAgainst": 30,
+    "possessions": 24.9,
+    "net": -16.1,
+    "names": [
+     "Faye",
+     "Herrera",
+     "Hifi",
+     "Rhoden",
+     "Warren"
+    ],
+    "ids": [
+     7229,
+     3975,
+     3834,
+     8762,
+     11527
+    ]
+   },
+   {
+    "players": [
      "006591",
      "012403",
      "012611",
@@ -4690,35 +4677,6 @@
      7229,
      3975,
      3834,
-     11529
-    ]
-   },
-   {
-    "players": [
-     "011949",
-     "012403",
-     "012611",
-     "015143",
-     "015160"
-    ],
-    "minutes": 11.1,
-    "games": 2,
-    "pointsFor": 17,
-    "pointsAgainst": 25,
-    "possessions": 22.1,
-    "net": -36.1,
-    "names": [
-     "Hommes",
-     "Faye",
-     "Herrera",
-     "Etienne",
-     "Johnson"
-    ],
-    "ids": [
-     3927,
-     7229,
-     3975,
-     11528,
      11529
     ]
    }
@@ -4771,7 +4729,7 @@
     "opponent": "HTA",
     "home": false,
     "date": "2026-12-22T18:45:00Z",
-    "opponent_rating": 2.2
+    "opponent_rating": 1.7
    }
   ],
   "box": {
@@ -4798,15 +4756,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 38.63,
-   "F": 32.58,
-   "C": 18.47,
-   "all": 89.67,
+   "G": 38.58,
+   "F": 32.57,
+   "C": 18.46,
+   "all": 89.61,
    "index": {
-    "G": 0.894,
+    "G": 0.897,
     "F": 0.973,
-    "C": 0.86,
-    "all": 0.913
+    "C": 0.861,
+    "all": 0.915
    }
   },
   "upcoming": [
@@ -5051,7 +5009,7 @@
   "winRate": 0.571,
   "games": 14,
   "ratingSource": "temporada en curso",
-  "difficulty": 21.0,
+  "difficulty": 26.0,
   "fixtures": [
    {
     "round": 15,
@@ -5065,21 +5023,21 @@
     "opponent": "PRS",
     "home": false,
     "date": "2026-12-10T19:45:00Z",
-    "opponent_rating": -1.9
+    "opponent_rating": -1.1
    },
    {
     "round": 17,
     "opponent": "MUN",
     "home": true,
     "date": "2026-12-15T19:45:00Z",
-    "opponent_rating": -7.8
+    "opponent_rating": -7.9
    },
    {
     "round": 18,
     "opponent": "PAM",
     "home": true,
     "date": "2026-12-17T19:45:00Z",
-    "opponent_rating": 8.5
+    "opponent_rating": 8.0
    },
    {
     "round": 19,
@@ -5113,15 +5071,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 44.05,
-   "F": 33.07,
-   "C": 20.38,
-   "all": 97.5,
+   "G": 43.48,
+   "F": 33.59,
+   "C": 20.37,
+   "all": 97.44,
    "index": {
-    "G": 1.019,
-    "F": 0.988,
-    "C": 0.949,
-    "all": 0.993
+    "G": 1.01,
+    "F": 1.004,
+    "C": 0.95,
+    "all": 0.995
    }
   },
   "upcoming": [
@@ -5360,27 +5318,20 @@
   "short": "Valencia",
   "country": "ESP",
   "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
-  "offense": 93.6,
-  "defense": 86.8,
-  "netRating": 8.5,
-  "winRate": 0.714,
-  "games": 14,
+  "offense": 92.7,
+  "defense": 86.2,
+  "netRating": 8.0,
+  "winRate": 0.733,
+  "games": 15,
   "ratingSource": "temporada en curso",
-  "difficulty": 63.0,
+  "difficulty": 84.0,
   "fixtures": [
-   {
-    "round": 15,
-    "opponent": "IST",
-    "home": false,
-    "date": "2026-12-03T17:30:00Z",
-    "opponent_rating": -0.6
-   },
    {
     "round": 16,
     "opponent": "RED",
     "home": true,
     "date": "2026-12-10T19:30:00Z",
-    "opponent_rating": 2.8
+    "opponent_rating": 2.0
    },
    {
     "round": 17,
@@ -5402,24 +5353,31 @@
     "home": false,
     "date": "2026-12-23T18:00:00Z",
     "opponent_rating": 3.1
+   },
+   {
+    "round": 20,
+    "opponent": "BAS",
+    "home": false,
+    "date": "2026-12-29T19:30:00Z",
+    "opponent_rating": -14.7
    }
   ],
   "box": {
-   "games": 14.0,
-   "wins": 10.0,
+   "games": 15.0,
+   "wins": 11.0,
    "losses": 4.0,
-   "ppg": 93.6,
-   "papg": 86.8,
-   "offRating": 121.1,
-   "defRating": 112.5,
-   "netRating": 8.5,
+   "ppg": 92.7,
+   "papg": 86.2,
+   "offRating": 119.9,
+   "defRating": 111.9,
+   "netRating": 8.0,
    "pace": 77.3,
    "efg": 53.9,
-   "tovRate": 13.6,
-   "orbRate": 37.4,
-   "ftRate": 27.2,
-   "astPerGame": 19.1,
-   "threeRate": 39.7
+   "tovRate": 14.0,
+   "orbRate": 36.5,
+   "ftRate": 26.6,
+   "astPerGame": 18.9,
+   "threeRate": 39.8
   },
   "colors": {
    "halo": "#e06020",
@@ -5427,25 +5385,19 @@
    "statLight": "#a53e00"
   },
   "allowed": {
-   "games": 14,
-   "G": 42.92,
-   "F": 32.88,
-   "C": 19.97,
-   "all": 95.76,
+   "games": 15,
+   "G": 42.22,
+   "F": 33.48,
+   "C": 19.91,
+   "all": 95.62,
    "index": {
-    "G": 0.993,
-    "F": 0.982,
-    "C": 0.93,
+    "G": 0.981,
+    "F": 1.001,
+    "C": 0.929,
     "all": 0.976
    }
   },
   "upcoming": [
-   {
-    "round": 15,
-    "opponent": "IST",
-    "home": false,
-    "date": "2026-12-03T17:30:00Z"
-   },
    {
     "round": 16,
     "opponent": "RED",
@@ -5473,18 +5425,18 @@
   ],
   "quarters": {
    "current": {
-    "games": 14,
+    "games": 15,
     "for": [
-     25.1,
-     21.8,
-     22.4,
-     23.9
+     24.9,
+     21.5,
+     22.5,
+     23.3
     ],
     "against": [
-     20.8,
      20.9,
-     21.4,
-     22.9
+     20.8,
+     21.3,
+     22.5
     ],
     "overtimes": 1
    },
@@ -5501,12 +5453,12 @@
      "012608",
      "013384"
     ],
-    "minutes": 25.2,
-    "games": 7,
-    "pointsFor": 56,
-    "pointsAgainst": 44,
-    "possessions": 46.4,
-    "net": 25.9,
+    "minutes": 28.0,
+    "games": 8,
+    "pointsFor": 58,
+    "pointsAgainst": 51,
+    "possessions": 51.4,
+    "net": 13.6,
     "names": [
      "Sako",
      "Osetkowski",
@@ -5530,12 +5482,12 @@
      "011706",
      "012608"
     ],
-    "minutes": 20.9,
-    "games": 5,
-    "pointsFor": 46,
-    "pointsAgainst": 34,
-    "possessions": 34.3,
-    "net": 35.0,
+    "minutes": 27.5,
+    "games": 6,
+    "pointsFor": 62,
+    "pointsAgainst": 42,
+    "possessions": 48.3,
+    "net": 41.4,
     "names": [
      "Sako",
      "Osetkowski",
@@ -5588,12 +5540,12 @@
      "012608",
      "013384"
     ],
-    "minutes": 15.8,
-    "games": 6,
-    "pointsFor": 32,
-    "pointsAgainst": 38,
-    "possessions": 26.8,
-    "net": -22.4,
+    "minutes": 16.4,
+    "games": 7,
+    "pointsFor": 35,
+    "pointsAgainst": 42,
+    "possessions": 28.7,
+    "net": -24.4,
     "names": [
      "Mirotic",
      "Sako",
@@ -5612,59 +5564,59 @@
    {
     "players": [
      "010581",
+     "011214",
      "011217",
-     "012608",
-     "012738",
-     "013384"
+     "013384",
+     "014741"
     ],
-    "minutes": 14.7,
-    "games": 5,
-    "pointsFor": 35,
-    "pointsAgainst": 33,
-    "possessions": 32.6,
-    "net": 6.1,
+    "minutes": 15.6,
+    "games": 6,
+    "pointsFor": 23,
+    "pointsAgainst": 27,
+    "possessions": 25.3,
+    "net": -15.8,
     "names": [
      "Osetkowski",
+     "Rivero",
      "Taylor",
-     "Shorts",
-     "Reuvers",
-     "Brooks"
+     "Brooks",
+     "Cardenas"
     ],
     "ids": [
      7215,
+     3862,
      7218,
-     3795,
-     7237,
-     3833
+     3833,
+     11541
     ]
    },
    {
     "players": [
-     "000796",
-     "010545",
+     "010581",
+     "011214",
      "011217",
-     "011706",
-     "012608"
+     "012608",
+     "013384"
     ],
-    "minutes": 13.8,
-    "games": 2,
-    "pointsFor": 38,
-    "pointsAgainst": 34,
-    "possessions": 27.0,
-    "net": 14.8,
+    "minutes": 15.5,
+    "games": 7,
+    "pointsFor": 44,
+    "pointsAgainst": 35,
+    "possessions": 30.1,
+    "net": 29.9,
     "names": [
-     "Mirotic",
-     "Sako",
+     "Osetkowski",
+     "Rivero",
      "Taylor",
-     "Saint-supery",
-     "Shorts"
+     "Shorts",
+     "Brooks"
     ],
     "ids": [
-     3773,
-     3884,
+     7215,
+     3862,
      7218,
-     11540,
-     3795
+     3795,
+     3833
     ]
    }
   ]
@@ -5743,15 +5695,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 42.59,
+   "G": 42.54,
    "F": 38.26,
-   "C": 20.41,
-   "all": 101.26,
+   "C": 20.4,
+   "all": 101.2,
    "index": {
-    "G": 0.985,
+    "G": 0.989,
     "F": 1.143,
-    "C": 0.951,
-    "all": 1.032
+    "C": 0.952,
+    "all": 1.033
    }
   },
   "upcoming": [
@@ -6024,14 +5976,14 @@
     "opponent": "HTA",
     "home": false,
     "date": "2026-12-17T18:00:00Z",
-    "opponent_rating": 2.2
+    "opponent_rating": 1.7
    },
    {
     "round": 19,
     "opponent": "PAM",
     "home": true,
     "date": "2026-12-23T18:00:00Z",
-    "opponent_rating": 8.5
+    "opponent_rating": 8.0
    }
   ],
   "box": {
@@ -6058,15 +6010,15 @@
   },
   "allowed": {
    "games": 14,
-   "G": 43.89,
-   "F": 34.86,
-   "C": 17.29,
-   "all": 96.04,
+   "G": 43.53,
+   "F": 35.17,
+   "C": 17.28,
+   "all": 95.98,
    "index": {
-    "G": 1.016,
-    "F": 1.041,
-    "C": 0.805,
-    "all": 0.978
+    "G": 1.012,
+    "F": 1.051,
+    "C": 0.806,
+    "all": 0.98
    }
   },
   "upcoming": [

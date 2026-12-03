@@ -23311,9 +23311,45 @@
   "audienceConfirmed": false,
   "socialFeed": "",
   "operationsCode": null,
-  "referee1": null,
-  "referee2": null,
-  "referee3": null,
+  "referee1": {
+   "code": "OJDL",
+   "name": "MOGULKOC, EMIN",
+   "alias": "MOGULKOC, E.",
+   "country": {
+    "code": "TUR",
+    "name": "Turkiye"
+   },
+   "images": {
+    "verticalSmall": "885ubsvbyuo7gpso"
+   },
+   "active": true
+  },
+  "referee2": {
+   "code": "OJLP",
+   "name": "SUKYS, ARTURAS",
+   "alias": "SUKYS, A.",
+   "country": {
+    "code": "LTU",
+    "name": "Lithuania"
+   },
+   "images": {
+    "verticalSmall": "89oview3i6xl9tp4"
+   },
+   "active": true
+  },
+  "referee3": {
+   "code": "OJLJ",
+   "name": "PANTHER, ANNE",
+   "alias": "PANTHER, A.",
+   "country": {
+    "code": "GER",
+    "name": "Germany"
+   },
+   "images": {
+    "verticalSmall": "885wcxfmwtcvkvfd"
+   },
+   "active": true
+  },
   "referee4": null,
   "venue": {
    "name": "SUNEL ARENA",
@@ -23412,9 +23448,45 @@
   "audienceConfirmed": false,
   "socialFeed": "",
   "operationsCode": null,
-  "referee1": null,
-  "referee2": null,
-  "referee3": null,
+  "referee1": {
+   "code": "OJDF",
+   "name": "LATISEVS, OLEGS",
+   "alias": "LATISEVS, O.",
+   "country": {
+    "code": "LAT",
+    "name": "Latvia"
+   },
+   "images": {
+    "verticalSmall": "8845j7vs5indngbw"
+   },
+   "active": true
+  },
+  "referee2": {
+   "code": "OJFA",
+   "name": "BISSANG, JOSEPH",
+   "alias": "BISSANG, J.",
+   "country": {
+    "code": "FRA",
+    "name": "France"
+   },
+   "images": {
+    "verticalSmall": "ayroh3wgvpblrcdk"
+   },
+   "active": true
+  },
+  "referee3": {
+   "code": "OJLI",
+   "name": "PEERANDI, RAIN",
+   "alias": "PEERANDI, R.",
+   "country": {
+    "code": "EST",
+    "name": "Estonia"
+   },
+   "images": {
+    "verticalSmall": "885xbuej88hcbpxv"
+   },
+   "active": true
+  },
   "referee4": null,
   "venue": {
    "name": "ZALGIRIO ARENA",
@@ -23513,9 +23585,45 @@
   "audienceConfirmed": false,
   "socialFeed": "",
   "operationsCode": null,
-  "referee1": null,
-  "referee2": null,
-  "referee3": null,
+  "referee1": {
+   "code": "OJIL",
+   "name": "HORDOV, TOMISLAV ",
+   "alias": "HORDOV, T.",
+   "country": {
+    "code": "CRO",
+    "name": "Croatia"
+   },
+   "images": {
+    "verticalSmall": "883i3djf5vlm949m"
+   },
+   "active": true
+  },
+  "referee2": {
+   "code": "QJMQ",
+   "name": "BAENA, ALBERTO",
+   "alias": "BAENA, A.",
+   "country": {
+    "code": "ESP",
+    "name": "Spain"
+   },
+   "images": {
+    "verticalSmall": null
+   },
+   "active": true
+  },
+  "referee3": {
+   "code": "QJMF",
+   "name": "KARDUM, LUKA",
+   "alias": "KARDUM, L.",
+   "country": {
+    "code": "CRO",
+    "name": "Croatia"
+   },
+   "images": {
+    "verticalSmall": "awgpghekyaxank3l"
+   },
+   "active": true
+  },
   "referee4": null,
   "venue": {
    "name": "TURKCELL BASKETBALL DEVELOPMENT CENTER",
@@ -23970,7 +24078,7 @@
   "round": 15,
   "roundAlias": "Round 15",
   "roundName": "Round 15",
-  "played": false,
+  "played": true,
   "date": "2026-12-03T20:00:00",
   "confirmedDate": true,
   "confirmedHour": true,
@@ -23989,13 +24097,13 @@
      "crest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 77,
+   "standingsScore": 77,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 20,
+    "partials2": 26,
+    "partials3": 16,
+    "partials4": 15,
     "extraPeriods": {}
    }
   },
@@ -24011,18 +24119,18 @@
      "crest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 87,
+   "standingsScore": 87,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 26,
+    "partials2": 27,
+    "partials3": 16,
+    "partials4": 18,
     "extraPeriods": {}
    }
   },
-  "audience": 0,
-  "audienceConfirmed": false,
+  "audience": 8364,
+  "audienceConfirmed": true,
   "socialFeed": "",
   "operationsCode": null,
   "referee1": {
@@ -24107,7 +24215,7 @@
   "round": 15,
   "roundAlias": "Round 15",
   "roundName": "Round 15",
-  "played": false,
+  "played": true,
   "date": "2026-12-03T19:45:00",
   "confirmedDate": true,
   "confirmedHour": true,
@@ -24126,13 +24234,13 @@
      "crest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 74,
+   "standingsScore": 74,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 17,
+    "partials2": 23,
+    "partials3": 16,
+    "partials4": 18,
     "extraPeriods": {}
    }
   },
@@ -24148,18 +24256,18 @@
      "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 83,
+   "standingsScore": 83,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 19,
+    "partials2": 21,
+    "partials3": 21,
+    "partials4": 22,
     "extraPeriods": {}
    }
   },
-  "audience": 0,
-  "audienceConfirmed": false,
+  "audience": 540,
+  "audienceConfirmed": true,
   "socialFeed": "",
   "operationsCode": null,
   "referee1": {
@@ -24244,7 +24352,7 @@
   "round": 15,
   "roundAlias": "Round 15",
   "roundName": "Round 15",
-  "played": false,
+  "played": true,
   "date": "2026-12-03T18:45:00",
   "confirmedDate": true,
   "confirmedHour": true,
@@ -24263,13 +24371,13 @@
      "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 95,
+   "standingsScore": 95,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 24,
+    "partials2": 20,
+    "partials3": 27,
+    "partials4": 24,
     "extraPeriods": {}
    }
   },
@@ -24285,18 +24393,18 @@
      "crest": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 85,
+   "standingsScore": 85,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 18,
+    "partials2": 24,
+    "partials3": 19,
+    "partials4": 24,
     "extraPeriods": {}
    }
   },
-  "audience": 0,
-  "audienceConfirmed": false,
+  "audience": 8073,
+  "audienceConfirmed": true,
   "socialFeed": "",
   "operationsCode": null,
   "referee1": {
@@ -24381,7 +24489,7 @@
   "round": 15,
   "roundAlias": "Round 15",
   "roundName": "Round 15",
-  "played": false,
+  "played": true,
   "date": "2026-12-03T18:30:00",
   "confirmedDate": true,
   "confirmedHour": true,
@@ -24400,13 +24508,13 @@
      "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 78,
+   "standingsScore": 78,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 22,
+    "partials2": 20,
+    "partials3": 20,
+    "partials4": 16,
     "extraPeriods": {}
    }
   },
@@ -24422,18 +24530,18 @@
      "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 79,
+   "standingsScore": 79,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 22,
+    "partials2": 17,
+    "partials3": 24,
+    "partials4": 16,
     "extraPeriods": {}
    }
   },
-  "audience": 0,
-  "audienceConfirmed": false,
+  "audience": 5692,
+  "audienceConfirmed": true,
   "socialFeed": "",
   "operationsCode": null,
   "referee1": {

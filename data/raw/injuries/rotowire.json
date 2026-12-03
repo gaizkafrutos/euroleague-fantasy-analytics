@@ -1,7 +1,7 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-02T21:43:34.057186+00:00",
+ "fetchedAt": "2026-12-03T21:36:55.023611+00:00",
  "updatedAt": null,
  "rows": [
   {
@@ -11,6 +11,14 @@
    "status": "Out",
    "round": "",
    "comment": "Foot"
+  },
+  {
+   "team": "BAY",
+   "position": "F",
+   "name": "MarJon Beauchamp",
+   "status": "Out",
+   "round": "",
+   "comment": ""
   },
   {
    "team": "ASV",
@@ -72,7 +80,7 @@
    "team": "OLY",
    "position": "G",
    "name": "Tyler Dorsey",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Not Injury Related"
   },
@@ -99,14 +107,6 @@
    "status": "Out",
    "round": "",
    "comment": "Thigh"
-  },
-  {
-   "team": "EFS",
-   "position": "C",
-   "name": "Bruno Fernando",
-   "status": "Out",
-   "round": "",
-   "comment": "Calf"
   },
   {
    "team": "BJK",
@@ -136,6 +136,14 @@
    "team": "ZAL",
    "position": "G",
    "name": "Dovydas Giedraitis",
+   "status": "Out",
+   "round": "",
+   "comment": "Knee"
+  },
+  {
+   "team": "BAY",
+   "position": "G",
+   "name": "Justus Hollatz",
    "status": "Out",
    "round": "",
    "comment": "Knee"
@@ -224,7 +232,7 @@
    "team": "CZV",
    "position": "G",
    "name": "Stefan Miljenovic",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Ankle"
   },
@@ -285,14 +293,6 @@
    "comment": "Foot"
   },
   {
-   "team": "VBC",
-   "position": "F",
-   "name": "Jasiel Rivero",
-   "status": "Game time",
-   "round": "",
-   "comment": "Foot"
-  },
-  {
    "team": "KBA",
    "position": "F",
    "name": "Tadas Sedekerskis",
@@ -312,25 +312,9 @@
    "team": "PAR",
    "position": "F",
    "name": "Lamar Stevens",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Calf"
-  },
-  {
-   "team": "PAR",
-   "position": "F",
-   "name": "Ethan Thompson",
-   "status": "Game time",
-   "round": "",
-   "comment": "Back"
-  },
-  {
-   "team": "PBB",
-   "position": "F",
-   "name": "TJ Warren",
-   "status": "Game time",
-   "round": "",
-   "comment": ""
   },
   {
    "team": "ZAL",
@@ -344,7 +328,7 @@
    "team": "PAR",
    "position": "C",
    "name": "Derek Willis",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Ankle"
   }
