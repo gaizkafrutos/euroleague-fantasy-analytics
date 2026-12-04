@@ -1,7 +1,7 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-04T11:06:26.052397+00:00",
+ "fetchedAt": "2026-12-04T20:59:45.023054+00:00",
  "updatedAt": null,
  "rows": [
   {
@@ -24,7 +24,7 @@
    "team": "ASV",
    "position": "F",
    "name": "Juhann Begarin",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": ""
   },
@@ -32,9 +32,17 @@
    "team": "DUB",
    "position": "F",
    "name": "Davis Bertans",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Hamstring"
+  },
+  {
+   "team": "BJK",
+   "position": "C",
+   "name": "Metecan Birsen",
+   "status": "Out",
+   "round": "",
+   "comment": ""
   },
   {
    "team": "MIL",
@@ -152,7 +160,7 @@
    "team": "DUB",
    "position": "C",
    "name": "Mam Jaiteh",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Achilles"
   },
@@ -253,22 +261,6 @@
    "comment": "Knee"
   },
   {
-   "team": "BJK",
-   "position": "G",
-   "name": "Jaylen Nowell",
-   "status": "Game time",
-   "round": "",
-   "comment": "Nose"
-  },
-  {
-   "team": "BJK",
-   "position": "C",
-   "name": "Eugene Omoruyi",
-   "status": "Game time",
-   "round": "",
-   "comment": "Foot"
-  },
-  {
    "team": "MIL",
    "position": "F",
    "name": "Alec Peters",
@@ -299,14 +291,6 @@
    "status": "Out",
    "round": "",
    "comment": "Thigh"
-  },
-  {
-   "team": "PAO",
-   "position": "G",
-   "name": "Kostas Sloukas",
-   "status": "Game time",
-   "round": "",
-   "comment": "Knee"
   },
   {
    "team": "PAR",

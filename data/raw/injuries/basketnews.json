@@ -1,8 +1,8 @@
 {
  "source": "BasketNews",
  "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
- "fetchedAt": "2026-12-04T11:06:25.571443+00:00",
- "updatedAt": "2026-12-04T07:23:00",
+ "fetchedAt": "2026-12-04T20:59:44.581113+00:00",
+ "updatedAt": "2026-12-04T19:13:00",
  "rows": [
   {
    "team": "Anadolu Efes Istanbul",
@@ -144,9 +144,9 @@
    "team": "Besiktas Istanbul",
    "position": "PG",
    "name": "Yagiz Aksu",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 1-14 (coach's decision)"
+   "comment": "Not included in 12-man roster after DNP in Rounds 1-14 (coach's decision)"
   },
   {
    "team": "Besiktas Istanbul",
@@ -159,26 +159,34 @@
   {
    "team": "Besiktas Istanbul",
    "position": "SG",
-   "name": "Jaylen Nowell",
-   "status": "Expected",
+   "name": "Furkan Korkmaz",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "Expected to return for Round 15 after undergoing surgery on his broken nose (11.10)"
+   "comment": "Not included in 12-man roster (coach's decision)"
+  },
+  {
+   "team": "Besiktas Istanbul",
+   "position": "SG",
+   "name": "Jaylen Nowell",
+   "status": "Ready",
+   "round": "Round 15",
+   "comment": "Included in 12-man roster for Round 15 after undergoing surgery on his broken nose (11.10)"
   },
   {
    "team": "Besiktas Istanbul",
    "position": "C",
    "name": "Eugene Omoruyi",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 15",
-   "comment": "DNP in Round 14 (undisclosed)"
+   "comment": "Included in 12-man roster after DNP in Round 14 (undisclosed)"
   },
   {
    "team": "Besiktas Istanbul",
    "position": "C",
    "name": "Mady Sissoko",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 15",
-   "comment": "Was included in 12-man roster for Round 14 but did not play"
+   "comment": "Included in 12-man roster after not playing in Round 14 despite being included in the roster"
   },
   {
    "team": "Besiktas Istanbul",
@@ -272,33 +280,33 @@
    "team": "Dubai Basketball",
    "position": "PG",
    "name": "Davion Mintz",
-   "status": "Game-time",
+   "status": "Ready",
    "round": "Round 15",
-   "comment": "Traveled with the team for Round 15 after DNP in Round 14 (coach's decision)"
+   "comment": "Included in 12-man roster after DNP in Round 14 (coach's decision)"
   },
   {
    "team": "Dubai Basketball",
    "position": "PG",
    "name": "Klemen Prepelic",
-   "status": "Game-time",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "Traveled with the team for Round 15 after DNP in Round 14 (national team duties) and in Rounds 8-13 (coach's decision)"
+   "comment": "Not included in 12-man roster after travelling with the team for Round 15 following DNP in Round 14 (national team duties) and in Rounds 8-13 (coach's decision)"
   },
   {
    "team": "Dubai Basketball",
    "position": "PG",
    "name": "Thomas Walkup",
-   "status": "Game-time",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Round 14 (back)"
+   "comment": "Not included in 12-man roster after DNP in Round 14 (back)"
   },
   {
    "team": "FC Bayern Munich",
    "position": "SF",
    "name": "MarJon Beauchamp",
-   "status": "Uncertain",
-   "round": "Round 16",
-   "comment": "DNP in Round 15 (undisclosed injury)"
+   "status": "Out",
+   "round": "Indefinitely",
+   "comment": "DNP in Round 15 (thumb injury), underwent surgery 12.03"
   },
   {
    "team": "FC Bayern Munich",
@@ -312,9 +320,17 @@
    "team": "FC Bayern Munich",
    "position": "SG",
    "name": "Justus Hollatz",
-   "status": "Uncertain",
+   "status": "Expected",
    "round": "Round 16",
-   "comment": "DNP in Round 15 (knee injury)"
+   "comment": "DNP in Round 15 (knee injury), expected to play in domestic league"
+  },
+  {
+   "team": "FC Bayern Munich",
+   "position": "C",
+   "name": "Johannes Voigtmann",
+   "status": "Expected",
+   "round": "Round 16",
+   "comment": "DNP in Round 15 (back problems), expected to play in domestic league"
   },
   {
    "team": "Fenerbahce Beko Istanbul",
@@ -440,33 +456,49 @@
    "team": "LDLC ASVEL Villeurbanne",
    "position": "SG",
    "name": "Juhann Begarin",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 8-14 (undisclosed injury). DNP in the domestic cup (12.02)"
+   "comment": "Not included in 12-man roster after DNP in Rounds 8-14 (undisclosed injury). DNP in the domestic cup (12.02)"
+  },
+  {
+   "team": "LDLC ASVEL Villeurbanne",
+   "position": "SF",
+   "name": "Jae Crowder",
+   "status": "Out",
+   "round": "Round 15",
+   "comment": "Not included in 12-man roster (coach's decision)"
+  },
+  {
+   "team": "LDLC ASVEL Villeurbanne",
+   "position": "C",
+   "name": "Mathis Dossou-Yovo",
+   "status": "Out",
+   "round": "Round 15",
+   "comment": "Not included in 12-man roster (coach's decision)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
    "position": "PG",
    "name": "Patrick Mills",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 16",
-   "comment": "Traveled to the United States"
+   "comment": "Not included in 12-man roster as he traveled to the United States"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
    "position": "SF",
    "name": "Yves Pons",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 15",
-   "comment": "DNP in Rounds 12-14 (undisclosed injury).Played in the domestic cup (12.02)"
+   "comment": "Included in 12-man roster after DNP in Rounds 12-14 (undisclosed injury).Played in the domestic cup (12.02)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
    "position": "PG",
    "name": "Lorenz Sanz",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 10-14 (coach's decision). DNP in the domestic cup (12.02)"
+   "comment": "Not included in 12-man roster after DNP in Rounds 10-14 (coach's decision). DNP in the domestic cup (12.02)"
   },
   {
    "team": "Maccabi Rapyd Tel Aviv",
@@ -512,9 +544,9 @@
    "team": "Olympiacos",
    "position": "PG",
    "name": "Georgios Bourneles",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 1-14 (coach's decision)"
+   "comment": "Not included in 12-man roster after DNP in Rounds 1-14 (coach's decision)"
   },
   {
    "team": "Olympiacos",
@@ -523,6 +555,14 @@
    "status": "Out",
    "round": "Round 15",
    "comment": "Ruled out for Round 15 (coach's decision) after DNP in Rounds 6-14"
+  },
+  {
+   "team": "Olympiacos",
+   "position": "C",
+   "name": "Bryant Dunston",
+   "status": "Out",
+   "round": "Round 15",
+   "comment": "Not included in 12-man roster (coach's decision)"
   },
   {
    "team": "Olympiacos",
@@ -536,9 +576,9 @@
    "team": "Olympiacos",
    "position": "PG",
    "name": "Codi Miller-McIntyre",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 15",
-   "comment": "DNP in Round 14 (Illness)"
+   "comment": "Included in 12-man roster after DNP in Round 14 (Illness)"
   },
   {
    "team": "Olympiacos",
@@ -552,17 +592,17 @@
    "team": "Olympiacos",
    "position": "SG",
    "name": "George Papas",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 1-14 (coach's decision)"
+   "comment": "Not included in 12-man roster after DNP in Rounds 1-14 (coach's decision)"
   },
   {
    "team": "Panathinaikos",
    "position": "SF",
    "name": "Panagiotis Kalaitzakis",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 13-14 (coach's decision)"
+   "comment": "Not included in 12-man roster after DNP in Rounds 13-14 (coach's decision)"
   },
   {
    "team": "Panathinaikos",
@@ -578,7 +618,7 @@
    "name": "Eleftherios Mantzoukas",
    "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 9-14 (coach's decision)"
+   "comment": "Not included in 12-man roster after DNP in Rounds 9-14 (coach's decision)"
   },
   {
    "team": "Panathinaikos",
@@ -592,25 +632,25 @@
    "team": "Panathinaikos",
    "position": "SG",
    "name": "Dimitris Moraitis",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 8-14 (coach's decision)"
+   "comment": "Not included in 12-man roster after DNP in Rounds 8-14 (coach's decision)"
   },
   {
    "team": "Panathinaikos",
    "position": "PG",
    "name": "Kostas Sloukas",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 15",
-   "comment": "DNP in Round 14 (knee swelling). Returned to team practices"
+   "comment": "Included in 12-man roster after DNP in Round 14 (knee swelling)"
   },
   {
    "team": "Panathinaikos",
    "position": "PG",
    "name": "Iason Varvaritis",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "DNP in Rounds 1-14 (coach's decision)"
+   "comment": "Not included in 12-man roster after DNP in Rounds 1-14 (coach's decision)"
   },
   {
    "team": "Paris Basketball",
@@ -770,7 +810,7 @@
    "name": "Marcus Joshua Carr",
    "status": "Uncertain",
    "round": "Round 16",
-   "comment": "Left hand injury suffered in Round 15"
+   "comment": "Left hand injury suffered in Round 15 (fracture ruled out after MRI)"
   },
   {
    "team": "Virtus Bologna",
@@ -799,10 +839,18 @@
   {
    "team": "Žalgiris",
    "position": "C",
-   "name": "Marek Blaževič",
-   "status": "Uncertain",
+   "name": "Kaodirichi Akobundu-Ehiogu",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "Ruled out for Round 14 (national team duties) after DNP in Rounds 8-13 (coach's decision)"
+   "comment": "Not included in 12-man roster (coach's decision)"
+  },
+  {
+   "team": "Žalgiris",
+   "position": "C",
+   "name": "Marek Blaževič",
+   "status": "Ready",
+   "round": "Round 15",
+   "comment": "Included in 12-man roster after DNP in Round 14 (national team duties) and Rounds 8-13 (coach's decision)"
   },
   {
    "team": "Žalgiris",
@@ -810,23 +858,23 @@
    "name": "Dovydas Giedraitis",
    "status": "Out",
    "round": "Round 15",
-   "comment": "Set to undergo knee surgery after an injury playing for national team. Will miss several months (12.02)"
+   "comment": "Underwent knee surgery after an injury playing for national team (12.04). Will miss about five months"
   },
   {
    "team": "Žalgiris",
    "position": "SG",
    "name": "Deividas Sirvydis",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "Ruled out for Round 14 (national team duties) after DNP in Rounds 8-13 (coach's decision)"
+   "comment": "Not included in 12-man roster after DNP in Round 14 (national team duties) and Rounds 8-13 (coach's decision)"
   },
   {
    "team": "Žalgiris",
    "position": "PG",
    "name": "Nigel Williams-Goss",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 15",
-   "comment": "Ruled out for Round 14 (Aggravated previous hamstring injury in Round 6)"
+   "comment": "Ruled out for Round 15 (Aggravated previous hamstring injury in Round 6)"
   }
  ]
 }

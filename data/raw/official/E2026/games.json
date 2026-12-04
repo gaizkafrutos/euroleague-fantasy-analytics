@@ -16564,107 +16564,6 @@
   "winner": null
  },
  {
-  "id": "8d7b4a3e-d640-40c7-b3bc-dbaf551efaf8",
-  "identifier": "E2026_214",
-  "gameCode": 214,
-  "season": {
-   "name": "EuroLeague 2026-27",
-   "code": "E2026",
-   "alias": "2026-27",
-   "competitionCode": "E",
-   "year": 2026,
-   "startDate": "2026-07-01T00:00:00"
-  },
-  "group": {
-   "id": "c3243224-039c-4e93-9e16-12a7f4b2d383",
-   "order": 1,
-   "name": "Group Regular Season",
-   "rawName": "Regular Season"
-  },
-  "phaseType": {
-   "code": "RS",
-   "alias": "REGULAR SEASON",
-   "name": "Regular Season",
-   "isGroupPhase": true
-  },
-  "round": 22,
-  "roundAlias": "Round 22",
-  "roundName": "Round 22",
-  "played": false,
-  "date": "2027-01-12T20:30:00",
-  "confirmedDate": true,
-  "confirmedHour": true,
-  "localTimeZone": 2,
-  "localDate": "2027-01-12T21:30:00",
-  "utcDate": "2027-01-12T19:30:00Z",
-  "local": {
-   "club": {
-    "code": "TEL",
-    "name": "Maccabi Rapyd Tel Aviv",
-    "abbreviatedName": "Maccabi",
-    "editorialName": "Maccabi",
-    "tvCode": "MTA",
-    "isVirtual": false,
-    "images": {
-     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
-    }
-   },
-   "score": 0,
-   "standingsScore": 0,
-   "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
-    "extraPeriods": {}
-   }
-  },
-  "road": {
-   "club": {
-    "code": "MUN",
-    "name": "FC Bayern Munich",
-    "abbreviatedName": "Bayern Munich",
-    "editorialName": "Bayern",
-    "tvCode": "BAY",
-    "isVirtual": false,
-    "images": {
-     "crest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png"
-    }
-   },
-   "score": 0,
-   "standingsScore": 0,
-   "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
-    "extraPeriods": {}
-   }
-  },
-  "audience": 0,
-  "audienceConfirmed": false,
-  "socialFeed": "",
-  "operationsCode": null,
-  "referee1": null,
-  "referee2": null,
-  "referee3": null,
-  "referee4": null,
-  "venue": {
-   "name": "SPYROS KYPRIANOU ATHLETIC CENTER",
-   "code": "AVU1",
-   "capacity": 6552,
-   "address": "",
-   "images": {
-    "medium": null
-   },
-   "active": true,
-   "notes": ""
-  },
-  "isNeutralVenue": false,
-  "gameStatus": "Confirmed",
-  "winner": null
- },
- {
   "id": "d6e231be-35a1-4bcb-8305-72fc5c3ca774",
   "identifier": "E2026_218",
   "gameCode": 218,
@@ -16755,6 +16654,107 @@
    "code": "AUM6",
    "capacity": 18500,
    "address": "37 Kifisias Avenue, 15123 Marousi",
+   "images": {
+    "medium": null
+   },
+   "active": true,
+   "notes": ""
+  },
+  "isNeutralVenue": false,
+  "gameStatus": "Confirmed",
+  "winner": null
+ },
+ {
+  "id": "8d7b4a3e-d640-40c7-b3bc-dbaf551efaf8",
+  "identifier": "E2026_214",
+  "gameCode": 214,
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  },
+  "group": {
+   "id": "c3243224-039c-4e93-9e16-12a7f4b2d383",
+   "order": 1,
+   "name": "Group Regular Season",
+   "rawName": "Regular Season"
+  },
+  "phaseType": {
+   "code": "RS",
+   "alias": "REGULAR SEASON",
+   "name": "Regular Season",
+   "isGroupPhase": true
+  },
+  "round": 22,
+  "roundAlias": "Round 22",
+  "roundName": "Round 22",
+  "played": false,
+  "date": "2027-01-12T20:05:00",
+  "confirmedDate": true,
+  "confirmedHour": true,
+  "localTimeZone": 2,
+  "localDate": "2027-01-12T21:05:00",
+  "utcDate": "2027-01-12T19:05:00Z",
+  "local": {
+   "club": {
+    "code": "TEL",
+    "name": "Maccabi Rapyd Tel Aviv",
+    "abbreviatedName": "Maccabi",
+    "editorialName": "Maccabi",
+    "tvCode": "MTA",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png"
+    }
+   },
+   "score": 0,
+   "standingsScore": 0,
+   "partials": {
+    "partials1": 0,
+    "partials2": 0,
+    "partials3": 0,
+    "partials4": 0,
+    "extraPeriods": {}
+   }
+  },
+  "road": {
+   "club": {
+    "code": "MUN",
+    "name": "FC Bayern Munich",
+    "abbreviatedName": "Bayern Munich",
+    "editorialName": "Bayern",
+    "tvCode": "BAY",
+    "isVirtual": false,
+    "images": {
+     "crest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png"
+    }
+   },
+   "score": 0,
+   "standingsScore": 0,
+   "partials": {
+    "partials1": 0,
+    "partials2": 0,
+    "partials3": 0,
+    "partials4": 0,
+    "extraPeriods": {}
+   }
+  },
+  "audience": 0,
+  "audienceConfirmed": false,
+  "socialFeed": "",
+  "operationsCode": null,
+  "referee1": null,
+  "referee2": null,
+  "referee3": null,
+  "referee4": null,
+  "venue": {
+   "name": "SPYROS KYPRIANOU ATHLETIC CENTER",
+   "code": "AVU1",
+   "capacity": 6552,
+   "address": "",
    "images": {
     "medium": null
    },
@@ -18005,12 +18005,12 @@
   "roundAlias": "Round 21",
   "roundName": "Round 21",
   "played": false,
-  "date": "2027-01-07T18:00:00",
+  "date": "2027-01-07T18:20:00",
   "confirmedDate": true,
   "confirmedHour": true,
   "localTimeZone": 2,
-  "localDate": "2027-01-07T19:00:00",
-  "utcDate": "2027-01-07T17:00:00Z",
+  "localDate": "2027-01-07T19:20:00",
+  "utcDate": "2027-01-07T17:20:00Z",
   "local": {
    "club": {
     "code": "TEL",
@@ -22306,10 +22306,10 @@
   "referee3": null,
   "referee4": null,
   "venue": {
-   "name": "BELGRADE ARENA",
-   "code": "ATM8",
-   "capacity": 21000,
-   "address": "Bulevar Arsenija Carnojevica 58, 11070 Belgrade - Serbia",
+   "name": "ALEKSANDAR NIKOLIC HALL",
+   "code": "AUF4",
+   "capacity": 8000,
+   "address": "Carlija Caplina 39, Belgrade 11000, Serbia",
    "images": {
     "medium": null
    },
@@ -23013,10 +23013,10 @@
   "referee3": null,
   "referee4": null,
   "venue": {
-   "name": "ARENA BOTEVGRAD",
-   "code": "AVN1",
-   "capacity": 4000,
-   "address": "2 Zahari Stoyanov Str, Botevgrad, 2140, Bulgaria",
+   "name": "ARENA 8888 SOFIA",
+   "code": "AVK1",
+   "capacity": 12373,
+   "address": "",
    "images": {
     "medium": null
    },
@@ -23393,7 +23393,7 @@
   "round": 15,
   "roundAlias": "Round 15",
   "roundName": "Round 15",
-  "played": false,
+  "played": true,
   "date": "2026-12-04T19:00:00",
   "confirmedDate": true,
   "confirmedHour": true,
@@ -23412,13 +23412,13 @@
      "crest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 90,
+   "standingsScore": 90,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 17,
+    "partials2": 15,
+    "partials3": 32,
+    "partials4": 26,
     "extraPeriods": {}
    }
   },
@@ -23434,18 +23434,18 @@
      "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 109,
+   "standingsScore": 109,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 31,
+    "partials2": 26,
+    "partials3": 34,
+    "partials4": 18,
     "extraPeriods": {}
    }
   },
-  "audience": 0,
-  "audienceConfirmed": false,
+  "audience": 14694,
+  "audienceConfirmed": true,
   "socialFeed": "",
   "operationsCode": null,
   "referee1": {
@@ -23530,7 +23530,7 @@
   "round": 15,
   "roundAlias": "Round 15",
   "roundName": "Round 15",
-  "played": false,
+  "played": true,
   "date": "2026-12-04T18:00:00",
   "confirmedDate": true,
   "confirmedHour": true,
@@ -23549,13 +23549,13 @@
      "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 72,
+   "standingsScore": 72,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 18,
+    "partials2": 23,
+    "partials3": 11,
+    "partials4": 20,
     "extraPeriods": {}
    }
   },
@@ -23571,18 +23571,18 @@
      "crest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 84,
+   "standingsScore": 84,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 20,
+    "partials2": 15,
+    "partials3": 23,
+    "partials4": 26,
     "extraPeriods": {}
    }
   },
-  "audience": 0,
-  "audienceConfirmed": false,
+  "audience": 7253,
+  "audienceConfirmed": true,
   "socialFeed": "",
   "operationsCode": null,
   "referee1": {
