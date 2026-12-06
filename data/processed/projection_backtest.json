@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T21:57:02.548799+00:00",
+ "generatedAt": "2026-12-06T03:19:46.263281+00:00",
  "params": {
   "rate_prior_minutes": 100.0,
   "minutes_half_life": 3.0,
@@ -19,7 +19,7 @@
    "bias": 0.011
   },
   "v2c": {
-   "mae": 6.006,
+   "mae": 6.007,
    "rmse": 7.636,
    "bias": -0.047
   },
@@ -65,7 +65,7 @@
   },
   "calibration": {
    "slope": 0.8039,
-   "intercept": 1.676,
+   "intercept": 1.677,
    "n": 3114
   },
   "topBias": {
@@ -85,7 +85,7 @@
    {
     "center": 6.5,
     "n": 623,
-    "p10": -7.56,
+    "p10": -7.57,
     "p25": -4.91,
     "p75": 4.43,
     "p90": 10.2
@@ -131,7 +131,7 @@
    "noOpponent": 6.032,
    "noHome": 6.015,
    "plain": 6.033,
-   "seasonMinutes": 5.998
+   "seasonMinutes": 5.999
   },
   "frozenFromRound": 12,
   "afterFreeze": {
@@ -139,7 +139,7 @@
    "rounds": 4,
    "v2": {
     "mae": 5.98,
-    "rmse": 7.674,
+    "rmse": 7.675,
     "bias": 0.085
    },
    "v2c": {
@@ -1073,7 +1073,7 @@
  "coach": {
   "code": "E2026",
   "n": 260,
-  "model": 10.1,
+  "model": 10.093,
   "mean": 10.646
  }
 }
