@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-07T15:43:58.087523+00:00",
+ "generatedAt": "2026-12-08T05:11:36.531566+00:00",
  "currentRound": 16,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 94,
  "lastPriceCapture": "2026-12-05T21:56:58.565978+00:00",
- "lastPriceCheck": "2026-12-07T15:43:09.610715+00:00",
+ "lastPriceCheck": "2026-12-08T05:11:00.329922+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.62
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-07T15:43:13.838504+00:00",
+  "generatedAt": "2026-12-08T05:11:04.343290+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1103,7 +1103,7 @@
  },
  "formulaCheck": {
   "ok": true,
-  "checkedAt": "2026-12-07T15:43:54.194769+00:00",
+  "checkedAt": "2026-12-08T05:11:33.648699+00:00",
   "capturedAt": "2026-12-05T21:56:58.565978+00:00",
   "players": 292,
   "exact": 257,
@@ -1133,8 +1133,8 @@
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
   "updatedAt": "2026-12-07T09:18:00",
-  "fetchedAt": "2026-12-07T15:43:08.395134+00:00",
-  "rows": 148,
+  "fetchedAt": "2026-12-08T05:10:59.076895+00:00",
+  "rows": 146,
   "matched": 102,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
@@ -1160,17 +1160,17 @@
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-07T15:43:08.395134+00:00",
-    "rows": 40,
-    "matched": 40,
+    "fetchedAt": "2026-12-08T05:10:59.076895+00:00",
+    "rows": 38,
+    "matched": 38,
     "flagged": 2
    }
   ],
   "nextRound": 16,
   "unregistered": 7,
   "flagged": {
-   "out": 30,
-   "doubt": 66,
+   "out": 29,
+   "doubt": 67,
    "probable": 13
   }
  },
