@@ -1,8 +1,8 @@
 {
  "source": "BasketNews",
  "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
- "fetchedAt": "2026-12-09T04:53:14.041562+00:00",
- "updatedAt": "2026-12-08T15:08:00",
+ "fetchedAt": "2026-12-09T21:21:44.566601+00:00",
+ "updatedAt": "2026-12-09T19:59:00",
  "rows": [
   {
    "team": "Anadolu Efes Istanbul",
@@ -98,7 +98,7 @@
    "name": "Aleksander Balcerowski",
    "status": "Uncertain",
    "round": "Round 16",
-   "comment": "DNP in the domestic league (illness)"
+   "comment": "DNP in the domestic league (illness) (12.08)"
   },
   {
    "team": "Barça",
@@ -106,7 +106,7 @@
    "name": "Tosan Evbuomwan",
    "status": "Expected",
    "round": "Round 16",
-   "comment": "Suffered oblique muscle tear (11.09). Return to action in the domestic league (12.06)"
+   "comment": "Suffered oblique muscle tear (11.09). Return to action in the domestic league (12.06-08)"
   },
   {
    "team": "Barça",
@@ -114,7 +114,7 @@
    "name": "Umoja Gibson",
    "status": "Expected",
    "round": "Round 16",
-   "comment": "DNP in Round 12-15 (muscle strain of his left abdominal wall). Played in the domestic league (12.06)"
+   "comment": "DNP in Round 12-15 (muscle strain of his left abdominal wall). Played in the domestic league (12.06-08)"
   },
   {
    "team": "Barça",
@@ -122,7 +122,7 @@
    "name": "Abdu Kone",
    "status": "Uncertain",
    "round": "Round 16",
-   "comment": "DNP in Round 1-15 (coach's decision). DNP in the domestic league (12.06)"
+   "comment": "DNP in Round 1-15 (coach's decision). Played in the domestic league (12.08)"
   },
   {
    "team": "Barça",
@@ -198,6 +198,14 @@
   },
   {
    "team": "Crvena zvezda Meridianbet",
+   "position": "PG",
+   "name": "Jared Butler",
+   "status": "Out",
+   "round": "Round 16",
+   "comment": "Out for Round 16, confirmed by coach Ibon Navarro"
+  },
+  {
+   "team": "Crvena zvezda Meridianbet",
    "position": "SG",
    "name": "Nikola Djurisic",
    "status": "Out",
@@ -208,17 +216,17 @@
    "team": "Crvena zvezda Meridianbet",
    "position": "PG",
    "name": "Chris Jones",
-   "status": "Uncertain",
+   "status": "Expected",
    "round": "Round 16",
-   "comment": "DNP in Round 15 (tendonitis), set to undergo treatment in Belgrade to attempt a return for the next games. DNP in the domestic league (12.06)"
+   "comment": "Confirmed healthy ahead of Round 16."
   },
   {
    "team": "Crvena zvezda Meridianbet",
    "position": "SG",
    "name": "David Kramer",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 16",
-   "comment": "Appeared to suffer an elbow injury in the domestic league on Sunday"
+   "comment": "Out for Round 16, confirmed by coach Ibon Navarro"
   },
   {
    "team": "Crvena zvezda Meridianbet",
@@ -264,7 +272,7 @@
    "team": "Crvena zvezda Meridianbet",
    "position": "SG",
    "name": "Nick Weiler-Babb",
-   "status": "Uncertain",
+   "status": "Doubtful",
    "round": "Round 16",
    "comment": "DNP in the domestic league on Sunday (virus)"
   },
@@ -432,17 +440,17 @@
    "team": "Kosner Baskonia",
    "position": "C",
    "name": "Kenneth Faried",
-   "status": "Expected",
+   "status": "Out",
    "round": "Round 16",
-   "comment": "Left thigh injury, expected to be back on Monday (12.07). DNP in the domestic league (12.06)"
+   "comment": "Didn't travel for Round 16 after DNP in Round 15 as he continues to recover from a left thigh injury."
   },
   {
    "team": "Kosner Baskonia",
    "position": "SF",
    "name": "Rodions Kurucs",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 16",
-   "comment": "DNP in Round 15 (illness). DNP in the domestic league (12.06)"
+   "comment": "Didn't travel for Round 16 after DNP in Round 15 (virus infection)"
   },
   {
    "team": "Kosner Baskonia",
@@ -450,15 +458,15 @@
    "name": "Tadas Sedekerskis",
    "status": "Expected",
    "round": "Round 16",
-   "comment": "DNP in Rounds 8-15 (right thigh injury). Expected to be back on Monday (12.07). DNP in the domestic league (12.06)"
+   "comment": "DNP in Rounds 8-15 (right thigh injury). Played in the domestic league (12.08)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
    "position": "SG",
    "name": "Juhann Begarin",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 16",
-   "comment": "Not included in 12-man roster after DNP in Rounds 8-15 (undisclosed injury). DNP in the domestic league (12.06)"
+   "comment": "Hamstring injury."
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
@@ -483,6 +491,14 @@
    "status": "Doubtful",
    "round": "Round 16",
    "comment": "Not included in 12-man roster in Round 15 as he traveled to the United States. DNP in the domestic league (12.06)"
+  },
+  {
+   "team": "LDLC ASVEL Villeurbanne",
+   "position": "SF",
+   "name": "Yves Pons",
+   "status": "Out",
+   "round": "Round 16",
+   "comment": "Suffered a severe left ankle sprain during the domestic league game, expected to be sidelined for several weeks (12.07)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
@@ -528,9 +544,9 @@
    "team": "Maccabi Rapyd Tel Aviv",
    "position": "C",
    "name": "Daniel Theis",
-   "status": "Uncertain",
+   "status": "Expected",
    "round": "Round 16",
-   "comment": "DNP in Round 15 (undisclosed). DNP in the domestic league (12.07)"
+   "comment": "Expected to return to lineup after DNP in Round 15 (undisclosed). DNP in the domestic league (12.07)"
   },
   {
    "team": "Olympiacos",
@@ -728,9 +744,9 @@
    "team": "Real Madrid",
    "position": "SF",
    "name": "Alberto Abalde",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 16",
-   "comment": "DNP in Round 15 (left big toe flexor injury). DNP in the domestic league (12.06)"
+   "comment": "Didn't travel for Round 16 after DNP in Round 15 (left big toe flexor injury)"
   },
   {
    "team": "Real Madrid",
@@ -760,9 +776,9 @@
    "team": "Real Madrid",
    "position": "PG",
    "name": "Theo Maledon",
-   "status": "Uncertain",
+   "status": "Game-time",
    "round": "Round 16",
-   "comment": "DNP in Round 15 (right hamstring tendinosis); DNP in the domestic league but is travelling with the team to A Coruna and is set to travel to Paris for Round 16 (12.08)"
+   "comment": "Traveled with the team for Round 16 after DNP in Round 15 (right hamstring tendinosis)"
   },
   {
    "team": "Real Madrid",
@@ -770,7 +786,7 @@
    "name": "Olivier Sarr",
    "status": "Uncertain",
    "round": "Round 16",
-   "comment": "DNP in Round 14-15 (coach's decision). Played in the domestic league (12.06)"
+   "comment": "DNP in Round 14-15 (coach's decision). Played in the domestic league (12.06-08)"
   },
   {
    "team": "Real Madrid",
@@ -778,7 +794,7 @@
    "name": "Max Shulga",
    "status": "Ready",
    "round": "Round 16",
-   "comment": "Played 3 minutes in Round 15 after DNP in Round 14 (national team duties). Played in the domestic league (12.06)"
+   "comment": "Played 3 minutes in Round 15 after DNP in Round 14 (national team duties). Played in the domestic league (12.06-08)"
   },
   {
    "team": "Valencia Basket",
@@ -786,15 +802,15 @@
    "name": "Lucas Mari",
    "status": "Uncertain",
    "round": "Round 16",
-   "comment": "DNP in Rounds 11-15 (coach's decision). DNP in the domestic league (12.06)"
+   "comment": "DNP in Rounds 11-15 (coach's decision). DNP in the domestic league (12.06-08)"
   },
   {
    "team": "Valencia Basket",
    "position": "SG",
    "name": "Omari Moore",
-   "status": "Expected",
+   "status": "Uncertain",
    "round": "Round 16",
-   "comment": "DNP in Round 15 (coach's decision). Played in the domestic league (12.06)"
+   "comment": "DNP in Round 15 (coach's decision). Played (12.06), but DNP (12.08) in the domestic league"
   },
   {
    "team": "Valencia Basket",
@@ -872,9 +888,9 @@
    "team": "Zalgiris Kaunas",
    "position": "PG",
    "name": "Nigel Williams-Goss",
-   "status": "Uncertain",
+   "status": "Game-time",
    "round": "Round 16",
-   "comment": "Ruled out for Round 15 (Aggravated previous hamstring injury in Round 6)"
+   "comment": "Coach Masiulis confirmed he will be a game-time decision for Round 16 (Aggravated previous hamstring injury in Round 6)"
   }
  ]
 }

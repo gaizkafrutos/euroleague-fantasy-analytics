@@ -1,6 +1,66 @@
 [
  {
   "person": {
+   "code": "006590",
+   "name": "BEAUBOIS, RODRIGUE",
+   "alias": "Beaubois",
+   "aliasRaw": "Beaubois",
+   "passportName": "RODRIGUE GABRIEL",
+   "passportSurname": "BEAUBOIS",
+   "jerseyName": "BEAUBOIS",
+   "abbreviatedName": "Beaubois, R.",
+   "country": {
+    "code": "FRA",
+    "name": "France"
+   },
+   "height": 188,
+   "weight": 84,
+   "birthDate": "1988-02-24T00:00:00",
+   "birthCountry": {
+    "code": "FRA",
+    "name": "France"
+   },
+   "twitterAccount": "",
+   "instagramAccount": "",
+   "facebookAccount": "",
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "J",
+  "typeName": "Player",
+  "active": true,
+  "startDate": "2026-12-09T17:09:34.388",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "22",
+  "dorsalRaw": "22",
+  "position": 1,
+  "positionName": "Guard",
+  "lastTeam": "ANADOLU EFES",
+  "externalId": 57499,
+  "images": {},
+  "club": {
+   "code": "PRS",
+   "name": "Paris Basketball",
+   "abbreviatedName": "Paris",
+   "editorialName": "Paris",
+   "tvCode": "PBB",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
    "code": "015557",
    "name": "ONYEMA, ZE'RIK",
    "alias": "ONYEMA, ZE'RIK",
@@ -3853,9 +3913,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-09-21T07:50:14.494",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-09T09:48:12.883",
   "order": 0,
   "dorsal": "0",
   "dorsalRaw": "0",
@@ -20339,69 +20399,6 @@
  },
  {
   "person": {
-   "code": "008325",
-   "name": "KAMENJAS, KENAN",
-   "alias": "KAMENJAS, KENAN",
-   "aliasRaw": "KAMENJAS, KENAN",
-   "passportName": "KENAN",
-   "passportSurname": "KAMENJAS",
-   "jerseyName": "KAMENJAS",
-   "abbreviatedName": "Kamenjas, K.",
-   "country": {
-    "code": "BIH",
-    "name": "Bosnia and Herzegovina"
-   },
-   "height": 207,
-   "weight": 110,
-   "birthDate": "2000-01-17T00:00:00",
-   "birthCountry": {
-    "code": "BIH",
-    "name": "Bosnia and Herzegovina"
-   },
-   "twitterAccount": "",
-   "instagramAccount": "",
-   "facebookAccount": "",
-   "isReferee": false,
-   "images": {}
-  },
-  "type": "J",
-  "typeName": "Player",
-  "active": false,
-  "startDate": "2026-08-12T07:41:25.555",
-  "endDate": "2026-09-17T14:39:15.355",
-  "order": 0,
-  "dorsal": "34",
-  "dorsalRaw": "34",
-  "position": 3,
-  "positionName": "Center",
-  "lastTeam": "",
-  "externalId": 54785,
-  "images": {
-   "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/5b0bd75f-af22-4996-84a9-d0d648f79bf3.png",
-   "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/5b0bd75f-af22-4996-84a9-d0d648f79bf3.png"
-  },
-  "club": {
-   "code": "DUB",
-   "name": "Dubai Basketball",
-   "abbreviatedName": "Dubai",
-   "editorialName": "Dubai",
-   "tvCode": "DUB",
-   "isVirtual": false,
-   "images": {
-    "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
-   }
-  },
-  "season": {
-   "name": "EuroLeague 2026-27",
-   "code": "E2026",
-   "alias": "2026-27",
-   "competitionCode": "E",
-   "year": 2026,
-   "startDate": "2026-07-01T00:00:00"
-  }
- },
- {
-  "person": {
    "code": "011194",
    "name": "PETRUSEV, FILIP",
    "alias": "PETRUSEV, FILIP",
@@ -20821,66 +20818,6 @@
    "headshot": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/2b6e8cc2-c349-437c-9512-d5cd7f2eca04.png",
    "action": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnONx/2b6e8cc2-c349-437c-9512-d5cd7f2eca04.png"
   },
-  "club": {
-   "code": "DUB",
-   "name": "Dubai Basketball",
-   "abbreviatedName": "Dubai",
-   "editorialName": "Dubai",
-   "tvCode": "DUB",
-   "isVirtual": false,
-   "images": {
-    "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
-   }
-  },
-  "season": {
-   "name": "EuroLeague 2026-27",
-   "code": "E2026",
-   "alias": "2026-27",
-   "competitionCode": "E",
-   "year": 2026,
-   "startDate": "2026-07-01T00:00:00"
-  }
- },
- {
-  "person": {
-   "code": "003527",
-   "name": "ABASS, AWUDU",
-   "alias": "Abass",
-   "aliasRaw": "Abass",
-   "passportName": "AWUDU ABASS",
-   "passportSurname": "ABASS",
-   "jerseyName": "ABASS",
-   "abbreviatedName": "Abass, A.",
-   "country": {
-    "code": "ITA",
-    "name": "Italy"
-   },
-   "height": 200,
-   "weight": 100,
-   "birthDate": "1993-01-27T00:00:00",
-   "birthCountry": {
-    "code": "ITA",
-    "name": "Italy"
-   },
-   "twitterAccount": "",
-   "instagramAccount": "abibass23",
-   "facebookAccount": "",
-   "isReferee": false,
-   "images": {}
-  },
-  "type": "J",
-  "typeName": "Player",
-  "active": false,
-  "startDate": "2026-08-12T07:41:23.721",
-  "endDate": "2026-08-31T10:59:56.248",
-  "order": 0,
-  "dorsal": "5",
-  "dorsalRaw": "5",
-  "position": 2,
-  "positionName": "Forward",
-  "lastTeam": "",
-  "externalId": 54777,
-  "images": {},
   "club": {
    "code": "DUB",
    "name": "Dubai Basketball",

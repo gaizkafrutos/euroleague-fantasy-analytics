@@ -1,23 +1,23 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-09T04:54:16.660716+00:00",
+ "generatedAt": "2026-12-09T21:22:27.280164+00:00",
  "currentRound": 16,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
- "priceSnapshots": 94,
- "lastPriceCapture": "2026-12-05T21:56:58.565978+00:00",
- "lastPriceCheck": "2026-12-09T04:53:15.673056+00:00",
+ "priceSnapshots": 95,
+ "lastPriceCapture": "2026-12-09T21:21:45.973047+00:00",
+ "lastPriceCheck": "2026-12-09T21:21:45.973047+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
   "games": 150
  },
  "teamStrengthSource": "temporada en curso",
- "players": 363,
- "matched": 361,
- "matchRate": 0.994,
+ "players": 364,
+ "matched": 362,
+ "matchRate": 0.995,
  "budget": 100.0,
  "coachGames": 300,
  "matchModel": {
@@ -25,7 +25,7 @@
   "marginSd": 12.62
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-09T04:53:19.867367+00:00",
+  "generatedAt": "2026-12-09T21:21:50.190039+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1103,8 +1103,8 @@
  },
  "formulaCheck": {
   "ok": true,
-  "checkedAt": "2026-12-09T04:54:11.827038+00:00",
-  "capturedAt": "2026-12-05T21:56:58.565978+00:00",
+  "checkedAt": "2026-12-09T21:22:23.979162+00:00",
+  "capturedAt": "2026-12-09T21:21:45.973047+00:00",
   "players": 292,
   "exact": 257,
   "exactShare": 0.88,
@@ -1132,10 +1132,10 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-12-08T15:08:00",
-  "fetchedAt": "2026-12-09T04:53:14.483851+00:00",
-  "rows": 148,
-  "matched": 103,
+  "updatedAt": "2026-12-09T19:59:00",
+  "fetchedAt": "2026-12-09T21:21:44.777791+00:00",
+  "rows": 152,
+  "matched": 105,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
    "Vojin Medarevic (Crvena zvezda Meridianbet)",
@@ -1150,34 +1150,34 @@
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-12-08T15:08:00",
-    "fetchedAt": "2026-12-09T04:53:14.041562+00:00",
-    "rows": 109,
-    "matched": 101,
-    "flagged": 101
+    "updatedAt": "2026-12-09T19:59:00",
+    "fetchedAt": "2026-12-09T21:21:44.566601+00:00",
+    "rows": 111,
+    "matched": 103,
+    "flagged": 103
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-09T04:53:14.483851+00:00",
-    "rows": 39,
-    "matched": 39,
+    "fetchedAt": "2026-12-09T21:21:44.777791+00:00",
+    "rows": 41,
+    "matched": 41,
     "flagged": 2
    }
   ],
   "nextRound": 16,
   "unregistered": 7,
   "flagged": {
-   "out": 29,
-   "doubt": 68,
+   "out": 36,
+   "doubt": 63,
    "probable": 13
   }
  },
  "warnings": [],
  "priceFreshness": {
   "stale": false,
-  "capturedAt": "2026-12-05T21:56:58.565978+00:00",
+  "capturedAt": "2026-12-09T21:21:45.973047+00:00",
   "lastGameAt": "2026-12-04T19:15:00+00:00",
   "round": 15,
   "reason": null,
