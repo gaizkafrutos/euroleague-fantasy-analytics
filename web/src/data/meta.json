@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-08T18:47:29.464426+00:00",
+ "generatedAt": "2026-12-09T04:54:16.660716+00:00",
  "currentRound": 16,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 94,
  "lastPriceCapture": "2026-12-05T21:56:58.565978+00:00",
- "lastPriceCheck": "2026-12-08T18:46:31.086281+00:00",
+ "lastPriceCheck": "2026-12-09T04:53:15.673056+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.62
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-08T18:46:35.095780+00:00",
+  "generatedAt": "2026-12-09T04:53:19.867367+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1103,7 +1103,7 @@
  },
  "formulaCheck": {
   "ok": true,
-  "checkedAt": "2026-12-08T18:47:24.831524+00:00",
+  "checkedAt": "2026-12-09T04:54:11.827038+00:00",
   "capturedAt": "2026-12-05T21:56:58.565978+00:00",
   "players": 292,
   "exact": 257,
@@ -1133,8 +1133,8 @@
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
   "updatedAt": "2026-12-08T15:08:00",
-  "fetchedAt": "2026-12-08T18:46:30.076302+00:00",
-  "rows": 147,
+  "fetchedAt": "2026-12-09T04:53:14.483851+00:00",
+  "rows": 148,
   "matched": 103,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
@@ -1151,7 +1151,7 @@
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
     "updatedAt": "2026-12-08T15:08:00",
-    "fetchedAt": "2026-12-08T18:46:29.689244+00:00",
+    "fetchedAt": "2026-12-09T04:53:14.041562+00:00",
     "rows": 109,
     "matched": 101,
     "flagged": 101
@@ -1160,9 +1160,9 @@
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-08T18:46:30.076302+00:00",
-    "rows": 38,
-    "matched": 38,
+    "fetchedAt": "2026-12-09T04:53:14.483851+00:00",
+    "rows": 39,
+    "matched": 39,
     "flagged": 2
    }
   ],
