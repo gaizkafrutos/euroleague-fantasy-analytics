@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-09T21:22:27.280164+00:00",
+ "generatedAt": "2026-12-10T10:30:55.300865+00:00",
  "currentRound": 16,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 95,
  "lastPriceCapture": "2026-12-09T21:21:45.973047+00:00",
- "lastPriceCheck": "2026-12-09T21:21:45.973047+00:00",
+ "lastPriceCheck": "2026-12-10T10:30:19.118851+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.62
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-09T21:21:50.190039+00:00",
+  "generatedAt": "2026-12-10T10:30:23.212892+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1103,7 +1103,7 @@
  },
  "formulaCheck": {
   "ok": true,
-  "checkedAt": "2026-12-09T21:22:23.979162+00:00",
+  "checkedAt": "2026-12-10T10:30:52.430465+00:00",
   "capturedAt": "2026-12-09T21:21:45.973047+00:00",
   "players": 292,
   "exact": 257,
@@ -1133,9 +1133,9 @@
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
   "updatedAt": "2026-12-09T19:59:00",
-  "fetchedAt": "2026-12-09T21:21:44.777791+00:00",
-  "rows": 152,
-  "matched": 105,
+  "fetchedAt": "2026-12-10T10:30:18.048885+00:00",
+  "rows": 154,
+  "matched": 107,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
    "Vojin Medarevic (Crvena zvezda Meridianbet)",
@@ -1151,16 +1151,16 @@
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
     "updatedAt": "2026-12-09T19:59:00",
-    "fetchedAt": "2026-12-09T21:21:44.566601+00:00",
-    "rows": 111,
-    "matched": 103,
-    "flagged": 103
+    "fetchedAt": "2026-12-10T10:30:17.922440+00:00",
+    "rows": 113,
+    "matched": 105,
+    "flagged": 105
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-09T21:21:44.777791+00:00",
+    "fetchedAt": "2026-12-10T10:30:18.048885+00:00",
     "rows": 41,
     "matched": 41,
     "flagged": 2
@@ -1169,8 +1169,8 @@
   "nextRound": 16,
   "unregistered": 7,
   "flagged": {
-   "out": 36,
-   "doubt": 63,
+   "out": 39,
+   "doubt": 62,
    "probable": 13
   }
  },

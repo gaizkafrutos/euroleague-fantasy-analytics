@@ -1,22 +1,22 @@
 {
  "method": "ilp",
- "totalPrice": 100.0,
- "totalProjection": 109.11,
- "scoredProjection": 132.83,
+ "totalPrice": 99.9,
+ "totalProjection": 108.02,
+ "scoredProjection": 131.11,
  "captain": "3903",
  "starters": [
   "3903",
   "3843",
-  "7424",
-  "7221",
-  "3851"
+  "11549",
+  "3851",
+  "3918"
  ],
- "sixth": "3918",
+ "sixth": "3925",
  "bench": [
-  "3886",
+  "11521",
   "3933",
   "3950",
-  "11540"
+  "3867"
  ],
  "coach": {
   "key": "4172",
@@ -44,28 +44,20 @@
    "projection": 13.2
   },
   {
-   "key": "3886",
-   "name": "HACKETT, DANIEL",
+   "key": "3925",
+   "name": "HALL, DEVON",
    "position": "G",
-   "club": "VIR",
-   "price": 4.5,
-   "projection": 5.02
+   "club": "MIL",
+   "price": 8.7,
+   "projection": 10.86
   },
   {
-   "key": "11540",
-   "name": "SAINT-SUPERY, MARIO",
+   "key": "11521",
+   "name": "FODZO DADA, MARC-OWEN",
    "position": "G",
-   "club": "PAM",
-   "price": 4.0,
-   "projection": 3.65
-  },
-  {
-   "key": "7221",
-   "name": "TUBELIS, AZUOLAS",
-   "position": "F",
-   "club": "ZAL",
-   "price": 13.1,
-   "projection": 14.78
+   "club": "ASV",
+   "price": 5.0,
+   "projection": 6.11
   },
   {
    "key": "3918",
@@ -92,6 +84,14 @@
    "projection": 4.79
   },
   {
+   "key": "3867",
+   "name": "PAPANIKOLAOU, KOSTAS",
+   "position": "F",
+   "club": "OLY",
+   "price": 4.0,
+   "projection": 3.83
+  },
+  {
    "key": "3843",
    "name": "WRIGHT, MOSES",
    "position": "C",
@@ -100,12 +100,12 @@
    "projection": 17.85
   },
   {
-   "key": "7424",
-   "name": "DIARRA, ALIOU",
+   "key": "11549",
+   "name": "VALANCIUNAS, JONAS",
    "position": "C",
-   "club": "VIR",
-   "price": 12.9,
-   "projection": 16.07
+   "club": "ZAL",
+   "price": 16.7,
+   "projection": 17.63
   }
  ],
  "available": true,

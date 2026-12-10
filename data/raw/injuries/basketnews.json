@@ -1,7 +1,7 @@
 {
  "source": "BasketNews",
  "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
- "fetchedAt": "2026-12-09T21:21:44.566601+00:00",
+ "fetchedAt": "2026-12-10T10:30:17.922440+00:00",
  "updatedAt": "2026-12-09T19:59:00",
  "rows": [
   {
@@ -46,9 +46,17 @@
   },
   {
    "team": "Anadolu Efes Istanbul",
+   "position": "SG",
+   "name": "David Mutaf",
+   "status": "Out",
+   "round": "Round 16",
+   "comment": "DNP in Rounds 1-15 (coach's decision).DNP in the domestic league (12.06)"
+  },
+  {
+   "team": "Anadolu Efes Istanbul",
    "position": "PF",
    "name": "Ercan Osmani",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 16",
    "comment": "DNP in Round 15 (undisclosed). DNP in the domestic league (12.06)"
   },
@@ -88,7 +96,7 @@
    "team": "Armani Olimpia Milan",
    "position": "PF",
    "name": "Alec Peters",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 16",
    "comment": "DNP in Rounds 14-15 (hip/psoas muscle injury). DNP in the domestic league (12.06). Unlikely to return in Round 16."
   },
@@ -658,7 +666,7 @@
    "name": "Rodrigue Beaubois",
    "status": "Uncertain",
    "round": "Round 16",
-   "comment": "New signing for 2 months (12.06)"
+   "comment": "New signing for 2 months (12.06). Registered for Round 16"
   },
   {
    "team": "Paris Basketball",
@@ -843,6 +851,14 @@
    "status": "Out",
    "round": "Round 16",
    "comment": "Out for eight weeks and at least until Round 21 (bone bruise, 11.09)"
+  },
+  {
+   "team": "Virtus Bologna",
+   "position": "C",
+   "name": "Aliou Diarra",
+   "status": "Uncertain",
+   "round": "Round 16",
+   "comment": "DNP in the domestic league (shoulder)"
   },
   {
    "team": "Virtus Bologna",
