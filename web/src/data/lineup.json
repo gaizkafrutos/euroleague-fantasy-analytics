@@ -1,22 +1,22 @@
 {
  "method": "ilp",
- "totalPrice": 99.5,
- "totalProjection": 105.75,
- "scoredProjection": 129.71,
- "captain": "3791",
+ "totalPrice": 100.0,
+ "totalProjection": 113.0,
+ "scoredProjection": 135.66,
+ "captain": "7424",
  "starters": [
-  "3791",
+  "7424",
   "3850",
   "7221",
   "3851",
-  "3884"
+  "3930"
  ],
- "sixth": "3838",
+ "sixth": "3884",
  "bench": [
+  "3916",
+  "8644",
   "11541",
-  "3950",
-  "3933",
-  "3984"
+  "3950"
  ],
  "coach": {
   "key": "3872",
@@ -24,24 +24,16 @@
   "position": "E",
   "club": "MAD",
   "price": 8.8,
-  "projection": 15.32
+  "projection": 15.5
  },
  "players": [
-  {
-   "key": "3791",
-   "name": "JONES, CARLIK",
-   "position": "G",
-   "club": "PAR",
-   "price": 15.9,
-   "projection": 17.58
-  },
   {
    "key": "3850",
    "name": "MALEDON, THEO",
    "position": "G",
    "club": "MAD",
    "price": 14.0,
-   "projection": 16.32
+   "projection": 16.45
   },
   {
    "key": "3851",
@@ -49,7 +41,15 @@
    "position": "G",
    "club": "MAD",
    "price": 9.5,
-   "projection": 14.09
+   "projection": 14.11
+  },
+  {
+   "key": "3930",
+   "name": "MADAR, YAM",
+   "position": "G",
+   "club": "TEL",
+   "price": 11.3,
+   "projection": 13.87
   },
   {
    "key": "11541",
@@ -57,7 +57,7 @@
    "position": "G",
    "club": "PAM",
    "price": 4.5,
-   "projection": 5.29
+   "projection": 5.27
   },
   {
    "key": "7221",
@@ -65,15 +65,23 @@
    "position": "F",
    "club": "ZAL",
    "price": 13.3,
-   "projection": 14.89
+   "projection": 14.83
   },
   {
-   "key": "3838",
-   "name": "MALCOLM, COLLIN",
+   "key": "3916",
+   "name": "PROCIDA, GABRIELE",
    "position": "F",
-   "club": "IST",
-   "price": 10.9,
-   "projection": 12.64
+   "club": "MAD",
+   "price": 5.9,
+   "projection": 6.73
+  },
+  {
+   "key": "8644",
+   "name": "JOKSIMOVIC, STEFAN",
+   "position": "F",
+   "club": "BAS",
+   "price": 5.2,
+   "projection": 6.31
   },
   {
    "key": "3950",
@@ -81,15 +89,15 @@
    "position": "F",
    "club": "RED",
    "price": 4.0,
-   "projection": 4.55
+   "projection": 4.51
   },
   {
-   "key": "3933",
-   "name": "CAVALIERE, LEOPOLD",
-   "position": "F",
-   "club": "PRS",
-   "price": 4.0,
-   "projection": 4.33
+   "key": "7424",
+   "name": "DIARRA, ALIOU",
+   "position": "C",
+   "club": "VIR",
+   "price": 13.2,
+   "projection": 18.57
   },
   {
    "key": "3884",
@@ -97,15 +105,7 @@
    "position": "C",
    "club": "PAM",
    "price": 10.3,
-   "projection": 12.34
-  },
-  {
-   "key": "3984",
-   "name": "SANLI, SERTAC",
-   "position": "C",
-   "club": "ULK",
-   "price": 4.3,
-   "projection": 3.72
+   "projection": 12.35
   }
  ],
  "available": true,
