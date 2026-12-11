@@ -1,14 +1,14 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-10T10:30:18.048885+00:00",
+ "fetchedAt": "2026-12-11T05:58:49.613357+00:00",
  "updatedAt": null,
  "rows": [
   {
    "team": "RMB",
    "position": "F",
    "name": "Alberto Abalde",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Foot"
   },
@@ -16,9 +16,9 @@
    "team": "BAY",
    "position": "F",
    "name": "MarJon Beauchamp",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
-   "comment": ""
+   "comment": "Thumb"
   },
   {
    "team": "ASV",
@@ -45,6 +45,14 @@
    "comment": ""
   },
   {
+   "team": "HTA",
+   "position": "G",
+   "name": "Tamir Blatt",
+   "status": "Out",
+   "round": "",
+   "comment": "Hamstring"
+  },
+  {
    "team": "MIL",
    "position": "C",
    "name": "Devin Booker",
@@ -53,12 +61,28 @@
    "comment": "Thigh"
   },
   {
+   "team": "BAR",
+   "position": "G",
+   "name": "Dario Brizuela",
+   "status": "Out",
+   "round": "",
+   "comment": "Eye"
+  },
+  {
    "team": "CZV",
    "position": "G",
    "name": "Jared Butler",
    "status": "Out",
    "round": "",
-   "comment": ""
+   "comment": "Thigh"
+  },
+  {
+   "team": "VIR",
+   "position": "G",
+   "name": "Marcus Carr",
+   "status": "Out",
+   "round": "",
+   "comment": "Hand"
   },
   {
    "team": "VIR",
@@ -149,12 +173,12 @@
    "comment": "Knee"
   },
   {
-   "team": "BAY",
+   "team": "MIL",
    "position": "G",
-   "name": "Justus Hollatz",
-   "status": "Game time",
+   "name": "Marko Guduric",
+   "status": "Out",
    "round": "",
-   "comment": "Knee"
+   "comment": "Ankle"
   },
   {
    "team": "DUB",
@@ -194,7 +218,7 @@
    "name": "David Kramer",
    "status": "Out",
    "round": "",
-   "comment": ""
+   "comment": "Quadriceps"
   },
   {
    "team": "KBA",
@@ -221,20 +245,20 @@
    "comment": "Knee"
   },
   {
-   "team": "RMB",
-   "position": "G",
-   "name": "Theo Maledon",
-   "status": "Out",
-   "round": "",
-   "comment": "Hamstring"
-  },
-  {
    "team": "FBT",
    "position": "F",
    "name": "Nicolo Melli",
    "status": "Out",
    "round": "",
    "comment": "Knee"
+  },
+  {
+   "team": "HTA",
+   "position": "G",
+   "name": "Vasilije Micic",
+   "status": "Out",
+   "round": "",
+   "comment": "Not Injury Related"
   },
   {
    "team": "CZV",
@@ -248,9 +272,17 @@
    "team": "ASV",
    "position": "G",
    "name": "Patty Mills",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Not Injury Related"
+  },
+  {
+   "team": "PAO",
+   "position": "F",
+   "name": "Konstantinos Mitoglou",
+   "status": "Out",
+   "round": "",
+   "comment": "Hamstring"
   },
   {
    "team": "OLY",
@@ -288,7 +320,7 @@
    "team": "BAR",
    "position": "G",
    "name": "Kevin Punter",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Ankle"
   },
@@ -309,20 +341,12 @@
    "comment": "Calf"
   },
   {
-   "team": "CZV",
+   "team": "PAR",
    "position": "G",
-   "name": "Nick Weiler-Babb",
-   "status": "Game time",
+   "name": "Luca Vildoza",
+   "status": "Out",
    "round": "",
-   "comment": "Illness"
-  },
-  {
-   "team": "ZAL",
-   "position": "G",
-   "name": "Nigel Williams-Goss",
-   "status": "Game time",
-   "round": "",
-   "comment": "Hamstring"
+   "comment": "Hand"
   },
   {
    "team": "PAR",
