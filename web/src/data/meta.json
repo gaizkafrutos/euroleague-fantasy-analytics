@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-11T23:45:12.316086+00:00",
+ "generatedAt": "2026-12-12T14:56:46.568247+00:00",
  "currentRound": 17,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
- "priceSnapshots": 97,
- "lastPriceCapture": "2026-12-11T23:44:29.565908+00:00",
- "lastPriceCheck": "2026-12-11T23:44:29.565908+00:00",
+ "priceSnapshots": 98,
+ "lastPriceCapture": "2026-12-12T14:55:40.698785+00:00",
+ "lastPriceCheck": "2026-12-12T14:55:40.698785+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.68
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-11T23:44:33.393744+00:00",
+  "generatedAt": "2026-12-12T14:55:45.160104+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1064,6 +1064,10 @@
      "bandIfPlays": true,
      "bandCoverage": 0.513,
      "aboveP90": 0.089,
+     "riseBrier": 0.1626,
+     "riseBrierConstant": 0.1966,
+     "changeMae": 0.171,
+     "changeMaeZero": 0.174,
      "generatedAt": "2026-12-10T10:31:00.554190+00:00"
     }
    ],
@@ -1159,33 +1163,24 @@
   "n": 3339.0
  },
  "formulaCheck": {
-  "ok": true,
-  "checkedAt": "2026-12-11T23:45:09.020459+00:00",
-  "capturedAt": "2026-12-11T23:44:29.565908+00:00",
-  "players": 173,
-  "exact": 158,
-  "exactShare": 0.913,
-  "meanAbsoluteError": 0.034,
+  "ok": false,
+  "checkedAt": "2026-12-12T14:56:41.759637+00:00",
+  "capturedAt": "2026-12-12T14:55:40.698785+00:00",
+  "players": 294,
+  "exact": 257,
+  "exactShare": 0.874,
+  "meanAbsoluteError": 0.04,
   "correlation": 0.9999,
   "coaches": {
-   "coaches": 12,
-   "maxAbsError": 0.0,
+   "coaches": 20,
+   "maxAbsError": 0.1,
    "overtimeGames": 18
   },
   "foulGap": {
-   "players": 13,
-   "fouls": 15
+   "players": 32,
+   "fouls": 38
   },
-  "settlingClubs": [
-   "BAR",
-   "BES",
-   "DUB",
-   "OLY",
-   "PAN",
-   "PAR",
-   "TEL",
-   "VIR"
-  ]
+  "settlingClubs": []
  },
  "schedule": {
   "round": 17,
@@ -1219,10 +1214,10 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-12-11T19:28:00",
-  "fetchedAt": "2026-12-11T23:44:28.465982+00:00",
-  "rows": 158,
-  "matched": 108,
+  "updatedAt": "2026-12-12T12:30:00",
+  "fetchedAt": "2026-12-12T14:55:39.312561+00:00",
+  "rows": 147,
+  "matched": 97,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
    "Vojin Medarevic (Crvena zvezda Meridianbet)",
@@ -1237,17 +1232,17 @@
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-12-11T19:28:00",
-    "fetchedAt": "2026-12-11T23:44:28.323022+00:00",
-    "rows": 113,
-    "matched": 105,
+    "updatedAt": "2026-12-12T12:30:00",
+    "fetchedAt": "2026-12-12T14:55:39.097114+00:00",
+    "rows": 102,
+    "matched": 94,
     "flagged": 94
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-11T23:44:28.465982+00:00",
+    "fetchedAt": "2026-12-12T14:55:39.312561+00:00",
     "rows": 45,
     "matched": 45,
     "flagged": 3
@@ -1256,31 +1251,29 @@
   "nextRound": 17,
   "unregistered": 7,
   "flagged": {
-   "out": 26,
-   "doubt": 78,
+   "out": 41,
+   "doubt": 63,
    "probable": 0
   }
  },
- "warnings": [
-  "Precios capturados el 2026-12-11 23:44 UTC: el juego aún no ha aplicado la revalorización (J16). Se usa el precio pendiente de 276 jugadores hasta la próxima captura."
- ],
+ "warnings": [],
  "priceFreshness": {
-  "stale": true,
-  "capturedAt": "2026-12-11T23:44:29.565908+00:00",
+  "stale": false,
+  "capturedAt": "2026-12-12T14:55:40.698785+00:00",
   "lastGameAt": "2026-12-11T19:45:00+00:00",
   "round": 16,
-  "reason": "el juego aún no ha aplicado la revalorización",
+  "reason": null,
   "roundGames": 10,
   "roundPlayed": 10,
-  "pending": 276
+  "pending": 0
  },
  "priceModel": {
   "a": 0.04,
   "b": -0.044,
-  "c": 0.0056,
+  "c": 0.0059,
   "r2": 0.991,
-  "n": 3217,
-  "source": "J1–J15"
+  "n": 3430,
+  "source": "J1–J16"
  },
  "league": {
   "zones": [

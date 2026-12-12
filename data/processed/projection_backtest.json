@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T23:44:33.393744+00:00",
+ "generatedAt": "2026-12-12T14:55:45.160104+00:00",
  "params": {
   "rate_prior_minutes": 100.0,
   "minutes_half_life": 3.0,
@@ -1045,6 +1045,10 @@
     "bandIfPlays": true,
     "bandCoverage": 0.513,
     "aboveP90": 0.089,
+    "riseBrier": 0.1626,
+    "riseBrierConstant": 0.1966,
+    "changeMae": 0.171,
+    "changeMaeZero": 0.174,
     "generatedAt": "2026-12-10T10:31:00.554190+00:00"
    }
   ],
