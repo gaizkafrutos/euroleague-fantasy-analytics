@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-14T14:31:24.001390+00:00",
+ "generatedAt": "2026-12-15T12:49:37.374306+00:00",
  "currentRound": 17,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 98,
  "lastPriceCapture": "2026-12-12T14:55:40.698785+00:00",
- "lastPriceCheck": "2026-12-14T14:30:39.925006+00:00",
+ "lastPriceCheck": "2026-12-15T12:48:34.190602+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.68
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-14T14:30:44.216995+00:00",
+  "generatedAt": "2026-12-15T12:48:38.174376+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1164,7 +1164,7 @@
  },
  "formulaCheck": {
   "ok": false,
-  "checkedAt": "2026-12-14T14:31:20.642729+00:00",
+  "checkedAt": "2026-12-15T12:49:32.572057+00:00",
   "capturedAt": "2026-12-12T14:55:40.698785+00:00",
   "players": 294,
   "exact": 257,
@@ -1214,9 +1214,9 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-12-14T13:33:00",
-  "fetchedAt": "2026-12-14T14:30:38.666258+00:00",
-  "rows": 153,
+  "updatedAt": "2026-12-15T12:44:00",
+  "fetchedAt": "2026-12-15T12:48:33.124647+00:00",
+  "rows": 154,
   "matched": 102,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
@@ -1232,28 +1232,28 @@
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-12-14T13:33:00",
-    "fetchedAt": "2026-12-14T14:30:38.421642+00:00",
-    "rows": 108,
-    "matched": 100,
-    "flagged": 100
+    "updatedAt": "2026-12-15T12:44:00",
+    "fetchedAt": "2026-12-15T12:48:32.993775+00:00",
+    "rows": 109,
+    "matched": 101,
+    "flagged": 101
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-14T14:30:38.666258+00:00",
+    "fetchedAt": "2026-12-15T12:48:33.124647+00:00",
     "rows": 45,
     "matched": 45,
-    "flagged": 2
+    "flagged": 1
    }
   ],
   "nextRound": 17,
   "unregistered": 7,
   "flagged": {
-   "out": 46,
-   "doubt": 56,
-   "probable": 7
+   "out": 55,
+   "doubt": 46,
+   "probable": 8
   }
  },
  "warnings": [],

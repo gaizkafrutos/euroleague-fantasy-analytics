@@ -1,6 +1,66 @@
 [
  {
   "person": {
+   "code": "009314",
+   "name": "SERNIUS, MANTAS",
+   "alias": "SERNIUS, MANTAS",
+   "aliasRaw": "SERNIUS, MANTAS",
+   "passportName": "MANTAS",
+   "passportSurname": "SERNIUS",
+   "jerseyName": null,
+   "abbreviatedName": null,
+   "country": {
+    "code": "LTU",
+    "name": "Lithuania"
+   },
+   "height": 0,
+   "weight": 0,
+   "birthDate": "1983-06-29T00:00:00",
+   "birthCountry": {
+    "code": "LTU",
+    "name": "Lithuania"
+   },
+   "twitterAccount": null,
+   "instagramAccount": null,
+   "facebookAccount": null,
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "E",
+  "typeName": "Coach",
+  "active": true,
+  "startDate": "2026-12-14T15:21:55.519",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "",
+  "dorsalRaw": "",
+  "position": 0,
+  "positionName": null,
+  "lastTeam": "",
+  "externalId": 57512,
+  "images": {},
+  "club": {
+   "code": "ZAL",
+   "name": "Zalgiris Kaunas",
+   "abbreviatedName": "Zalgiris",
+   "editorialName": "Zalgiris",
+   "tvCode": "ZAL",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
    "code": "LMQ",
    "name": "BANCHI, LUCA",
    "alias": "BANCHI, LUCA",

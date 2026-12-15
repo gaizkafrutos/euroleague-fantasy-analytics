@@ -1,8 +1,8 @@
 {
  "source": "BasketNews",
  "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
- "fetchedAt": "2026-12-14T14:30:38.421642+00:00",
- "updatedAt": "2026-12-14T13:33:00",
+ "fetchedAt": "2026-12-15T12:48:32.993775+00:00",
+ "updatedAt": "2026-12-15T12:44:00",
  "rows": [
   {
    "team": "Anadolu Efes Istanbul",
@@ -34,7 +34,7 @@
    "name": "D. Karutasu",
    "status": "Uncertain",
    "round": "Round 17",
-   "comment": "DNP in Rounds 1-16 (coach's decision). Played in teh domestic league (12.12)"
+   "comment": "DNP in Rounds 1-16 (coach's decision). Played in the domestic league (12.12)"
   },
   {
    "team": "Anadolu Efes Istanbul",
@@ -48,7 +48,7 @@
    "team": "Anadolu Efes Istanbul",
    "position": "SG",
    "name": "David Mutaf",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 17",
    "comment": "DNP in Rounds 1-16 (coach's decision). DNP in the domestic league (12.12)"
   },
@@ -56,7 +56,7 @@
    "team": "Anadolu Efes Istanbul",
    "position": "PF",
    "name": "Ercan Osmani",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 17",
    "comment": "DNP in Rounds 15-16 (undisclosed). DNP in the domestc league (12.12)"
   },
@@ -104,9 +104,9 @@
    "team": "Armani Olimpia Milan",
    "position": "PF",
    "name": "Alec Peters",
-   "status": "Uncertain",
+   "status": "Game-time",
    "round": "Round 17",
-   "comment": "DNP in Rounds 14-16 (hip/psoas muscle injury). DNP in the domestic league (12.13)"
+   "comment": "Travels with the team to Istanbul after DNP in Rounds 14-16 (hip/psoas muscle injury). DNP in the domestic league (12.13)"
   },
   {
    "team": "Barça",
@@ -224,9 +224,9 @@
    "team": "Crvena zvezda Meridianbet",
    "position": "SG",
    "name": "David Kramer",
-   "status": "Out",
+   "status": "Expected",
    "round": "Round 17",
-   "comment": "Out for seven days (12.10), confirmed by official team announcement (quadriceps strain)"
+   "comment": "Expected to return after being out due to a quadriceps strain"
   },
   {
    "team": "Crvena zvezda Meridianbet",
@@ -254,6 +254,14 @@
   },
   {
    "team": "Crvena zvezda Meridianbet",
+   "position": "PF",
+   "name": "Semi Ojeleye",
+   "status": "Out",
+   "round": "Round 17",
+   "comment": "Undisclosed issue"
+  },
+  {
+   "team": "Crvena zvezda Meridianbet",
    "position": "PG",
    "name": "Ognjen Simjanovski",
    "status": "Out",
@@ -266,7 +274,7 @@
    "name": "Davis Bertans",
    "status": "Expected",
    "round": "Round 17",
-   "comment": "DNP in Rounds 10-16 (hamstring injury). Played in the domestic league (12.13)"
+   "comment": "Traveled with the team for Rounds 17-18 after DNP in Rounds 10-16 (hamstring injury). Played in the domestic league (12.13)"
   },
   {
    "team": "Dubai Basketball",
@@ -282,7 +290,7 @@
    "name": "Davion Mintz",
    "status": "Uncertain",
    "round": "Round 17",
-   "comment": "Not included in 12-man roster in Round 16 (coach's decision). Played in the domestic league (12.13)"
+   "comment": "DNP in Round 16 (coach's decision)"
   },
   {
    "team": "Dubai Basketball",
@@ -400,9 +408,9 @@
    "team": "Hapoel IBI Tel Aviv",
    "position": "PG",
    "name": "Vasilije Micic",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 17",
-   "comment": "DNP in Round 16 due to conflict with Itoudis, per Israeli media. DNP in the domestic league (12.12)"
+   "comment": "Currently in Belgrade after DNP in Round 16 due to conflict with Itoudis, per Israeli media. DNP in the domestic league (12.12)"
   },
   {
    "team": "Hapoel IBI Tel Aviv",
@@ -448,25 +456,25 @@
    "team": "LDLC ASVEL Villeurbanne",
    "position": "SG",
    "name": "Juhann Begarin",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 17",
-   "comment": "Hamstring injury. DNP in the domestic league (12.13)"
+   "comment": "Ruled out for Round 17 (hamstring injury)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
    "position": "SF",
    "name": "Jae Crowder",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 17",
-   "comment": "DNP in Rounds 15-16 (undisclosed). DNP in the domestic league (12.13)"
+   "comment": "Ruled out for Round 17 after DNP in Rounds 15-16 (undisclosed)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
    "position": "PG",
    "name": "Patrick Mills",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 17",
-   "comment": "DNP in Rounds 15-16 (traveled to US). DNP in the domestic league (12.13)"
+   "comment": "Ruled out for Round 17 after DNP in Rounds 15-16 (traveled to US)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
@@ -562,7 +570,7 @@
    "name": "George Papas",
    "status": "Out",
    "round": "Round 17",
-   "comment": "Not included in 12-man roster in Rounds 1-15 (coach's decision). DNP in the domestic league (12.06)"
+   "comment": "Not included in 12-man roster in Rounds 1-16 (coach's decision). DNP in the domestic league (12.13)"
   },
   {
    "team": "Olympiacos",
@@ -720,9 +728,9 @@
    "team": "Real Madrid",
    "position": "SF",
    "name": "Alberto Abalde",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 17",
-   "comment": "DNP in Round 15-16 (left big toe flexor injury). DNP in the domestic league (12.12)"
+   "comment": "In the final stages of recovery after DNP in Round 15-16 (left big toe flexor injury). DNP in the domestic league (12.12)"
   },
   {
    "team": "Real Madrid",
@@ -744,9 +752,9 @@
    "team": "Real Madrid",
    "position": "PF",
    "name": "Mikael Jantunen",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 17",
-   "comment": "Recovering from complete rupture of the plantar fascia in left foot (10.30)"
+   "comment": "In the final stages of recovery from complete rupture of the plantar fascia in left foot (10.30)"
   },
   {
    "team": "Real Madrid",
@@ -760,7 +768,7 @@
    "team": "Real Madrid",
    "position": "C",
    "name": "Olivier Sarr",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 17",
    "comment": "Out with foot problem. DNP in domestic league"
   },
@@ -784,7 +792,7 @@
    "team": "Valencia Basket",
    "position": "SG",
    "name": "Lucas Mari",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 17",
    "comment": "DNP in Rounds 11-16 (coach's decision). DNP in the domestic league (12.13)"
   },
@@ -834,7 +842,7 @@
    "name": "Kaodirichi Akobundu-Ehiogu",
    "status": "Out",
    "round": "Round 17",
-   "comment": "DNP in Rounds 15-16 (coach's decision). Doesn't travel with the team for the double-game week"
+   "comment": "Didn't travel with the team for Rounds 17-18 after DNP in Rounds 15-16 (coach's decision)"
   },
   {
    "team": "Zalgiris Kaunas",
