@@ -1,7 +1,7 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-15T12:48:33.124647+00:00",
+ "fetchedAt": "2026-12-16T07:03:03.266305+00:00",
  "updatedAt": null,
  "rows": [
   {
@@ -29,18 +29,10 @@
    "comment": "Hamstring"
   },
   {
-   "team": "DUB",
-   "position": "F",
-   "name": "Davis Bertans",
-   "status": "Out",
-   "round": "",
-   "comment": "Hamstring"
-  },
-  {
    "team": "BJK",
    "position": "C",
    "name": "Metecan Birsen",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": ""
   },
@@ -61,14 +53,6 @@
    "comment": "Thigh"
   },
   {
-   "team": "BAR",
-   "position": "G",
-   "name": "Dario Brizuela",
-   "status": "Out",
-   "round": "",
-   "comment": "Eye"
-  },
-  {
    "team": "ZAL",
    "position": "F",
    "name": "Arnas Butkevicius",
@@ -85,6 +69,14 @@
    "comment": "Thigh"
   },
   {
+   "team": "HTA",
+   "position": "C",
+   "name": "Bruno Caboclo",
+   "status": "Out",
+   "round": "",
+   "comment": ""
+  },
+  {
    "team": "VIR",
    "position": "G",
    "name": "Davide Casarin",
@@ -96,9 +88,17 @@
    "team": "EFS",
    "position": "G",
    "name": "Isaia Cordinier",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Knee"
+  },
+  {
+   "team": "BAR",
+   "position": "C",
+   "name": "Dain Dainja",
+   "status": "Out",
+   "round": "",
+   "comment": "Not Injury Related"
   },
   {
    "team": "RMB",
@@ -144,7 +144,7 @@
    "team": "KBA",
    "position": "C",
    "name": "Kenneth Faried",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Thigh"
   },
@@ -197,14 +197,6 @@
    "comment": "Achilles"
   },
   {
-   "team": "RMB",
-   "position": "F",
-   "name": "Mikael Jantunen",
-   "status": "Out",
-   "round": "",
-   "comment": "Foot"
-  },
-  {
    "team": "FBT",
    "position": "F",
    "name": "Braxton Key",
@@ -213,20 +205,20 @@
    "comment": "Finger"
   },
   {
-   "team": "CZV",
-   "position": "G",
-   "name": "David Kramer",
-   "status": "Out",
-   "round": "",
-   "comment": "Quadriceps"
-  },
-  {
    "team": "KBA",
    "position": "F",
    "name": "Rodions Kurucs",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Illness"
+  },
+  {
+   "team": "ZAL",
+   "position": "G",
+   "name": "Saben Lee",
+   "status": "Out",
+   "round": "",
+   "comment": ""
   },
   {
    "team": "MTA",
@@ -251,6 +243,22 @@
    "status": "Out",
    "round": "",
    "comment": "Hamstring"
+  },
+  {
+   "team": "VBC",
+   "position": "G",
+   "name": "Lucas Mari",
+   "status": "Out",
+   "round": "",
+   "comment": ""
+  },
+  {
+   "team": "OLY",
+   "position": "G",
+   "name": "Shaquielle McKissic",
+   "status": "Out",
+   "round": "",
+   "comment": "Not Injury Related"
   },
   {
    "team": "FBT",
@@ -285,6 +293,14 @@
    "comment": "Not Injury Related"
   },
   {
+   "team": "BAR",
+   "position": "G",
+   "name": "Justin Minaya",
+   "status": "Out",
+   "round": "",
+   "comment": ""
+  },
+  {
    "team": "PAO",
    "position": "F",
    "name": "Konstantinos Mitoglou",
@@ -309,12 +325,20 @@
    "comment": "Knee"
   },
   {
-   "team": "MIL",
+   "team": "CZV",
    "position": "F",
-   "name": "Alec Peters",
+   "name": "Semi Ojeleye",
    "status": "Out",
    "round": "",
    "comment": ""
+  },
+  {
+   "team": "MIL",
+   "position": "F",
+   "name": "Alec Peters",
+   "status": "Game time",
+   "round": "",
+   "comment": "Back"
   },
   {
    "team": "ASV",
@@ -344,17 +368,25 @@
    "team": "RMB",
    "position": "C",
    "name": "Olivier Sarr",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Foot"
   },
   {
-   "team": "PAR",
-   "position": "F",
-   "name": "Lamar Stevens",
+   "team": "HTA",
+   "position": "G",
+   "name": "Bar Timor",
    "status": "Out",
    "round": "",
-   "comment": "Calf"
+   "comment": ""
+  },
+  {
+   "team": "OLY",
+   "position": "F",
+   "name": "Sasha Vezenkov",
+   "status": "Out",
+   "round": "",
+   "comment": "Biceps"
   },
   {
    "team": "PAR",
