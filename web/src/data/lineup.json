@@ -1,22 +1,22 @@
 {
  "method": "ilp",
- "totalPrice": 99.9,
- "totalProjection": 106.74,
- "scoredProjection": 128.61,
+ "totalPrice": 100.0,
+ "totalProjection": 106.08,
+ "scoredProjection": 128.48,
  "captain": "3903",
  "starters": [
   "3903",
-  "7201",
   "7424",
+  "3775",
   "3851",
-  "3846"
+  "3842"
  ],
- "sixth": "7229",
+ "sixth": "3846",
  "bench": [
+  "4167",
   "11521",
-  "8644",
-  "11541",
-  "3950"
+  "3950",
+  "3984"
  ],
  "coach": {
   "key": "3897",
@@ -44,6 +44,14 @@
    "projection": 12.63
   },
   {
+   "key": "3842",
+   "name": "WILBEKIN, SCOTTIE",
+   "position": "G",
+   "club": "BES",
+   "price": 9.6,
+   "projection": 11.88
+  },
+  {
    "key": "11521",
    "name": "FODZO DADA, MARC-OWEN",
    "position": "G",
@@ -52,20 +60,12 @@
    "projection": 6.69
   },
   {
-   "key": "11541",
-   "name": "CARDENAS, ALVARO",
-   "position": "G",
-   "club": "PAM",
-   "price": 4.8,
-   "projection": 5.54
-  },
-  {
-   "key": "7201",
-   "name": "BACON, DWAYNE",
+   "key": "3775",
+   "name": "SHIELDS, SHAVON",
    "position": "F",
-   "club": "DUB",
-   "price": 14.1,
-   "projection": 15.6
+   "club": "ULK",
+   "price": 13.2,
+   "projection": 15.14
   },
   {
    "key": "3846",
@@ -76,12 +76,12 @@
    "projection": 11.37
   },
   {
-   "key": "8644",
-   "name": "JOKSIMOVIC, STEFAN",
+   "key": "4167",
+   "name": "WAINRIGHT, ISH",
    "position": "F",
-   "club": "BAS",
-   "price": 5.2,
-   "projection": 6.33
+   "club": "HTA",
+   "price": 6.3,
+   "projection": 7.07
   },
   {
    "key": "3950",
@@ -100,12 +100,12 @@
    "projection": 15.37
   },
   {
-   "key": "7229",
-   "name": "FAYE, MOUHAMED",
+   "key": "3984",
+   "name": "SANLI, SERTAC",
    "position": "C",
-   "club": "PRS",
-   "price": 9.2,
-   "projection": 11.02
+   "club": "ULK",
+   "price": 4.3,
+   "projection": 3.74
   }
  ],
  "available": true,

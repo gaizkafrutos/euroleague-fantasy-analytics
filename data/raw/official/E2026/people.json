@@ -1,6 +1,66 @@
 [
  {
   "person": {
+   "code": "015573",
+   "name": "DAINJA, DAIN",
+   "alias": "DAINJA, DAIN",
+   "aliasRaw": "DAINJA, DAIN",
+   "passportName": "DAIN ODELL",
+   "passportSurname": "DAINJA",
+   "jerseyName": "DAINJA",
+   "abbreviatedName": null,
+   "country": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "height": 206,
+   "weight": 115,
+   "birthDate": "2002-07-16T00:00:00",
+   "birthCountry": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "twitterAccount": null,
+   "instagramAccount": null,
+   "facebookAccount": null,
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "J",
+  "typeName": "Player",
+  "active": true,
+  "startDate": "2026-12-16T16:50:23.61",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "42",
+  "dorsalRaw": "42",
+  "position": 3,
+  "positionName": "Center",
+  "lastTeam": "LONG ISLAND NETS",
+  "externalId": 57516,
+  "images": {},
+  "club": {
+   "code": "BAR",
+   "name": "FC Barcelona",
+   "abbreviatedName": "FC Barcelona",
+   "editorialName": "Barca",
+   "tvCode": "BAR",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
    "code": "006590",
    "name": "BEAUBOIS, RODRIGUE",
    "alias": "Beaubois",

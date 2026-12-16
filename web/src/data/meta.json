@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-16T07:04:09.717115+00:00",
+ "generatedAt": "2026-12-16T19:00:24.482143+00:00",
  "currentRound": 17,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
- "priceSnapshots": 99,
- "lastPriceCapture": "2026-12-16T07:03:29.158371+00:00",
- "lastPriceCheck": "2026-12-16T07:03:29.158371+00:00",
+ "priceSnapshots": 100,
+ "lastPriceCapture": "2026-12-16T18:59:51.217759+00:00",
+ "lastPriceCheck": "2026-12-16T18:59:51.217759+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.63
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-16T07:03:33.362464+00:00",
+  "generatedAt": "2026-12-16T18:59:55.021791+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1163,34 +1163,26 @@
   "n": 3497.0
  },
  "formulaCheck": {
-  "ok": false,
-  "checkedAt": "2026-12-16T07:04:06.699288+00:00",
-  "capturedAt": "2026-12-16T07:03:29.158371+00:00",
-  "players": 151,
-  "exact": 132,
-  "exactShare": 0.874,
-  "meanAbsoluteError": 0.042,
+  "ok": true,
+  "checkedAt": "2026-12-16T19:00:21.990073+00:00",
+  "capturedAt": "2026-12-16T18:59:51.217759+00:00",
+  "players": 268,
+  "exact": 230,
+  "exactShare": 0.858,
+  "meanAbsoluteError": 0.041,
   "correlation": 0.9998,
   "coaches": {
-   "coaches": 10,
-   "maxAbsError": 0.1,
+   "coaches": 18,
+   "maxAbsError": 0.0,
    "overtimeGames": 18
   },
   "foulGap": {
-   "players": 16,
-   "fouls": 20
+   "players": 32,
+   "fouls": 38
   },
   "settlingClubs": [
-   "ASV",
-   "DUB",
-   "HTA",
-   "MAD",
-   "MUN",
-   "OLY",
-   "PAM",
-   "PRS",
-   "ULK",
-   "VIR"
+   "BES",
+   "MIL"
   ]
  },
  "schedule": {
@@ -1240,10 +1232,10 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-12-15T12:44:00",
-  "fetchedAt": "2026-12-16T07:03:03.266305+00:00",
-  "rows": 158,
-  "matched": 104,
+  "updatedAt": "2026-12-16T18:21:00",
+  "fetchedAt": "2026-12-16T18:59:50.156817+00:00",
+  "rows": 157,
+  "matched": 101,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
    "Vojin Medarevic (Crvena zvezda Meridianbet)",
@@ -1260,36 +1252,36 @@
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-12-15T12:44:00",
-    "fetchedAt": "2026-12-15T12:48:32.993775+00:00",
-    "rows": 109,
-    "matched": 101,
-    "flagged": 94
+    "updatedAt": "2026-12-16T18:21:00",
+    "fetchedAt": "2026-12-16T18:59:49.898870+00:00",
+    "rows": 106,
+    "matched": 98,
+    "flagged": 98
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-16T07:03:03.266305+00:00",
-    "rows": 49,
-    "matched": 47,
+    "fetchedAt": "2026-12-16T18:59:50.156817+00:00",
+    "rows": 51,
+    "matched": 49,
     "flagged": 3
    }
   ],
   "nextRound": 17,
   "unregistered": 7,
   "flagged": {
-   "out": 17,
-   "doubt": 86,
-   "probable": 1
+   "out": 59,
+   "doubt": 44,
+   "probable": 5
   }
  },
  "warnings": [
-  "Precios capturados el 2026-12-16 07:03 UTC: la jornada sigue en juego (7 de 10 partidos) (J17). Se usa el precio pendiente de 190 jugadores hasta la próxima captura."
+  "Precios capturados el 2026-12-16 18:59 UTC: la jornada sigue en juego (7 de 10 partidos) (J17). Se usa el precio pendiente de 190 jugadores hasta la próxima captura."
  ],
  "priceFreshness": {
   "stale": true,
-  "capturedAt": "2026-12-16T07:03:29.158371+00:00",
+  "capturedAt": "2026-12-16T18:59:51.217759+00:00",
   "lastGameAt": "2026-12-15T19:45:00+00:00",
   "round": 17,
   "reason": "jornada en juego",
