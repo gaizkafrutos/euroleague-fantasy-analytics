@@ -1,15 +1,15 @@
 {
  "method": "ilp",
- "totalPrice": 100.0,
- "totalProjection": 106.08,
- "scoredProjection": 128.48,
+ "totalPrice": 99.8,
+ "totalProjection": 107.17,
+ "scoredProjection": 129.17,
  "captain": "3903",
  "starters": [
   "3903",
   "7424",
   "3775",
   "3851",
-  "3842"
+  "7217"
  ],
  "sixth": "3846",
  "bench": [
@@ -24,7 +24,7 @@
   "position": "E",
   "club": "ULK",
   "price": 8.4,
-  "projection": 15.67
+  "projection": 15.58
  },
  "players": [
   {
@@ -33,7 +33,7 @@
    "position": "G",
    "club": "HTA",
    "price": 17.1,
-   "projection": 17.72
+   "projection": 17.74
   },
   {
    "key": "3851",
@@ -41,15 +41,15 @@
    "position": "G",
    "club": "MAD",
    "price": 9.5,
-   "projection": 12.63
+   "projection": 12.64
   },
   {
-   "key": "3842",
-   "name": "WILBEKIN, SCOTTIE",
+   "key": "7217",
+   "name": "CARTER, TYSON",
    "position": "G",
-   "club": "BES",
-   "price": 9.6,
-   "projection": 11.88
+   "club": "RED",
+   "price": 9.2,
+   "projection": 12.09
   },
   {
    "key": "11521",
@@ -57,7 +57,7 @@
    "position": "G",
    "club": "ASV",
    "price": 5.2,
-   "projection": 6.69
+   "projection": 6.66
   },
   {
    "key": "3775",
@@ -65,7 +65,7 @@
    "position": "F",
    "club": "ULK",
    "price": 13.2,
-   "projection": 15.14
+   "projection": 15.16
   },
   {
    "key": "3846",
@@ -73,7 +73,7 @@
    "position": "F",
    "club": "OLY",
    "price": 8.9,
-   "projection": 11.37
+   "projection": 11.38
   },
   {
    "key": "4167",
@@ -81,15 +81,15 @@
    "position": "F",
    "club": "HTA",
    "price": 6.3,
-   "projection": 7.07
+   "projection": 7.05
   },
   {
    "key": "3950",
    "name": "DOBRIC, OGNJEN",
    "position": "F",
    "club": "RED",
-   "price": 4.0,
-   "projection": 4.47
+   "price": 4.2,
+   "projection": 5.22
   },
   {
    "key": "7424",
@@ -97,7 +97,7 @@
    "position": "C",
    "club": "VIR",
    "price": 13.5,
-   "projection": 15.37
+   "projection": 15.52
   },
   {
    "key": "3984",
@@ -105,7 +105,7 @@
    "position": "C",
    "club": "ULK",
    "price": 4.3,
-   "projection": 3.74
+   "projection": 3.71
   }
  ],
  "available": true,
