@@ -1,7 +1,7 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-17T08:36:14.899350+00:00",
+ "fetchedAt": "2026-12-17T16:42:55.051580+00:00",
  "updatedAt": null,
  "rows": [
   {
@@ -72,7 +72,7 @@
    "team": "HTA",
    "position": "C",
    "name": "Bruno Caboclo",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": ""
   },
@@ -149,6 +149,14 @@
    "comment": "Thigh"
   },
   {
+   "team": "PAO",
+   "position": "G",
+   "name": "Sylvain Francisco",
+   "status": "Game time",
+   "round": "",
+   "comment": "Personal"
+  },
+  {
    "team": "BJK",
    "position": "C",
    "name": "Wenyen Gabriel",
@@ -179,6 +187,14 @@
    "status": "Game time",
    "round": "",
    "comment": "Ankle"
+  },
+  {
+   "team": "PAO",
+   "position": "F",
+   "name": "Nigel Hayes-Davis",
+   "status": "Out",
+   "round": "",
+   "comment": "Back"
   },
   {
    "team": "DUB",
@@ -221,6 +237,14 @@
    "comment": "Knee"
   },
   {
+   "team": "RMB",
+   "position": "F",
+   "name": "Timothe Luwawu-Cabarrot",
+   "status": "Out",
+   "round": "",
+   "comment": "Ankle"
+  },
+  {
    "team": "BAR",
    "position": "C",
    "name": "Yoan Makoundou",
@@ -240,7 +264,7 @@
    "team": "VBC",
    "position": "G",
    "name": "Lucas Mari",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": ""
   },
@@ -264,7 +288,7 @@
    "team": "HTA",
    "position": "G",
    "name": "Vasilije Micic",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Not Injury Related"
   },
@@ -333,6 +357,14 @@
    "comment": "Ankle"
   },
   {
+   "team": "RMB",
+   "position": "F",
+   "name": "Gabriele Procida",
+   "status": "Game time",
+   "round": "",
+   "comment": ""
+  },
+  {
    "team": "BAR",
    "position": "G",
    "name": "Kevin Punter",
@@ -368,7 +400,7 @@
    "team": "HTA",
    "position": "G",
    "name": "Bar Timor",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": ""
   },

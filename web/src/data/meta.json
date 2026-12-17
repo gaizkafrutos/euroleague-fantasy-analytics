@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-17T08:37:22.860208+00:00",
+ "generatedAt": "2026-12-17T16:44:05.368776+00:00",
  "currentRound": 18,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 102,
  "lastPriceCapture": "2026-12-17T08:36:15.916838+00:00",
- "lastPriceCheck": "2026-12-17T08:36:15.916838+00:00",
+ "lastPriceCheck": "2026-12-17T16:42:56.442078+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.6
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-17T08:36:19.958931+00:00",
+  "generatedAt": "2026-12-17T16:43:00.954166+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1225,7 +1225,7 @@
  },
  "formulaCheck": {
   "ok": true,
-  "checkedAt": "2026-12-17T08:37:18.136462+00:00",
+  "checkedAt": "2026-12-17T16:44:00.487641+00:00",
   "capturedAt": "2026-12-17T08:36:15.916838+00:00",
   "players": 297,
   "exact": 254,
@@ -1275,10 +1275,10 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-12-17T06:26:00",
-  "fetchedAt": "2026-12-17T08:36:14.899350+00:00",
-  "rows": 158,
-  "matched": 102,
+  "updatedAt": "2026-12-17T14:11:00",
+  "fetchedAt": "2026-12-17T16:42:55.051580+00:00",
+  "rows": 167,
+  "matched": 107,
   "unmatched": [
    "Dain Dainja (Barça)",
    "Jovan Bikic (Crvena zvezda Meridianbet)",
@@ -1297,28 +1297,28 @@
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-12-17T06:26:00",
-    "fetchedAt": "2026-12-17T08:36:14.779530+00:00",
-    "rows": 108,
-    "matched": 98,
-    "flagged": 98
+    "updatedAt": "2026-12-17T14:11:00",
+    "fetchedAt": "2026-12-17T16:42:54.880565+00:00",
+    "rows": 113,
+    "matched": 103,
+    "flagged": 103
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-17T08:36:14.899350+00:00",
-    "rows": 50,
-    "matched": 48,
+    "fetchedAt": "2026-12-17T16:42:55.051580+00:00",
+    "rows": 54,
+    "matched": 52,
     "flagged": 4
    }
   ],
   "nextRound": 18,
   "unregistered": 7,
   "flagged": {
-   "out": 48,
-   "doubt": 55,
-   "probable": 6
+   "out": 47,
+   "doubt": 63,
+   "probable": 4
   }
  },
  "warnings": [],
