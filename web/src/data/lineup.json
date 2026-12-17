@@ -1,39 +1,39 @@
 {
  "method": "ilp",
- "totalPrice": 99.8,
- "totalProjection": 107.29,
- "scoredProjection": 129.31,
- "captain": "3903",
+ "totalPrice": 99.9,
+ "totalProjection": 106.93,
+ "scoredProjection": 131.56,
+ "captain": "3766",
  "starters": [
-  "3903",
+  "3766",
+  "7221",
   "7424",
-  "3775",
-  "3851",
-  "7217"
+  "3930",
+  "3851"
  ],
- "sixth": "3846",
+ "sixth": "7217",
  "bench": [
-  "4167",
-  "11521",
   "3950",
+  "3933",
+  "12471",
   "3984"
  ],
  "coach": {
-  "key": "3897",
-  "name": "JASIKEVICIUS, SARAS",
+  "key": "3938",
+  "name": "NAVARRO, IBON",
   "position": "E",
-  "club": "ULK",
-  "price": 8.4,
-  "projection": 15.62
+  "club": "RED",
+  "price": 6.6,
+  "projection": 12.72
  },
  "players": [
   {
-   "key": "3903",
-   "name": "BRYANT, ELIJAH",
+   "key": "3930",
+   "name": "MADAR, YAM",
    "position": "G",
-   "club": "HTA",
-   "price": 17.1,
-   "projection": 17.73
+   "club": "TEL",
+   "price": 11.0,
+   "projection": 13.01
   },
   {
    "key": "3851",
@@ -41,7 +41,7 @@
    "position": "G",
    "club": "MAD",
    "price": 9.5,
-   "projection": 12.64
+   "projection": 12.67
   },
   {
    "key": "7217",
@@ -49,39 +49,31 @@
    "position": "G",
    "club": "RED",
    "price": 9.2,
-   "projection": 12.15
+   "projection": 12.18
   },
   {
-   "key": "11521",
-   "name": "FODZO DADA, MARC-OWEN",
+   "key": "12471",
+   "name": "VARVARITIS, IASON",
    "position": "G",
-   "club": "ASV",
-   "price": 5.2,
-   "projection": 6.68
+   "club": "PAN",
+   "price": 4.0,
+   "projection": 4.04
   },
   {
-   "key": "3775",
-   "name": "SHIELDS, SHAVON",
-   "position": "F",
-   "club": "ULK",
-   "price": 13.2,
-   "projection": 15.17
-  },
-  {
-   "key": "3846",
-   "name": "WARD, TYSON",
+   "key": "3766",
+   "name": "VEZENKOV, SASHA",
    "position": "F",
    "club": "OLY",
-   "price": 8.9,
-   "projection": 11.38
+   "price": 19.7,
+   "projection": 20.4
   },
   {
-   "key": "4167",
-   "name": "WAINRIGHT, ISH",
+   "key": "7221",
+   "name": "TUBELIS, AZUOLAS",
    "position": "F",
-   "club": "HTA",
-   "price": 6.3,
-   "projection": 7.05
+   "club": "ZAL",
+   "price": 13.8,
+   "projection": 16.0
   },
   {
    "key": "3950",
@@ -89,7 +81,15 @@
    "position": "F",
    "club": "RED",
    "price": 4.2,
-   "projection": 5.22
+   "projection": 5.21
+  },
+  {
+   "key": "3933",
+   "name": "CAVALIERE, LEOPOLD",
+   "position": "F",
+   "club": "PRS",
+   "price": 4.1,
+   "projection": 4.09
   },
   {
    "key": "7424",
@@ -97,7 +97,7 @@
    "position": "C",
    "club": "VIR",
    "price": 13.5,
-   "projection": 15.56
+   "projection": 15.69
   },
   {
    "key": "3984",
@@ -105,7 +105,7 @@
    "position": "C",
    "club": "ULK",
    "price": 4.3,
-   "projection": 3.71
+   "projection": 3.64
   }
  ],
  "available": true,

@@ -1,7 +1,7 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-17T16:42:55.051580+00:00",
+ "fetchedAt": "2026-12-17T22:15:22.149054+00:00",
  "updatedAt": null,
  "rows": [
   {
@@ -11,6 +11,14 @@
    "status": "Out",
    "round": "",
    "comment": "Foot"
+  },
+  {
+   "team": "FBT",
+   "position": "G",
+   "name": "Wade Baldwin IV",
+   "status": "Out",
+   "round": "",
+   "comment": "Personal"
   },
   {
    "team": "BAY",
@@ -93,6 +101,14 @@
    "comment": "Knee"
   },
   {
+   "team": "ASV",
+   "position": "F",
+   "name": "Jae Crowder",
+   "status": "Out",
+   "round": "",
+   "comment": "Knee"
+  },
+  {
    "team": "BAR",
    "position": "C",
    "name": "Dain Dainja",
@@ -123,6 +139,14 @@
    "status": "Out",
    "round": "",
    "comment": "Not Injury Related"
+  },
+  {
+   "team": "ASV",
+   "position": "C",
+   "name": "Mathis Dossou-Yovo",
+   "status": "Out",
+   "round": "",
+   "comment": "Calf"
   },
   {
    "team": "HTA",
@@ -221,14 +245,6 @@
    "comment": "Finger"
   },
   {
-   "team": "ZAL",
-   "position": "G",
-   "name": "Saben Lee",
-   "status": "Game time",
-   "round": "",
-   "comment": ""
-  },
-  {
    "team": "MTA",
    "position": "G",
    "name": "Iffe Lundberg",
@@ -269,14 +285,6 @@
    "comment": ""
   },
   {
-   "team": "OLY",
-   "position": "G",
-   "name": "Shaquielle McKissic",
-   "status": "Out",
-   "round": "",
-   "comment": "Not Injury Related"
-  },
-  {
    "team": "FBT",
    "position": "F",
    "name": "Nicolo Melli",
@@ -306,7 +314,7 @@
    "name": "Patty Mills",
    "status": "Out",
    "round": "",
-   "comment": "Not Injury Related"
+   "comment": "Personal"
   },
   {
    "team": "BAR",
@@ -315,6 +323,14 @@
    "status": "Game time",
    "round": "",
    "comment": ""
+  },
+  {
+   "team": "DUB",
+   "position": "G",
+   "name": "Davion Mintz",
+   "status": "Out",
+   "round": "",
+   "comment": "Ribs"
   },
   {
    "team": "PAO",
@@ -349,20 +365,20 @@
    "comment": ""
   },
   {
+   "team": "OLY",
+   "position": "F",
+   "name": "Kostas Papanikolaou",
+   "status": "Out",
+   "round": "",
+   "comment": "Illness"
+  },
+  {
    "team": "ASV",
    "position": "F",
    "name": "Yves Pons",
    "status": "Out",
    "round": "",
    "comment": "Ankle"
-  },
-  {
-   "team": "RMB",
-   "position": "F",
-   "name": "Gabriele Procida",
-   "status": "Game time",
-   "round": "",
-   "comment": ""
   },
   {
    "team": "BAR",
@@ -405,14 +421,6 @@
    "comment": ""
   },
   {
-   "team": "OLY",
-   "position": "F",
-   "name": "Sasha Vezenkov",
-   "status": "Game time",
-   "round": "",
-   "comment": "Biceps"
-  },
-  {
    "team": "PAR",
    "position": "G",
    "name": "Luca Vildoza",
@@ -427,6 +435,14 @@
    "status": "Game time",
    "round": "",
    "comment": ""
+  },
+  {
+   "team": "DUB",
+   "position": "G",
+   "name": "McKinley Wright IV",
+   "status": "Out",
+   "round": "",
+   "comment": "Knee"
   },
   {
    "team": "BJK",

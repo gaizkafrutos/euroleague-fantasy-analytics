@@ -1,8 +1,8 @@
 {
  "source": "BasketNews",
  "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
- "fetchedAt": "2026-12-17T16:42:54.880565+00:00",
- "updatedAt": "2026-12-17T14:11:00",
+ "fetchedAt": "2026-12-17T22:15:21.961229+00:00",
+ "updatedAt": "2026-12-17T18:32:00",
  "rows": [
   {
    "team": "Anadolu Efes Istanbul",
@@ -296,7 +296,7 @@
    "team": "Dubai Basketball",
    "position": "PG",
    "name": "Klemen Prepelic",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 18",
    "comment": "DNP in Round 17 (coach's decision). Played in the domestic league (12.13)"
   },
@@ -334,11 +334,19 @@
   },
   {
    "team": "Fenerbahce Beko Istanbul",
+   "position": "PG",
+   "name": "Wade Baldwin IV",
+   "status": "Out",
+   "round": "Round 18",
+   "comment": "Undisclosed"
+  },
+  {
+   "team": "Fenerbahce Beko Istanbul",
    "position": "SG",
    "name": "Onuralp Bitim",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 18",
-   "comment": "DNP in Rounds 1-17 (coach's decision). Played in the domestic league (12.12)"
+   "comment": "Included in 12-man lineup for Round 18 after DNP in Rounds 1-17 (coach's decision). Played in the domestic league (12.12)"
   },
   {
    "team": "Fenerbahce Beko Istanbul",
@@ -352,9 +360,9 @@
    "team": "Fenerbahce Beko Istanbul",
    "position": "SG",
    "name": "Melih Mahmutoglu",
-   "status": "Doubtful",
+   "status": "Ready",
    "round": "Round 18",
-   "comment": "DNP in Rounds 14-17 (coach's decision).Played in the domestic league (12.12)"
+   "comment": "Included in 12-man lineup for Round 18 after DNP in Rounds 14-17 (coach's decision). Played in the domestic league (12.12)"
   },
   {
    "team": "Fenerbahce Beko Istanbul",
@@ -384,7 +392,7 @@
    "team": "Hapoel IBI Tel Aviv",
    "position": "C",
    "name": "Bruno Caboclo",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 18",
    "comment": "DNP in Rounds 11-17 (calf tear). DNP in the domestic league (12.12)"
   },
@@ -416,7 +424,7 @@
    "team": "Hapoel IBI Tel Aviv",
    "position": "PG",
    "name": "Bar Timor",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 18",
    "comment": "DNP in Rounds 7-17 (coach's decision). Played in the domestic league (12.12)"
   },
@@ -480,25 +488,33 @@
    "team": "LDLC ASVEL Villeurbanne",
    "position": "SG",
    "name": "Juhann Begarin",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 18",
-   "comment": "DNP in Round 17 (hamstring injury)"
+   "comment": "DNP in Round 17 (calf injury)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
    "position": "SF",
    "name": "Jae Crowder",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 18",
-   "comment": "DNP in Rounds 15-17 (undisclosed)"
+   "comment": "DNP in Rounds 15-17 (knee)"
+  },
+  {
+   "team": "LDLC ASVEL Villeurbanne",
+   "position": "C",
+   "name": "Mathis Dossou-Yovo",
+   "status": "Out",
+   "round": "Round 18",
+   "comment": "Injured in Round 17 (calf injury). Out for a month (as of Dec. 17)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
    "position": "PG",
    "name": "Patrick Mills",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 18",
-   "comment": "DNP in Rounds 15-17 (traveled to US)"
+   "comment": "DNP in Rounds 15-17 (traveled to US), ruled out for Round 18 (administrative issue)"
   },
   {
    "team": "LDLC ASVEL Villeurbanne",
@@ -512,15 +528,23 @@
    "team": "LDLC ASVEL Villeurbanne",
    "position": "PG",
    "name": "Lorenz Sanz",
-   "status": "Doubtful",
+   "status": "Ready",
    "round": "Round 18",
-   "comment": "DNP in Rounds 10-17 (coach's decision). DNP in the domestic league (12.13)"
+   "comment": "Included in 12-man lineup for Round 18. DNP in Rounds 10-17 (coach's decision). DNP in the domestic league (12.13)"
+  },
+  {
+   "team": "Maccabi Rapyd Tel Aviv",
+   "position": "PG",
+   "name": "Kamar Baldwin",
+   "status": "Out",
+   "round": "Round 18",
+   "comment": "Undisclosed"
   },
   {
    "team": "Maccabi Rapyd Tel Aviv",
    "position": "PG",
    "name": "Amit Ebo",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 18",
    "comment": "DNP in Rounds 10-17 (coach's decision)"
   },
@@ -536,9 +560,9 @@
    "team": "Maccabi Rapyd Tel Aviv",
    "position": "SF",
    "name": "Gur Lavi",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 18",
-   "comment": "DNP in Round 17 (coach's decision)"
+   "comment": "Included in 12-man lineup for Round 18 after DNP in Round 17 (coach's decision)"
   },
   {
    "team": "Maccabi Rapyd Tel Aviv",
@@ -800,7 +824,7 @@
    "team": "Real Madrid",
    "position": "SF",
    "name": "Gabriele Procida",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 18",
    "comment": "Not in 12-man roster in Round 17 (undisclosed)"
   },
@@ -808,7 +832,7 @@
    "team": "Real Madrid",
    "position": "C",
    "name": "Olivier Sarr",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 18",
    "comment": "DNP in Round 17 (foot)"
   },
@@ -816,7 +840,7 @@
    "team": "Valencia Basket",
    "position": "PF",
    "name": "Mouhamadou Gueye",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 18",
    "comment": "DNP in Rounds 16-17 (coach's decision). DNP in the domestic league (12.13)"
   },
@@ -824,7 +848,7 @@
    "team": "Valencia Basket",
    "position": "SG",
    "name": "Lucas Mari",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 18",
    "comment": "DNP in Rounds 11-17 (coach's decision). DNP in the domestic league (12.13)"
   },
@@ -888,23 +912,23 @@
    "team": "Zalgiris Kaunas",
    "position": "PG",
    "name": "Saben Lee",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 18",
-   "comment": "DNP in Round 17 (coach's decision)"
+   "comment": "Included in 12-man lineup for Round 18 after DNP in Round 17 (coach's decision)"
   },
   {
    "team": "Zalgiris Kaunas",
    "position": "PG",
    "name": "Maodo Lo",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 18",
-   "comment": "Played in Round 17 after DNP in Round 16 (coach's decision)"
+   "comment": "Played in Round 17 after DNP in Round 16 (coach's decision). Will not play in Round 18 (coach's decision)"
   },
   {
    "team": "Zalgiris Kaunas",
    "position": "SG",
    "name": "Deividas Sirvydis",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 18",
    "comment": "Played in Round 17 after DNP in Rounds 8-16 (coach's decision)"
   }
