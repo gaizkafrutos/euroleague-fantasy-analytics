@@ -1,22 +1,22 @@
 {
  "method": "ilp",
- "totalPrice": 99.8,
- "totalProjection": 108.2,
- "scoredProjection": 131.58,
- "captain": "3766",
+ "totalPrice": 100.0,
+ "totalProjection": 111.24,
+ "scoredProjection": 134.94,
+ "captain": "3843",
  "starters": [
-  "3766",
+  "3843",
   "7221",
   "7424",
-  "3851",
-  "7217"
+  "3930",
+  "3851"
  ],
- "sixth": "3846",
+ "sixth": "7217",
  "bench": [
-  "11521",
-  "11541",
+  "3975",
   "3950",
-  "3984"
+  "4012",
+  "3985"
  ],
  "coach": {
   "key": "3938",
@@ -24,9 +24,17 @@
   "position": "E",
   "club": "RED",
   "price": 6.6,
-  "projection": 12.74
+  "projection": 12.73
  },
  "players": [
+  {
+   "key": "3930",
+   "name": "MADAR, YAM",
+   "position": "G",
+   "club": "TEL",
+   "price": 11.0,
+   "projection": 12.99
+  },
   {
    "key": "3851",
    "name": "FELIZ, ANDRES",
@@ -41,31 +49,15 @@
    "position": "G",
    "club": "RED",
    "price": 9.2,
-   "projection": 12.18
+   "projection": 12.19
   },
   {
-   "key": "11521",
-   "name": "FODZO DADA, MARC-OWEN",
+   "key": "3975",
+   "name": "HERRERA, SEBASTIAN",
    "position": "G",
-   "club": "ASV",
-   "price": 4.9,
-   "projection": 5.58
-  },
-  {
-   "key": "11541",
-   "name": "CARDENAS, ALVARO",
-   "position": "G",
-   "club": "PAM",
-   "price": 4.5,
-   "projection": 5.2
-  },
-  {
-   "key": "3766",
-   "name": "VEZENKOV, SASHA",
-   "position": "F",
-   "club": "OLY",
-   "price": 19.7,
-   "projection": 20.44
+   "club": "PRS",
+   "price": 5.9,
+   "projection": 6.86
   },
   {
    "key": "7221",
@@ -73,15 +65,7 @@
    "position": "F",
    "club": "ZAL",
    "price": 13.8,
-   "projection": 16.16
-  },
-  {
-   "key": "3846",
-   "name": "WARD, TYSON",
-   "position": "F",
-   "club": "OLY",
-   "price": 8.9,
-   "projection": 11.42
+   "projection": 16.19
   },
   {
    "key": "3950",
@@ -89,7 +73,31 @@
    "position": "F",
    "club": "RED",
    "price": 4.2,
-   "projection": 5.2
+   "projection": 5.19
+  },
+  {
+   "key": "4012",
+   "name": "RICCI, GIAMPAOLO",
+   "position": "F",
+   "club": "MIL",
+   "price": 4.3,
+   "projection": 4.38
+  },
+  {
+   "key": "3985",
+   "name": "LIGHTY, DAVID",
+   "position": "F",
+   "club": "ASV",
+   "price": 4.0,
+   "projection": 3.91
+  },
+  {
+   "key": "3843",
+   "name": "WRIGHT, MOSES",
+   "position": "C",
+   "club": "MIL",
+   "price": 17.3,
+   "projection": 21.14
   },
   {
    "key": "7424",
@@ -97,15 +105,7 @@
    "position": "C",
    "club": "VIR",
    "price": 13.5,
-   "projection": 15.72
-  },
-  {
-   "key": "3984",
-   "name": "SANLI, SERTAC",
-   "position": "C",
-   "club": "ULK",
-   "price": 4.3,
-   "projection": 3.62
+   "projection": 15.71
   }
  ],
  "available": true,

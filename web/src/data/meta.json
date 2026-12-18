@@ -1,31 +1,31 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-18T16:23:28.704871+00:00",
+ "generatedAt": "2026-12-18T20:40:00.750360+00:00",
  "currentRound": 18,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
- "priceSnapshots": 104,
- "lastPriceCapture": "2026-12-18T01:33:40.440098+00:00",
- "lastPriceCheck": "2026-12-18T16:22:17.389654+00:00",
+ "priceSnapshots": 105,
+ "lastPriceCapture": "2026-12-18T20:39:13.112802+00:00",
+ "lastPriceCheck": "2026-12-18T20:39:13.112802+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
-  "games": 174
+  "games": 176
  },
  "teamStrengthSource": "temporada en curso",
  "players": 365,
  "matched": 363,
  "matchRate": 0.995,
  "budget": 100.0,
- "coachGames": 348,
+ "coachGames": 352,
  "matchModel": {
-  "homeAdvantage": 2.98,
-  "marginSd": 12.56
+  "homeAdvantage": 2.97,
+  "marginSd": 12.51
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-18T16:22:21.397504+00:00",
+  "generatedAt": "2026-12-18T20:39:17.213292+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -37,139 +37,139 @@
   },
   "current": {
    "code": "E2026",
-   "n": 3603,
+   "n": 3644,
    "rounds": 17,
    "v2": {
-    "mae": 5.993,
-    "rmse": 7.63,
-    "bias": -0.014
+    "mae": 5.971,
+    "rmse": 7.606,
+    "bias": -0.0
    },
    "v2c": {
-    "mae": 6.002,
-    "rmse": 7.605,
-    "bias": -0.069
+    "mae": 5.981,
+    "rmse": 7.581,
+    "bias": -0.057
    },
    "legacy": {
-    "mae": 6.263,
-    "rmse": 8.026,
-    "bias": 0.01
+    "mae": 6.239,
+    "rmse": 7.999,
+    "bias": 0.024
    },
    "mean": {
-    "mae": 6.269,
-    "rmse": 8.023,
-    "bias": -0.092
+    "mae": 6.245,
+    "rmse": 7.997,
+    "bias": -0.079
    },
    "byGames": {
     "1-3": {
-     "n": 893,
-     "v2": 5.787,
-     "v2c": 5.805,
-     "legacy": 6.462,
-     "mean": 6.57
+     "n": 894,
+     "v2": 5.783,
+     "v2c": 5.801,
+     "legacy": 6.457,
+     "mean": 6.564
     },
     "4-8": {
-     "n": 1309,
-     "v2": 5.932,
-     "v2c": 5.924,
-     "legacy": 6.149,
-     "mean": 6.103
+     "n": 1311,
+     "v2": 5.926,
+     "v2c": 5.919,
+     "legacy": 6.142,
+     "mean": 6.096
     },
     "9-99": {
-     "n": 1401,
-     "v2": 6.18,
-     "v2c": 6.2,
-     "legacy": 6.243,
-     "mean": 6.232
+     "n": 1439,
+     "v2": 6.129,
+     "v2c": 6.15,
+     "legacy": 6.191,
+     "mean": 6.182
     }
    },
    "calibration": {
-    "slope": 0.8415,
-    "intercept": 1.371,
-    "n": 3653
+    "slope": 0.8434,
+    "intercept": 1.343,
+    "n": 3694
    },
    "topBias": {
-    "n": 324,
-    "raw": 1.29,
-    "calibrated": -0.25
+    "n": 329,
+    "raw": 1.27,
+    "calibrated": -0.27
    },
    "bands": [
     {
      "center": 4.5,
-     "n": 731,
-     "p10": -6.2,
+     "n": 739,
+     "p10": -6.19,
      "p25": -4.25,
-     "p75": 3.17,
-     "p90": 7.84
+     "p75": 3.15,
+     "p90": 7.82
     },
     {
      "center": 6.5,
-     "n": 730,
-     "p10": -7.61,
-     "p25": -5.13,
-     "p75": 4.33,
-     "p90": 9.7
+     "n": 739,
+     "p10": -7.58,
+     "p25": -5.09,
+     "p75": 4.3,
+     "p90": 9.68
     },
     {
-     "center": 8.33,
-     "n": 731,
+     "center": 8.34,
+     "n": 738,
      "p10": -8.94,
-     "p25": -5.75,
-     "p75": 4.45,
-     "p90": 9.99
+     "p25": -5.77,
+     "p75": 4.39,
+     "p90": 9.96
     },
     {
      "center": 10.33,
-     "n": 730,
-     "p10": -9.62,
-     "p25": -5.68,
-     "p75": 5.47,
-     "p90": 11.47
+     "n": 739,
+     "p10": -9.56,
+     "p25": -5.67,
+     "p75": 5.45,
+     "p90": 11.41
     },
     {
      "center": 13.64,
-     "n": 731,
+     "n": 739,
      "p10": -11.56,
      "p25": -6.56,
-     "p75": 5.62,
-     "p90": 11.87
+     "p75": 5.6,
+     "p90": 11.81
     }
    ],
    "bandCheck": {
-    "n": 3226,
-    "inside": 0.487,
-    "aboveP90": 0.107
+    "n": 3267,
+    "inside": 0.489,
+    "aboveP90": 0.105
    },
    "zQuantiles": {
     "p10": -1.16,
     "p25": -0.682,
-    "p50": -0.115,
-    "p75": 0.611,
-    "p90": 1.324
+    "p50": -0.116,
+    "p75": 0.607,
+    "p90": 1.321
    },
    "ablation": {
-    "noOpponent": 6.01,
-    "noHome": 5.995,
-    "plain": 6.012,
-    "seasonMinutes": 5.978
+    "noOpponent": 5.988,
+    "noHome": 5.974,
+    "plain": 5.99,
+    "seasonMinutes": 5.957
    },
    "frozenFromRound": 12,
    "afterFreeze": {
-    "n": 1416,
+    "n": 1457,
     "rounds": 7,
     "v2": {
-     "mae": 5.939,
-     "rmse": 7.554,
-     "bias": -0.005
+     "mae": 5.886,
+     "rmse": 7.494,
+     "bias": 0.028
     },
     "v2c": {
-     "mae": 5.975,
-     "rmse": 7.547,
-     "bias": -0.04
+     "mae": 5.924,
+     "rmse": 7.489,
+     "bias": -0.01
     },
     "mean": {
-     "mae": 6.018,
-     "rmse": 7.657,
-     "bias": -0.118
+     "mae": 5.964,
+     "rmse": 7.598,
+     "bias": -0.083
     }
    }
   },
@@ -1213,49 +1213,35 @@
   },
   "coach": {
    "code": "E2026",
-   "n": 308,
-   "model": 10.144,
-   "mean": 10.784
+   "n": 312,
+   "model": 10.114,
+   "mean": 10.736
   }
  },
  "projectionCalibration": {
-  "slope": 0.8415,
-  "intercept": 1.371,
-  "n": 3653.0
+  "slope": 0.8434,
+  "intercept": 1.343,
+  "n": 3694.0
  },
  "formulaCheck": {
-  "ok": true,
-  "checkedAt": "2026-12-18T16:23:23.859096+00:00",
-  "capturedAt": "2026-12-18T01:33:40.440098+00:00",
-  "players": 179,
-  "exact": 157,
-  "exactShare": 0.877,
-  "meanAbsoluteError": 0.045,
-  "correlation": 0.9998,
+  "ok": false,
+  "checkedAt": "2026-12-18T20:39:57.306391+00:00",
+  "capturedAt": "2026-12-18T20:39:13.112802+00:00",
+  "players": 119,
+  "exact": 99,
+  "exactShare": 0.832,
+  "meanAbsoluteError": 0.038,
+  "correlation": 0.9999,
   "coaches": {
-   "coaches": 12,
+   "coaches": 8,
    "maxAbsError": 0.0,
    "overtimeGames": 18
   },
   "foulGap": {
-   "players": 15,
-   "fouls": 16
+   "players": 12,
+   "fouls": 18
   },
   "settlingClubs": [
-   "ASV",
-   "DUB",
-   "HTA",
-   "MAD",
-   "PAM",
-   "TEL",
-   "ULK",
-   "ZAL"
-  ]
- },
- "schedule": {
-  "round": 18,
-  "turns": 2,
-  "doubleWeekClubs": [
    "BAR",
    "BAS",
    "BES",
@@ -1268,15 +1254,33 @@
    "PRS",
    "RED",
    "VIR"
+  ]
+ },
+ "schedule": {
+  "round": 18,
+  "turns": 2,
+  "doubleWeekClubs": [
+   "BAR",
+   "BAS",
+   "BES",
+   "MUN",
+   "PAN",
+   "PRS",
+   "RED",
+   "VIR"
   ],
   "roundGames": 10,
-  "roundPlayed": 4,
+  "roundPlayed": 6,
   "aheadClubs": [
    "ASV",
    "DUB",
    "HTA",
+   "IST",
    "MAD",
+   "MIL",
+   "OLY",
    "PAM",
+   "PAR",
    "TEL",
    "ULK",
    "ZAL"
@@ -1285,10 +1289,10 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-12-18T16:19:00",
-  "fetchedAt": "2026-12-18T16:22:16.313934+00:00",
-  "rows": 170,
-  "matched": 106,
+  "updatedAt": "2026-12-18T19:36:00",
+  "fetchedAt": "2026-12-18T20:39:12.008937+00:00",
+  "rows": 176,
+  "matched": 115,
   "unmatched": [
    "Dain Dainja (Barça)",
    "Jovan Bikic (Crvena zvezda Meridianbet)",
@@ -1299,49 +1303,48 @@
    "Shaquielle McKissic (Olympiacos)",
    "Aleksandr Vezenkov (Olympiacos)",
    "Nobel Boungou-Colo (Paris Basketball)",
-   "Mitar Bosnjakovic (Partizan Mozzart Bet)",
-   "Dain Dainja (BAR)"
+   "Mitar Bosnjakovic (Partizan Mozzart Bet)"
   ],
   "sources": [
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-12-18T16:19:00",
-    "fetchedAt": "2026-12-18T16:22:16.149747+00:00",
-    "rows": 113,
-    "matched": 103,
-    "flagged": 103
+    "updatedAt": "2026-12-18T19:36:00",
+    "fetchedAt": "2026-12-18T20:39:11.797591+00:00",
+    "rows": 122,
+    "matched": 112,
+    "flagged": 107
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-18T16:22:16.313934+00:00",
-    "rows": 57,
-    "matched": 56,
+    "fetchedAt": "2026-12-18T20:39:12.008937+00:00",
+    "rows": 54,
+    "matched": 54,
     "flagged": 3
    }
   ],
   "nextRound": 18,
   "unregistered": 7,
   "flagged": {
-   "out": 52,
-   "doubt": 55,
-   "probable": 6
+   "out": 54,
+   "doubt": 53,
+   "probable": 10
   }
  },
  "warnings": [
-  "Precios capturados el 2026-12-18 01:33 UTC: la jornada sigue en juego (4 de 10 partidos) (J18). Se usa el precio pendiente de 109 jugadores hasta la próxima captura."
+  "Precios capturados el 2026-12-18 20:39 UTC: la jornada sigue en juego (6 de 10 partidos) (J18). Se usa el precio pendiente de 159 jugadores hasta la próxima captura."
  ],
  "priceFreshness": {
   "stale": true,
-  "capturedAt": "2026-12-18T01:33:40.440098+00:00",
-  "lastGameAt": "2026-12-17T19:45:00+00:00",
+  "capturedAt": "2026-12-18T20:39:13.112802+00:00",
+  "lastGameAt": "2026-12-18T18:30:00+00:00",
   "round": 18,
   "reason": "jornada en juego",
   "roundGames": 10,
-  "roundPlayed": 4,
-  "pending": 109
+  "roundPlayed": 6,
+  "pending": 159
  },
  "priceModel": {
   "a": 0.04,
@@ -1354,44 +1357,44 @@
  "league": {
   "zones": [
    [
-    3775,
-    2984
+    3825,
+    3024
    ],
    [
-    7135,
-    3363
+    7190,
+    3383
    ],
    [
-    1004,
-    405
+    1018,
+    409
    ],
    [
-    369,
-    149
+    371,
+    150
    ],
    [
-    1062,
-    440
+    1074,
+    441
    ],
    [
-    599,
-    253
+    613,
+    256
    ],
    [
-    3118,
-    1092
+    3143,
+    1104
    ],
    [
-    1978,
-    687
+    2001,
+    695
    ],
    [
-    3256,
-    1144
+    3291,
+    1155
    ],
    [
-    620,
-    240
+    627,
+    242
    ]
   ],
   "zoneKeys": [
@@ -1419,10 +1422,10 @@
    "Esquina derecha"
   ],
   "allowed": {
-   "G": 43.13,
-   "F": 33.34,
-   "C": 21.7,
-   "all": 98.16
+   "G": 43.05,
+   "F": 33.27,
+   "C": 21.78,
+   "all": 98.11
   },
   "shotSeasons": [
    "E2026"
