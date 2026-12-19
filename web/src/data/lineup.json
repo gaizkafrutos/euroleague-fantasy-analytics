@@ -1,21 +1,21 @@
 {
  "method": "ilp",
  "totalPrice": 100.0,
- "totalProjection": 111.24,
- "scoredProjection": 134.94,
+ "totalProjection": 113.0,
+ "scoredProjection": 136.41,
  "captain": "3843",
  "starters": [
   "3843",
-  "7221",
   "7424",
-  "3930",
-  "3851"
+  "7221",
+  "3851",
+  "7217"
  ],
- "sixth": "7217",
+ "sixth": "3918",
  "bench": [
-  "3975",
+  "8993",
   "3950",
-  "4012",
+  "11541",
   "3985"
  ],
  "coach": {
@@ -23,41 +23,41 @@
   "name": "NAVARRO, IBON",
   "position": "E",
   "club": "RED",
-  "price": 6.6,
-  "projection": 12.73
+  "price": 7.1,
+  "projection": 13.97
  },
  "players": [
-  {
-   "key": "3930",
-   "name": "MADAR, YAM",
-   "position": "G",
-   "club": "TEL",
-   "price": 11.0,
-   "projection": 12.99
-  },
   {
    "key": "3851",
    "name": "FELIZ, ANDRES",
    "position": "G",
    "club": "MAD",
    "price": 10.2,
-   "projection": 12.68
+   "projection": 12.6
   },
   {
    "key": "7217",
    "name": "CARTER, TYSON",
    "position": "G",
    "club": "RED",
-   "price": 9.2,
-   "projection": 12.19
+   "price": 9.6,
+   "projection": 12.1
   },
   {
-   "key": "3975",
-   "name": "HERRERA, SEBASTIAN",
+   "key": "8993",
+   "name": "JOSEPH, CORY",
    "position": "G",
-   "club": "PRS",
-   "price": 5.9,
-   "projection": 6.86
+   "club": "OLY",
+   "price": 6.9,
+   "projection": 8.84
+  },
+  {
+   "key": "11541",
+   "name": "CARDENAS, ALVARO",
+   "position": "G",
+   "club": "PAM",
+   "price": 4.5,
+   "projection": 5.22
   },
   {
    "key": "7221",
@@ -68,20 +68,20 @@
    "projection": 16.19
   },
   {
+   "key": "3918",
+   "name": "GRIGONIS, MARIUS",
+   "position": "F",
+   "club": "ZAL",
+   "price": 8.3,
+   "projection": 10.35
+  },
+  {
    "key": "3950",
    "name": "DOBRIC, OGNJEN",
    "position": "F",
    "club": "RED",
-   "price": 4.2,
-   "projection": 5.19
-  },
-  {
-   "key": "4012",
-   "name": "RICCI, GIAMPAOLO",
-   "position": "F",
-   "club": "MIL",
-   "price": 4.3,
-   "projection": 4.38
+   "price": 4.5,
+   "projection": 5.56
   },
   {
    "key": "3985",
@@ -89,7 +89,7 @@
    "position": "F",
    "club": "ASV",
    "price": 4.0,
-   "projection": 3.91
+   "projection": 3.93
   },
   {
    "key": "3843",
@@ -97,15 +97,15 @@
    "position": "C",
    "club": "MIL",
    "price": 17.3,
-   "projection": 21.14
+   "projection": 21.21
   },
   {
    "key": "7424",
    "name": "DIARRA, ALIOU",
    "position": "C",
    "club": "VIR",
-   "price": 13.5,
-   "projection": 15.71
+   "price": 13.8,
+   "projection": 17.0
   }
  ],
  "available": true,
