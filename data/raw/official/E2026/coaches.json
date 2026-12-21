@@ -1,6 +1,66 @@
 [
  {
   "person": {
+   "code": "WAV",
+   "name": "SCARIOLO, SERGIO",
+   "alias": "SCARIOLO, SERGIO",
+   "aliasRaw": "SCARIOLO, SERGIO",
+   "passportName": "SERGIO",
+   "passportSurname": "SCARIOLO",
+   "jerseyName": "",
+   "abbreviatedName": "Scariolo, S.",
+   "country": {
+    "code": "ITA",
+    "name": "Italy"
+   },
+   "height": 0,
+   "weight": 0,
+   "birthDate": "1961-04-01T00:00:00",
+   "birthCountry": {
+    "code": "ITA",
+    "name": "Italy"
+   },
+   "twitterAccount": "",
+   "instagramAccount": "",
+   "facebookAccount": "",
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "E",
+  "typeName": "Coach",
+  "active": true,
+  "startDate": "2026-12-21T12:57:55.004",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "",
+  "dorsalRaw": "",
+  "position": 0,
+  "positionName": null,
+  "lastTeam": "",
+  "externalId": 57524,
+  "images": {},
+  "club": {
+   "code": "HTA",
+   "name": "Hapoel IBI Tel Aviv",
+   "abbreviatedName": "Hapoel TLV",
+   "editorialName": "Hapoel",
+   "tvCode": "HTA",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
    "code": "009314",
    "name": "SERNIUS, MANTAS",
    "alias": "SERNIUS, MANTAS",
@@ -1048,9 +1108,9 @@
   },
   "type": "E",
   "typeName": "Coach",
-  "active": true,
+  "active": false,
   "startDate": "2026-09-09T15:55:58.099",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-21T12:57:39.138",
   "order": 0,
   "dorsal": "",
   "dorsalRaw": "",
