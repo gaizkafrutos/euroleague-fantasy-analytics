@@ -1,6 +1,66 @@
 [
  {
   "person": {
+   "code": "015181",
+   "name": "PERRY, REGINALD",
+   "alias": "PERRY, REGINALD",
+   "aliasRaw": "PERRY, REGINALD",
+   "passportName": "REGINALD JORDAN",
+   "passportSurname": "PERRY",
+   "jerseyName": "PERRY",
+   "abbreviatedName": null,
+   "country": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "height": 205,
+   "weight": 205,
+   "birthDate": "2000-03-21T00:00:00",
+   "birthCountry": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "twitterAccount": "",
+   "instagramAccount": "",
+   "facebookAccount": "",
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "J",
+  "typeName": "Player",
+  "active": true,
+  "startDate": "2026-12-21T16:38:07.304",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "3",
+  "dorsalRaw": "3",
+  "position": 3,
+  "positionName": "Center",
+  "lastTeam": "BOSNA BH",
+  "externalId": 57530,
+  "images": {},
+  "club": {
+   "code": "BES",
+   "name": "Besiktas Fuzul Istanbul",
+   "abbreviatedName": "Besiktas",
+   "editorialName": "Besiktas",
+   "tvCode": "BJK",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
    "code": "007853",
    "name": "MCKISSIC, SHAQUIELLE",
    "alias": "MCKISSIC, SHAQUIELLE",
