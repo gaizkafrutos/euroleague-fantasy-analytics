@@ -290,10 +290,10 @@ def test_sin_jugar_aun_proyecta_su_media_del_ano_pasado():
     assert project_fantasy_points(table).iloc[0] == pytest.approx(10.0)
 
 
-def test_no_convocado_con_su_club_jugando_rebaja_sin_llegar_a_cero():
-    table = pd.DataFrame([_row(fp_avg=0.0, form=0.0, games_played=0, games=0, club_games=1, fpt=0.0)])
-    # (0 + 2) / (1 + 2) de la previa.
-    assert project_fantasy_points(table).iloc[0] == pytest.approx(10.0 * 2 / 3, abs=0.05)
+def test_no_jugar_no_rebaja_la_proyeccion():
+    """Sin parte de lesiones la proyección cuenta entera (efa.playmodel)."""
+    table = pd.DataFrame([_row(fp_avg=0.0, form=0.0, games_played=0, games=0, club_games=9, fpt=0.0)])
+    assert project_fantasy_points(table).iloc[0] == pytest.approx(10.0)
 
 
 def test_recien_llegado_usa_la_previa_de_su_precio():

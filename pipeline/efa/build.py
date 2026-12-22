@@ -23,15 +23,12 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from efa import matchmodel
+from efa import matchmodel, playmodel
 from efa.advanced_build import apply_advanced
 from efa.config import (
-    AVAILABILITY_PRIOR_GAMES,
     CLUB_COLORS_PATH,
     CROSSWALK_PATH,
-    NEVER_DRESSED_PRIOR,
     PLAY_PROB_REPORT,
-    PLAY_SHARE_CAP,
     PLAYER_OVERRIDES_PATH,
     PRIOR_SEASON_CODE,
     PRIOR_WEIGHT_GAMES,
@@ -307,6 +304,7 @@ def build_player_table(
     prior_performance: pd.DataFrame | None = None,
     club_games: dict[str, int] | None = None,
     v2: pd.DataFrame | None = None,
+    play: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Une mercado, identidad, precio histórico y rendimiento en una sola tabla.
 
@@ -393,44 +391,37 @@ def build_player_table(
 
     table["projected_fp"] = project_fantasy_points(table, baseline=baseline)
     if v2 is not None and not v2.empty and not baseline:
-        table = _apply_v2(table, v2)
+        table = _apply_v2(table, v2, play)
     table = value_metrics(table)
     table["bargain_score"] = bargain_score(table)
     return table
 
 
-def play_share(played: pd.Series, appeared: pd.Series, club_games: pd.Series) -> pd.Series:
-    """Probabilidad de jugar por historial, sin parte de lesiones.
-
-    (jugados + 2) / (partidos del club + 2), salvo para quien no ha aparecido en
-    ninguna convocatoria con su club ya jugando: ese parte de un colchón de 0,2
-    y no de 2 (ver NEVER_DRESSED_PRIOR). Nadie pasa de PLAY_SHARE_CAP.
-    """
-    prior = pd.Series(AVAILABILITY_PRIOR_GAMES, index=played.index, dtype=float)
-    prior = prior.where(~((appeared <= 0) & (club_games > 0)), NEVER_DRESSED_PRIOR)
-    return ((played + prior) / (club_games + AVAILABILITY_PRIOR_GAMES)).clip(upper=PLAY_SHARE_CAP)
-
-
-def _apply_v2(table: pd.DataFrame, v2: pd.DataFrame) -> pd.DataFrame:
-    """Proyección v2 (si juega) por la probabilidad de jugar según su historial.
+def _apply_v2(table: pd.DataFrame, v2: pd.DataFrame, play: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Proyección v2: lo que rinde cada uno si juega.
 
     Sin datos para el v2 (ni temporada ni año pasado ni precio), se queda la de
-    antes. La probabilidad de jugar por historial es `play_share`; las lesiones
-    la sustituyen luego.
+    antes. Aquí nadie pierde nada por no haber jugado: solo el parte de lesiones
+    baja la proyección (`_apply_play_probability`). `play` son sus apariciones
+    recientes (`efa.playmodel.play_state`), que la web enseña como aviso.
     """
     out = table.merge(v2, on="person_code", how="left")
     out.index = table.index
-    games = pd.to_numeric(out.get("games_played"), errors="coerce").fillna(0.0)
-    club_games = pd.to_numeric(out.get("club_games"), errors="coerce").fillna(0.0).clip(lower=games)
-    share = play_share(games, pd.to_numeric(out.get("games"), errors="coerce").fillna(0.0), club_games)
     cond = pd.to_numeric(out["v2_projection"], errors="coerce")
     usable = cond.notna() & ~out["is_coach"].astype(bool)
     out["projected_if_plays"] = cond.where(usable).round(2)
-    out["play_share"] = share.where(usable).round(3)
-    out["projected_fp"] = (cond * share).where(usable, out["projected_fp"]).clip(lower=0).round(2)
+    out["projected_fp"] = cond.where(usable, out["projected_fp"]).clip(lower=0).round(2)
     for column in ("v2_minutes", "v2_rate", "v2_opp", "v2_home", "v2_cal"):
         if column in out.columns:
             out[column] = out[column].where(usable)
+    if play is not None and not play.empty:
+        codes = out["person_code"].astype(str)
+        for column in ("missed", "last5", "of5"):
+            out[f"play_{column}"] = codes.map(play[column])
+        # "Sin jugar" también se cuenta desde que debutó: a un fichaje de
+        # diciembre le salía un 80 % por los partidos de antes de llegar.
+        since = codes.map(play["games_since_debut"])
+        out["dnp_rate"] = (1 - codes.map(play["appearances"]) / since).round(3).where(since > 0, out.get("dnp_rate"))
     return out
 
 
@@ -513,7 +504,14 @@ def player_records(
                 },
                 "projectedFp": row.get("projected_fp"),
                 "projectedIfPlays": row.get("projected_if_plays"),
-                "playProb": row.get("play_share"),
+                "playProb": None if row.get("is_coach") else 1.0,
+                # Sus últimos cinco partidos y los que lleva seguidos sin jugar,
+                # desde que debutó. Es un aviso: no entra en la proyección.
+                "playForm": {
+                    "last5": row.get("play_last5"),
+                    "of5": row.get("play_of5"),
+                    "missed": row.get("play_missed"),
+                },
                 "expectedMinutes": row.get("v2_minutes"),
                 "matchup": {
                     "opponentFactor": row.get("v2_opp"),
@@ -622,6 +620,10 @@ def build(*, budget: float = ROSTER_BUDGET) -> dict[str, Any]:
         # Cuánto cambia la cifra, para que la ficha lo enseñe como un paso más.
         v2["v2_cal"] = (v2["v2_projection"] / raw).where(raw > 0).round(3)
 
+    # Apariciones recientes: un aviso, y lo que distingue a unas dudas de otras.
+    clubs_now = pre.dropna(subset=["person_code", "club_code"]).drop_duplicates("person_code")
+    play = playmodel.play_state(gamelog, dict(zip(clubs_now["person_code"].astype(str), clubs_now["club_code"].astype(str), strict=True)))
+
     table = build_player_table(
         market,
         crosswalk,
@@ -633,6 +635,7 @@ def build(*, budget: float = ROSTER_BUDGET) -> dict[str, Any]:
         prior_performance=prior_season_performance() if use_prior and not baseline else None,
         club_games=club_games_played(gamelog),
         v2=v2,
+        play=play,
     )
 
     strength = team_strength(games, prior=team_strength(prior_games))
@@ -653,7 +656,7 @@ def build(*, budget: float = ROSTER_BUDGET) -> dict[str, Any]:
     injuries_meta = _apply_availability(
         records, market, reference, next_round=round_now, games=games
     )
-    _apply_play_probability(records)
+    _apply_play_probability(records, _load_doubt_table())
     match = matchmodel.fit(games, prior_games, club_values=matchmodel.roster_values(pre))
     schedule_meta = _apply_schedule(records, games, round_now, match)
 
@@ -870,34 +873,26 @@ def _apply_availability(
     return summary
 
 
-#: Probabilidad de jugar según el parte (calibrada en J2–J3, ver config).
-PLAY_PROB = PLAY_PROB_REPORT
-
-
-def _apply_play_probability(records: list[dict[str, Any]]) -> None:
+def _apply_play_probability(records: list[dict[str, Any]], doubt: dict[Any, float] | None = None) -> None:
     """Proyección = lo que rinde si juega × la probabilidad de que juegue.
 
-    Sin aviso, la probabilidad es la de su historial (ya aplicada en la tabla).
-    Con aviso del parte, manda el parte: una baja proyecta 0 y una duda la
-    mitad. Así el óptimo, la consola y el índice tratan igual a un titular
-    fijo y a uno que puede no jugar.
+    Solo baja quien está en el parte (baja, duda o probable) o sin inscribir; al
+    resto se le deja la cifra entera (`efa.playmodel`).
     """
     for record in records:
         status = (record.get("availability") or {}).get("level")
-        if status not in PLAY_PROB or record.get("isCoach"):
+        if status not in PLAY_PROB_REPORT or record.get("isCoach"):
             continue
-        cond = record.get("projectedIfPlays")
-        if cond is None or (isinstance(cond, float) and math.isnan(cond)):
+        cond = _usable_number(record.get("projectedIfPlays"))
+        if cond is None:
             # Sin proyección v2 (no cruza con el censo): la que tenga es "si juega".
-            cond = record.get("projectedFp")
-            if cond is None or (isinstance(cond, float) and math.isnan(cond)):
+            cond = _usable_number(record.get("projectedFp"))
+            if cond is None:
                 continue
             record["projectedIfPlays"] = cond
-        # El parte manda sobre el historial: quien vuelve de una lesión tiene
-        # poca parte de partidos jugados y, marcado "probable", juega igual.
-        prob = PLAY_PROB[status]
+        prob = playmodel.report_probability(status, (record.get("playForm") or {}).get("missed"), doubt)
         record["playProb"] = prob
-        record["projectedFp"] = round(float(cond) * prob, 2)
+        record["projectedFp"] = round(cond * prob, 2)
 
 
 def _apply_schedule(
@@ -1022,6 +1017,17 @@ def _load_calibration() -> dict[str, float] | None:
     return {key: float(calibration[key]) for key in ("slope", "intercept", "n") if key in calibration}
 
 
+def _load_doubt_table() -> dict[Any, float] | None:
+    """Lo que juegan las dudas según los partidos que llevan fuera, del último
+    `efa backtest`. Sin él, la tabla de respaldo de `efa.playmodel`."""
+    from efa.config import PROCESSED_DIR
+
+    try:
+        return json.loads((PROCESSED_DIR / "projection_backtest.json").read_text(encoding="utf-8")).get("doubtByMissed")
+    except (OSError, ValueError):
+        return None
+
+
 def _load_formula_check() -> dict[str, Any] | None:
     """El último `efa verify`: cuántos jugadores cuadran al decimal con el juego."""
     from efa.verify import load_report  # aquí y no arriba: verify importa de build
@@ -1125,6 +1131,12 @@ def _build_optimal_lineup(records: list[dict[str, Any]], *, budget: float) -> di
         # Ni de baja ni sin inscribir: el óptimo tiene que poder alinearse.
         availability = record.get("availability") or {}
         if availability.get("level") == "out" or record.get("registered") is False:
+            continue
+        # Su proyección se enseña entera, pero sin parte que lo explique y con
+        # tres partidos seguidos sin jugar (o sin debutar), recomendarlo no: de
+        # esos jugó uno de cada cuatro en J6–J18.
+        missed = _usable_number((record.get("playForm") or {}).get("missed"))
+        if not availability and (missed is None or missed >= 3):
             continue
         candidates.append(
             Candidate(
