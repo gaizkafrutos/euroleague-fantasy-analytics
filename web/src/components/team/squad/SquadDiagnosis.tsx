@@ -94,7 +94,7 @@ export default function SquadDiagnosis({
                   <span className="swap-in">
                     <span className="muted">Entra</span> {displayName(swap.in)}
                     <i className="muted num">
-                      {swap.in.clubShort} · {positionLabel(swap.in.position)} ·{" "}
+                      {swap.in.clubShort} · {swap.in.isCoach ? "Entrenador" : positionLabel(swap.in.position)} ·{" "}
                       {credits(swap.in.price)}
                     </i>
                     {swap.risky ? <AvailabilityTag player={swap.in} full /> : null}

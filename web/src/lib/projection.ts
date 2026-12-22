@@ -1,7 +1,7 @@
 /** Cómo se cuenta la proyección de un jugador en una línea.
  *
- *  La cifra de la proyección ya es un valor esperado: lo que haría si juega
- *  por la probabilidad de jugar. Leída sola, una duda con 8 puntos parece un
+ *  Solo el parte de lesiones baja la cifra: a una duda se le multiplica por la
+ *  probabilidad de que juegue. Leída sola, una duda con 8 puntos parece un
  *  jugador flojo cuando es uno de 16 que juega la mitad de las veces. Estas
  *  funciones dan el desglose para los `title` y las notas.
  */
@@ -69,6 +69,15 @@ export function playRisk(player: Pick<Player, "playProb" | "isCoach">): number |
   return typeof prob === "number" && prob < PLAY_RISK ? prob : null;
 }
 
+/** Sin parte de lesiones pero sin jugar: se avisa, no se descuenta. */
+export function absenceNote(player: Player, short = false): string | null {
+  if (player.isCoach || player.availability || !player.playForm) return null;
+  const { missed } = player.playForm;
+  if (missed === null) return short ? "sin debutar" : "Aún no ha debutado esta temporada";
+  if (missed < 2) return null;
+  return short ? `${missed} sin jugar` : `Lleva ${missed} partidos sin jugar y no sale en ningún parte de lesiones`;
+}
+
 /** Desglose de la proyección para un `title`. */
 export function projectionNote(player: Player): string {
   const parts: string[] = [];
@@ -83,6 +92,8 @@ export function projectionNote(player: Player): string {
   if (risk !== null && typeof ifPlays === "number") {
     parts.push(`Si juega: ${num(ifPlays)} pts · ${percent(risk)} de que juegue`);
   }
+  const absence = absenceNote(player);
+  if (absence) parts.push(absence);
   if (typeof player.expectedMinutes === "number") parts.push(`${num(player.expectedMinutes)} min esperados`);
   if (next) {
     const turn = turnLabel(next);

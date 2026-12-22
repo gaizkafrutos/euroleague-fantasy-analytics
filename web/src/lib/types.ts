@@ -145,8 +145,11 @@ export interface Player {
   projectedFp: number | null;
   /** Lo que haría si juega (modelo v2). Null en entrenadores. */
   projectedIfPlays?: number | null;
-  /** Probabilidad de jugar: historial, o el parte si hay aviso. */
+  /** Probabilidad de jugar. Solo baja de 1 si está en el parte de lesiones. */
   playProb?: number | null;
+  /** Apariciones recientes, contadas desde que debutó: un aviso al lado de la
+   *  cifra, que no la toca. `missed` null = aún no ha debutado. */
+  playForm?: { last5: number | null; of5: number | null; missed: number | null } | null;
   /** Minutos esperados si juega. */
   expectedMinutes?: number | null;
   /** Ajustes de contexto de la proyección: rival (1 = neutro) y campo. */
@@ -500,9 +503,8 @@ export interface ModelBacktest {
     code: string;
     n: number;
     v2: BacktestScore;
-    legacy?: BacktestScore;
     mean?: BacktestScore;
-    byGames?: Record<string, { n: number; v2: number; legacy?: number; mean?: number }>;
+    byGames?: Record<string, { n: number; v2: number; mean?: number }>;
     zQuantiles?: Record<string, number>;
   };
   current?: {
@@ -510,10 +512,9 @@ export interface ModelBacktest {
     n: number;
     rounds?: number;
     v2: BacktestScore;
-    legacy?: BacktestScore;
     mean?: BacktestScore;
     prior_mean?: BacktestScore;
-    byGames?: Record<string, { n: number; v2: number; legacy?: number; mean?: number }>;
+    byGames?: Record<string, { n: number; v2: number; mean?: number }>;
     zQuantiles?: Record<string, number>;
     /** Error medio quitando cada pieza del modelo: rival, campo, las dos, y
      *  con los minutos de toda la temporada en vez de los recientes. */

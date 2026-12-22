@@ -14,13 +14,14 @@ import Link from "next/link";
 
 import FixtureMatrix from "@/components/advanced/FixtureMatrix";
 import { getTeam, meta, teams } from "@/lib/data";
-import { num, signed } from "@/lib/format";
+import { clubMatch } from "@/lib/matchday";
+import { num, percent, signed } from "@/lib/format";
 import type { Team } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Equipos",
   description:
-    "Clasificación de los 20 clubes de la Euroliga: balance, diferencial, ataque, defensa, ritmo y próximo rival.",
+    "Clasificación de los 20 clubes de la Euroliga: balance, diferencial, próximo rival y probabilidad de ganar.",
 };
 
 export default function TeamsPage() {
@@ -36,10 +37,9 @@ export default function TeamsPage() {
         <h1>Quién gana, quién anota y a quién le toca.</h1>
         <p className="lede">
           {isBaseline
-            ? "Ordenados por diferencial de eficiencia de la 2025-26, que es lo que hay hasta que se juegue la jornada 1. Cuando empiece, este orden pasa a ser el de esta temporada."
-            : "Ordenados por diferencial de eficiencia de esta temporada: puntos a favor menos puntos en contra por cada 100 posesiones."}
+            ? "Ordenados por diferencial de eficiencia de la 2025-26, hasta que se juegue la jornada 1. Debajo de cada uno, su próximo rival y lo que tiene de ganar."
+            : "Ordenados por puntos a favor menos puntos en contra por cada 100 posesiones. Con cada uno, su próximo rival y la probabilidad de que gane."}
         </p>
-        <p className="eq-eyebrow">{teams.length} clubes</p>
       </header>
 
       <div className="eq-standings">
@@ -60,8 +60,10 @@ export default function TeamsPage() {
         <ol className="eq-list">
           {ranked.map((team, index) => {
             const box = team.box;
-            const next = team.fixtures[0];
+            const match = clubMatch(team.code);
+            const next = match?.next ?? team.fixtures[0];
             const rival = next ? getTeam(next.opponent) : undefined;
+            const win = match ? percent(match.next.winProb) : null;
             return (
               <li key={team.code}>
                 <Link href={`/equipos/${team.code}`} className="eq-row">
@@ -73,8 +75,8 @@ export default function TeamsPage() {
                       {/* En móvil no hay columna "Próximo": el rival baja bajo el nombre. */}
                       {next ? (
                         <span className="eq-next-inline">
-                          {rival ? <Crest team={rival} size={14} /> : null}
                           {next.home ? "vs" : "@"} {rival?.short ?? next.opponent}
+                          {win ? <b className="num">{win} gana</b> : null}
                         </span>
                       ) : null}
                     </span>
@@ -109,6 +111,7 @@ export default function TeamsPage() {
                         {rival ? <Crest team={rival} size={17} /> : null}
                         <b>{rival?.short ?? next.opponent}</b>
                         <i>{next.home ? "casa" : "fuera"}</i>
+                        {win ? <strong className="num" title="Probabilidad de ganar">{win}</strong> : null}
                       </span>
                     ) : null}
                   </span>

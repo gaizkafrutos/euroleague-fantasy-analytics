@@ -10,57 +10,6 @@
   margin-block: 18px 16px;
 }
 
-/* Franja de estado: una línea discreta, no dos carteles de alarma. El dato de
-   qué se está mirando importa, pero no es el titular. */
-.status-strip {
-  margin-top: 18px;
-  font-size: 0.875rem;
-  color: var(--ink-3);
-}
-
-.status-facts {
-  margin: 0;
-  line-height: 1.6;
-}
-
-.status-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 18px;
-  margin: 4px 0 0;
-}
-
-.status-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-
-.status-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: var(--ink-3);
-  vertical-align: 0.08em;
-}
-
-.status-dot.is-live {
-  background: var(--ink);
-}
-
-.status-strip a {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--rule);
-}
-
-.status-sep {
-  color: var(--ink-muted);
-}
-
 /* --------------------------------------------------------------------------
    Tarjetas
    -------------------------------------------------------------------------- */
@@ -98,10 +47,6 @@
 
 .grid-2 {
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-}
-
-.grid-3 {
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 
 .grid-4 {
@@ -160,18 +105,6 @@
   border: 1px solid var(--line);
   background: var(--bg-sunken);
   font-size: 0.75rem;
-}
-
-.badge-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex: none;
-}
-
-.badge-accent {
-  color: var(--brand-ink);
-  font-weight: 600;
 }
 
 /* La posición no lleva color: se dice con la letra y se filtra. */
@@ -980,3 +913,302 @@ table.data th.num {
   transform: translateY(0);
 }
 
+.legend-line {
+  display: inline-block;
+  flex: none;
+  align-self: flex-start;
+  width: 16px;
+  margin: 0.62em 4px 0 0;
+  vertical-align: middle;
+  border-top: 1.5px dashed var(--ink-2);
+}
+
+.legend-line.is-dotted {
+  border-top-style: dotted;
+  border-top-color: var(--ink-3);
+}
+
+.chart-refs {
+  margin-top: 6px;
+  color: var(--ink-3);
+}
+
+/* Precios desfasados: franja bajo la cabecera, en todas las páginas. */
+.price-notice {
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  border-bottom: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.price-notice > summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 9px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.price-notice > summary::-webkit-details-marker {
+  display: none;
+}
+
+.price-notice-more {
+  flex: none;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.price-notice[open] .price-notice-more {
+  display: none;
+}
+
+.price-notice-body {
+  padding-bottom: 10px;
+  max-width: 78ch;
+}
+
+/* Fichar desde el mercado y la ficha. */
+.add-squad {
+  display: inline-flex;
+  align-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.add-squad.is-compact {
+  padding: 0;
+  width: 32px;
+  border-radius: 999px;
+}
+
+.add-squad.is-in {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.add-squad:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.player-cell-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lede a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Proyección con probabilidad de jugar
+
+   La cifra ya está multiplicada por la probabilidad de jugar; la etiqueta dice
+   cuánto, para que una duda de 8 no se lea como un jugador de 8.
+   -------------------------------------------------------------------------- */
+.projection-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.play-risk {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: var(--avail-doubt);
+  border: 1px solid color-mix(in srgb, var(--avail-doubt) 40%, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.play-risk.is-out {
+  color: var(--avail-out);
+  border-color: color-mix(in srgb, var(--avail-out) 40%, transparent);
+}
+
+.turn-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0 4px;
+  border-radius: 4px;
+  color: var(--ink-muted);
+  border: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Cabecera compacta en el móvil (auditoría D10)
+
+   Antes eran dos filas (logo y buscador debajo): unos 170 px fijos que, con la
+   barra de abajo, se comían una cuarta parte de la pantalla. Ahora es una sola
+   fila de 52 px: símbolo, buscador, jornada y tema. La jornada, que en el
+   móvil desaparecía, vuelve abreviada ("J2/38").
+   -------------------------------------------------------------------------- */
+.round-short {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .masthead-inner {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-block: 8px;
+  }
+
+  .search {
+    order: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .round-pill {
+    display: inline-flex;
+    gap: 2px;
+    padding: 5px 8px;
+  }
+
+  .round-word {
+    display: none;
+  }
+
+  .round-short {
+    display: inline;
+  }
+
+  .masthead-tools {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 520px) {
+  .wordmark-text {
+    display: none;
+  }
+}
+
+.not-found {
+  min-height: 50vh;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.not-found-actions .button-primary,
+.not-found-actions .button-ghost {
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.not-found-actions .text-button {
+  padding-inline: 0;
+}
+
+/* Las listas de las notas sangraban 40 px por defecto del navegador. */
+ul.card-note,
+.card-note ul {
+  padding-left: 20px;
+}
+
+/* El aspa de borrar de los campos de búsqueda, en el tono del sitio y no el
+   azul del navegador (ya se hacía en el buscador de la cabecera). */
+.input[type="search"]::-webkit-search-cancel-button {
+  filter: grayscale(1) opacity(0.6);
+  cursor: pointer;
+}
+
+/* Pie en dos líneas: el aviso y los datos con sus enlaces. */
+.footer-legal {
+  margin: 0;
+  max-width: 76ch;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+}
+
+.footer-meta a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+/* Lo que ya pasó, en gris: dos flechas verdes seguidas (precio y
+   revalorización) decían cosas distintas con el mismo color. */
+.cell-delta.is-past .delta-up,
+.cell-delta.is-past .delta-down {
+  color: var(--ink-3);
+}
+
+/* Enlaces sueltos en notas (p. ej. "Ver Panathinaikos" en la ficha del
+   entrenador): 32 px de alto táctil. */
+.card-note > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+/* Nombres de la tabla del mercado en escritorio: 18 px de alto → zona
+   táctil sin mover la fila. */
+table.data td a.player-name,
+table.data td .player-cell {
+  padding-block: 3px;
+}
+
+/* Listas de las notas de Metodología: los puntos iban a 3,5 px uno de otro. */
+ul.card-note li + li,
+.card-note ul li + li {
+  margin-top: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main p a:not([class]):hover,
+  .card-note a:not([class]):hover {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Plantilla llena: no es un botón muerto, es un enlace a donde se hace sitio. */
+.add-squad.is-full {
+  color: var(--ink-3);
+  border-style: dashed;
+  text-decoration: none;
+}
+
+.button-primary:disabled {
+  filter: none;
+  background: var(--bg-sunken);
+  color: var(--ink-3);
+  cursor: default;
+}
+
+/* Hueco del botón de fichar antes de leer la plantilla: mismo tamaño, sin
+   verse, para que nada se mueva al aparecer. */
+.add-squad.is-placeholder {
+  visibility: hidden;
+}

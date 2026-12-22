@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import SquadConsole from "@/components/team/SquadConsole";
-import { lineup, meta, players, pricedPlayers, rosterPlayers } from "@/lib/data";
+import { meta, players, pricedPlayers, rosterPlayers } from "@/lib/data";
 import { optimalTrack, roundInPlay } from "@/lib/projection";
 import type { Player } from "@/lib/types";
 
@@ -18,34 +18,14 @@ export default function TeamPage() {
   // una plaza obligatoria de la plantilla y se fichan igual.
   const coaches = players.filter((player) => player.isCoach && (player.price ?? 0) > 0);
 
-  // El óptimo del pipeline, en ids. Es el que se carga con "Rellenar con el
-  // óptimo" a 100 créditos, y contra el que se mide la plantilla.
-  const optimal =
-    lineup.available && lineup.players
-      ? {
-          playerIds: lineup.players.map((player) => Number(player.key)),
-          coachId: lineup.coach ? Number(lineup.coach.key) : null,
-          scored: lineup.scoredProjection ?? null,
-        }
-      : null;
-
   const inPlay = roundInPlay(meta.schedule);
   const track = optimalTrack(meta.modelBacktest?.published);
 
   return (
     <section className="section shell">
       <header className="cancha-head">
-        <h1>Tu once, y lo que de verdad va a puntuar.</h1>
-        <p className="lede">
-          Monta la plantilla para la jornada {meta.currentRound}: la consola la coloca, calcula lo
-          que puntúa y te dice qué fichaje cabe.
-        </p>
-        {track ? (
-          <p className="card-note round-note">
-            El total es una media, y la del óptimo sale algo alta: en {track.rounds} jornadas hizo{" "}
-            {Math.round(track.real)} puntos de media donde proyectaba {Math.round(track.projected)}.
-          </p>
-        ) : null}
+        <h1>Mi equipo</h1>
+        <p className="lede">Lo que puntuará en la jornada {meta.currentRound}.</p>
         {inPlay ? (
           <p className="card-note round-note">
             La jornada {meta.currentRound} está en juego ({inPlay.played} de {inPlay.games}{" "}
@@ -60,6 +40,12 @@ export default function TeamPage() {
             últimos van al banquillo a la mitad. Luego señala a quién le pagas de más y qué fichaje
             cabe. <Link href="/metodologia#reglas">Las reglas, en 30 segundos</Link>.
           </p>
+          {track ? (
+            <p>
+              El total es una media, y la del mejor equipo sale algo alta: en {track.rounds} jornadas
+              hizo {Math.round(track.real)} puntos donde proyectaba {Math.round(track.projected)}.
+            </p>
+          ) : null}
           <p>
             <b>T1, T2, T3:</b> el turno (día) de la jornada en que juega cada uno. Entre turno y
             turno se puede cambiar el capitán y mover gente entre pista y banquillo.
@@ -69,7 +55,6 @@ export default function TeamPage() {
       <SquadConsole
         market={market.map(squadRow)}
         coaches={coaches.map(squadRow)}
-        optimal={optimal}
         round={meta.currentRound}
         regularRounds={meta.totalRounds}
         rosterConfigured={Boolean(process.env.FANTAKING_TOKEN && process.env.EFA_FANTASY_TEAM_ID)}
@@ -100,6 +85,7 @@ function squadRow(player: Player): Player {
     bargainScore: player.bargainScore,
     projectedIfPlays: player.projectedIfPlays,
     playProb: player.playProb,
+    playForm: player.playForm,
     // Del parte y del próximo partido solo lo que pinta la consola: el registro
     // completo repetía 353 veces los mismos 20 partidos.
     availability: player.availability

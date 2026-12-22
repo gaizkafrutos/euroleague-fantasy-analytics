@@ -1,0 +1,149 @@
+/* Reglas que tienen que ir las últimas: qué se ve en cada ancho y los ajustes
+   de lectura que pisan a los componentes. */
+
+/* --------------------------------------------------------------------------
+   Visibilidad por ancho
+
+   En vez de una tabla con scroll lateral, cada ancho tiene su propia forma:
+   tabla por encima de 760 px, fichas por debajo. Va al final del fichero a
+   propósito: los componentes que oculta declaran su propio `display`, y sin
+   estar después no ganarían la cascada.
+   -------------------------------------------------------------------------- */
+@media (min-width: 761px) {
+  .only-narrow {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .only-wide {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Medida de lectura: ninguna nota pasa de unos 70 caracteres por línea
+   -------------------------------------------------------------------------- */
+.eq-section-head p,
+.cancha-section-head p,
+.bench-head p,
+.section-head .card-note,
+.court-caption,
+.fxm-note,
+.mix-read,
+.qm-read {
+  max-width: 70ch;
+}
+
+.portada ~ .price-notice,
+:root:has(.portada) .price-notice {
+  display: none;
+}
+
+.ficha-meta .add-squad {
+  min-height: 30px;
+}
+
+/* Notas dentro de <dl>: antes eran <span>/<small> sueltos junto a dt y dd, que
+   el HTML no admite (axe "definition-list"). Ahora son <dd class="dl-note">. */
+dl dd.dl-note {
+  margin: 0;
+  font-family: var(--font);
+  font-variation-settings: normal;
+  font-weight: 400;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: normal;
+  color: var(--ink-muted);
+}
+
+.ficha-band-grid dd.dl-note {
+  font-size: 0.75rem;
+  color: var(--brand-ink);
+}
+
+.cancha-figures dd.dl-note,
+.cancha-figures .is-credit dd.dl-note {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-muted);
+}
+
+.tok-proj .play-risk {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.tok-sub .turn-tag {
+  margin-left: 5px;
+}
+
+.game-log table.data td:first-child,
+.game-log table.data th:first-child {
+  text-align: right;
+}
+
+.compare-table thead .player-name {
+  display: inline-block;
+  padding-block: 4px;
+}
+
+/* Texto con cifras dentro de una celda tabular: proporcional y en la letra
+   del texto ("6,1 %", no "6 , 1 %"; "sin proy.", no "sin proy ."). */
+.rank-detail,
+.eq-grp-proj.is-none {
+  font-family: var(--font);
+  font-variant-numeric: proportional-nums;
+  font-feature-settings: normal;
+}
+
+/* Enlaces dentro de una frase: subrayados, como el resto (antes algunos eran
+   del mismo gris que el texto y no se sabía que eran enlaces). */
+main p a:not([class]),
+.card-note a:not([class]),
+.muted a:not([class]) {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  /* Las explicaciones de cada módulo, de 12 a 14 px en el móvil: es donde se
+     leen de pie y con una mano. */
+  .card-note,
+  .bench-head p,
+  .cancha-section-head p,
+  .eq-section-head p {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* Filtros abiertos: aire antes de los resultados. */
+  .filter-panel.is-open {
+    margin-bottom: 8px;
+  }
+}
+
+/* Escala de títulos de sección en Mi equipo: uno solo, como el resto. */
+.cancha-section-head h2,
+.bench-head h2,
+.cancha .card-title {
+  font-size: var(--text-lg);
+}
+
+.cancha-figures dd em,
+.eq-factor dd em {
+  font-size: max(0.5em, 12px);
+}
+
+/* Fichar y Comparar, el mismo alto y el mismo radio: en escritorio uno medía
+   36 px y el otro 44, y se leían como dos piezas de sitios distintos. */
+.ficha-actions .add-squad,
+.ficha-actions .ficha-compare {
+  min-height: 44px;
+  padding-block: 0;
+  padding-inline: 18px;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+}

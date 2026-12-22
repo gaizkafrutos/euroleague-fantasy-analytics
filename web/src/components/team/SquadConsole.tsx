@@ -50,13 +50,14 @@ import {
   swapInLineup,
   toManual,
   tradeWindow,
+  type BuiltSquad,
   type ManualLineup,
   type TradePlan,
 } from "@/lib/squad";
+import { readSquad, writeSquad } from "@/lib/squad-storage";
 import type { Player } from "@/lib/types";
 
-const STORAGE_KEY = "efa-squad";
-/** Aparte de la plantilla: `AddToSquad` reescribe `efa-squad` con solo
+/** Aparte de la plantilla: el botón "Fichar" la reescribe con solo
  *  `{ ids, coach }` y se llevaría el presupuesto por delante. */
 const BUDGET_KEY = "efa-budget";
 /** La alineación elegida a mano, si la hay. Sin ella, la consola coloca sola. */
@@ -65,8 +66,6 @@ const LINEUP_KEY = "efa-lineup";
 interface Props {
   market: Player[];
   coaches: Player[];
-  /** El óptimo exacto del pipeline para 100 créditos, si lo hay. */
-  optimal?: { playerIds: number[]; coachId: number | null; scored: number | null } | null;
   /** Próxima jornada por jugar y jornadas de la fase regular: deciden si hay
    *  cuatro cambios o ventana ilimitada. */
   round: number;
@@ -83,15 +82,18 @@ type RosterState =
   | { status: "error"; message: string }
   | { status: "ready"; count: number };
 
-interface Stored {
-  ids: number[];
-  coach: number | null;
-}
+/** En el móvil la plantilla completa se reparte en tres vistas: seguidas eran
+ *  siete pantallas. En escritorio se ven todas. */
+const PANES = [
+  { key: "equipo", label: "Alineación" },
+  { key: "cambios", label: "Cambios" },
+  { key: "analisis", label: "Análisis" },
+] as const;
+type Pane = (typeof PANES)[number]["key"];
 
 export default function SquadConsole({
   market,
   coaches,
-  optimal,
   round,
   regularRounds,
   rosterConfigured = false,
@@ -153,6 +155,7 @@ export default function SquadConsole({
   const [tradeLimit, setTradeLimit] = useState<number>(TRADES_PER_ROUND);
   const [plan, setPlan] = useState<TradePlan | null>(null);
   const [planning, setPlanning] = useState(false);
+  const [pane, setPane] = useState<Pane>("equipo");
   const full = squad.length >= SQUAD_SIZE && coach !== null;
   const limit = tradeWin.unlimited ? Infinity : tradeLimit;
   useEffect(() => {
@@ -172,6 +175,8 @@ export default function SquadConsole({
 
   function applyPlan() {
     if (!plan) return;
+    keepForUndo("Plan aplicado");
+    setPane("equipo");
     setIds(plan.players.map((player) => player.id));
     setCoachId(plan.coach?.id ?? null);
   }
@@ -201,20 +206,9 @@ export default function SquadConsole({
 
   /* ------------------------------------------------------------ persistencia */
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Stored | number[];
-        // Versión anterior: un array de diez ids, sin entrenador.
-        if (Array.isArray(parsed)) setIds(parsed);
-        else {
-          setIds(parsed.ids ?? []);
-          setCoachId(parsed.coach ?? null);
-        }
-      }
-    } catch {
-      /* almacenamiento bloqueado o corrupto: se empieza de cero */
-    }
+    const saved = readSquad();
+    setIds(saved.ids);
+    setCoachId(saved.coach);
     try {
       const stored = Number(window.localStorage.getItem(BUDGET_KEY));
       if (stored >= 50 && stored <= 200) setBudget(stored);
@@ -230,9 +224,8 @@ export default function SquadConsole({
     // Sin esta guarda, el primer render (vacío) machacaría lo guardado antes
     // de que se llegue a leer.
     if (!restored) return;
+    writeSquad({ ids, coach: coachId });
     try {
-      const value: Stored = { ids, coach: coachId };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
       window.localStorage.setItem(BUDGET_KEY, String(budget));
       if (manual) window.localStorage.setItem(LINEUP_KEY, JSON.stringify(manual));
       else window.localStorage.removeItem(LINEUP_KEY);
@@ -326,23 +319,17 @@ export default function SquadConsole({
   }
 
   function autofill() {
-    keepForUndo(ids.length || coachId !== null ? "Plantilla sustituida por el óptimo" : "Óptimo aplicado", true);
-    if (typeof window !== "undefined" && window.innerWidth < 760) {
+    keepForUndo(ids.length || coachId !== null ? "Plantilla sustituida" : "Equipo montado", true);
+    setPane("equipo");
+    if (window.innerWidth < 760) {
       window.requestAnimationFrame(() =>
         document.getElementById("quinteto")?.scrollIntoView({ behavior: "smooth", block: "start" }),
       );
     }
-    // Con 100 créditos se carga el óptimo exacto que resolvió el pipeline por
-    // programación entera: el mismo que enseña el mercado. Con otro
-    // presupuesto, la aproximación voraz de squad.ts.
-    if (optimal && budget === DEFAULT_BUDGET && optimal.playerIds.length === SQUAD_SIZE) {
-      setIds(optimal.playerIds);
-      setCoachId(optimal.coachId);
-      return;
-    }
-    const built = buildSquad(market, budget, coaches);
+    const built = best?.budget === budget ? best : buildSquad(market, budget, coaches);
     setIds(built.players.map((player) => player.id));
     setCoachId(built.coach?.id ?? null);
+    setManual(null);
   }
 
   // Vaciar o rellenar machaca la plantilla de un toque: se guarda la anterior
@@ -380,15 +367,23 @@ export default function SquadConsole({
     setCoachId(null);
   }
 
-  // El óptimo con TU presupuesto: el del pipeline es a 100 créditos, y pasada
-  // la J1 casi nadie tiene 100. Con otro presupuesto se calcula aquí (voraz +
-  // búsqueda local, a menos de medio punto del exacto en las pruebas).
-  const optimalScored = useMemo(() => {
-    if (Math.abs(budget - DEFAULT_BUDGET) < 1e-9) return optimal?.scored ?? null;
-    if (!full) return null;
-    const built = buildSquad(market, budget, coaches);
-    return built.players.length === SQUAD_SIZE ? checkSquad(built.players, budget, built.coach).scored : null;
-  }, [budget, full, optimal, market, coaches]);
+  // El mejor equipo con TU presupuesto (voraz + búsqueda local, a menos de medio
+  // punto del óptimo exacto). Se calcula después de pintar: al mover el
+  // deslizador, hacerlo en cada décima lo dejaba a tirones.
+  const [best, setBest] = useState<(BuiltSquad & { budget: number; scored: number }) | null>(null);
+  useEffect(() => {
+    if (!full) return;
+    const timer = setTimeout(() => {
+      const built = buildSquad(market, budget, coaches);
+      setBest(
+        built.players.length === SQUAD_SIZE
+          ? { ...built, budget, scored: checkSquad(built.players, budget, built.coach).scored }
+          : null,
+      );
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [full, budget, market, coaches]);
+  const optimalScored = best?.budget === budget ? best.scored : null;
 
   // La jornada se juega en varios días: las fichas llevan T1/T2/T3.
   const multiTurn = squad.some((player) => (player.schedule?.next?.turns ?? 1) > 1);
@@ -403,6 +398,9 @@ export default function SquadConsole({
   const starters = [...roles.starters].sort(
     (a, b) => (courtOrder[a.position ?? ""] ?? 3) - (courtOrder[b.position ?? ""] ?? 3),
   );
+
+  /** Hasta completar la plantilla no hay pestañas: se ve todo seguido. */
+  const paneClass = (key: Pane) => `squad-pane${!full || pane === key ? " is-active" : ""}`;
 
   const search = (
     <SquadSearch
@@ -419,43 +417,19 @@ export default function SquadConsole({
     <div className="cancha">
       {/* ------------------------------------------------------- controles */}
       <div className="squad-controls">
-        {/* Rellenar es la acción de la página: el único botón sólido. Vaciar
-            es destructiva y va aparte, discreta, con deshacer. */}
-        <div className="squad-actions">
-          <button
-            type="button"
-            className="button-primary"
-            onClick={autofill}
-            disabled={atOptimum}
-          >
-            {atOptimum ? "Ya es el óptimo" : "Rellenar con el óptimo"}
-          </button>
-          {rosterConfigured ? (
-            // Es el equipo de la cuenta configurada en el despliegue (la del autor),
-            // no el de quien visita: el texto no puede prometer otra cosa.
-            <button type="button" className="button-ghost" onClick={loadRoster}>
-              {roster.status === "loading" ? "Cargando…" : "Cargar el equipo del autor"}
-            </button>
-          ) : null}
-          {squad.length || coach ? (
-            <button type="button" className="text-button squad-clear" onClick={clear}>
-              Vaciar
-            </button>
-          ) : null}
-        </div>
         {/* Deslizador para tantear y campo para la cifra exacta: tras la J1 el
             presupuesto de cada uno tiene decimales (100,7, por ejemplo), y
             una décima puede decidir si un jugador cabe. */}
         <div className="control squad-budget">
           <span className="control-label" id="budget-label">
-            Presupuesto
+            Tu presupuesto
           </span>
           <span className="budget-row">
             <input
-              className="slider"
+              className="slider only-wide"
               type="range"
-              min={80}
-              max={130}
+              min={90}
+              max={160}
               step={0.1}
               value={budget}
               aria-labelledby="budget-label"
@@ -500,6 +474,31 @@ export default function SquadConsole({
             />
           </label>
         ) : null}
+        {/* Sin plantilla, montarla es la acción de la página: el único botón
+            sólido. Con ella completa ese mismo botón la borra, así que pasa a
+            secundario. Vaciar va aparte, discreto, y todo se puede deshacer. */}
+        <div className="squad-actions">
+          <button
+            type="button"
+            className={full ? "button-ghost" : "button-primary"}
+            onClick={autofill}
+            disabled={atOptimum}
+          >
+            {atOptimum ? "Ya es el mejor equipo" : `Montar el mejor equipo con ${credits(budget)}`}
+          </button>
+          {rosterConfigured ? (
+            // Es el equipo de la cuenta configurada en el despliegue (la del autor),
+            // no el de quien visita: el texto no puede prometer otra cosa.
+            <button type="button" className="button-ghost" onClick={loadRoster}>
+              {roster.status === "loading" ? "Cargando…" : "Cargar el equipo del autor"}
+            </button>
+          ) : null}
+          {squad.length || coach ? (
+            <button type="button" className="text-button squad-clear" onClick={clear}>
+              Vaciar
+            </button>
+          ) : null}
+        </div>
       </div>
 
       {roster.status === "unconfigured" || roster.status === "error" ? (
@@ -519,27 +518,19 @@ export default function SquadConsole({
         </div>
       ) : null}
 
-      {/* ------------------------------------------------------- horquilla
-          Lo primero tras los controles: es la lectura que manda. Las cuatro
-          cifras de debajo la matizan. */}
-      {range && squad.length >= 5 ? (
-        <section className="cancha-range" aria-labelledby="horquilla">
-          <div className="cancha-section-head">
-            <h2 id="horquilla">Horquilla de la jornada</h2>
-            <p>
-              La proyección es una media; la jornada, una tirada. Cada jugador con su dispersión
-              y su multiplicador.
-            </p>
-          </div>
-          <ScoreRange
-            range={range}
-            optimal={full ? optimalScored : null}
-          />
-        </section>
-      ) : null}
-
       {/* ---------------------------------------------------------- cifras */}
       <dl className="cancha-figures">
+        <div className="is-lead">
+          <dt>Proyección real</dt>
+          <dd className="num">{num(scored)}</dd>
+          <dd className="dl-note">
+            {custom && Math.abs(scored - check.scored) > 0.005
+              ? `tu alineación · la mejor da ${num(check.scored)}`
+              : range && full
+                ? `8 de cada 10 jornadas, entre ${num(range.p10, 0)} y ${num(range.p90, 0)}`
+                : "con capitán ×2 y banquillo ×0,5"}
+          </dd>
+        </div>
         <div className="is-credit">
           <dt>Gastado</dt>
           <dd className="num">
@@ -551,18 +542,9 @@ export default function SquadConsole({
           </dd>
         </div>
         <div>
-          <dt>Proyección real</dt>
-          <dd className="num">{num(scored)}</dd>
-          <dd className="dl-note">
-            {custom && Math.abs(scored - check.scored) > 0.005
-              ? `tu alineación · la mejor da ${num(check.scored)}`
-              : "con capitán ×2 y banquillo ×0,5"}
-          </dd>
-        </div>
-        <div>
           {full && typeof optimalScored === "number" ? (
             <>
-              <dt>Frente al óptimo</dt>
+              <dt>Frente al mejor</dt>
               {/* A la par del óptimo no es una subida: sin color. */}
               <dd
                 className={`num ${
@@ -575,7 +557,7 @@ export default function SquadConsole({
               >
                 {signed(scored - optimalScored)}
               </dd>
-              <dd className="num dl-note">respecto a los {num(optimalScored)} del óptimo con {credits(budget)}</dd>
+              <dd className="num dl-note">el mejor con {credits(budget)} hace {num(optimalScored)}</dd>
             </>
           ) : (
             <>
@@ -629,13 +611,47 @@ export default function SquadConsole({
         </ul>
       ) : null}
 
+      {full ? (
+        <div className="segmented squad-tabs only-narrow" role="group" aria-label="Qué ver de tu equipo">
+          {PANES.map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              aria-pressed={pane === item.key}
+              onClick={() => setPane(item.key)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      {/* ------------------------------------------------------- horquilla
+          Lo primero tras los controles: es la lectura que manda. Las cuatro
+          cifras de debajo la matizan. */}
+      {range && squad.length >= 5 ? (
+        <section className={`cancha-range ${paneClass("analisis")}`} aria-labelledby="horquilla">
+          <div className="cancha-section-head">
+            <h2 id="horquilla">Horquilla de la jornada</h2>
+            <p>
+              La proyección es una media; la jornada, una tirada. Cada jugador con su dispersión
+              y su multiplicador.
+            </p>
+          </div>
+          <ScoreRange
+            range={range}
+            optimal={full ? optimalScored : null}
+          />
+        </section>
+      ) : null}
+
       {/* ---------------------------------------------------------- fichar
           Mientras faltan huecos, fichar es lo primero. Con la plantilla
           completa manda el equipo y el buscador baja (sirve para comparar). */}
       {full ? null : search}
 
       {squad.length || coach ? (
-        <>
+        <div className={paneClass("equipo")}>
           {/* ----------------------------------------------------- la pista */}
           <div className="bench-head court-head">
             <h2 id="quinteto">Quinteto</h2>
@@ -787,37 +803,41 @@ export default function SquadConsole({
             </div>
           </section>
 
-          {full ? <Contribution roles={roles} scored={scored} coach={coach} /> : null}
-        </>
+        </div>
       ) : (
         <p className="muted cancha-empty">
           {rosterConfigured
-            ? "Busca y ficha jugadores arriba, carga el equipo del autor o deja que lo rellene el optimizador."
-            : "Busca y ficha jugadores arriba o deja que lo rellene el optimizador."}
+            ? "Busca y ficha jugadores arriba, carga el equipo del autor o deja que HoopIQ monte el mejor equipo."
+            : "Busca y ficha jugadores arriba o deja que HoopIQ monte el mejor equipo."}
         </p>
       )}
 
-      {/* -------------------------------------------------- plan de cambios */}
       {full ? (
-        <TradePlanPanel
-          round={round}
-          tradeWin={tradeWin}
-          tradeLimit={tradeLimit}
-          onTradeLimit={setTradeLimit}
-          overBudget={check.free < -1e-6}
-          planning={planning}
-          plan={plan}
-          budget={budget}
-          onApply={applyPlan}
-        />
+        <div className={paneClass("analisis")}>
+          <Contribution roles={roles} scored={scored} coach={coach} />
+        </div>
       ) : null}
 
-      {/* ----------------------------------------------------- diagnóstico */}
+      {/* -------------------------------------------------- plan de cambios */}
       {squad.length ? (
-        <SquadDiagnosis weakest={weakest} swaps={swaps} roles={roles} free={check.free} />
+        <div className={paneClass("cambios")}>
+          {full ? (
+            <TradePlanPanel
+              round={round}
+              tradeWin={tradeWin}
+              tradeLimit={tradeLimit}
+              onTradeLimit={setTradeLimit}
+              overBudget={check.free < -1e-6}
+              planning={planning}
+              plan={plan}
+              budget={budget}
+              onApply={applyPlan}
+            />
+          ) : null}
+          <SquadDiagnosis weakest={weakest} swaps={swaps} roles={roles} free={check.free} />
+          {full ? search : null}
+        </div>
       ) : null}
-
-      {full ? search : null}
 
       <div className="toast-region" aria-live="polite">
         {undo ? (

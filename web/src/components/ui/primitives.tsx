@@ -85,7 +85,16 @@ export function AvailabilityTag({
  *  reescribe el árbol y React se encuentra algo distinto a lo que sirvió el
  *  servidor. Eso rompía la hidratación de la portada en móvil.
  */
-export function PlayerCell({ player, linked = true }: { player: Player; linked?: boolean }) {
+export function PlayerCell({
+  player,
+  linked = true,
+  meta,
+}: {
+  player: Player;
+  linked?: boolean;
+  /** Sustituye a "club · puesto" (en los entrenadores, su próximo partido). */
+  meta?: string;
+}) {
   const inner = (
     <>
       <Avatar src={player.thumb ?? player.image} name={player.name ?? player.marketName ?? "?"} />
@@ -93,7 +102,7 @@ export function PlayerCell({ player, linked = true }: { player: Player; linked?:
         <span className="player-name">{displayName(player)}</span>
         <br />
         <span className="player-meta">
-          {player.clubShort ?? player.club ?? "—"} · {positionLabel(player.position)}
+          {meta ?? `${player.clubShort ?? player.club ?? "—"} · ${positionLabel(player.position)}`}
           {player.availability ? (
             <>
               {" "}

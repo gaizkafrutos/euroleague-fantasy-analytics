@@ -99,8 +99,7 @@ p {
 
 /* Contexto de la página (temporada, jornada…): va debajo de la entradilla,
    en caja normal. Antes era un epígrafe en versalitas encima del titular. */
-.eyebrow,
-.eq-eyebrow {
+.eyebrow {
   display: block;
   margin: 14px 0 0;
   font-size: 0.875rem;
@@ -143,13 +142,7 @@ table.data td.num,
 .court-q-value,
 .qm-value,
 .lineup-net b,
-.lineup-figures b,
-.squad-figures b,
 .swap-gain b,
-.player-card-price,
-.player-card-stats b,
-.team-card-rating b,
-.team-card-stats b,
 .fichar-proj,
 .tok-proj,
 .srange-axis,
@@ -174,7 +167,7 @@ table.data td.num,
 .single-reading-value,
 .srange-axis .is-mean,
 .cancha-figures dd,
-.signals .is-lead .rank-value {
+.nm-side b {
   font-variant-numeric: proportional-nums;
   font-feature-settings: "tnum" 0;
   font-variation-settings: "wdth" 90, "wght" 700;
@@ -382,31 +375,6 @@ table.data td.num,
   font-weight: 600;
 }
 
-.icon-button {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--hairline);
-  border-radius: 9px;
-  background: var(--surface);
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .icon-button:hover {
-    color: var(--ink);
-    border-color: var(--rule);
-  }
-}
-
-.icon-button svg {
-  width: 16px;
-  height: 16px;
-}
-
 /* --------------------------------------------------------------------------
    Buscador de la cabecera
    -------------------------------------------------------------------------- */
@@ -598,4 +566,3 @@ table.data td.num,
     padding-bottom: calc(54px + env(safe-area-inset-bottom, 0px));
   }
 }
-

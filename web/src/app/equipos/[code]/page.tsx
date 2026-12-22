@@ -1,8 +1,8 @@
 /** Ficha de club.
  *
- *  Lo que la clasificación no cabe en una fila: los cuatro factores con su
- *  percentil, ataque y defensa por posesión, los cinco próximos rivales con
- *  lo duro que es cada uno, y la plantilla del Fantasy con precio y proyección.
+ *  Primero lo que sirve para fichar: la probabilidad de ganar el próximo
+ *  partido (y con ella, el entrenador), la plantilla con precio y proyección,
+ *  el calendario y lo que concede. Debajo, cómo juega.
  *
  *  Como en la ficha de jugador, el color del club entra en el halo y en las
  *  barras; el resto es el sistema de siempre.
@@ -14,9 +14,12 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 
 import { Lineups, QuarterMargins } from "@/components/advanced/TeamGame";
+import NextMatch from "@/components/team/NextMatch";
 import { sequentialClass } from "@/lib/advanced";
 import { getTeam, meta, players, teams } from "@/lib/data";
 import { credits, dateShort, displayName, num, signed } from "@/lib/format";
+import { clubMatch } from "@/lib/matchday";
+import { AvailabilityTag } from "@/components/ui/primitives";
 import type { Player, TeamBox } from "@/lib/types";
 
 export function generateStaticParams() {
@@ -49,6 +52,7 @@ export default async function TeamPage({ params }: { params: Promise<{ code: str
   if (!team) notFound();
 
   const box = team.box ?? null;
+  const match = clubMatch(team.code);
   const isBaseline = meta.performanceSource.isBaseline;
   const season = isBaseline ? "la 2025-26" : "esta temporada";
   const roster = players.filter((player) => player.club === team.code);
@@ -121,6 +125,107 @@ export default async function TeamPage({ params }: { params: Promise<{ code: str
           )}
         </div>
       </section>
+
+      {match ? <NextMatch team={team} match={match} /> : null}
+
+      <section className="eq-section">
+        <div className="eq-section-head">
+          <h2>Plantilla</h2>
+          <p>Precio del Fantasy y proyección para la jornada.</p>
+        </div>
+        <Roster roster={roster} />
+      </section>
+
+      <section className="eq-section">
+        <div className="eq-section-head">
+          <h2>Próximos cinco</h2>
+          <p>
+            {typeof team.difficulty === "number"
+              ? `Dificultad de los tres primeros: ${num(team.difficulty, 0)} sobre 100.`
+              : "El borde marca lo duro que es el rival."}
+          </p>
+        </div>
+        {team.fixtures.length ? (
+          <ol className="eq-fixtures">
+            {team.fixtures.map((fixture) => {
+              const rival = getTeam(fixture.opponent);
+              const rivalNet = rival?.box?.netRating;
+              return (
+                <li
+                  key={`${fixture.round}-${fixture.opponent}`}
+                  className={`eq-fx ${hardness(rivalNet)}`}
+                >
+                  <span className="eq-fx-round">
+                    Jornada {fixture.round} · {fixture.home ? "en casa" : "fuera"}
+                  </span>
+                  <Link href={`/equipos/${fixture.opponent}`} className="eq-fx-rival">
+                    {rival?.crest ? (
+                      <Image src={rival.crest} alt="" width={22} height={22} />
+                    ) : null}
+                    <b>{rival?.short ?? fixture.opponent}</b>
+                  </Link>
+                  <span className="eq-fx-date num">
+                    {dateShort(fixture.date)}
+                    {typeof rivalNet === "number"
+                      ? ` · dif. ${signed(rivalNet)}`
+                      : " · sin histórico"}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <p className="muted">Sin calendario disponible.</p>
+        )}
+        <p className="eq-foot-note">
+          Borde naranja: rival asequible (por debajo de −3 de diferencial). Pizarra: rival duro (más
+          de +3). El resto, neutro: naranja, bueno para ti.
+        </p>
+      </section>
+
+      {team.allowed ? (
+        <section className="eq-section">
+          <div className="eq-section-head">
+            <h2>Lo que concede</h2>
+            <p>
+              Puntos fantasy por partido que sacan contra él los rivales de cada puesto. Más
+              naranja, más regala: buen rival para tus jugadores.
+            </p>
+          </div>
+          <ul className="allowed">
+            {(["G", "F", "C"] as const).map((pos) => {
+              const value = team.allowed?.[pos] ?? null;
+              const index = team.allowed?.index?.[pos] ?? null;
+              const league = meta.league?.allowed?.[pos] ?? null;
+              return (
+                <li key={pos}>
+                  <span className="allowed-label">{POS_WORD[pos]}</span>
+                  <span className="allowed-track" aria-hidden>
+                    <span
+                      className={`seq-${sequentialClass(index)}`}
+                      style={{ width: `${Math.min(((value ?? 0) / ((league ?? 1) * 1.6)) * 100, 100)}%` }}
+                    />
+                    {league ? (
+                      <i className="allowed-league" style={{ left: `${(1 / 1.6) * 100}%` }} />
+                    ) : null}
+                  </span>
+                  <span className="allowed-value num">
+                    {num(value)}
+                    <small>
+                      {index === null ? "" : ` ${index >= 1 ? "+" : "−"}${Math.abs(Math.round((index - 1) * 100))} %`}
+                    </small>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="eq-foot-note">
+            La muesca es la media de la liga ({num(meta.league?.allowed?.G)} a bases,{" "}
+            {num(meta.league?.allowed?.F)} a aleros, {num(meta.league?.allowed?.C)} a pívots).
+            Con pocas jornadas se encoge hacia la media de la liga.
+          </p>
+        </section>
+      ) : null}
 
       {box ? (
         <>
@@ -213,105 +318,6 @@ export default async function TeamPage({ params }: { params: Promise<{ code: str
           <Lineups lineups={team.lineups} />
         </section>
       ) : null}
-
-      {team.allowed ? (
-        <section className="eq-section">
-          <div className="eq-section-head">
-            <h2>Lo que concede</h2>
-            <p>
-              Puntos fantasy por partido que sacan contra él los rivales de cada puesto. Más
-              naranja, más regala: buen rival para tus jugadores.
-            </p>
-          </div>
-          <ul className="allowed">
-            {(["G", "F", "C"] as const).map((pos) => {
-              const value = team.allowed?.[pos] ?? null;
-              const index = team.allowed?.index?.[pos] ?? null;
-              const league = meta.league?.allowed?.[pos] ?? null;
-              return (
-                <li key={pos}>
-                  <span className="allowed-label">{POS_WORD[pos]}</span>
-                  <span className="allowed-track" aria-hidden>
-                    <span
-                      className={`seq-${sequentialClass(index)}`}
-                      style={{ width: `${Math.min(((value ?? 0) / ((league ?? 1) * 1.6)) * 100, 100)}%` }}
-                    />
-                    {league ? (
-                      <i className="allowed-league" style={{ left: `${(1 / 1.6) * 100}%` }} />
-                    ) : null}
-                  </span>
-                  <span className="allowed-value num">
-                    {num(value)}
-                    <small>
-                      {index === null ? "" : ` ${index >= 1 ? "+" : "−"}${Math.abs(Math.round((index - 1) * 100))} %`}
-                    </small>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="eq-foot-note">
-            La muesca es la media de la liga ({num(meta.league?.allowed?.G)} a bases,{" "}
-            {num(meta.league?.allowed?.F)} a aleros, {num(meta.league?.allowed?.C)} a pívots).
-            Con pocas jornadas se encoge hacia la media de la liga.
-          </p>
-        </section>
-      ) : null}
-
-      <section className="eq-section">
-        <div className="eq-section-head">
-          <h2>Próximos cinco</h2>
-          <p>
-            {typeof team.difficulty === "number"
-              ? `Dificultad de los tres primeros: ${num(team.difficulty, 0)} sobre 100.`
-              : "El borde marca lo duro que es el rival."}
-          </p>
-        </div>
-        {team.fixtures.length ? (
-          <ol className="eq-fixtures">
-            {team.fixtures.map((fixture) => {
-              const rival = getTeam(fixture.opponent);
-              const rivalNet = rival?.box?.netRating;
-              return (
-                <li
-                  key={`${fixture.round}-${fixture.opponent}`}
-                  className={`eq-fx ${hardness(rivalNet)}`}
-                >
-                  <span className="eq-fx-round">
-                    Jornada {fixture.round} · {fixture.home ? "en casa" : "fuera"}
-                  </span>
-                  <Link href={`/equipos/${fixture.opponent}`} className="eq-fx-rival">
-                    {rival?.crest ? (
-                      <Image src={rival.crest} alt="" width={22} height={22} />
-                    ) : null}
-                    <b>{rival?.short ?? fixture.opponent}</b>
-                  </Link>
-                  <span className="eq-fx-date num">
-                    {dateShort(fixture.date)}
-                    {typeof rivalNet === "number"
-                      ? ` · dif. ${signed(rivalNet)}`
-                      : " · sin histórico"}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        ) : (
-          <p className="muted">Sin calendario disponible.</p>
-        )}
-        <p className="eq-foot-note">
-          Borde naranja: rival asequible (por debajo de −3 de diferencial). Pizarra: rival duro (más
-          de +3). El resto, neutro: naranja, bueno para ti.
-        </p>
-      </section>
-
-      <section className="eq-section">
-        <div className="eq-section-head">
-          <h2>Plantilla</h2>
-          <p>Precio del Fantasy y proyección para la jornada.</p>
-        </div>
-        <Roster roster={roster} />
-      </section>
 
       <p className="provenance">
         Índices reconstruidos desde los boxscores oficiales de {season}.{" "}
@@ -416,13 +422,10 @@ function Roster({ roster }: { roster: Player[] }) {
             <ul>
               {members.map((player) => (
                 <li key={player.id}>
-                  {player.isCoach ? (
-                    <span className="eq-grp-name">{displayName(player)}</span>
-                  ) : (
-                    <Link href={`/jugador/${player.id}`} className="eq-grp-name">
-                      {displayName(player)}
-                    </Link>
-                  )}
+                  <Link href={`/jugador/${player.id}`} className="eq-grp-name">
+                    <span>{displayName(player)}</span>
+                    <AvailabilityTag player={player} />
+                  </Link>
                   <span className="eq-grp-price num">{credits(player.price)}</span>
                   {hasProjection(player) ? (
                     <span className="eq-grp-proj num">{num(player.projectedFp)}</span>

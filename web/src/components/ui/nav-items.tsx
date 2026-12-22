@@ -4,22 +4,25 @@
 export interface NavItem {
   href: string;
   label: string;
-  /** Etiqueta corta para la barra del móvil, donde no cabe "Metodología". */
+  /** Etiqueta corta para la barra del móvil. */
   short: string;
-  icon: "market" | "squad" | "compare" | "teams" | "method" | "accuracy";
+  icon?: "market" | "squad" | "compare" | "teams" | "accuracy";
 }
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/mercado", label: "Mercado", short: "Mercado", icon: "market" },
   { href: "/mi-equipo", label: "Mi equipo", short: "Mi equipo", icon: "squad" },
-  // Antes solo se llegaba desde enlaces sueltos: en el móvil no tenía sitio.
-  { href: "/comparar", label: "Comparar", short: "Comparar", icon: "compare" },
   { href: "/equipos", label: "Equipos", short: "Equipos", icon: "teams" },
-  { href: "/metodologia", label: "Metodología", short: "Método", icon: "method" },
-  // Lo publicado frente a lo que pasó. En el móvil solo se llegaba desde el
-  // pie de página, y es la prueba de que las cifras de la web valen algo.
+  { href: "/comparar", label: "Comparar", short: "Comparar", icon: "compare" },
+  // Lo publicado frente a lo que pasó: la prueba de que las cifras valen algo.
   { href: "/acierta", label: "Acierto", short: "Acierto", icon: "accuracy" },
+  { href: "/metodologia", label: "Metodología", short: "Método" },
 ];
+
+/** La barra del móvil lleva cinco: con seis, cada zona táctil medía 62 px y las
+ *  etiquetas se tocaban. A Metodología se llega desde Acierto (que se marca
+ *  como sección actual) y desde el pie. */
+export const TAB_ITEMS = NAV_ITEMS.filter((item) => item.icon);
 
 export function NavIcon({ name }: { name: NavItem["icon"] }) {
   return (
@@ -64,12 +67,6 @@ export function NavIcon({ name }: { name: NavItem["icon"] }) {
           <circle cx="12" cy="12" r="8.4" />
           <circle cx="12" cy="12" r="4.2" />
           <path d="M12 12h.01" />
-        </>
-      ) : null}
-      {name === "method" ? (
-        <>
-          <path d="M5 5.2A2.2 2.2 0 0 1 7.2 3H19v15.2H7.2A2.2 2.2 0 0 0 5 20.4z" />
-          <path d="M9 7.6h6M9 11h4.2" />
         </>
       ) : null}
     </svg>

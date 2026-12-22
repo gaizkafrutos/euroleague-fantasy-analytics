@@ -133,13 +133,9 @@ export function Token({
           {player.clubCrest ? (
             <Image className="tok-crest" src={player.clubCrest} alt="" width={15} height={15} />
           ) : null}
-          {isCoach ? (
-            <span title={name}>{surname}</span>
-          ) : (
-            <Link href={`/jugador/${player.id}`} title={name}>
-              {surname}
-            </Link>
-          )}
+          <Link href={`/jugador/${player.id}`} title={name}>
+            {surname}
+          </Link>
         </div>
         {/* Puesto y rival en piezas separadas: en la pista del móvil el puesto
             sobra (ya lo dice el sitio) y el separador no se queda colgando. */}

@@ -88,8 +88,8 @@ export default function AccuracyPage() {
         <h1>¿Acierta HoopIQ?</h1>
         <p className="lede">
           Antes del primer partido de cada jornada se guarda la proyección que enseña la web, de todo
-          el mercado y con la probabilidad de jugar dentro. Cuando se juega, se compara con lo que
-          pasó. Quien no juega cuenta como 0, igual que en el Fantasy.
+          el mercado. Cuando se juega, se compara con lo que pasó; quien no juega cuenta como 0.{" "}
+          <Link href="/metodologia">Cómo se calcula cada cifra</Link>.
         </p>
         <span className="eyebrow">
           Jornadas {first} a {last} · {num(total.n, 0)} predicciones de jugador

@@ -584,3 +584,29 @@
   }
 }
 
+/* Pausar el vídeo de la portada: 44 px de zona táctil con el mismo botón. */
+.portada .clip-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+/* Portada en el móvil: los pasos del relato a 70 % de pantalla (eran cuatro
+   pantallas enteras de una frase cada una). */
+@media (max-width: 760px) {
+  .portada .beat:not(.is-hero) {
+    min-height: 70svh;
+  }
+}
+
+/* Portada en el móvil: las tres frases cortas del relato, a media pantalla
+   (el vídeo sigue detrás; eran casi tres pantallas para tres frases). */
+@media (max-width: 760px) {
+  .portada .beat:not(.is-hero):not(.is-lede) {
+    min-height: 50svh;
+  }
+
+  .portada .beat.is-lede {
+    min-height: 60svh;
+  }
+}

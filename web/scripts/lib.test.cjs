@@ -41,6 +41,9 @@ const format = load("@/lib/format");
 const projection = load("@/lib/projection");
 const clubs = load("@/lib/clubs");
 const advanced = load("@/lib/advanced");
+const squad = load("@/lib/squad");
+const matchday = load("@/lib/matchday");
+const data = load("@/lib/data");
 
 /* ------------------------------------------------------------------ nombres */
 
@@ -158,6 +161,44 @@ test("lo que ha hecho el óptimo publicado frente a lo que proyectaba", () => {
   // Con menos de tres jornadas no se saca una media.
   assert.equal(projection.optimalTrack({ rounds: rounds.slice(0, 2) }), null);
   assert.equal(projection.optimalTrack(null), null);
+});
+
+/* ------------------------------------------------------ parte de lesiones */
+
+const player = (extra = {}) => ({ isCoach: false, availability: null, registered: true, ...extra });
+const form = (missed) => ({ last5: 0, of5: 5, missed });
+
+test("sin parte de lesiones se avisa de quien no juega, sin descontarle nada", () => {
+  assert.equal(projection.absenceNote(player({ playForm: form(1) })), null);
+  assert.match(projection.absenceNote(player({ playForm: form(4) })), /^Lleva 4 partidos sin jugar/);
+  assert.equal(projection.absenceNote(player({ playForm: form(null) }), true), "sin debutar");
+  // Con parte ya lo dice el parte; y los datos anteriores no traen `playForm`.
+  assert.equal(projection.absenceNote(player({ availability: { level: "doubt" }, playForm: form(4) })), null);
+  assert.equal(projection.absenceNote(player()), null);
+  assert.equal(projection.playRisk(player({ playProb: 1 })), null);
+});
+
+test("no se recomienda a bajas, sin inscribir ni fuera de la rotación", () => {
+  assert.equal(squad.isSignable(player({ playForm: form(2) })), true);
+  assert.equal(squad.isSignable(player({ playForm: form(3) })), false);
+  assert.equal(squad.isSignable(player({ playForm: form(null) })), false);
+  assert.equal(squad.isSignable(player({ availability: { level: "out" } })), false);
+  assert.equal(squad.isSignable(player({ registered: false })), false);
+  assert.equal(squad.isSignable(player()), true);
+});
+
+test("el próximo partido de cada club cuadra con el de su rival", () => {
+  for (const { code } of data.teams) {
+    const match = matchday.clubMatch(code);
+    if (!match) continue;
+    assert.ok(match.next.winProb > 0 && match.next.winProb < 1);
+    assert.equal(match.next.winProb > 0.5, match.next.expectedMargin > 0);
+    if (match.coach) assert.equal(match.coach.club, code);
+    const rival = matchday.clubMatch(match.next.opponent);
+    if (rival?.next.opponent !== code) continue; // El rival ya está en otra jornada.
+    assert.notEqual(rival.next.home, match.next.home);
+    assert.ok(Math.abs(rival.next.winProb + match.next.winProb - 1) < 0.01);
+  }
 });
 
 /* ------------------------------------------------------------------ clubes */

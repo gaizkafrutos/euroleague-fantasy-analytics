@@ -25,7 +25,7 @@ import {
   signed,
 } from "@/lib/format";
 import { percentileOf, poolSize, type PercentileKey } from "@/lib/percentiles";
-import { fixtureName, playRisk, turnLabel } from "@/lib/projection";
+import { absenceNote, fixtureName, playRisk, turnLabel } from "@/lib/projection";
 import { METHOD_LABEL } from "@/lib/matching";
 import { coachVerdict, verdictFor } from "@/lib/verdict";
 import type { Player } from "@/lib/types";
@@ -87,6 +87,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
     typeof player.projectedFp === "number" &&
     (player.projectedFp > 0 || player.availability?.level === "out");
   const risk = playRisk(player);
+  const absence = absenceNote(player);
   const next = player.schedule.next ?? null;
 
   // El color del club entra solo aquí, y entra dos veces: el halo con el tono
@@ -281,6 +282,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
               />
             </dl>
           </div>
+
+          {absence ? <p className="ficha-note is-notice">{absence}. La proyección es para si juega.</p> : null}
 
           {groupSize && hasGames ? (
             <p className="ficha-note">
@@ -567,7 +570,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
 }
 
 /** De dónde sale la cifra de la proyección, paso a paso: minutos por ritmo,
- *  ajustado por rival y campo, y multiplicado por la probabilidad de jugar.
+ *  ajustado por rival y campo. Con parte de lesiones, por lo que juegan los que
+ *  están como él.
  *  La tarjeta de medias del propio Fantasy que había aquí repetía los mismos
  *  números de caja que ya están en los globos. */
 function ProjectionBreakdown({ player }: { player: Player }) {
@@ -607,7 +611,6 @@ function ProjectionBreakdown({ player }: { player: Player }) {
       : null;
   const factor = (value: number | null) =>
     value === null ? "—" : Math.round((value - 1) * 100) === 0 ? "neutro" : `${signed((value - 1) * 100, 0)} %`;
-  const source = player.availability?.level ? "según el parte" : "según su historial";
   // Rival y campo se enseñan porque entran en la cifra, pero hay que decir lo
   // que pesan: esta temporada, quitarlos apenas cambia el acierto.
   const current = meta.modelBacktest?.current;
@@ -622,8 +625,8 @@ function ProjectionBreakdown({ player }: { player: Player }) {
         <div>
           <h2 className="card-title">Cómo sale su proyección</h2>
           <p className="card-note" style={{ margin: "4px 0 0" }}>
-            Minutos esperados por puntos por minuto, ajustado por el rival y el campo, y
-            multiplicado por la probabilidad de que juegue.{" "}
+            Minutos esperados por puntos por minuto, ajustado por el rival y el campo. Solo baja
+            si está en el parte de lesiones.{" "}
             <Link href="/metodologia#proyeccion">Detalles</Link>
           </p>
           {smallAdjustments ? (
@@ -639,18 +642,25 @@ function ProjectionBreakdown({ player }: { player: Player }) {
         {calibration !== null ? (
           <Row label="Calibración (regresión a la media)" value={factor(calibration)} />
         ) : null}
-        <Row label="Si juega" value={ifPlays === null ? "—" : `${num(ifPlays)} pts`} />
-        <Row label={`Probabilidad de jugar (${source})`} value={percent(player.playProb ?? null)} />
-        <Row label="Proyección (esperada)" value={`${num(player.projectedFp)} pts`} />
+        {player.availability?.level ? (
+          <>
+            <Row label="Si juega" value={ifPlays === null ? "—" : `${num(ifPlays)} pts`} />
+            <Row label="Que juegue, según el parte" value={percent(player.playProb ?? null)} />
+          </>
+        ) : null}
+        <Row label="Proyección" value={`${num(player.projectedFp)} pts`} />
         {outlook ? (
           <Row
             label={
               conditional
-                ? "Si juega, la mitad de las veces · techo (1 de cada 10)"
-                : "La mitad de las veces · techo (1 de cada 10)"
+                ? "Si juega, la mitad de las veces"
+                : "La mitad de las veces"
             }
-            value={`${num(outlook.floor)}–${num(outlook.ceiling)} · ${num(outlook.p90 ?? null)}`}
+            value={`${num(outlook.floor)}–${num(outlook.ceiling)}`}
           />
+        ) : null}
+        {typeof outlook?.p90 === "number" ? (
+          <Row label="Techo (1 de cada 10)" value={`${num(outlook.p90)} pts`} />
         ) : null}
         <Row label="Último partido" value={`${num(player.perf.lastFp)} pts`} />
       </dl>
