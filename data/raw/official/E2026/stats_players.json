@@ -2019,6 +2019,38 @@
   {
    "playerRanking": 64,
    "gamesPlayed": 16.0,
+   "gamesStarted": 2.0,
+   "minutesPlayed": 19.380208333333332,
+   "pointsScored": 9.0,
+   "twoPointersMade": 2.3,
+   "twoPointersAttempted": 3.9,
+   "twoPointersPercentage": "58.7%",
+   "threePointersMade": 1.2,
+   "threePointersAttempted": 4.4,
+   "threePointersPercentage": "27.1%",
+   "freeThrowsMade": 0.8,
+   "freeThrowsAttempted": 1.2,
+   "freeThrowsPercentage": "65%",
+   "offensiveRebounds": 0.4,
+   "defensiveRebounds": 1.7,
+   "totalRebounds": 2.1,
+   "assists": 2.2,
+   "steals": 0.2,
+   "turnovers": 1.4,
+   "blocks": 0.1,
+   "blocksAgainst": 0.2,
+   "foulsCommited": 2.1,
+   "foulsDrawn": 1.2,
+   "pir": 5.9,
+   "player": {
+    "code": "009992",
+    "name": "BRIZUELA, DARIO",
+    "team": "BAR"
+   }
+  },
+  {
+   "playerRanking": 65,
+   "gamesPlayed": 16.0,
    "gamesStarted": 9.0,
    "minutesPlayed": 13.967708333333333,
    "pointsScored": 5.2,
@@ -2046,38 +2078,6 @@
     "code": "011204",
     "name": "GRANT, JERIAN",
     "team": "PAN"
-   }
-  },
-  {
-   "playerRanking": 64,
-   "gamesPlayed": 16.0,
-   "gamesStarted": 2.0,
-   "minutesPlayed": 19.380208333333332,
-   "pointsScored": 9.0,
-   "twoPointersMade": 2.3,
-   "twoPointersAttempted": 3.9,
-   "twoPointersPercentage": "58.7%",
-   "threePointersMade": 1.2,
-   "threePointersAttempted": 4.4,
-   "threePointersPercentage": "27.1%",
-   "freeThrowsMade": 0.8,
-   "freeThrowsAttempted": 1.2,
-   "freeThrowsPercentage": "65%",
-   "offensiveRebounds": 0.4,
-   "defensiveRebounds": 1.7,
-   "totalRebounds": 2.1,
-   "assists": 2.3,
-   "steals": 0.2,
-   "turnovers": 1.4,
-   "blocks": 0.1,
-   "blocksAgainst": 0.2,
-   "foulsCommited": 2.1,
-   "foulsDrawn": 1.2,
-   "pir": 6.0,
-   "player": {
-    "code": "009992",
-    "name": "BRIZUELA, DARIO",
-    "team": "BAR"
    }
   },
   {
@@ -8321,7 +8321,7 @@
    "effectiveFieldGoalPercentage": "57.1%",
    "trueShootingPercentage": "59.3%",
    "offensiveReboundsPercentage": "4.4%",
-   "defensiveReboundsPercentage": "8.5%",
+   "defensiveReboundsPercentage": "8.4%",
    "reboundsPercentage": "6.5%",
    "assistsToTurnoversRatio": 1.7,
    "assistsRatio": "13.9%",
@@ -8911,6 +8911,28 @@
   {
    "playerRanking": 64,
    "gamesPlayed": 16.0,
+   "minutesPlayed": 19.380208333333332,
+   "effectiveFieldGoalPercentage": "49.2%",
+   "trueShootingPercentage": "50.8%",
+   "offensiveReboundsPercentage": "2.5%",
+   "defensiveReboundsPercentage": "10.1%",
+   "reboundsPercentage": "6.2%",
+   "assistsToTurnoversRatio": 1.6,
+   "assistsRatio": "18%",
+   "turnoversRatio": "11%",
+   "twoPointAttemptsRatio": "31.5%",
+   "threePointAttemptsRatio": "35%",
+   "freeThrowsRate": "15%",
+   "possesions": 12.5,
+   "player": {
+    "code": "009992",
+    "name": "BRIZUELA, DARIO",
+    "team": "BAR"
+   }
+  },
+  {
+   "playerRanking": 65,
+   "gamesPlayed": 16.0,
    "minutesPlayed": 13.967708333333333,
    "effectiveFieldGoalPercentage": "55.3%",
    "trueShootingPercentage": "58.2%",
@@ -8928,28 +8950,6 @@
     "code": "011204",
     "name": "GRANT, JERIAN",
     "team": "PAN"
-   }
-  },
-  {
-   "playerRanking": 64,
-   "gamesPlayed": 16.0,
-   "minutesPlayed": 19.380208333333332,
-   "effectiveFieldGoalPercentage": "49.2%",
-   "trueShootingPercentage": "50.8%",
-   "offensiveReboundsPercentage": "2.5%",
-   "defensiveReboundsPercentage": "10.1%",
-   "reboundsPercentage": "6.2%",
-   "assistsToTurnoversRatio": 1.7,
-   "assistsRatio": "18.4%",
-   "turnoversRatio": "11%",
-   "twoPointAttemptsRatio": "31.4%",
-   "threePointAttemptsRatio": "34.9%",
-   "freeThrowsRate": "15%",
-   "possesions": 12.5,
-   "player": {
-    "code": "009992",
-    "name": "BRIZUELA, DARIO",
-    "team": "BAR"
    }
   },
   {
@@ -13642,21 +13642,6 @@
   {
    "playerRanking": 64,
    "gamesPlayed": 16.0,
-   "gamesStarted": 9.0,
-   "wins": 12.0,
-   "losses": 4.0,
-   "minutesPlayed": 13.967708333333333,
-   "doubleDoubles": 0.0,
-   "tripleDoubles": 0.0,
-   "player": {
-    "code": "011204",
-    "name": "GRANT, JERIAN",
-    "team": "PAN"
-   }
-  },
-  {
-   "playerRanking": 64,
-   "gamesPlayed": 16.0,
    "gamesStarted": 2.0,
    "wins": 7.0,
    "losses": 9.0,
@@ -13667,6 +13652,21 @@
     "code": "009992",
     "name": "BRIZUELA, DARIO",
     "team": "BAR"
+   }
+  },
+  {
+   "playerRanking": 65,
+   "gamesPlayed": 16.0,
+   "gamesStarted": 9.0,
+   "wins": 12.0,
+   "losses": 4.0,
+   "minutesPlayed": 13.967708333333333,
+   "doubleDoubles": 0.0,
+   "tripleDoubles": 0.0,
+   "player": {
+    "code": "011204",
+    "name": "GRANT, JERIAN",
+    "team": "PAN"
    }
   },
   {
@@ -17547,27 +17547,6 @@
   {
    "playerRanking": 64,
    "gamesPlayed": 16.0,
-   "gamesStarted": 9.0,
-   "twoPointAttemptsShare": "7.3%",
-   "threePointAttemptsShare": "5.9%",
-   "freeThrowsAttemptsShare": "3.4%",
-   "twoPointersMadeShare": "7.5%",
-   "threePointersMadeShare": "5.6%",
-   "freeThrowsMadeShare": "4%",
-   "twoPointRate": "60.6%",
-   "threePointRate": "39.4%",
-   "pointsFromTwoPointersPercentage": "55.4%",
-   "pointsFromThreePointersPercentage": "32.5%",
-   "pointsFromFreeThrowsPercentage": "12%",
-   "player": {
-    "code": "011204",
-    "name": "GRANT, JERIAN",
-    "team": "PAN"
-   }
-  },
-  {
-   "playerRanking": 64,
-   "gamesPlayed": 16.0,
    "gamesStarted": 2.0,
    "twoPointAttemptsShare": "10.2%",
    "threePointAttemptsShare": "15%",
@@ -17584,6 +17563,27 @@
     "code": "009992",
     "name": "BRIZUELA, DARIO",
     "team": "BAR"
+   }
+  },
+  {
+   "playerRanking": 65,
+   "gamesPlayed": 16.0,
+   "gamesStarted": 9.0,
+   "twoPointAttemptsShare": "7.3%",
+   "threePointAttemptsShare": "5.9%",
+   "freeThrowsAttemptsShare": "3.4%",
+   "twoPointersMadeShare": "7.5%",
+   "threePointersMadeShare": "5.6%",
+   "freeThrowsMadeShare": "4%",
+   "twoPointRate": "60.6%",
+   "threePointRate": "39.4%",
+   "pointsFromTwoPointersPercentage": "55.4%",
+   "pointsFromThreePointersPercentage": "32.5%",
+   "pointsFromFreeThrowsPercentage": "12%",
+   "player": {
+    "code": "011204",
+    "name": "GRANT, JERIAN",
+    "team": "PAN"
    }
   },
   {
