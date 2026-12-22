@@ -1,7 +1,7 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-21T23:07:11.623156+00:00",
+ "fetchedAt": "2026-12-22T06:51:49.256677+00:00",
  "updatedAt": null,
  "rows": [
   {
@@ -11,14 +11,6 @@
    "status": "Out",
    "round": "",
    "comment": "Foot"
-  },
-  {
-   "team": "FBT",
-   "position": "G",
-   "name": "Wade Baldwin IV",
-   "status": "Out",
-   "round": "",
-   "comment": "Personal"
   },
   {
    "team": "BAY",
@@ -40,7 +32,7 @@
    "team": "BJK",
    "position": "C",
    "name": "Metecan Birsen",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Back"
   },
@@ -69,7 +61,7 @@
    "comment": "Foot"
   },
   {
-   "team": "CZV",
+   "team": "HTA",
    "position": "G",
    "name": "Jared Butler",
    "status": "Out",
@@ -80,7 +72,7 @@
    "team": "HTA",
    "position": "C",
    "name": "Bruno Caboclo",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": ""
   },
@@ -96,14 +88,6 @@
    "team": "EFS",
    "position": "G",
    "name": "Isaia Cordinier",
-   "status": "Out",
-   "round": "",
-   "comment": "Knee"
-  },
-  {
-   "team": "ASV",
-   "position": "F",
-   "name": "Jae Crowder",
    "status": "Out",
    "round": "",
    "comment": "Knee"
@@ -184,7 +168,7 @@
    "team": "MIL",
    "position": "G",
    "name": "Marko Guduric",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Ankle"
   },
@@ -256,7 +240,7 @@
    "team": "VBC",
    "position": "G",
    "name": "Lucas Mari",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": ""
   },
@@ -269,28 +253,12 @@
    "comment": "Knee"
   },
   {
-   "team": "HTA",
-   "position": "G",
-   "name": "Vasilije Micic",
-   "status": "Game time",
-   "round": "",
-   "comment": "Not Injury Related"
-  },
-  {
    "team": "CZV",
    "position": "G",
    "name": "Stefan Miljenovic",
    "status": "Out",
    "round": "",
    "comment": "Ankle"
-  },
-  {
-   "team": "ASV",
-   "position": "G",
-   "name": "Patty Mills",
-   "status": "Out",
-   "round": "",
-   "comment": "Personal"
   },
   {
    "team": "BAR",
@@ -304,7 +272,7 @@
    "team": "DUB",
    "position": "G",
    "name": "Davion Mintz",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Ribs"
   },
@@ -312,7 +280,7 @@
    "team": "PAO",
    "position": "F",
    "name": "Konstantinos Mitoglou",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Hamstring"
   },
@@ -336,7 +304,7 @@
    "team": "CZV",
    "position": "F",
    "name": "Jordan Nwora",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Foot"
   },
@@ -344,7 +312,7 @@
    "team": "CZV",
    "position": "F",
    "name": "Semi Ojeleye",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Ankle"
   },
@@ -352,7 +320,7 @@
    "team": "OLY",
    "position": "F",
    "name": "Kostas Papanikolaou",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Illness"
   },
@@ -397,14 +365,6 @@
    "comment": "Not Injury Related"
   },
   {
-   "team": "HTA",
-   "position": "G",
-   "name": "Bar Timor",
-   "status": "Out",
-   "round": "",
-   "comment": ""
-  },
-  {
    "team": "PAR",
    "position": "G",
    "name": "Luca Vildoza",
@@ -416,7 +376,7 @@
    "team": "BJK",
    "position": "G",
    "name": "Lonnie Walker IV",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": ""
   },
@@ -424,17 +384,17 @@
    "team": "DUB",
    "position": "G",
    "name": "McKinley Wright IV",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Knee"
   },
   {
-   "team": "BJK",
-   "position": "C",
-   "name": "Ante Zizic",
+   "team": "PAO",
+   "position": "F",
+   "name": "Guerschon Yabusele",
    "status": "Out",
    "round": "",
-   "comment": ""
+   "comment": "Knee"
   }
  ]
 }

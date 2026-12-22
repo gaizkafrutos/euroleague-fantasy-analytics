@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-21T23:07:48.220371+00:00",
+ "generatedAt": "2026-12-22T06:53:04.717611+00:00",
  "currentRound": 19,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 108,
  "lastPriceCapture": "2026-12-21T15:47:00.129789+00:00",
- "lastPriceCheck": "2026-12-21T23:07:12.642340+00:00",
+ "lastPriceCheck": "2026-12-22T06:52:15.135034+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.82
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-21T23:07:16.465256+00:00",
+  "generatedAt": "2026-12-22T06:52:19.503179+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1286,7 +1286,7 @@
  },
  "formulaCheck": {
   "ok": true,
-  "checkedAt": "2026-12-21T23:07:45.605064+00:00",
+  "checkedAt": "2026-12-22T06:53:01.304425+00:00",
   "capturedAt": "2026-12-21T15:47:00.129789+00:00",
   "players": 296,
   "exact": 259,
@@ -1316,8 +1316,8 @@
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
   "updatedAt": "2026-12-21T19:32:00",
-  "fetchedAt": "2026-12-21T23:07:11.623156+00:00",
-  "rows": 171,
+  "fetchedAt": "2026-12-22T06:51:49.256677+00:00",
+  "rows": 166,
   "matched": 111,
   "unmatched": [
    "Reggie Perry (Besiktas Istanbul)",
@@ -1336,7 +1336,7 @@
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
     "updatedAt": "2026-12-21T19:32:00",
-    "fetchedAt": "2026-12-21T23:07:11.412346+00:00",
+    "fetchedAt": "2026-12-22T06:51:49.031525+00:00",
     "rows": 117,
     "matched": 108,
     "flagged": 108
@@ -1345,9 +1345,9 @@
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-21T23:07:11.623156+00:00",
-    "rows": 54,
-    "matched": 53,
+    "fetchedAt": "2026-12-22T06:51:49.256677+00:00",
+    "rows": 49,
+    "matched": 48,
     "flagged": 3
    }
   ],
