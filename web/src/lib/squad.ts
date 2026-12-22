@@ -25,7 +25,10 @@ export const MAX_PER_CLUB = 6;
  *  2-2-1, 1-2-2, 2-1-2, 1-3-1 y 3-1-1. Con 4-4-2 en plantilla son justo las
  *  que tienen al menos uno de cada puesto, que es como se aplica. */
 export const ALLOWED_FORMATIONS = ["2-2-1", "1-2-2", "2-1-2", "1-3-1", "3-1-1"] as const;
-export const DEFAULT_BUDGET = 100;
+/** Presupuesto de partida de la consola hasta que cada uno pone el suyo. Se
+ *  empieza la temporada con 100, pero las plantillas se revalorizan: las que
+ *  valían 100 entre la J2 y la J12 valen hoy entre 103 y 110. */
+export const DEFAULT_BUDGET = 110;
 /** Holgura para comparar sumas de precios con un decimal: 99,99999 cabe en 100. */
 export const BUDGET_EPS = 1e-6;
 
@@ -36,9 +39,18 @@ export function isOut(player: Player): boolean {
   return player.availability?.level === "out";
 }
 
-/** Fichable esta jornada: ni de baja ni sin inscribir en la Euroliga. */
+/** Nadie dice que esté lesionado, pero no juega: lleva tres o más partidos
+ *  fuera, o no ha debutado. Su valoración se enseña entera (solo la baja el
+ *  parte de lesiones); lo que no se hace es recomendarlo. */
+export function isInactive(player: Player): boolean {
+  if (player.isCoach || player.availability || !player.playForm) return false;
+  return player.playForm.missed === null || player.playForm.missed >= 3;
+}
+
+/** Recomendable esta jornada: ni de baja, ni sin inscribir en la Euroliga, ni
+ *  fuera de la rotación. Es la misma regla que usa el optimizador del pipeline. */
 export function isSignable(player: Player): boolean {
-  return !isOut(player) && player.registered !== false;
+  return !isOut(player) && player.registered !== false && !isInactive(player);
 }
 
 /** Lo que de verdad va a puntuar: un jugador de baja proyecta 0 aunque su
@@ -413,8 +425,8 @@ export interface BuiltSquad {
  *
  *  Se aparta primero lo que cuesta el entrenador más barato, se llenan los
  *  diez puestos y con lo que sobra se elige el mejor entrenador que quepa.
- *  Solo se usa cuando el presupuesto no es el de 100: para 100 créditos la
- *  consola carga el óptimo exacto que resolvió el pipeline.
+ *  Contra el óptimo exacto del pipeline se queda a menos de medio punto (lo
+ *  comprueba `npm run verify:squad`).
  */
 export function buildSquad(
   market: Player[],

@@ -20,7 +20,7 @@ import AddToSquad from "@/components/team/AddToSquad";
 import ValueScatter from "@/components/charts/ValueScatter";
 import { BarCell, Delta, PlayerCell } from "@/components/ui/primitives";
 import { credits, displayName, num, percent } from "@/lib/format";
-import { fixtureLabel, fixtureName, playRisk, projectionNote, turnLabel } from "@/lib/projection";
+import { absenceNote, fixtureLabel, fixtureName, playRisk, projectionNote, turnLabel } from "@/lib/projection";
 import type { Player, Team } from "@/lib/types";
 
 type SortKey =
@@ -71,7 +71,7 @@ const COLUMNS: Array<{ key: SortKey; label: string; title: string; optional?: bo
   {
     key: "projectedFp",
     label: "Proyección",
-    title: "Puntos fantasy esperados la próxima jornada, ya descontada la probabilidad de que no juegue",
+    title: "Puntos fantasy esperados la próxima jornada, entera salvo que esté en el parte de lesiones",
   },
   { key: "valueProjected", label: "Pts/cr", title: "Puntos proyectados por crédito" },
   {
@@ -307,7 +307,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
   }
 
   const activeFilters =
-    positions.size +
     (team ? 1 : 0) +
     (maxPrice !== null && maxPrice < priceCeiling ? 1 : 0) +
     (minGames ? 1 : 0) +
@@ -501,6 +500,29 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
         </div>
       </div>
 
+      {/* El puesto es el filtro que se usa siempre: a la vista, no plegado. */}
+      <div className="filter-pos" role="group" aria-label="Puesto">
+        <button
+          type="button"
+          className="chip"
+          aria-pressed={positions.size === 0}
+          onClick={() => setPositions(new Set())}
+        >
+          Todos
+        </button>
+        {(["G", "F", "C"] as const).map((position) => (
+          <button
+            key={position}
+            type="button"
+            className="chip"
+            aria-pressed={positions.has(position)}
+            onClick={() => togglePosition(position)}
+          >
+            {position === "G" ? "Bases" : position === "F" ? "Aleros" : "Pívots"}
+          </button>
+        ))}
+      </div>
+
       {view === "tabla" && columnsOpen ? (
         <div className="column-picker only-wide" role="group" aria-label="Columnas visibles">
           <span className="control-label">Añadir columnas</span>
@@ -559,23 +581,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
       ) : null}
 
       <div className={`filter-panel${filtersOpen ? " is-open" : ""}`}>
-        <div className="control">
-          <span className="control-label">Posición</span>
-          <div className="row" style={{ gap: 6 }}>
-            {(["G", "F", "C"] as const).map((position) => (
-              <button
-                key={position}
-                type="button"
-                className="chip"
-                aria-pressed={positions.has(position)}
-                onClick={() => togglePosition(position)}
-              >
-                {position === "G" ? "Bases" : position === "F" ? "Aleros" : "Pívots"}
-              </button>
-            ))}
-          </div>
-        </div>
-
         <label className="control filter-team">
           <span className="control-label">Equipo</span>
           <select className="select" value={team} onChange={(event) => setTeam(event.target.value)}>
@@ -774,7 +779,7 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
                     <PlayerCell player={player} linked={false} />
                     <span className="market-row-proj">
                       <b className="num">{num(player.projectedFp)}</b>
-                      <i>{risk !== null ? `${percent(risk)} juega` : "puntos"}</i>
+                      <i>{risk !== null ? `${percent(risk)} juega` : (absenceNote(player, true) ?? "puntos")}</i>
                     </span>
                     <span className="market-row-meta num">
                       <span>

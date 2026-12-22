@@ -19,23 +19,28 @@ Encima, dos ajustes de contexto medidos en los propios datos:
   - CANCHA: el factor local/visitante de toda la liga.
 
 `backtest()` predice cada partido de una temporada solo con los anteriores y
-compara con el modelo de antes. Los parámetros de `PARAMS` salen de ahí: una
+los compara con la media de cada jugador. Los parámetros de `PARAMS` salen de ahí: una
 rejilla de 27 combinaciones sobre la 2025-26 (7.924 partidos) dio el mejor
 error medio con el rival al 50 %, 100 min de colchón y vida media de 3
 partidos: 5,945 frente a 6,072 del modelo de antes y 6,098 de la media.
 
 En octubre de 2026 lo publicado sobreestimaba +0,49 en J2–J6 (sobre todo a los
 caros): los minutos del año pasado no contaban con rotaciones más largas. Con
-`league_minutes_scale` y el colchón de minutos en 1, y el tope de 0,95 a la
-probabilidad de jugar por historial (config.PLAY_SHARE_CAP), la reconstrucción
-de lo publicado pasa de MAE 4,519 / sesgo +0,49 a 4,444 / +0,01, con el
-Spearman igual (0,608 → 0,610).
+`league_minutes_scale` y el colchón de minutos en 1, la reconstrucción de lo
+publicado pasa de MAE 4,519 / sesgo +0,49 a 4,444 / +0,01.
+
+En diciembre de 2026 se probó a cambiar vida media (3, 5, 8, 12), colchón (100 a
+300 min) y peso del precio, y a añadir el marcador esperado y las bajas de los
+compañeros, ajustando en la 2025-26 y comprobando en la 2026-27: ninguna
+variante mejora más de 0,03 puntos de error, dentro del ruido. Los parámetros se
+quedan como estaban y la prueba desde la J12 sigue siendo limpia.
 """
 from __future__ import annotations
 
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
+from functools import cache
 from typing import Any
 
 import numpy as np
@@ -392,29 +397,16 @@ def band_check(rows: pd.DataFrame) -> dict[str, float] | None:
 # ---------------------------------------------------------------------------
 # Backtest
 # ---------------------------------------------------------------------------
-def _legacy_projection(history: pd.DataFrame, targets: pd.DataFrame) -> pd.Series:
-    """El modelo de antes (metrics.project_fantasy_points) sobre el mismo historial."""
-    from efa.metrics import player_performance, project_fantasy_points
-
-    perf = player_performance(history)
-    table = targets[["person_code"]].merge(perf, on="person_code", how="left")
-    table["fpt"] = np.nan
-    return pd.Series(project_fantasy_points(table, baseline=False).to_numpy(), index=targets.index).where(
-        table["games_played"].fillna(0).to_numpy() > 0
-    )
-
-
 def backtest_rows(
     gamelog: pd.DataFrame,
     positions: dict[str, str],
     prior: pd.DataFrame | None = None,
     params: Params = PARAMS,
     *,
-    cache: dict[Any, pd.Series] | None = None,
     references: Callable[[int, pd.DataFrame], dict[str, dict[str, float]]] | None = None,
 ) -> pd.DataFrame:
     """Una fila por partido jugado, predicho solo con los anteriores (por
-    jornada): `round`, `y` (lo real), `v2`, `legacy`, `mean`, `prior_mean` y
+    jornada): `round`, `y` (lo real), `v2`, `v2c`, `mean`, `prior_mean` y
     `games` (partidos jugados antes). Es la materia prima de `backtest()` y de
     las horquillas (`residual_bands`)."""
     log_sorted = gamelog.sort_values(["utc_date", "game_code"])
@@ -434,15 +426,8 @@ def backtest_rows(
             continue
         implied = references(int(r), history) if references else None
         v2 = project(targets, history, prior, positions, params, implied_prior=implied)
-        # El modelo de antes no depende de `params`: se calcula una vez por jornada.
-        if cache is not None and r in cache:
-            legacy = cache[r]
-        else:
-            legacy = _legacy_projection(history, targets) if not history.empty else pd.Series(np.nan, index=targets.index)
-            if cache is not None:
-                cache[r] = legacy
-        games = history[history["played"]].groupby("person_code").size()
-        mean = history[history["played"]].groupby("person_code")["fantasy_points"].mean()
+        past = history[history["played"]].groupby("person_code")["fantasy_points"]
+        games, mean = past.size(), past.mean()
         # Calibrada con lo que se sabía antes de esta jornada (las filas de las
         # jornadas anteriores); sin muestra todavía, la proyección tal cual.
         earlier = fit_calibration(pd.concat(rows, ignore_index=True)) if rows else None
@@ -451,7 +436,6 @@ def backtest_rows(
             "y": targets["fantasy_points"].to_numpy(),
             "v2": v2["projection"].to_numpy(),
             "v2c": calibrate(v2["projection"], earlier).to_numpy(),
-            "legacy": legacy.to_numpy(),
             "mean": targets["person_code"].map(mean).to_numpy(),
             "prior_mean": targets["person_code"].map(prior_mean).to_numpy(),
             "games": targets["person_code"].map(games).fillna(0).to_numpy(),
@@ -467,19 +451,18 @@ def backtest(
     params: Params = PARAMS,
     *,
     min_games: int = 1,
-    cache: dict[Any, pd.Series] | None = None,
     references: Callable[[int, pd.DataFrame], dict[str, dict[str, float]]] | None = None,
     from_round: int | None = None,
 ) -> dict[str, Any]:
     """Predice cada partido de `gamelog` solo con los anteriores (por jornada).
 
-    Devuelve el error medio del modelo v2, del de antes y de la media simple
+    Devuelve el error medio del modelo (v2), de su versión calibrada y de la media
     sobre los mismos partidos: los del jugador con `min_games` o más jugados.
     `references(jornada, historial)` da la referencia de cada jugador con lo que
     se sabía antes de esa jornada (ver `price_references`). Con `from_round`
     solo se puntúan las jornadas desde esa (el historial sigue siendo todo).
     """
-    data = backtest_rows(gamelog, positions, prior, params, cache=cache, references=references)
+    data = backtest_rows(gamelog, positions, prior, params, references=references)
     if data.empty:
         return {"n": 0}
     data = data[data["games"] >= min_games]
@@ -490,7 +473,7 @@ def backtest(
             return {"n": 0}
     # Se comparan los modelos que tienen predicción en al menos la mitad de los
     # partidos, sobre los partidos en los que TODOS la tienen.
-    models = [c for c in ("v2", "v2c", "legacy", "mean", "prior_mean") if data[c].notna().mean() >= 0.5]
+    models = [c for c in ("v2", "v2c", "mean", "prior_mean") if data[c].notna().mean() >= 0.5]
     common = data.dropna(subset=models)
     if common.empty:
         return {"n": 0}
@@ -711,7 +694,6 @@ def _honesty_checks(log_now, positions, references, replace) -> dict[str, Any]:
     que se tocó un parámetro (ver PARAMS_FROZEN_ROUND). Es el único tramo en el
     que el modelo no ha visto antes lo que predice.
     """
-    cache: dict[Any, pd.Series] = {}
     variants = {
         "noOpponent": replace(PARAMS, opponent_weight=0.0),
         "noHome": replace(PARAMS, use_home=False),
@@ -720,12 +702,12 @@ def _honesty_checks(log_now, positions, references, replace) -> dict[str, Any]:
     }
     ablation: dict[str, float] = {}
     for name, params in variants.items():
-        result = backtest(log_now, positions, params=params, min_games=0, references=references, cache=cache)
+        result = backtest(log_now, positions, params=params, min_games=0, references=references)
         if result.get("v2"):
             ablation[name] = result["v2"]["mae"]
     out: dict[str, Any] = {"ablation": ablation, "frozenFromRound": PARAMS_FROZEN_ROUND}
     after = backtest(
-        log_now, positions, min_games=0, references=references, cache=cache, from_round=PARAMS_FROZEN_ROUND
+        log_now, positions, min_games=0, references=references, from_round=PARAMS_FROZEN_ROUND
     )
     if after.get("n"):
         out["afterFreeze"] = {key: after[key] for key in ("n", "rounds", "v2", "v2c", "mean") if key in after}
@@ -739,7 +721,7 @@ def run_backtests() -> dict[str, Any]:
     from dataclasses import asdict, replace
     from datetime import datetime, timezone
 
-    from efa import matchmodel
+    from efa import matchmodel, playmodel
     from efa.config import CROSSWALK_PATH, PRIOR_SEASON_CODE, SEASON_CODE, use_prior_season
     from efa.context import player_positions, season_gamelog
     from efa.ingest.official import load_reference
@@ -760,11 +742,21 @@ def run_backtests() -> dict[str, Any]:
         else pd.DataFrame(columns=["fantaking_id", "person_code", "club_code"])
     )
 
+    # Mercado y referencias de cada jornada, una vez: las seis pasadas del
+    # backtest piden siempre los mismos.
+    @cache
+    def market_for(round_number: int) -> pd.DataFrame:
+        return market_before_round(snapshots, crosswalk, games_now, round_number)
+
+    by_round: dict[int, dict[str, dict[str, float]]] = {}
+
     def references(round_number: int, history: pd.DataFrame) -> dict[str, dict[str, float]]:
-        return price_references(market_before_round(snapshots, crosswalk, games_now, round_number), history, positions)
+        if round_number not in by_round:
+            by_round[round_number] = price_references(market_for(round_number), history, positions)
+        return by_round[round_number]
 
     def values_for_round(round_number: int) -> dict[str, float]:
-        return matchmodel.roster_values(market_before_round(snapshots, crosswalk, games_now, round_number))
+        return matchmodel.roster_values(market_for(round_number))
 
     out: dict[str, Any] = {"generatedAt": datetime.now(timezone.utc).isoformat(), "params": asdict(PARAMS)}
     if not log_prior.empty:
@@ -790,12 +782,15 @@ def run_backtests() -> dict[str, Any]:
     # Lo que la web publicó antes de cada jornada, frente a lo que pasó.
     from efa.context import season_boxscores
     from efa.gamelogs import build_coach_gamelog
-    from efa.published import evaluate_published
+    from efa.published import evaluate_published, finished_rounds, load_predictions
 
     coach_log = build_coach_gamelog(season_boxscores(SEASON_CODE), games_now)
     published = evaluate_published(log_now, games_now, snapshots, coach_log)
     if published:
         out["published"] = published
+    out["doubtByMissed"] = playmodel.fit_doubt(
+        playmodel.doubt_rows(load_predictions(), log_now, finished_rounds(games_now))
+    )
     out["coach"] = (
         {
             "code": PRIOR_SEASON_CODE,

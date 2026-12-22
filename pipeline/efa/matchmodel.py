@@ -184,6 +184,27 @@ def coach_points_actual(margin: float, overtime: bool) -> float:
     return -5.0 if size <= 10 else -10.0 if size <= 20 else -20.0
 
 
+def win_check(calls: list[tuple[float, bool]]) -> dict[str, Any]:
+    """La probabilidad de ganar frente a lo que pasó: cuántas veces ganó el
+    favorito y, por lo seguro que se daba, lo dicho frente a lo ocurrido."""
+    favourite = [(max(p, 1 - p), won == (p >= 0.5)) for p, won in calls]
+    bands = []
+    for low, high in ((0.5, 0.6), (0.6, 0.7), (0.7, 1.01)):
+        part = [(p, hit) for p, hit in favourite if low <= p < high]
+        if part:
+            bands.append({
+                "from": low,
+                "n": len(part),
+                "predicted": round(sum(p for p, _ in part) / len(part), 3),
+                "real": round(sum(hit for _, hit in part) / len(part), 3),
+            })
+    return {
+        "n": len(favourite),
+        "favouriteWins": round(sum(hit for _, hit in favourite) / len(favourite), 3),
+        "bands": bands,
+    }
+
+
 def backtest(
     games: list[dict[str, Any]],
     prior_games: list[dict[str, Any]] | None = None,
@@ -195,6 +216,7 @@ def backtest(
     rounds = sorted({int(g["round"]) for g in played if g.get("round")})
     model_err: list[float] = []
     mean_err: list[float] = []
+    calls: list[tuple[float, bool]] = []  # (probabilidad de que gane el local, ganó)
     for r in rounds:
         before = [g for g in played if int(g.get("round") or 0) < r]
         if len(before) < 20 and not prior_games:
@@ -209,6 +231,7 @@ def backtest(
         for g in (x for x in played if int(x.get("round") or 0) == r):
             ot = bool(((g.get("local") or {}).get("partials") or {}).get("extraPeriods"))
             m = float(g["local"]["score"]) - float(g["road"]["score"])
+            calls.append((model.win_prob(g["local"]["club"]["code"], g["road"]["club"]["code"], True), m > 0))
             for club, rival, home, sign in ((g["local"]["club"]["code"], g["road"]["club"]["code"], True, 1),
                                             (g["road"]["club"]["code"], g["local"]["club"]["code"], False, -1)):
                 y = coach_points_actual(sign * m, ot)
@@ -222,4 +245,5 @@ def backtest(
         "n": len(model_err),
         "model": round(sum(model_err) / len(model_err), 3),
         "mean": round(sum(mean_err) / len(mean_err), 3) if mean_err else None,
+        "win": win_check(calls),
     }

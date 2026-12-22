@@ -9,34 +9,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "efa-squad";
-const CHANGE_EVENT = "efa-squad-change";
+import { onSquadChange, readSquad, writeSquad, type StoredSquad } from "@/lib/squad-storage";
+
 const SQUAD_SIZE = 10;
-
-interface Stored {
-  ids: number[];
-  coach: number | null;
-}
-
-function read(): Stored {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ids: [], coach: null };
-    const parsed = JSON.parse(raw) as Stored | number[];
-    return Array.isArray(parsed) ? { ids: parsed, coach: null } : { ids: parsed.ids ?? [], coach: parsed.coach ?? null };
-  } catch {
-    return { ids: [], coach: null };
-  }
-}
-
-function write(value: Stored) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-    window.dispatchEvent(new Event(CHANGE_EVENT));
-  } catch {
-    /* almacenamiento bloqueado: el botón no hace nada */
-  }
-}
 
 export default function AddToSquad({
   id,
@@ -49,17 +24,12 @@ export default function AddToSquad({
   name: string;
   compact?: boolean;
 }) {
-  const [squad, setSquad] = useState<Stored | null>(null);
+  const [squad, setSquad] = useState<StoredSquad | null>(null);
 
   useEffect(() => {
-    const sync = () => setSquad(read());
+    const sync = () => setSquad(readSquad());
     sync();
-    window.addEventListener("storage", sync);
-    window.addEventListener(CHANGE_EVENT, sync);
-    return () => {
-      window.removeEventListener("storage", sync);
-      window.removeEventListener(CHANGE_EVENT, sync);
-    };
+    return onSquadChange(sync);
   }, []);
 
   // Antes de leer el almacenamiento no se pinta estado: evita un parpadeo de
@@ -80,10 +50,10 @@ export default function AddToSquad({
   function toggle(event: React.MouseEvent) {
     event.preventDefault();
     event.stopPropagation();
-    const current = read();
-    if (isCoach) write({ ...current, coach: current.coach === id ? null : id });
-    else if (current.ids.includes(id)) write({ ...current, ids: current.ids.filter((value) => value !== id) });
-    else if (current.ids.length < SQUAD_SIZE) write({ ...current, ids: [...current.ids, id] });
+    const current = readSquad();
+    if (isCoach) writeSquad({ ...current, coach: current.coach === id ? null : id });
+    else if (current.ids.includes(id)) writeSquad({ ...current, ids: current.ids.filter((value) => value !== id) });
+    else if (current.ids.length < SQUAD_SIZE) writeSquad({ ...current, ids: [...current.ids, id] });
   }
 
   // Con otro entrenador ya en la plantilla, ficharlo es sustituirlo: el botón

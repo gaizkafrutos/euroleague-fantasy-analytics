@@ -1,8 +1,6 @@
 /* Los estilos de la web, por zonas. El ORDEN IMPORTA: las reglas de abajo
-   pisan a las de arriba (los ajustes de móvil y los de cada página van
-   después de las piezas comunes). Era un solo fichero de 8.500 líneas; se
-   partió tal cual, sin mover una regla, así que cada fichero conserva el orden
-   que tenía. Para añadir algo, al final del fichero de su zona. */
+   pisan a las de arriba, y 12-visibilidad.css va la última a propósito (decide
+   qué se ve en cada ancho). Para añadir algo, al final del fichero de su zona. */
 @import "./styles/01-tokens.css";
 @import "./styles/02-base.css";
 @import "./styles/03-componentes.css";
@@ -12,4 +10,6 @@
 @import "./styles/07-equipos.css";
 @import "./styles/08-mi-equipo.css";
 @import "./styles/09-capa-avanzada.css";
-@import "./styles/10-ajustes.css";
+@import "./styles/10-comparar.css";
+@import "./styles/11-metodologia.css";
+@import "./styles/12-visibilidad.css";

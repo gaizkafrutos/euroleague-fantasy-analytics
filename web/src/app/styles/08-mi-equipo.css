@@ -23,11 +23,6 @@
   gap: 22px;
 }
 
-.cancha-pickers .select {
-  width: 100%;
-  min-width: 0;
-}
-
 .cancha-head {
   margin-bottom: 24px;
 }
@@ -94,12 +89,6 @@
   display: block;
   margin: 0;
   padding-left: 32px;
-}
-
-.cancha-pickers {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
 }
 
 .cancha-empty {
@@ -515,10 +504,6 @@
 @media (min-width: 640px) {
   .cancha-figures {
     grid-template-columns: repeat(4, 1fr);
-  }
-
-  .cancha-pickers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1233,15 +1218,6 @@
   color: var(--ink-muted);
 }
 
-.fichar-pos {
-  width: 6px;
-  height: 6px;
-  margin-right: 6px;
-  border-radius: 50%;
-  background: var(--pos-color, var(--ink-muted));
-  flex: none;
-}
-
 .fichar-note {
   font-size: 0.75rem;
   color: var(--ink-muted);
@@ -1325,3 +1301,436 @@
   }
 }
 
+/* --------------------------------------------------------------------------
+   Mi equipo — horquilla de la jornada
+   -------------------------------------------------------------------------- */
+.cancha-range {
+  display: grid;
+  gap: 10px;
+  padding-block: 8px 4px;
+}
+
+.cancha-range h2 {
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+  font-variation-settings: "wdth" 104, "wght" 720;
+}
+
+.srange {
+  display: grid;
+  gap: 8px;
+}
+
+.srange-track {
+  position: relative;
+  height: 30px;
+  margin-top: 34px;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+.srange-outer,
+.srange-inner {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+}
+
+.srange-outer {
+  background: color-mix(in srgb, var(--fantasy) 26%, transparent);
+}
+
+.srange-inner {
+  background: color-mix(in srgb, var(--fantasy) 58%, transparent);
+}
+
+.srange-dot {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.srange-opt {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink-muted);
+  border-radius: 2px;
+}
+
+.srange-opt i {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.srange-axis {
+  position: relative;
+  height: 52px;
+  margin-top: 6px;
+  font-size: 1.125rem;
+  color: var(--ink-2);
+}
+
+.srange-axis span {
+  position: absolute;
+  translate: -50% 0;
+}
+
+.srange-axis .is-mean {
+  color: var(--ink);
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.srange-read {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+
+.srange-read b {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Mi equipo: caja y plan de cambios
+   -------------------------------------------------------------------------- */
+.squad-cash {
+  flex: 0 0 110px;
+}
+
+.squad-cash .input {
+  width: 100%;
+}
+
+.plan-limit {
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.plan-steps {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+  counter-reset: plan;
+}
+
+.plan-steps > li {
+  counter-increment: plan;
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.plan-steps > li::before {
+  content: counter(plan);
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.plan-trade {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.plan-trade i {
+  font-style: normal;
+  font-size: var(--text-xs);
+}
+
+.plan-steps small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+}
+
+.plan-gain {
+  display: grid;
+  justify-items: end;
+  font-size: 1rem;
+}
+
+.plan-gain i {
+  font-style: normal;
+  font-size: 0.75rem;
+}
+
+.plan-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .squad-cash {
+    flex: 1 1 100%;
+  }
+
+  .plan-steps > li {
+    grid-template-columns: 22px 1fr;
+  }
+
+  .plan-gain {
+    grid-column: 2;
+    justify-items: start;
+    justify-content: start;
+    align-items: baseline;
+    grid-auto-flow: column;
+    gap: 8px;
+  }
+
+  .plan-limit button {
+    padding: 6px 10px;
+  }
+}
+
+.budget-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.budget-row .slider {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.budget-input {
+  flex: 0 0 84px;
+  width: 84px;
+}
+
+/* --------------------------------------------------------------------------
+   Alineación a mano
+   -------------------------------------------------------------------------- */
+.lineup-tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.lineup-help,
+.lineup-error {
+  margin: 0 0 12px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.lineup-help {
+  color: var(--ink-2);
+}
+
+.lineup-error {
+  color: var(--critical);
+  font-weight: 550;
+}
+
+.tok.is-editing {
+  cursor: pointer;
+}
+
+.tok-pick {
+  position: absolute;
+  inset: -4px;
+  z-index: 4;
+  border: 1px dashed var(--rule);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tok-pick:hover {
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+}
+
+.tok.is-picked .tok-pick {
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.tok-cap {
+  position: absolute;
+  right: 2px;
+  top: -8px;
+  z-index: 5;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.tok-cap:focus-visible {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tok-cap:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+/* Colocar a mano en el móvil: los marcos discontinuos se solapaban 4 px y la
+   ficha del capitán era más alta que las demás. */
+@media (max-width: 559px) {
+  .court-grid .tok-pick {
+    inset: 0;
+  }
+
+  .court-grid > .tok {
+    min-height: 196px;
+  }
+}
+
+/* Pista de escritorio: 1.150 px para cinco jugadores se leía vacía. */
+@media (min-width: 761px) {
+  .court {
+    max-width: 880px;
+    margin-inline: auto;
+  }
+}
+
+/* Zonas táctiles que quedaban cortas en el móvil: los nombres de la pista
+   (30 px) y las filas de la plantilla y del calendario del equipo (24 px).
+   El relleno negativo agranda la zona sin mover nada de lo que se ve. */
+.tok-name a {
+  padding-block: 12px;
+  margin-block: -12px;
+}
+
+/* --------------------------------------------------------------------------
+   Vistas de la plantilla completa: pestañas en el móvil, todo en escritorio
+   -------------------------------------------------------------------------- */
+.squad-pane {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+
+.cancha-figures .is-lead dd:first-of-type {
+  font-size: 1.75rem;
+}
+
+@media (max-width: 760px) {
+  .cancha {
+    gap: 18px;
+  }
+
+  .cancha-head {
+    margin-bottom: 14px;
+  }
+
+  .cancha-head .lede {
+    margin: 4px 0 0;
+  }
+
+  .squad-pane:not(.is-active) {
+    display: none;
+  }
+
+  .squad-tabs {
+    position: sticky;
+    top: calc(61px + env(safe-area-inset-top, 0px));
+    z-index: 6;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: 48px;
+  }
+
+  .squad-tabs button {
+    font-size: 0.875rem;
+  }
+
+  .plan-summary .button-primary {
+    width: 100%;
+  }
+}
+
+/* En escritorio la pista encogía al ancho de dos fichas: ahora los cinco van
+   en una fila. */
+@media (min-width: 761px) {
+  .court {
+    width: 100%;
+  }
+
+  .court-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .court-grid .slot-mid {
+    grid-column: auto;
+  }
+
+  .squad-controls {
+    justify-content: flex-start;
+  }
+
+  .squad-controls .squad-budget {
+    margin-left: 0;
+  }
+}
+
+/* En el móvil, las dos cifras lado a lado y sin deslizador: con el dedo no se
+   acierta con la décima. */
+@media (max-width: 760px) {
+  .squad-controls .squad-budget,
+  .squad-controls .squad-cash {
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .squad-controls .budget-input,
+  .squad-controls .squad-cash .input {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .squad-actions .button-ghost {
+    flex: 1 1 auto;
+    padding-inline: 10px;
+  }
+}

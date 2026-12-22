@@ -481,3 +481,127 @@
   }
 }
 
+/* La franja lila de la ficha: la tinta apagada no llegaba a 4,5 sobre el lila. */
+.ficha-band-grid dt,
+.ficha-band-grid dd em {
+  color: var(--ink-2);
+}
+
+/* Tabla de partidos de la ficha, bajo las barras. */
+.game-log {
+  margin-top: 16px;
+}
+
+/* Filas etiqueta–valor de la ficha: apiladas en estrecho, donde la etiqueta
+   y el valor partían los dos en dos líneas lado a lado. */
+@media (max-width: 480px) {
+  .fact-list > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+.ficha-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Nada por debajo de 12 px: cabecera de la ficha y unidades de las cifras. */
+.ficha-eyebrow {
+  font-size: 0.75rem;
+}
+
+.orb-label,
+.orb-pct {
+  font-size: 0.75rem;
+}
+
+.ficha-price {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 400px) {
+  .orb-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Ficha — perfil de juego, plegado al final
+   -------------------------------------------------------------------------- */
+.profile-fold {
+  border-top: 1px solid var(--rule);
+}
+
+.profile-fold > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  padding-block: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.profile-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-fold > summary::after {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 8px;
+  margin-left: auto;
+  align-self: center;
+  background: var(--chevron) center / contain no-repeat;
+  transition: transform 160ms ease-out;
+}
+
+.profile-fold[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.profile-fold-title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.profile-fold-note {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.profile-fold-body {
+  display: grid;
+  gap: 28px;
+  padding-bottom: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-fold > summary::after {
+    transition: none;
+  }
+}
+
+/* Sin parte de lesiones pero sin jugar: aviso, no descuento. */
+.ficha-note.is-notice {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* En estrecho, dos columnas de dato y etiqueta: una fila por dato eran ocho
+   líneas de aire. */
+@media (max-width: 480px) {
+  .fact-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+
+  .fact-list > div {
+    justify-content: flex-start;
+  }
+}

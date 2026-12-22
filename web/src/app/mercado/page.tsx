@@ -1,23 +1,22 @@
-/** El mercado.
+/** El mercado: la página que se abre para trabajar.
  *
- *  Era la portada. Cuando la portada pasó a ser una carta de presentación, todo
- *  esto se mudó aquí tal cual: las tres señales, el once óptimo y el explorador.
- *  Es una página normal, sin relato ni scroll dirigido — la que se abre para
- *  trabajar, no para que te cuenten qué es esto.
+ *  Seis listas cortas (chollos, capitanes, entrenadores, quién va a subir, rol
+ *  y regularidad) y el explorador completo. Hasta diciembre de 2026 enseñaba el
+ *  once óptimo con 100 créditos; a estas alturas nadie tiene 100, así que el
+ *  mejor equipo se calcula en Mi equipo, con el presupuesto de cada uno.
  */
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import MarketExplorer from "@/components/market/MarketExplorer";
-import { BarCell, PlayerCell, prettyName } from "@/components/ui/primitives";
+import Signals from "@/components/market/Signals";
+import { PlayerCell } from "@/components/ui/primitives";
 import detailsJson from "@/data/details.json";
-import { getPlayer, getTeam, lineup, meta, pricedPlayers, rosterPlayers, teams } from "@/lib/data";
-import { checkedLater, credits, dateTime, displayName, num, percent, positionLabel, positionShort } from "@/lib/format";
-import { optimalTrack, roundInPlay } from "@/lib/projection";
+import { meta, players, pricedPlayers, rosterPlayers, teams } from "@/lib/data";
+import { checkedLater, credits, dateTime, num, percent } from "@/lib/format";
+import { fixtureName, roundInPlay } from "@/lib/projection";
 import { isSignable } from "@/lib/squad";
 import type { Player } from "@/lib/types";
-import Explain from "@/components/ui/Explain";
-import { clubName } from "@/lib/clubs";
 
 export const metadata: Metadata = {
   title: "Mercado",
@@ -47,7 +46,6 @@ export default function MercadoPage() {
   // hay "últimas cinco", y exigirlas dejaba las tres listas vacías hasta
   // octubre. Hasta la J5, el rol se mide contra la temporada anterior.
   const inPlay = roundInPlay(meta.schedule);
-  const track = optimalTrack(meta.modelBacktest?.published);
   const roundsPlayed = Math.max(meta.currentRound - 1, 0);
   const early = roundsPlayed < 5;
   const minGames = Math.min(5, Math.max(1, roundsPlayed));
@@ -60,9 +58,11 @@ export default function MercadoPage() {
   const byCertainty = roundsPlayed < 3;
   const regularGames = Math.min(10, Math.max(3, roundsPlayed));
 
-  // Un chollo de baja no es un chollo: no se recomienda a quien no va a jugar.
+  // Ni bajas ni dudas: una lista de recomendados no puede empezar por alguien
+  // que quizá no juegue. Las dudas siguen en el explorador, con su aviso.
+  const recommendable = (player: Player) => isSignable(player) && player.availability?.level !== "doubt";
   const topBargains = [...universe]
-    .filter((player) => (player.perf.gamesPlayed ?? 0) >= minGames && isSignable(player))
+    .filter((player) => (player.perf.gamesPlayed ?? 0) >= minGames && recommendable(player))
     .sort((a, b) => (b.bargainScore ?? 0) - (a.bargainScore ?? 0))
     .slice(0, 5);
 
@@ -74,7 +74,7 @@ export default function MercadoPage() {
           (player) =>
             (player.perf.gamesPlayed ?? 0) >= 1 &&
             typeof player.perf.minutesPrior === "number" &&
-            isSignable(player),
+            recommendable(player),
         )
         .sort((a, b) => minutesGain(b) - minutesGain(a))
         .slice(0, 5)
@@ -83,7 +83,7 @@ export default function MercadoPage() {
           (player) =>
             (player.perf.gamesPlayed ?? 0) >= 5 &&
             (player.perf.minutesShareTrend ?? 0) > 0 &&
-            isSignable(player),
+            recommendable(player),
         )
         .sort((a, b) => (b.perf.minutesShareTrend ?? 0) - (a.perf.minutesShareTrend ?? 0))
         .slice(0, 5);
@@ -96,7 +96,7 @@ export default function MercadoPage() {
       : Number.POSITIVE_INFINITY;
   const mostConsistent = byCertainty
     ? [...universe]
-        .filter((player) => (player.projectedFp ?? 0) >= 10 && isSignable(player))
+        .filter((player) => (player.projectedFp ?? 0) >= 10 && recommendable(player))
         .sort((a, b) => spread(a) - spread(b))
         .slice(0, 5)
     : [...universe]
@@ -104,290 +104,191 @@ export default function MercadoPage() {
           (player) =>
             (player.perf.gamesPlayed ?? 0) >= regularGames &&
             (player.perf.fpAvg ?? 0) >= 10 &&
-            isSignable(player),
+            recommendable(player),
         )
         .sort((a, b) => (b.perf.consistency ?? 0) - (a.perf.consistency ?? 0))
         .slice(0, 5);
 
-  const isBaseline = meta.performanceSource.isBaseline;
-  const hasLineup = Boolean(lineup.available && lineup.players);
+  const byProjection = (a: Player, b: Player) => (b.projectedFp ?? 0) - (a.projectedFp ?? 0);
+  const captains = universe.filter(recommendable).sort(byProjection).slice(0, 5);
+  const coaches = players
+    .filter((player) => player.isCoach && (player.price ?? 0) > 0 && player.schedule.next)
+    .sort(byProjection)
+    .slice(0, 5);
+  const aboutToRise = universe
+    .filter((player) => recommendable(player) && player.outlook)
+    .sort(
+      (a, b) =>
+        (b.outlook?.riseProb ?? 0) - (a.outlook?.riseProb ?? 0) ||
+        (b.outlook?.expectedChange ?? 0) - (a.outlook?.expectedChange ?? 0),
+    )
+    .slice(0, 5);
 
-  // Quién puntúa al 100 % y quién a la mitad. Sin esto la tabla enseña diez
-  // nombres y deja creer que suman todos igual, que es justo lo que no pasa.
-  const starters = new Set(lineup.starters ?? []);
-  const maxProjection = Math.max(1, ...(lineup.players ?? []).map((player) => player.projection ?? 0));
-  const bench = new Set(lineup.bench ?? []);
+  const isBaseline = meta.performanceSource.isBaseline;
 
   return (
     <>
-      <section className="shell hero">
+      <section className="shell hero is-compact">
         <h1>Mercado</h1>
         <p className="lede">
-          Quién rinde más de lo que cuesta, quién va a subir y quién está perdiendo sitio.
+          Jornada {meta.currentRound}
+          {inPlay ? ` en juego (${inPlay.played} de ${inPlay.games} partidos)` : ""}
+          {" · "}
+          {meta.lastPriceCapture ? `precios del ${dateTime(meta.lastPriceCapture)}` : "sin precios todavía"}
+          {meta.priceFreshness?.stale ? " (pendientes de revalorizar)" : ""}
         </p>
-
-        {/* Los datos van como una frase (el punto se pega a lo anterior con
-            un espacio duro y nunca empieza línea) y los enlaces aparte: en el
-            móvil la franja se partía en cinco líneas con puntos sueltos. */}
-        <div className="status-strip">
-          <p className="status-facts">
-            <span className={`status-dot${isBaseline ? "" : " is-live"}`} aria-hidden />
-            {meta.seasonLabel}
-            {" · "}
+        <details className="explain">
+          <summary>De dónde salen los datos</summary>
+          <p>
+            {meta.seasonLabel}:{" "}
             {isBaseline
-              ? `Referencia: ${meta.performanceSource.games} partidos de la 2025-26`
+              ? `referencia de ${meta.performanceSource.games} partidos de la 2025-26`
               : `${meta.performanceSource.games} partidos de esta temporada`}
-            {" · "}
-            <span className="num">
-              {universe.length} jugadores, {percent(meta.matchRate)} identificados
-            </span>
-            {" · "}
-            <span className="num" title={`${meta.priceSnapshots} capturas con cambios guardadas`}>
-              {meta.lastPriceCapture
-                ? `Precios del ${dateTime(meta.lastPriceCapture)}`
-                : "Sin precios todavía"}
-              {checkedLater(meta) ? `, comprobados el ${dateTime(meta.lastPriceCheck)}` : ""}
-              {meta.priceFreshness?.stale ? " (pendientes de revalorizar)" : ""}
-            </span>
+            , {universe.length} jugadores en el mercado y {percent(meta.matchRate)} identificados.
+            {checkedLater(meta) ? ` Precios comprobados el ${dateTime(meta.lastPriceCheck)}.` : ""}
+            {inPlay
+              ? ` Quien ya ha jugado cuenta con su partido de la jornada ${meta.currentRound + 1}.`
+              : ""}{" "}
+            <Link href="/metodologia">Metodología</Link>.
           </p>
-          <p className="status-links">
-            <a href="#explorador">Ir al explorador</a>
-            <Link href="/comparar">Comparar jugadores</Link>
-            <Link href="/metodologia">Metodología</Link>
-          </p>
+        </details>
+        <div className="hero-actions">
+          <Link className="button-primary" href="/mi-equipo">
+            Montar mi equipo
+          </Link>
+          <a className="button-ghost" href="#explorador">
+            Buscar jugadores
+          </a>
         </div>
       </section>
 
       {/* -------------------------------------------------------- señales */}
-      <section className="section shell">
-        <div className="section-head">
-          <div>
-            <h2>Las tres señales de la semana</h2>
-          </div>
-          <p className="card-note" style={{ margin: 0 }}>
-            {early
-              ? `Con ${roundsPlayed} ${roundsPlayed === 1 ? "jornada jugada" : "jornadas jugadas"}, el rol se compara con la temporada pasada.`
-              : `El rol pide 5 partidos jugados; la regularidad, ${regularGames}.`}
-          </p>
-        </div>
-
-        <div className="grid grid-3 signals">
-          <RankCard
-            title="Mejores chollos"
-            note="Los que más proyectan por encima de lo normal a su precio: debajo, cuántos puntos de más. El número es su percentil en el mercado."
-            detail={(player) =>
-              typeof player.valueOverPrice === "number"
-                ? `${signedNum(player.valueOverPrice)} pts de más`
-                : ""
-            }
-            players={topBargains}
-            render={(player) => num(player.bargainScore, 0)}
-          />
-          <RankCard
-            title="Rol al alza"
-            note={
-              early
-                ? "Más minutos por partido que el año pasado: rol nuevo, o ganado."
-                : "Más minutos por partido en sus últimos partidos que en los primeros. Debajo, cuánto más del total de su equipo."
-            }
-            players={risingRole}
-            // Se ordena por la parte de los minutos del equipo (las prórrogas no
-            // la inflan), pero se enseña en minutos: "+6,5 pp" se leía como
-            // puntos fantasy.
-            render={(player) =>
-              early
-                ? `${minutesGain(player) >= 0 ? "+" : "−"}${num(Math.abs(minutesGain(player)))} min`
-                : `${signedNum(player.perf.minutesTrend ?? 0)} min`
-            }
-            detail={
-              early
-                ? undefined
-                : (player) => `${num((player.perf.minutesShareTrend ?? 0) * 100, 1)} % más del equipo`
-            }
-          />
-          <RankCard
-            title={byCertainty ? "Proyección más segura" : "Los más regulares"}
-            note={
-              byCertainty
-                ? "La horquilla más estrecha para lo que proyectan. Sin tres jornadas aún no hay regularidad propia."
-                : "Los que menos se mueven de su media. La cifra es entre qué puntos cae la mitad de sus partidos."
-            }
-            players={mostConsistent}
-            render={(player) =>
-              byCertainty
-                ? player.outlook
-                  ? `${num(player.outlook.floor, 0)}–${num(player.outlook.ceiling, 0)}`
-                  : "—"
-                : player.perf.fpFloor !== null && player.perf.fpCeiling !== null
-                  ? `${num(player.perf.fpFloor, 0)}–${num(player.perf.fpCeiling, 0)}`
-                  : percent(player.perf.consistency)
-            }
-            detail={
-              byCertainty
-                ? undefined
-                : (player) => `media ${num(player.perf.fpAvg)}`
-            }
-          />
-        </div>
+      <section className="section shell is-first">
+        <h2 className="section-title">Para la jornada {meta.currentRound}</h2>
+        <Signals
+          items={[
+            {
+              key: "chollos",
+              tab: "Chollos",
+              content: (
+                <RankCard
+                  title="Mejores chollos"
+                  note="Puntos que proyectan por encima de lo normal a su precio."
+                  detail={(player) => `${num(player.projectedFp)} pts · ${credits(player.price)}`}
+                  players={topBargains}
+                  render={(player) => (typeof player.valueOverPrice === "number" ? signedNum(player.valueOverPrice) : num(player.bargainScore, 0))}
+                />
+              ),
+            },
+            {
+              key: "capitan",
+              tab: "Capitán",
+              content: (
+                <RankCard
+                  title="Para capitán"
+                  note="Los que más proyectan. El capitán puntúa doble."
+                  players={captains}
+                  render={(player) => num(player.projectedFp)}
+                  detail={(player) =>
+                    typeof player.outlook?.p90 === "number" ? `techo ${num(player.outlook.p90, 0)} pts` : credits(player.price)
+                  }
+                />
+              ),
+            },
+            {
+              key: "entrenadores",
+              tab: "Entrenador",
+              content: (
+                <RankCard
+                  title="Entrenadores"
+                  note="Puntúan solo por el resultado: probabilidad de ganar su próximo partido."
+                  players={coaches}
+                  meta={(player) => fixtureName(player.schedule.next)}
+                  render={(player) => percent(player.schedule.next?.winProb ?? null)}
+                  detail={(player) => `${num(player.projectedFp)} pts · ${credits(player.price)}`}
+                />
+              ),
+            },
+            {
+              key: "suben",
+              tab: "Suben",
+              content: (
+                <RankCard
+                  title="Van a subir de precio"
+                  note="Probabilidad de que su precio suba tras la jornada."
+                  players={aboutToRise}
+                  render={(player) => percent(player.outlook?.riseProb ?? null)}
+                  detail={(player) => `${num(player.projectedFp)} pts · ${credits(player.price)}`}
+                />
+              ),
+            },
+            {
+              key: "rol",
+              tab: "Más minutos",
+              content: (
+                <RankCard
+                  title="Rol al alza"
+                  note={
+                    early
+                      ? "Más minutos por partido que el año pasado: rol nuevo, o ganado."
+                      : "Más minutos por partido en sus últimos partidos que en los primeros. Debajo, cuánto más del total de su equipo."
+                  }
+                  players={risingRole}
+                  // Se ordena por la parte de los minutos del equipo (las prórrogas no
+                  // la inflan), pero se enseña en minutos: "+6,5 pp" se leía como
+                  // puntos fantasy.
+                  render={(player) =>
+                    early
+                      ? `${minutesGain(player) >= 0 ? "+" : "−"}${num(Math.abs(minutesGain(player)))} min`
+                      : `${signedNum(player.perf.minutesTrend ?? 0)} min`
+                  }
+                  detail={
+                    early
+                      ? undefined
+                      : (player) => `${num((player.perf.minutesShareTrend ?? 0) * 100, 1)} % más del equipo`
+                  }
+                />
+              ),
+            },
+            {
+              key: "regulares",
+              tab: "Regulares",
+              content: (
+                <RankCard
+                  title={byCertainty ? "Proyección más segura" : "Los más regulares"}
+                  note={
+                    byCertainty
+                      ? "La horquilla más estrecha para lo que proyectan. Sin tres jornadas aún no hay regularidad propia."
+                      : "Los que menos se mueven de su media. La cifra es entre qué puntos cae la mitad de sus partidos."
+                  }
+                  players={mostConsistent}
+                  render={(player) =>
+                    byCertainty
+                      ? player.outlook
+                        ? `${num(player.outlook.floor, 0)}–${num(player.outlook.ceiling, 0)}`
+                        : "—"
+                      : player.perf.fpFloor !== null && player.perf.fpCeiling !== null
+                        ? `${num(player.perf.fpFloor, 0)}–${num(player.perf.fpCeiling, 0)}`
+                        : percent(player.perf.consistency)
+                  }
+                  detail={
+                    byCertainty
+                      ? undefined
+                      : (player) => `media ${num(player.perf.fpAvg)}`
+                  }
+                />
+              ),
+            },
+          ]}
+        />
       </section>
-
-      {/* -------------------------------------------------- once óptimo */}
-      {hasLineup && lineup.players ? (
-        <section className="section shell" id="once-optimo">
-          <div className="section-head">
-            <div>
-              <h2>El equipo óptimo con {credits(lineup.budget)}</h2>
-              <p className="card-note" style={{ margin: "8px 0 0", maxWidth: "62ch" }}>
-                La mejor plantilla posible con todas las reglas del juego.
-                {inPlay
-                  ? ` Con la jornada ${meta.currentRound} en juego (${inPlay.played} de ${inPlay.games} partidos), quien ya ha jugado cuenta con su partido de la jornada ${meta.currentRound + 1}.`
-                  : ""}
-              </p>
-              {track ? (
-                <p className="card-note" style={{ margin: "6px 0 0", maxWidth: "62ch" }}>
-                  Ojo con el total: en las {track.rounds} jornadas evaluadas, el óptimo publicado hizo{" "}
-                  {num(track.real, 0)} puntos de media donde proyectaba {num(track.projected, 0)}. Al
-                  elegir a los que más proyectan se eligen también los errores a favor.{" "}
-                  <Link href="/acierta">Jornada a jornada</Link>.
-                </p>
-              ) : null}
-              <Explain summary="Cómo se calcula">
-                4 bases, 4 aleros, 2 pívots, un entrenador y máximo 6 del mismo club. Resuelto por
-                programación entera, así que es el óptimo, no una aproximación.
-                {typeof lineup.scoredProjection === "number" ? (
-                  <>
-                    {" "}
-                    Suma llana de los once:{" "}
-                    {num((lineup.totalProjection ?? 0) + (lineup.coach?.projection ?? 0))} puntos.
-                    Con el capitán al doble, el quinteto y el sexto hombre al 100 % y el banquillo a
-                    la mitad, lo que de verdad puntúa son {num(lineup.scoredProjection)}: el
-                    presupuesto se concentra en los seis que puntúan enteros.
-                  </>
-                ) : null}
-              </Explain>
-            </div>
-            <div className="section-figure">
-              <div className="tile-value" style={{ marginTop: 0 }}>
-                {num(lineup.scoredProjection ?? lineup.totalProjection)}
-              </div>
-              <div className="muted num" style={{ fontSize: "0.75rem", marginTop: 4 }}>
-                pts con el baremo real · {credits(lineup.totalPrice)}
-              </div>
-            </div>
-          </div>
-
-          {/* La suma llana (el capitán suma el doble y el banquillo la mitad) va
-              dentro de "Cómo se calcula". */}
-
-          <div className="table-wrap only-wide" tabIndex={0} role="region" aria-label="Equipo óptimo">
-            <table className="data">
-              <caption className="sr-only">Equipo óptimo: jugador, rol, puesto, club, precio y proyección</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Jugador</th>
-                  <th scope="col" className="is-text">Rol</th>
-                  <th scope="col" className="is-text">Pos</th>
-                  <th scope="col" className="is-text">Club</th>
-                  <th scope="col" className="num">Precio</th>
-                  <th scope="col" className="num">Proyección</th>
-                </tr>
-              </thead>
-              <tbody>
-                {lineup.players.map((player) => (
-                  <tr key={player.key}>
-                    <td>
-                      <Link href={`/jugador/${player.key}`} className="player-name">
-                        {prettyName(player.name)}
-                      </Link>
-                    </td>
-                    <td className="is-text">
-                      <RoleBadge
-                        role={roleOf(player.key, starters, bench, lineup.sixth)}
-                        captain={lineup.captain === player.key}
-                      />
-                    </td>
-                    <td className="is-text" title={positionLabel(player.position)}>
-                      {positionShort(player.position)}
-                    </td>
-                    <td className="is-text">{clubName(player.club)}</td>
-                    <td className="num">{credits(player.price)}</td>
-                    <td className="num">
-                      <BarCell
-                        value={player.projection}
-                        fraction={(player.projection ?? 0) / maxProjection}
-                      />
-                    </td>
-                  </tr>
-                ))}
-                {lineup.coach ? (
-                  <tr>
-                    <td>{coachLabel(lineup.coach)}</td>
-                    <td className="is-text">
-                      <span className="badge">Entrenador</span>
-                    </td>
-                    <td className="is-text">E</td>
-                    <td className="is-text">{clubName(lineup.coach.club)}</td>
-                    <td className="num">{credits(lineup.coach.price)}</td>
-                    <td className="num">{num(lineup.coach.projection)}</td>
-                  </tr>
-                ) : null}
-              </tbody>
-            </table>
-          </div>
-
-          {/* En el móvil, lista compacta: una tabla de seis columnas obliga a
-              hacer scroll lateral para leer la única cifra que importa. */}
-          <ul className="lineup-list only-narrow">
-            {lineup.players.map((player) => (
-              <li key={player.key}>
-                <Link href={`/jugador/${player.key}`}>
-                  <span className="lineup-pos" title={positionLabel(player.position)}>
-                    {positionShort(player.position)}
-                  </span>
-                  <span className="lineup-name">
-                    <span className="lineup-player">{prettyName(player.name)}</span>
-                    <RoleBadge
-                      role={roleOf(player.key, starters, bench, lineup.sixth)}
-                      captain={lineup.captain === player.key}
-                    />
-                    <i className="muted">{clubName(player.club)}</i>
-                  </span>
-                  <span className="lineup-figures">
-                    <b className="num">{num(player.projection)}</b>
-                    <i className="credit num">{credits(player.price)}</i>
-                  </span>
-                </Link>
-              </li>
-            ))}
-            {lineup.coach ? (
-              <li>
-                <span className="lineup-static">
-                  <span className="lineup-pos">E</span>
-                  <span className="lineup-name">
-                    <span className="lineup-player">{coachLabel(lineup.coach)}</span>
-                    <span className="badge">Entrenador</span>
-                    <i className="muted">{clubName(lineup.coach.club)}</i>
-                  </span>
-                  <span className="lineup-figures">
-                    <b className="num">{num(lineup.coach.projection)}</b>
-                    <i className="credit num">{credits(lineup.coach.price)}</i>
-                  </span>
-                </span>
-              </li>
-            ) : null}
-          </ul>
-        </section>
-      ) : null}
 
       {/* ---------------------------------------------------- explorador */}
       <section className="section shell" id="explorador">
         <div className="section-head">
           <div>
-            <h2>Explorador de mercado</h2>
+            <h2>Todos los jugadores</h2>
           </div>
-          <p className="card-note" style={{ margin: 0 }}>
-            Ordena por cualquier columna. Pincha en un jugador para ver su ficha.
-          </p>
         </div>
         <MarketExplorer
           players={universe.map(explorerRow)}
@@ -400,41 +301,8 @@ export default function MercadoPage() {
   );
 }
 
-type Role = "titular" | "sexto" | "banquillo" | null;
-
-function roleOf(
-  key: string,
-  starters: Set<string>,
-  bench: Set<string>,
-  sixth: string | null | undefined,
-): Role {
-  if (starters.has(key)) return "titular";
-  if (key === sixth) return "sexto";
-  if (bench.has(key)) return "banquillo";
-  return null;
-}
-
-function RoleBadge({ role, captain }: { role: Role; captain: boolean }) {
-  if (captain) return <span className="badge badge-accent">Capitán ×2</span>;
-  if (role === "titular") return <span className="badge">Quinteto</span>;
-  if (role === "sexto") return <span className="badge">Sexto hombre</span>;
-  if (role === "banquillo") return <span className="badge badge-half">Banquillo ×0,5</span>;
-  return null;
-}
-
 function signedNum(value: number): string {
   return `${value >= 0 ? "+" : "−"}${num(Math.abs(value))}`;
-}
-
-/** Los entrenadores no cruzan con el censo oficial, así que el lineup los
- *  trae sin nombre. La ficha del mercado sí tiene el suyo ("X. Albert"); si
- *  ni eso, el club identifica igual de bien y no inventa nada. */
-function coachLabel(coach: { key: string; name: string | null; club: string }): string {
-  if (coach.name) return prettyName(coach.name);
-  const player = getPlayer(Number(coach.key));
-  if (player?.marketName) return displayName(player);
-  const team = getTeam(coach.club);
-  return team?.name ? `Entrenador del ${team.name}` : "Entrenador";
 }
 
 function RankCard({
@@ -443,6 +311,7 @@ function RankCard({
   players,
   render,
   detail,
+  meta,
 }: {
   title: string;
   note: string;
@@ -450,6 +319,8 @@ function RankCard({
   render: (player: Player) => string;
   /** Una segunda cifra, pequeña, bajo la principal. */
   detail?: (player: Player) => string;
+  /** Lo que va bajo el nombre, si no es club y puesto. */
+  meta?: (player: Player) => string;
 }) {
   return (
     <div className="card">
@@ -463,7 +334,7 @@ function RankCard({
         <ol className="rank-list">
           {players.map((player, index) => (
             <li key={player.id} className={index === 0 ? "is-lead" : undefined}>
-              <PlayerCell player={player} />
+              <PlayerCell player={player} meta={meta?.(player)} />
               <span className="rank-value">
                 {render(player)}
                 {detail ? <small className="rank-detail">{detail(player)}</small> : null}
@@ -518,6 +389,7 @@ function explorerRow(player: Player): Player {
     projectedFp: player.projectedFp,
     projectedIfPlays: player.projectedIfPlays,
     playProb: player.playProb,
+    playForm: player.playForm,
     expectedMinutes: player.expectedMinutes,
     valuePerCredit: player.valuePerCredit,
     valueProjected: player.valueProjected,

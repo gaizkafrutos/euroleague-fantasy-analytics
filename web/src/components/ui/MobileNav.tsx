@@ -9,15 +9,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { NAV_ITEMS, NavIcon, isCurrent } from "./nav-items";
+import { NavIcon, TAB_ITEMS, isCurrent } from "./nav-items";
 
 export default function MobileNav() {
   const pathname = usePathname();
 
   return (
     <nav className="tabbar" aria-label="Navegación principal">
-      {NAV_ITEMS.map((item) => {
-        const current = isCurrent(item.href, pathname);
+      {TAB_ITEMS.map((item) => {
+        const current =
+          isCurrent(item.href, pathname) ||
+          (item.href === "/acierta" && isCurrent("/metodologia", pathname));
         return (
           <Link
             key={item.href}

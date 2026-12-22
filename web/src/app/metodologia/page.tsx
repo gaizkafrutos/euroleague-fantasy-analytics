@@ -236,8 +236,8 @@ export default function MethodologyPage() {
           <h2 className="card-title">Las métricas, una a una</h2>
           <dl className="card-note" style={{ display: "grid", gap: 10, margin: 0 }}>
             <Definition term="Proyección">
-              Minutos esperados × puntos por minuto × rival × campo, calibrado, × probabilidad de
-              jugar. El detalle y cuánto acierta, en{" "}
+              Minutos esperados × puntos por minuto × rival × campo, calibrado. Solo baja si el
+              jugador está en el parte de lesiones. El detalle y cuánto acierta, en{" "}
               <a href="#proyeccion">el modelo de proyección</a>.
             </Definition>
             <Definition term="Umbral de revalorización">
@@ -407,9 +407,9 @@ export default function MethodologyPage() {
                   .map((src) => `${src.source}${src.fetchedAt ? ` (${dateTime(src.fetchedAt)})` : ""}`)
                   .join(", ")}.`
               : "Ahora mismo no hay ninguno al día."}{" "}
-            Una baja proyecta 0 y el óptimo no la ficha; una duda cuenta un 20 % y un probable,
-            el 75 %. Sale de lo observado de la J4 a la J10: jugó el 19 % de las 290 dudas y el
-            75 % de los 49 probables.
+            Una baja proyecta 0 y un probable, el 75 %. Una duda cuenta lo que han jugado esta
+            temporada las dudas que llevaban los mismos partidos fuera: cerca de la mitad si jugó
+            el último y una de cada cuatro si lleva tres o más sin jugar.
           </li>
           <li>
             La horquilla de la plantilla suma a los jugadores como si fueran independientes. Los
@@ -471,11 +471,12 @@ function ProjectionModel() {
             peso y encogido con 8 partidos. <strong>Campo:</strong> lo que se puntúa de más en casa.
           </li>
           <li>
-            <strong>Probabilidad de jugar:</strong> si hay parte, 0 de baja, 20 % en duda y 75 %
-            probable; si no, la parte de partidos de su club que ha jugado, con colchón de 2 (y
-            de solo 0,2 si no ha entrado en ninguna convocatoria: en J2–J3 jugó el 5 % de
-            ellos) y un tope del 95 %: los fijos sin parte juegan el 94 %. La proyección que se enseña es lo que hace si juega por esa probabilidad; «si juega» va
-            aparte en la ficha, el mercado y el comparador.
+            <strong>Lesiones:</strong> la proyección se enseña entera y solo baja si el jugador
+            está en el parte (baja, duda o probable). Hasta diciembre de 2026 se descontaban
+            también los partidos que cada uno se había perdido, y eso castigaba a los recién
+            fichados y a los que volvían de una lesión. Quien lleva dos o más partidos sin jugar
+            y no sale en ningún parte se avisa al lado de la cifra, sin tocarla; con tres o más
+            no se recomienda como fichaje.
           </li>
           <li>
             <strong>Entrenador:</strong> solo puntúa por el marcador. Cada club tiene una fuerza
@@ -505,7 +506,6 @@ function ProjectionModel() {
                 <th scope="col">Partidos jugados antes</th>
                 <th scope="col" className="num">n</th>
                 <th scope="col" className="num">Este modelo</th>
-                <th scope="col" className="num">El anterior</th>
                 <th scope="col" className="num">Su media</th>
               </tr>
             </thead>
@@ -517,7 +517,6 @@ function ProjectionModel() {
                   <td className="num">
                     <strong>{num(row.v2, 2)}</strong>
                   </td>
-                  <td className="num">{num(row.legacy ?? null, 2)}</td>
                   <td className="num">{num(row.mean ?? null, 2)}</td>
                 </tr>
               ))}
@@ -529,7 +528,6 @@ function ProjectionModel() {
                 <td className="num">
                   <strong>{num(season.v2.mae, 2)}</strong>
                 </td>
-                <td className="num">{num(season.legacy?.mae ?? null, 2)}</td>
                 <td className="num">{num(season.mean?.mae ?? null, 2)}</td>
               </tr>
             </tbody>
@@ -540,7 +538,7 @@ function ProjectionModel() {
         {season ? (
           <p style={{ margin: 0 }}>
             Donde más gana es al principio, que es cuando la media propia no existe: con 1 a 3
-            partidos se equivoca bastante menos que la media y que el modelo anterior. La forma
+            partidos se equivoca bastante menos que la media. La forma
             de los últimos cinco no entra: probado en jornadas pasadas, darle peso empeoraba el error.
           </p>
         ) : null}

@@ -20,12 +20,12 @@ async function spending(root: Locator) {
   return { spent: parseEs(spent), budget: parseEs(budget) };
 }
 
-test("mi equipo: rellenar con el óptimo y vaciar", async ({ page }) => {
+test("mi equipo: montar el mejor equipo y vaciar", async ({ page }) => {
   await page.goto("/mi-equipo");
   const consola = page.locator(".cancha");
   const fichas = consola.locator(".tok:not(.is-empty)");
 
-  await page.getByRole("button", { name: "Rellenar con el óptimo" }).click();
+  await page.getByRole("button", { name: /^Montar el mejor equipo/ }).click();
   await expect(fichas).toHaveCount(11);
 
   const { spent, budget } = await spending(consola);
@@ -71,7 +71,7 @@ for (const width of [375, 390, 430]) {
   test(`mi equipo con la plantilla llena no se sale de ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/mi-equipo");
-    await page.getByRole("button", { name: "Rellenar con el óptimo" }).click();
+    await page.getByRole("button", { name: /^Montar el mejor equipo/ }).click();
     await expect(page.locator(".cancha .tok:not(.is-empty)")).toHaveCount(11);
     const overflow = await page.evaluate(() => ({
       scroll: document.documentElement.scrollWidth,
@@ -80,3 +80,28 @@ for (const width of [375, 390, 430]) {
     expect(overflow.scroll, "scroll horizontal").toBeLessThanOrEqual(overflow.client);
   });
 }
+
+test("equipo: probabilidad de ganar el próximo partido", async ({ page }) => {
+  await page.goto("/equipos");
+  await page.locator("a.eq-row").first().click();
+  await page.waitForURL(/\/equipos\/[A-Z]+$/);
+  const card = page.locator(".nm");
+  await expect(card).toBeVisible();
+  const [win, lose] = (await card.locator(".nm-side b").allInnerTexts()).map(parseEs);
+  expect(win + lose).toBe(100);
+});
+
+test("móvil: las listas del mercado y las vistas de Mi equipo cambian al tocar", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mercado");
+  await page.getByRole("button", { name: "Entrenador", exact: true }).click();
+  await expect(page.getByText("Entrenadores", { exact: true })).toBeVisible();
+  await expect(page.getByText("Mejores chollos", { exact: true })).toBeHidden();
+
+  await page.goto("/mi-equipo");
+  await page.getByRole("button", { name: /^Montar el mejor equipo/ }).click();
+  await expect(page.getByRole("heading", { name: "Quinteto" })).toBeVisible();
+  await page.getByRole("button", { name: "Cambios", exact: true }).click();
+  await expect(page.getByRole("heading", { name: /^Plan de cambios/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Quinteto" })).toBeHidden();
+});

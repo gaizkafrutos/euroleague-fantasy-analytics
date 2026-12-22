@@ -98,7 +98,7 @@ export default function TradePlanPanel({
                 {plan.used} {plan.used === 1 ? "cambio" : "cambios"} · te quedan{" "}
                 {credits(budget - plan.spent)}
               </span>
-              <button type="button" className="chip" onClick={onApply}>
+              <button type="button" className="button-primary" onClick={onApply}>
                 Aplicar el plan
               </button>
             </div>

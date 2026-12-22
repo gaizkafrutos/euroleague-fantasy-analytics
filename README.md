@@ -44,9 +44,12 @@ cambios de rol — que es justo donde está la ventaja.
   plantilla, señala a quién le estás pagando de más y propone el mejor
   recambio que cabe en tu presupuesto. Funciona con tu equipo real (si
   configuras el token) o en modo manual para cualquiera.
-- **Once óptimo** — la mejor plantilla posible con 100 créditos respetando
-  4 bases / 4 aleros / 2 pívots y el máximo de 6 por club, resuelto por
-  programación entera. Es el óptimo demostrable, no una aproximación.
+- **Mejor equipo para tu presupuesto** — en Mi equipo, con los créditos que
+  tengas: 4 bases / 4 aleros / 2 pívots, entrenador y máximo de 6 por club. Se
+  calcula en el navegador y queda a menos de un punto del óptimo exacto, que
+  el pipeline resuelve por programación entera y sirve de referencia.
+- **Próximo partido de cada club** — probabilidad de ganar, margen esperado y
+  lo que daría su entrenador, para elegirlo sin abrir fichas.
 - **Metodología abierta** — cada métrica explicada, con su fórmula y sus
   límites. Si una recomendación no se puede justificar, no sirve para decidir.
 - **¿Acierta?** — antes de cada jornada se guarda lo que publica la web y
@@ -154,6 +157,13 @@ publicado; no mejora el error medio, pero quita el exceso de quien más proyecta
 que es donde se elige al capitán. La horquilla sale de los errores reales por
 nivel de proyección y se prueba hacia delante: la metodología dice cuánto cubre
 de verdad, aunque no llegue al 50 % que promete.
+
+**Por qué solo el parte de lesiones baja la proyección.**
+Antes se multiplicaba por la probabilidad de jugar estimada con los partidos
+recientes, y eso castigaba a los fichajes nuevos y a quien volvía de una lesión.
+Ahora, sin parte, la proyección sale entera; quien lleva partidos sin jugar se
+avisa con un texto y no se recomienda. Las dudas sí cuentan según las veces que
+acabaron jugando casos como el suyo (`efa/playmodel.py`).
 
 **Por qué el backtest desconfía de sí mismo.**
 Los parámetros se ajustaron mirando las primeras jornadas, así que el error

@@ -19,7 +19,6 @@ import numpy as np
 import pandas as pd
 
 from efa.config import (
-    AVAILABILITY_PRIOR_GAMES,
     FORM_WINDOW,
     MIN_GAMES_FOR_TREND,
     PRIOR_MIN_GAMES,
@@ -502,15 +501,6 @@ def project_fantasy_points(table: pd.DataFrame, *, baseline: bool = False) -> pd
         has_prior = prior_avg.notna()
         weight_now = games / (games + PRIOR_WEIGHT_GAMES)
         shrunk = weight_now * projection.where(games > 0, 0.0) + (1 - weight_now) * prior_avg
-
-        # Si esta temporada su equipo ya jugó y él no, no es un cero seguro
-        # (puede ser una rotación), pero tampoco es la media de siempre. Se
-        # cuentan los partidos del CLUB: quien no entra en la convocatoria ni
-        # aparece en el boxscore, y sus partidos también cuentan como no jugados.
-        club_games = table["club_games"] if "club_games" in table.columns else table.get("games")
-        team_games = pd.to_numeric(club_games, errors="coerce").fillna(0.0).clip(lower=games)
-        played_share = (games + AVAILABILITY_PRIOR_GAMES) / (team_games + AVAILABILITY_PRIOR_GAMES)
-        shrunk = shrunk * played_share.clip(upper=1.0)
 
         projection = projection.where(~has_prior, shrunk)
 

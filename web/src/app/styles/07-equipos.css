@@ -1,20 +1,6 @@
 /* --------------------------------------------------------------------------
    Mercado — reparto de roles del equipo óptimo
    -------------------------------------------------------------------------- */
-.badge-half {
-  color: var(--ink-muted);
-}
-
-/* La fila del entrenador no lleva a ninguna parte: no hay ficha de entrenador,
-   así que es un <span> con la forma del enlace pero sin el comportamiento. */
-.lineup-list .lineup-static {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--line);
-}
 
 /* --------------------------------------------------------------------------
    Equipos — clasificación y ficha de club
@@ -30,8 +16,6 @@
   margin-top: 14px;
   max-width: 62ch;
 }
-
-
 
 /* ------------------------------------------------------------ clasificación */
 .eq-standings {
@@ -120,6 +104,7 @@ a.eq-row:focus-visible {
   gap: 5px;
   margin-top: 3px;
   font-size: 0.75rem;
+  white-space: nowrap;
   color: var(--ink-muted);
 }
 
@@ -485,8 +470,8 @@ a.eq-row:focus-visible {
 .eq-grp li,
 .eq-grp-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px 48px;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 60px 54px;
+  gap: 10px;
   align-items: baseline;
   padding: 9px 0;
   border-top: 1px solid var(--hairline);
@@ -552,3 +537,263 @@ a.eq-row:focus-visible {
   }
 }
 
+/* Zonas táctiles: nombres de la plantilla, rivales y equipos de la matriz
+   medían 18-20 px de alto. WCAG 2.5.8 pide 24 como mínimo. */
+a.eq-grp-name,
+.eq-fx-rival,
+.fxm-team,
+.lineup-names a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+.eq-factor dd.eq-meter {
+  font-size: 0.75rem;
+}
+
+/* Los apellidos de un quinteto van en línea con su punto pegado: como
+   inline-flex, el navegador podía partir justo antes del punto. La zona
+   táctil se mantiene con relleno vertical. */
+.lineup-names a {
+  display: inline;
+  min-height: 0;
+  padding-block: 5px;
+}
+
+.fxm-legend-away {
+  margin-left: 10px;
+}
+
+@media (max-width: 560px) {
+  .eq-hero h1.is-long {
+    font-size: clamp(1.75rem, 8vw, 2.25rem);
+    line-height: 1.08;
+  }
+}
+
+/* Por cuartos con todo al mismo lado del cero: media altura, cero en el
+   borde. */
+.qm-plot.is-up .qm-area,
+.qm-plot.is-down .qm-area {
+  height: 72px;
+}
+
+.qm-plot.is-up .qm-zero {
+  top: 100%;
+}
+
+.qm-plot.is-down .qm-zero {
+  top: 0;
+}
+
+.qm-plot.is-up .qm-bar.is-up {
+  bottom: 0;
+}
+
+.qm-plot.is-down .qm-bar.is-down {
+  top: 0;
+}
+
+.eq-grp-proj.is-none {
+  white-space: nowrap;
+}
+
+a.eq-grp-name {
+  padding-block: 9px;
+  margin-block: -9px;
+}
+
+.eq-fx-rival {
+  min-height: 40px;
+}
+
+/* Equipos de la matriz de calendario: zona de 36 px sin ensanchar la fila. */
+.fxm-team {
+  padding-block: 6px;
+  margin-block: -6px;
+}
+
+/* --------------------------------------------------------------------------
+   Próximo partido: probabilidad de ganar y entrenador
+   -------------------------------------------------------------------------- */
+.nm {
+  margin-top: 26px;
+  max-width: 640px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+}
+
+.nm h2 {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.nm-when,
+.nm-margin {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+
+.nm-when::first-letter {
+  text-transform: uppercase;
+}
+
+.nm-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.nm-side {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+  color: var(--ink);
+}
+
+.nm-side img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.nm-side b {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.nm-side > span {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.nm-side.is-rival {
+  grid-template-columns: minmax(0, 1fr) 36px;
+  text-align: right;
+}
+
+.nm-side.is-rival img {
+  order: 2;
+}
+
+.nm-side.is-rival > span {
+  order: 3;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.nm-side.is-rival b {
+  color: var(--ink-3);
+}
+
+.nm-bar {
+  height: 8px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.nm-bar i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
+.nm-margin {
+  margin-top: 10px;
+}
+
+.nm-coach {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.nm-coach > a {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  align-content: center;
+  color: var(--ink);
+}
+
+.nm-coach-name {
+  font-weight: 600;
+}
+
+.nm-coach-meta {
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.nm-coach-meta b {
+  color: var(--ink);
+}
+
+.nm-coach .add-squad {
+  flex: none;
+  min-height: 44px;
+}
+
+.eq-next-inline b {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.eq-next strong {
+  min-width: 38px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.eq-grp-name .avail {
+  margin-left: 8px;
+}
+
+@media (min-width: 761px) {
+  .eq-row {
+    grid-template-columns: 30px minmax(0, 1fr) 64px 124px 66px 66px 60px 210px;
+  }
+}
+
+@media (max-width: 760px) {
+  .eq-standings {
+    margin-top: 18px;
+  }
+
+  .eq-section {
+    margin-top: 36px;
+  }
+
+  .eq-row {
+    padding-inline: 0;
+  }
+}
+
+/* El nombre se recorta; el aviso de baja o duda, nunca. */
+a.eq-grp-name > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eq-grp-name .avail {
+  flex: none;
+}

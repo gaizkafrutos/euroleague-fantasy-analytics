@@ -89,6 +89,23 @@ def archive_predictions(
     return path.name
 
 
+def load_predictions() -> list[dict[str, Any]]:
+    """Todas las predicciones archivadas, por jornada."""
+    out = []
+    for path in sorted(PREDICTIONS_DIR.glob("R*.json")) if PREDICTIONS_DIR.exists() else []:
+        try:
+            out.append(json.loads(path.read_text(encoding="utf-8")))
+        except (OSError, ValueError) as exc:
+            log.warning("No se pudo leer %s: %s", path.name, exc)
+    return out
+
+
+def finished_rounds(games: list[dict[str, Any]]) -> set[int]:
+    """Jornadas con todos sus partidos jugados."""
+    pending = {int(g.get("round") or 0) for g in games if not g.get("played")}
+    return {int(g["round"]) for g in games if g.get("round")} - pending
+
+
 # ---------------------------------------------------------------------------
 # Evaluación
 # ---------------------------------------------------------------------------
@@ -345,15 +362,12 @@ def evaluate_published(
     coach_log: pd.DataFrame | None = None,
 ) -> dict[str, Any] | None:
     """Todas las jornadas guardadas que ya se han jugado."""
-    if not PREDICTIONS_DIR.exists():
-        return None
     rounds = []
-    for path in sorted(PREDICTIONS_DIR.glob("R*.json")):
+    for prediction in load_predictions():
         try:
-            prediction = json.loads(path.read_text(encoding="utf-8"))
             result = _evaluate_round(prediction, gamelog, games, history, coach_log)
-        except (OSError, ValueError, KeyError) as exc:
-            log.warning("No se pudo evaluar %s: %s", path.name, exc)
+        except (ValueError, KeyError) as exc:
+            log.warning("No se pudo evaluar la J%s: %s", prediction.get("round"), exc)
             continue
         if result:
             result["generatedAt"] = prediction.get("generatedAt")

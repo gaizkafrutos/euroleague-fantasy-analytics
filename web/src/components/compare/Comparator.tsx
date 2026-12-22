@@ -78,7 +78,7 @@ const METRICS: Array<{ group: string; rows: Metric[] }> = [
     rows: [
       {
         label: "Proyección",
-        title: "Puntos esperados, ya descontada la probabilidad de que no juegue",
+        title: "Puntos esperados, enteros salvo que esté en el parte de lesiones",
         value: (r) => r.projectedFp,
         show: (r) => num(r.projectedFp),
         better: "high",

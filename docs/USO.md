@@ -40,7 +40,8 @@ que la media no te cuenta y ahí sí se ven: la gráfica de barras (si alterna
 30 y 4, es una lotería aunque promedie bien) y la tendencia de minutos (si está
 perdiendo rol, la media de las últimas semanas ya no vale).
 
-**Y el calendario.** En **Equipos** está lo que concede cada rival en las
+**Y el calendario.** En **Equipos** está la probabilidad de ganar de cada club en
+su próximo partido, que es lo que decide al entrenador, y lo que concede cada rival en las
 próximas cinco jornadas. Importa más de lo que parece: el bonus de victoria suma
 un 10% a la puntuación de todos los jugadores del equipo que gana.
 

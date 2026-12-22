@@ -146,20 +146,12 @@ PRIOR_SEASON_ROUNDS = 6
 def use_prior_season(rounds_played: int) -> bool:
     """¿Entra todavía la temporada anterior en los cálculos?"""
     return rounds_played < PRIOR_SEASON_ROUNDS
-#: Previa de disponibilidad: quien no ha jugado ninguno de sus partidos de esta
-#: temporada no proyecta cero de golpe, sino (jugados + k) / (partidos + k).
-AVAILABILITY_PRIOR_GAMES = 2.0
-#: Quien no ha entrado en NINGUNA convocatoria de su club esta temporada no
-#: parte de (0 + 2)/(partidos + 2), sino de (0 + 0,2)/(partidos + 2). En J2–J3
-#: a estos se les daba un 57 % y jugó el 5 % (64 casos).
-NEVER_DRESSED_PRIOR = 0.2
+
+
 #: Probabilidad de jugar según el parte de lesiones, medida en J4–J10: de las
-#: dudas jugó el 19 % (290 casos) y de los probables, el 75 % (49 casos).
+#: dudas jugó el 19 % (290 casos) y de los probables, el 75 % (49 casos). Las dudas
+#: se afinan con los partidos que llevan fuera (efa.playmodel). Sin parte, 1.
 PLAY_PROB_REPORT = {"out": 0.0, "doubt": 0.2, "probable": 0.75}
-#: Tope de la probabilidad de jugar por historial (sin parte de lesiones). Un
-#: fijo que lo ha jugado todo salía con 1,0 y en J2–J6 jugó el 94,4 % (entre el
-#: 92 y el 97 % cada jornada, 981 casos): bajas de última hora, descansos.
-PLAY_SHARE_CAP = 0.95
 
 
 def ensure_dirs() -> None:

@@ -132,24 +132,10 @@ def test_modelo_de_precio_con_variacion_real_de_la_jornada():
 # Probabilidad de jugar, calibrada con J2–J3
 # ---------------------------------------------------------------------------
 def test_probabilidad_de_duda_calibrada():
-    from efa.build import PLAY_PROB
+    from efa.config import PLAY_PROB_REPORT
 
-    assert PLAY_PROB["doubt"] <= 0.35  # observado: 14 de 57 en J2–J3
-    assert PLAY_PROB["out"] == 0.0
-
-
-def test_nunca_convocado_casi_no_juega():
-    """Sin aparecer en ninguna convocatoria con su club ya jugando, ya no parte
-    del 57 %: en J2–J3 jugó el 5 %."""
-    from efa.build import play_share
-
-    played = pd.Series([0.0, 0.0, 2.0])
-    appeared = pd.Series([0.0, 2.0, 2.0])   # nunca convocado · dos DNP · fijo
-    club = pd.Series([3.0, 3.0, 2.0])
-    share = play_share(played, appeared, club)
-    assert share.iloc[0] < 0.1
-    assert share.iloc[1] == pytest.approx(0.4)
-    assert share.iloc[2] == pytest.approx(0.95)  # tope: los fijos juegan el 94 %
+    assert PLAY_PROB_REPORT["doubt"] <= 0.35  # observado: 14 de 57 en J2–J3
+    assert PLAY_PROB_REPORT["out"] == 0.0
 
 
 # ---------------------------------------------------------------------------
