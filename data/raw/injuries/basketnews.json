@@ -1,8 +1,8 @@
 {
  "source": "BasketNews",
  "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
- "fetchedAt": "2026-12-22T11:10:18.059673+00:00",
- "updatedAt": "2026-12-22T07:31:00",
+ "fetchedAt": "2026-12-22T15:57:45.472676+00:00",
+ "updatedAt": "2026-12-22T15:54:00",
  "rows": [
   {
    "team": "Anadolu Efes Istanbul",
@@ -264,15 +264,15 @@
    "team": "Crvena zvezda Meridianbet",
    "position": "SF",
    "name": "Jordan Nwora",
-   "status": "Uncertain",
+   "status": "Doubtful",
    "round": "Round 19",
-   "comment": "DNP in Round 18 (undisclosed). DNP in the domestic league (12.20)"
+   "comment": "DNP in Round 18 (toe injury). DNP in the domestic league (12.20)"
   },
   {
    "team": "Crvena zvezda Meridianbet",
    "position": "PF",
    "name": "Semi Ojeleye",
-   "status": "Uncertain",
+   "status": "Expected",
    "round": "Round 19",
    "comment": "DNP in Rounds 17-18 (undisclosed issue). DNP in the domestic league (12.20)"
   },
@@ -288,7 +288,7 @@
    "team": "Dubai Basketball",
    "position": "SF",
    "name": "Dwayne Bacon",
-   "status": "Uncertain",
+   "status": "Game-time",
    "round": "Round 19",
    "comment": "Injured in Round 18. DNP in the domestic league (12.20)"
   },
@@ -416,7 +416,7 @@
    "team": "Hapoel IBI Tel Aviv",
    "position": "C",
    "name": "Bruno Caboclo",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 19",
    "comment": "DNP in Rounds 11-18 (calf tear). DNP in the domestic league (12.19)"
   },
@@ -584,9 +584,17 @@
    "team": "Maccabi Rapyd Tel Aviv",
    "position": "PG",
    "name": "Yam Madar",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 19",
    "comment": "Suffered ankle injury in the domestic league (12.21). Returned to the game but subsequently experienced severe swelling and difficulty putting weight on his foot"
+  },
+  {
+   "team": "Maccabi Rapyd Tel Aviv",
+   "position": "C",
+   "name": "Roman Sorkin",
+   "status": "Out",
+   "round": "Round 19",
+   "comment": "Did not travel with the team to Istanbul for Round 19 (coach's decision)"
   },
   {
    "team": "Maccabi Rapyd Tel Aviv",
@@ -840,7 +848,7 @@
    "team": "Real Madrid",
    "position": "SF",
    "name": "Timothe Luwawu-Cabarrot",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 19",
    "comment": "DNP in Round 18 (sprained right ankle). DNP in the domestic league (12.20)"
   },
@@ -848,9 +856,17 @@
    "team": "Real Madrid",
    "position": "C",
    "name": "Olivier Sarr",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 19",
    "comment": "DNP in Rounds 17-18 (foot). DNP in the domestic league (12.20)"
+  },
+  {
+   "team": "Real Madrid",
+   "position": "PG",
+   "name": "Nick Smith Jr.",
+   "status": "Ready",
+   "round": "Round 19",
+   "comment": "Travels with team for Round 19 after DNP in Round 18 (coach's decision)"
   },
   {
    "team": "Valencia Basket",

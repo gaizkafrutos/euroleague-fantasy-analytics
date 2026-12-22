@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-22T11:10:42.663857+00:00",
+ "generatedAt": "2026-12-22T15:58:09.339845+00:00",
  "currentRound": 19,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 108,
  "lastPriceCapture": "2026-12-21T15:47:00.129789+00:00",
- "lastPriceCheck": "2026-12-22T11:10:19.323781+00:00",
+ "lastPriceCheck": "2026-12-22T15:57:46.529283+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.82
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-22T11:10:23.338857+00:00",
+  "generatedAt": "2026-12-22T15:57:50.118244+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1308,7 +1308,7 @@
  },
  "formulaCheck": {
   "ok": true,
-  "checkedAt": "2026-12-22T11:10:39.711448+00:00",
+  "checkedAt": "2026-12-22T15:58:06.588722+00:00",
   "capturedAt": "2026-12-21T15:47:00.129789+00:00",
   "players": 296,
   "exact": 259,
@@ -1337,10 +1337,10 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-12-22T07:31:00",
-  "fetchedAt": "2026-12-22T11:10:18.258502+00:00",
-  "rows": 168,
-  "matched": 113,
+  "updatedAt": "2026-12-22T15:54:00",
+  "fetchedAt": "2026-12-22T15:57:45.646122+00:00",
+  "rows": 171,
+  "matched": 115,
   "unmatched": [
    "Reggie Perry (Besiktas Istanbul)",
    "Jovan Bikic (Crvena zvezda Meridianbet)",
@@ -1357,28 +1357,28 @@
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-12-22T07:31:00",
-    "fetchedAt": "2026-12-22T11:10:18.059673+00:00",
-    "rows": 119,
-    "matched": 110,
-    "flagged": 110
+    "updatedAt": "2026-12-22T15:54:00",
+    "fetchedAt": "2026-12-22T15:57:45.472676+00:00",
+    "rows": 121,
+    "matched": 112,
+    "flagged": 112
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-22T11:10:18.258502+00:00",
-    "rows": 49,
-    "matched": 48,
+    "fetchedAt": "2026-12-22T15:57:45.646122+00:00",
+    "rows": 50,
+    "matched": 49,
     "flagged": 3
    }
   ],
   "nextRound": 19,
   "unregistered": 7,
   "flagged": {
-   "out": 54,
-   "doubt": 53,
-   "probable": 13
+   "out": 59,
+   "doubt": 48,
+   "probable": 15
   }
  },
  "warnings": [],
