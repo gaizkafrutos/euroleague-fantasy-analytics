@@ -80,4 +80,4 @@ Un rojo ahí es un aviso para mirar, no una web caída.
 - `/metodologia` muestra el recuento del cruce de identidades.
 - La ficha de un jugador dibuja el game log y el historial de precios.
 - Si configuraste el token: en `/mi-equipo`, "Cargar mi equipo real" trae
-  jugadores. Si no, "Rellenar con el óptimo" monta una plantilla válida.
+  jugadores. Si no, "Montar el mejor equipo" monta una plantilla válida.
