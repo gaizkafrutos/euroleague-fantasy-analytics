@@ -19272,19 +19272,6 @@
   "socialFeed": "",
   "operationsCode": null,
   "referee1": {
-   "code": "OAEF",
-   "name": "GARCIA, JUAN CARLOS",
-   "alias": "GARCIA GONZALEZ, J.C.",
-   "country": {
-    "code": "ESP",
-    "name": "Spain"
-   },
-   "images": {
-    "verticalSmall": "883ghgjot7u5suil"
-   },
-   "active": true
-  },
-  "referee2": {
    "code": "OJDL",
    "name": "MOGULKOC, EMIN",
    "alias": "MOGULKOC, E.",
@@ -19294,6 +19281,19 @@
    },
    "images": {
     "verticalSmall": "885ubsvbyuo7gpso"
+   },
+   "active": true
+  },
+  "referee2": {
+   "code": "OJCI",
+   "name": "KOWALSKI, MARCIN",
+   "alias": "KOWALSKI, M.",
+   "country": {
+    "code": "POL",
+    "name": "Poland"
+   },
+   "images": {
+    "verticalSmall": "88458wn9bg4cds6q"
    },
    "active": true
   },
@@ -19764,7 +19764,7 @@
   "round": 19,
   "roundAlias": "Round 19",
   "roundName": "Round 19",
-  "played": false,
+  "played": true,
   "date": "2026-12-23T17:00:00",
   "confirmedDate": true,
   "confirmedHour": true,
@@ -19783,13 +19783,13 @@
      "crest": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 73,
+   "standingsScore": 73,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 19,
+    "partials2": 20,
+    "partials3": 20,
+    "partials4": 14,
     "extraPeriods": {}
    }
   },
@@ -19805,18 +19805,18 @@
      "crest": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png"
     }
    },
-   "score": 0,
-   "standingsScore": 0,
+   "score": 70,
+   "standingsScore": 70,
    "partials": {
-    "partials1": 0,
-    "partials2": 0,
-    "partials3": 0,
-    "partials4": 0,
+    "partials1": 17,
+    "partials2": 17,
+    "partials3": 20,
+    "partials4": 16,
     "extraPeriods": {}
    }
   },
-  "audience": 0,
-  "audienceConfirmed": false,
+  "audience": 6717,
+  "audienceConfirmed": true,
   "socialFeed": "",
   "operationsCode": null,
   "referee1": {
