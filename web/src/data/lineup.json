@@ -1,22 +1,22 @@
 {
  "method": "ilp",
- "totalPrice": 99.9,
- "totalProjection": 123.04,
- "scoredProjection": 147.47,
+ "totalPrice": 100.0,
+ "totalProjection": 121.58,
+ "scoredProjection": 147.87,
  "captain": "3766",
  "starters": [
   "3766",
   "3850",
   "7424",
   "3851",
-  "7209"
+  "3846"
  ],
  "sixth": "4094",
  "bench": [
   "7230",
-  "3936",
-  "11541",
-  "3977"
+  "3977",
+  "3933",
+  "4546"
  ],
  "coach": {
   "key": "4172",
@@ -24,7 +24,7 @@
   "position": "E",
   "club": "HTA",
   "price": 6.6,
-  "projection": 13.2
+  "projection": 13.4
  },
  "players": [
   {
@@ -33,7 +33,7 @@
    "position": "G",
    "club": "MAD",
    "price": 15.4,
-   "projection": 19.88
+   "projection": 19.9
   },
   {
    "key": "3851",
@@ -41,15 +41,7 @@
    "position": "G",
    "club": "MAD",
    "price": 10.2,
-   "projection": 14.33
-  },
-  {
-   "key": "11541",
-   "name": "CARDENAS, ALVARO",
-   "position": "G",
-   "club": "PAM",
-   "price": 4.7,
-   "projection": 5.84
+   "projection": 14.34
   },
   {
    "key": "3977",
@@ -60,20 +52,28 @@
    "projection": 5.05
   },
   {
+   "key": "4546",
+   "name": "AYAYI, JOEL",
+   "position": "G",
+   "club": "PRS",
+   "price": 4.0,
+   "projection": 4.29
+  },
+  {
    "key": "3766",
    "name": "VEZENKOV, SASHA",
    "position": "F",
    "club": "OLY",
    "price": 19.8,
-   "projection": 23.76
+   "projection": 23.79
   },
   {
-   "key": "7209",
-   "name": "STEVENS, LAMAR",
+   "key": "3846",
+   "name": "WARD, TYSON",
    "position": "F",
-   "club": "PAR",
-   "price": 7.9,
-   "projection": 11.08
+   "club": "OLY",
+   "price": 9.1,
+   "projection": 12.69
   },
   {
    "key": "7230",
@@ -84,12 +84,12 @@
    "projection": 7.54
   },
   {
-   "key": "3936",
-   "name": "ROGKAVOPOULOS, NIKOLAOS",
+   "key": "3933",
+   "name": "CAVALIERE, LEOPOLD",
    "position": "F",
-   "club": "PAN",
-   "price": 4.6,
-   "projection": 6.63
+   "club": "PRS",
+   "price": 4.2,
+   "projection": 4.93
   },
   {
    "key": "7424",
@@ -97,7 +97,7 @@
    "position": "C",
    "club": "VIR",
    "price": 14.3,
-   "projection": 18.71
+   "projection": 18.77
   },
   {
    "key": "4094",
@@ -105,7 +105,7 @@
    "position": "C",
    "club": "BAS",
    "price": 7.3,
-   "projection": 10.22
+   "projection": 10.28
   }
  ],
  "available": true,
