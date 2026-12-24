@@ -1,7 +1,7 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-23T19:08:38.867221+00:00",
+ "fetchedAt": "2026-12-24T00:30:27.945026+00:00",
  "updatedAt": null,
  "rows": [
   {
@@ -51,6 +51,14 @@
    "status": "Out",
    "round": "",
    "comment": "Hamstring"
+  },
+  {
+   "team": "MIL",
+   "position": "G",
+   "name": "Leandro Bolmaro",
+   "status": "Out",
+   "round": "",
+   "comment": "Concussion"
   },
   {
    "team": "MIL",
@@ -304,17 +312,9 @@
    "team": "CZV",
    "position": "F",
    "name": "Jordan Nwora",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Foot"
-  },
-  {
-   "team": "CZV",
-   "position": "F",
-   "name": "Semi Ojeleye",
-   "status": "Game time",
-   "round": "",
-   "comment": "Ankle"
   },
   {
    "team": "OLY",

@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-23T19:08:44.093399+00:00",
+ "generatedAt": "2026-12-24T00:30:33.027790+00:00",
  "params": {
   "rate_prior_minutes": 100.0,
   "minutes_half_life": 3.0,
@@ -11,138 +11,138 @@
  },
  "current": {
   "code": "E2026",
-  "n": 3867,
+  "n": 3954,
   "rounds": 18,
   "v2": {
-   "mae": 5.965,
-   "rmse": 7.606,
-   "bias": -0.032
+   "mae": 5.951,
+   "rmse": 7.592,
+   "bias": -0.052
   },
   "v2c": {
-   "mae": 5.976,
-   "rmse": 7.581,
-   "bias": -0.082
+   "mae": 5.96,
+   "rmse": 7.568,
+   "bias": -0.102
   },
   "mean": {
-   "mae": 6.232,
-   "rmse": 7.992,
-   "bias": -0.116
+   "mae": 6.211,
+   "rmse": 7.973,
+   "bias": -0.14
   },
   "byGames": {
    "1-3": {
-    "n": 904,
-    "v2": 5.807,
-    "v2c": 5.828,
+    "n": 906,
+    "v2": 5.811,
+    "v2c": 5.833,
     "mean": 6.596
    },
    "4-8": {
-    "n": 1330,
-    "v2": 5.915,
-    "v2c": 5.909,
-    "mean": 6.087
+    "n": 1338,
+    "v2": 5.907,
+    "v2c": 5.9,
+    "mean": 6.076
    },
    "9-99": {
-    "n": 1633,
-    "v2": 6.094,
-    "v2c": 6.112,
-    "mean": 6.148
+    "n": 1710,
+    "v2": 6.059,
+    "v2c": 6.076,
+    "mean": 6.114
    }
   },
   "residualQuantiles": {
-   "0.1": -8.81,
-   "0.25": -5.17,
-   "0.5": -0.82,
+   "0.1": -8.78,
+   "0.25": -5.12,
+   "0.5": -0.75,
    "0.75": 4.63,
    "0.9": 10.05
   },
   "calibration": {
-   "slope": 0.8426,
-   "intercept": 1.385,
-   "n": 3918
+   "slope": 0.8456,
+   "intercept": 1.38,
+   "n": 4006
   },
   "topBias": {
-   "n": 351,
-   "raw": 1.16,
-   "calibrated": -0.38
+   "n": 359,
+   "raw": 1.05,
+   "calibrated": -0.49
   },
   "bands": [
    {
     "center": 4.5,
-    "n": 784,
-    "p10": -6.18,
+    "n": 802,
+    "p10": -6.15,
     "p25": -4.21,
-    "p75": 3.33,
-    "p90": 7.83
+    "p75": 3.34,
+    "p90": 7.85
    },
    {
-    "center": 6.51,
-    "n": 783,
-    "p10": -7.53,
-    "p25": -5.05,
-    "p75": 4.32,
-    "p90": 9.65
+    "center": 6.5,
+    "n": 801,
+    "p10": -7.54,
+    "p25": -4.97,
+    "p75": 4.28,
+    "p90": 9.61
    },
    {
-    "center": 8.34,
-    "n": 784,
+    "center": 8.33,
+    "n": 801,
     "p10": -9.08,
-    "p25": -5.85,
-    "p75": 4.4,
-    "p90": 9.98
+    "p25": -5.86,
+    "p75": 4.48,
+    "p90": 9.95
    },
    {
-    "center": 10.31,
-    "n": 783,
-    "p10": -9.45,
-    "p25": -5.67,
-    "p75": 5.5,
+    "center": 10.32,
+    "n": 801,
+    "p10": -9.35,
+    "p25": -5.59,
+    "p75": 5.49,
     "p90": 11.46
    },
    {
-    "center": 13.65,
-    "n": 784,
-    "p10": -11.55,
-    "p25": -6.5,
-    "p75": 5.55,
-    "p90": 11.76
+    "center": 13.64,
+    "n": 801,
+    "p10": -11.54,
+    "p25": -6.49,
+    "p75": 5.58,
+    "p90": 11.87
    }
   ],
   "bandCheck": {
-   "n": 3491,
-   "inside": 0.49,
+   "n": 3579,
+   "inside": 0.491,
    "aboveP90": 0.105
   },
   "zQuantiles": {
-   "p10": -1.158,
-   "p25": -0.68,
-   "p50": -0.108,
-   "p75": 0.609,
-   "p90": 1.321
+   "p10": -1.156,
+   "p25": -0.674,
+   "p50": -0.099,
+   "p75": 0.61,
+   "p90": 1.324
   },
   "ablation": {
-   "noOpponent": 5.982,
-   "noHome": 5.97,
-   "plain": 5.986,
-   "seasonMinutes": 5.952
+   "noOpponent": 5.967,
+   "noHome": 5.956,
+   "plain": 5.971,
+   "seasonMinutes": 5.937
   },
   "frozenFromRound": 12,
   "afterFreeze": {
-   "n": 1680,
+   "n": 1767,
    "rounds": 8,
    "v2": {
-    "mae": 5.884,
-    "rmse": 7.51,
-    "bias": -0.046
+    "mae": 5.855,
+    "rmse": 7.482,
+    "bias": -0.093
    },
    "v2c": {
-    "mae": 5.919,
-    "rmse": 7.501,
-    "bias": -0.077
+    "mae": 5.887,
+    "rmse": 7.475,
+    "bias": -0.121
    },
    "mean": {
-    "mae": 5.972,
-    "rmse": 7.64,
-    "bias": -0.169
+    "mae": 5.939,
+    "rmse": 7.614,
+    "bias": -0.22
    }
   }
  },
@@ -1164,63 +1164,120 @@
     "changeMae": 0.159,
     "changeMaeZero": 0.159,
     "generatedAt": "2026-12-17T16:44:15.871495+00:00"
+   },
+   {
+    "round": 19,
+    "n": 340,
+    "model": {
+     "mae": 4.084,
+     "rmse": 5.901,
+     "bias": 0.161,
+     "spearman": 0.619
+    },
+    "mean": {
+     "mae": 4.984,
+     "rmse": 6.818,
+     "bias": 1.203,
+     "spearman": 0.486
+    },
+    "meanPlay": {
+     "mae": 3.844,
+     "rmse": 5.837,
+     "bias": -0.109,
+     "spearman": 0.628
+    },
+    "biasExpensiveIfPlays": -2.863,
+    "expensiveN": 34,
+    "playProb": {
+     "doubt": {
+      "n": 47,
+      "predicted": 0.286,
+      "real": 0.191
+     },
+     "out": {
+      "n": 58,
+      "predicted": 0.0,
+      "real": 0.034
+     },
+     "probable": {
+      "n": 15,
+      "predicted": 0.75,
+      "real": 0.867
+     },
+     "sin parte": {
+      "n": 220,
+      "predicted": 1.0,
+      "real": 0.891
+     }
+    },
+    "lineup": {
+     "projected": 146.3,
+     "real": 137.6,
+     "best": 271.9,
+     "withCoach": true,
+     "baseline": 138.9
+    },
+    "bandIfPlays": true,
+    "bandCoverage": 0.55,
+    "aboveP90": 0.095,
+    "generatedAt": "2026-12-22T15:58:15.367068+00:00"
    }
   ],
   "total": {
-   "n": 5724,
+   "n": 6064,
    "model": {
-    "mae": 4.469,
-    "bias": -0.176,
-    "spearman": 0.605
+    "mae": 4.447,
+    "bias": -0.157,
+    "spearman": 0.606
    },
    "mean": {
-    "mae": 5.182,
-    "bias": 0.83,
-    "spearman": 0.499
+    "mae": 5.171,
+    "bias": 0.851,
+    "spearman": 0.498
    },
    "meanPlay": {
-    "mae": 4.443,
-    "bias": -0.515,
-    "spearman": 0.586
+    "mae": 4.409,
+    "bias": -0.492,
+    "spearman": 0.588
    },
    "versus": {
     "players": 353,
     "mean": {
      "mae": {
-      "diff": -0.714,
-      "low": -0.905,
-      "high": -0.521
+      "diff": -0.724,
+      "low": -0.925,
+      "high": -0.533
      },
      "rmse": {
-      "diff": -0.751,
-      "low": -0.979,
-      "high": -0.55
+      "diff": -0.76,
+      "low": -0.992,
+      "high": -0.557
      }
     },
     "meanPlay": {
      "mae": {
-      "diff": 0.026,
-      "low": -0.031,
-      "high": 0.089
+      "diff": 0.038,
+      "low": -0.016,
+      "high": 0.1
      },
      "rmse": {
-      "diff": -0.242,
-      "low": -0.301,
-      "high": -0.18
+      "diff": -0.227,
+      "low": -0.284,
+      "high": -0.165
      }
     }
    },
    "lineupWins": {
-    "rounds": 17,
+    "rounds": 18,
     "model": 10,
-    "modelAvg": 142.9,
-    "baselineAvg": 127.0
+    "modelAvg": 142.6,
+    "baselineAvg": 127.6
    },
    "playProb": {
     "doubt": {
-     "n": 788,
-     "predicted": 0.24,
-     "real": 0.213
+     "n": 835,
+     "predicted": 0.243,
+     "real": 0.212
     },
     "nunca convocado": {
      "n": 64,
@@ -1228,55 +1285,55 @@
      "real": 0.047
     },
     "out": {
-     "n": 592,
+     "n": 650,
      "predicted": 0.0,
-     "real": 0.02
+     "real": 0.021
     },
     "probable": {
-     "n": 137,
-     "predicted": 0.664,
-     "real": 0.73
+     "n": 152,
+     "predicted": 0.672,
+     "real": 0.743
     },
     "sin parte": {
-     "n": 4143,
-     "predicted": 0.827,
-     "real": 0.85
+     "n": 4363,
+     "predicted": 0.836,
+     "real": 0.852
     }
    }
   }
  },
  "doubtByMissed": {
-  "0": 0.523,
-  "1": 0.491,
-  "2": 0.303,
-  "3": 0.238
+  "0": 0.531,
+  "1": 0.479,
+  "2": 0.3,
+  "3": 0.24
  },
  "coach": {
   "code": "E2026",
-  "n": 332,
-  "model": 10.125,
-  "mean": 10.795,
+  "n": 340,
+  "model": 10.035,
+  "mean": 10.706,
   "win": {
-   "n": 166,
-   "favouriteWins": 0.614,
+   "n": 170,
+   "favouriteWins": 0.618,
    "bands": [
     {
      "from": 0.5,
-     "n": 43,
-     "predicted": 0.548,
-     "real": 0.465
+     "n": 45,
+     "predicted": 0.549,
+     "real": 0.489
     },
     {
      "from": 0.6,
-     "n": 52,
+     "n": 53,
      "predicted": 0.651,
-     "real": 0.635
+     "real": 0.623
     },
     {
      "from": 0.7,
-     "n": 71,
-     "predicted": 0.784,
-     "real": 0.69
+     "n": 72,
+     "predicted": 0.785,
+     "real": 0.694
     }
    ]
   }
