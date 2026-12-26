@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-26T17:45:49.720918+00:00",
+ "generatedAt": "2026-12-26T22:03:56.044263+00:00",
  "currentRound": 20,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 113,
  "lastPriceCapture": "2026-12-24T08:59:34.768263+00:00",
- "lastPriceCheck": "2026-12-26T17:45:19.259919+00:00",
+ "lastPriceCheck": "2026-12-26T22:03:14.069265+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.81
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-26T17:45:23.774992+00:00",
+  "generatedAt": "2026-12-26T22:03:18.385272+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1369,7 +1369,7 @@
  },
  "formulaCheck": {
   "ok": false,
-  "checkedAt": "2026-12-26T17:45:46.014750+00:00",
+  "checkedAt": "2026-12-26T22:03:50.810301+00:00",
   "capturedAt": "2026-12-24T08:59:34.768263+00:00",
   "players": 299,
   "exact": 250,
@@ -1399,7 +1399,7 @@
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
   "updatedAt": "2026-12-26T16:05:00",
-  "fetchedAt": "2026-12-26T17:45:18.096037+00:00",
+  "fetchedAt": "2026-12-26T22:03:12.857607+00:00",
   "rows": 165,
   "matched": 111,
   "unmatched": [
@@ -1418,7 +1418,7 @@
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
     "updatedAt": "2026-12-26T16:05:00",
-    "fetchedAt": "2026-12-26T17:45:17.804111+00:00",
+    "fetchedAt": "2026-12-26T22:03:12.627135+00:00",
     "rows": 116,
     "matched": 108,
     "flagged": 108
@@ -1427,7 +1427,7 @@
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-26T17:45:18.096037+00:00",
+    "fetchedAt": "2026-12-26T22:03:12.857607+00:00",
     "rows": 49,
     "matched": 48,
     "flagged": 3
