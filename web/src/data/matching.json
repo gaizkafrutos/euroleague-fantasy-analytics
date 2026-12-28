@@ -20,16 +20,6 @@
   "match_confidence": 50.0
  },
  {
-  "fantaking_id": 4006,
-  "fantaking_name": "D. Songaila",
-  "fantaking_team": "ZAL",
-  "club_code": "ZAL",
-  "person_code": null,
-  "official_name": null,
-  "match_method": "unmatched",
-  "match_confidence": 58.3
- },
- {
   "fantaking_id": 4026,
   "fantaking_name": "B. Yildizli",
   "fantaking_team": "EFS",
@@ -90,22 +80,12 @@
   "match_confidence": 90.0
  },
  {
-  "fantaking_id": 8721,
-  "fantaking_name": "J. Butler",
-  "fantaking_team": "HTA",
-  "club_code": "HTA",
-  "person_code": "014163",
-  "official_name": "BUTLER, JARED",
-  "match_method": "initial-open",
-  "match_confidence": 93.0
- },
- {
-  "fantaking_id": 11509,
-  "fantaking_name": "E. German",
-  "fantaking_team": "BAY",
-  "club_code": "MUN",
-  "person_code": "015152",
-  "official_name": "GERMAN, EUGENE",
+  "fantaking_id": 3792,
+  "fantaking_name": "J. Loyd",
+  "fantaking_team": "EFS",
+  "club_code": "IST",
+  "person_code": "009754",
+  "official_name": "LOYD, JORDAN",
   "match_method": "initial-open",
   "match_confidence": 93.0
  },
@@ -366,16 +346,6 @@
   "club_code": "PAR",
   "person_code": "013369",
   "official_name": "JONES, CARLIK",
-  "match_method": "initial-club",
-  "match_confidence": 99.0
- },
- {
-  "fantaking_id": 3792,
-  "fantaking_name": "J. Loyd",
-  "fantaking_team": "EFS",
-  "club_code": "IST",
-  "person_code": "009754",
-  "official_name": "LOYD, JORDAN",
   "match_method": "initial-club",
   "match_confidence": 99.0
  },
@@ -1630,6 +1600,16 @@
   "match_confidence": 99.0
  },
  {
+  "fantaking_id": 4006,
+  "fantaking_name": "D. Songaila",
+  "fantaking_team": "ZAL",
+  "club_code": "ZAL",
+  "person_code": "BCP",
+  "official_name": "SONGAILA, DARIUS",
+  "match_method": "initial-club",
+  "match_confidence": 99.0
+ },
+ {
   "fantaking_id": 4007,
   "fantaking_name": "E. Yilmaz",
   "fantaking_team": "EFS",
@@ -2710,6 +2690,16 @@
   "match_confidence": 99.0
  },
  {
+  "fantaking_id": 8721,
+  "fantaking_name": "J. Butler",
+  "fantaking_team": "HTA",
+  "club_code": "HTA",
+  "person_code": "014163",
+  "official_name": "BUTLER, JARED",
+  "match_method": "initial-club",
+  "match_confidence": 99.0
+ },
+ {
   "fantaking_id": 8727,
   "fantaking_name": "B. Key",
   "fantaking_team": "FBT",
@@ -3056,6 +3046,16 @@
   "club_code": "HTA",
   "person_code": "015151",
   "official_name": "TOPPIN, JACOB",
+  "match_method": "initial-club",
+  "match_confidence": 99.0
+ },
+ {
+  "fantaking_id": 11509,
+  "fantaking_name": "E. German",
+  "fantaking_team": "BAY",
+  "club_code": "MUN",
+  "person_code": "015152",
+  "official_name": "GERMAN, EUGENE",
   "match_method": "initial-club",
   "match_confidence": 99.0
  },

@@ -1,6 +1,66 @@
 [
  {
   "person": {
+   "code": "BCP",
+   "name": "SONGAILA, DARIUS",
+   "alias": "Songaila",
+   "aliasRaw": "Songaila",
+   "passportName": "DARIUS",
+   "passportSurname": "SONGAILA",
+   "jerseyName": "",
+   "abbreviatedName": "Songaila, D.",
+   "country": {
+    "code": "LTU",
+    "name": "Lithuania"
+   },
+   "height": 0,
+   "weight": 0,
+   "birthDate": "1978-02-14T00:00:00",
+   "birthCountry": {
+    "code": "LTU",
+    "name": "Lithuania"
+   },
+   "twitterAccount": "",
+   "instagramAccount": "",
+   "facebookAccount": "",
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "E",
+  "typeName": "Coach",
+  "active": true,
+  "startDate": "2026-12-28T08:25:58.679",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "",
+  "dorsalRaw": "",
+  "position": 0,
+  "positionName": null,
+  "lastTeam": "",
+  "externalId": 57534,
+  "images": {},
+  "club": {
+   "code": "ZAL",
+   "name": "Zalgiris Kaunas",
+   "abbreviatedName": "Zalgiris",
+   "editorialName": "Zalgiris",
+   "tvCode": "ZAL",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
    "code": "WAV",
    "name": "SCARIOLO, SERGIO",
    "alias": "SCARIOLO, SERGIO",
@@ -88,9 +148,9 @@
   },
   "type": "E",
   "typeName": "Coach",
-  "active": true,
+  "active": false,
   "startDate": "2026-12-14T15:21:55.519",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-28T08:17:49.323",
   "order": 0,
   "dorsal": "",
   "dorsalRaw": "",

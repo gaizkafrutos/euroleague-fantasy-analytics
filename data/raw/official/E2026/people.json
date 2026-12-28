@@ -1,6 +1,186 @@
 [
  {
   "person": {
+   "code": "009754",
+   "name": "LOYD, JORDAN",
+   "alias": "LOYD, JORDAN",
+   "aliasRaw": "LOYD, JORDAN",
+   "passportName": "JORDAN KENNETH",
+   "passportSurname": "LOYD",
+   "jerseyName": "LOYD",
+   "abbreviatedName": "Loyd, J.",
+   "country": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "height": 193,
+   "weight": 95,
+   "birthDate": "1993-07-27T00:00:00",
+   "birthCountry": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "twitterAccount": "mrjloyd",
+   "instagramAccount": "mrjloyd/",
+   "facebookAccount": "",
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "J",
+  "typeName": "Player",
+  "active": true,
+  "startDate": "2026-12-28T17:44:19.301",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "10",
+  "dorsalRaw": "10",
+  "position": 1,
+  "positionName": "Guard",
+  "lastTeam": "ANADOLU EFES",
+  "externalId": 57676,
+  "images": {},
+  "club": {
+   "code": "OLY",
+   "name": "Olympiacos Piraeus",
+   "abbreviatedName": "Olympiacos",
+   "editorialName": "Olympiacos",
+   "tvCode": "OLY",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
+   "code": "015152",
+   "name": "GERMAN, EUGENE",
+   "alias": "GERMAN, EUGENE",
+   "aliasRaw": "GERMAN, EUGENE",
+   "passportName": "EUGENE ANTHONY",
+   "passportSurname": "GERMAN",
+   "jerseyName": "GERMAN",
+   "abbreviatedName": null,
+   "country": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "height": 182,
+   "weight": 84,
+   "birthDate": "1997-12-02T00:00:00",
+   "birthCountry": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "twitterAccount": "",
+   "instagramAccount": "",
+   "facebookAccount": "",
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "J",
+  "typeName": "Player",
+  "active": true,
+  "startDate": "2026-12-28T11:34:27.399",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "2",
+  "dorsalRaw": "2",
+  "position": 1,
+  "positionName": "Guard",
+  "lastTeam": "HAPOEL TEL AVIV",
+  "externalId": 57598,
+  "images": {},
+  "club": {
+   "code": "MUN",
+   "name": "FC Bayern Munich",
+   "abbreviatedName": "Bayern Munich",
+   "editorialName": "Bayern",
+   "tvCode": "BAY",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
+   "code": "014163",
+   "name": "BUTLER, JARED",
+   "alias": "BUTLER, JARED GLADWYN",
+   "aliasRaw": "BUTLER, JARED GLADWYN",
+   "passportName": "JARED GLADWYN",
+   "passportSurname": "BUTLER",
+   "jerseyName": "Butler",
+   "abbreviatedName": null,
+   "country": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "height": 191,
+   "weight": 88,
+   "birthDate": "2000-08-25T00:00:00",
+   "birthCountry": {
+    "code": "USA",
+    "name": "United States of America"
+   },
+   "twitterAccount": "",
+   "instagramAccount": "",
+   "facebookAccount": "",
+   "isReferee": false,
+   "images": {}
+  },
+  "type": "J",
+  "typeName": "Player",
+  "active": true,
+  "startDate": "2026-12-28T08:16:13.07",
+  "endDate": "2027-06-30T00:00:00",
+  "order": 0,
+  "dorsal": "8",
+  "dorsalRaw": "8",
+  "position": 1,
+  "positionName": "Guard",
+  "lastTeam": "CRVENA ZVEZDA",
+  "externalId": 57533,
+  "images": {},
+  "club": {
+   "code": "HTA",
+   "name": "Hapoel IBI Tel Aviv",
+   "abbreviatedName": "Hapoel TLV",
+   "editorialName": "Hapoel",
+   "tvCode": "HTA",
+   "isVirtual": false,
+   "images": {
+    "crest": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png"
+   }
+  },
+  "season": {
+   "name": "EuroLeague 2026-27",
+   "code": "E2026",
+   "alias": "2026-27",
+   "competitionCode": "E",
+   "year": 2026,
+   "startDate": "2026-07-01T00:00:00"
+  }
+ },
+ {
+  "person": {
    "code": "015181",
    "name": "PERRY, REGINALD",
    "alias": "PERRY, REGINALD",
@@ -3211,9 +3391,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-09-21T08:13:16.089",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-28T16:32:35.652",
   "order": 0,
   "dorsal": "1",
   "dorsalRaw": "1",
@@ -4579,8 +4759,8 @@
     "code": "GRE",
     "name": "Greece"
    },
-   "height": 203,
-   "weight": 81,
+   "height": 205,
+   "weight": 82,
    "birthDate": "2010-05-01T00:00:00",
    "birthCountry": {
     "code": "GRE",
@@ -5161,9 +5341,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-09-17T10:18:03.109",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-28T15:31:49.179",
   "order": 0,
   "dorsal": "13",
   "dorsalRaw": "13",
@@ -6295,9 +6475,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-09-17T05:47:10.241",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-28T16:01:30.894",
   "order": 0,
   "dorsal": "23",
   "dorsalRaw": "23",
@@ -6925,9 +7105,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-09-15T06:53:00.244",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-28T17:44:07.903",
   "order": 0,
   "dorsal": "29",
   "dorsalRaw": "29",
@@ -7794,7 +7974,7 @@
     "code": "GER",
     "name": "Germany"
    },
-   "height": 202,
+   "height": 203,
    "weight": 96,
    "birthDate": "2009-03-17T00:00:00",
    "birthCountry": {
@@ -14491,9 +14671,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-09-03T12:23:07.088",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-28T15:58:46.617",
   "order": 0,
   "dorsal": "24",
   "dorsalRaw": "24",
@@ -15249,9 +15429,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-09-02T11:49:35.094",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-28T15:56:16.462",
   "order": 0,
   "dorsal": "3",
   "dorsalRaw": "3",
@@ -18590,9 +18770,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-08-12T08:00:44.071",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-28T17:25:53.465",
   "order": 0,
   "dorsal": "3",
   "dorsalRaw": "3",
@@ -21548,9 +21728,9 @@
   },
   "type": "J",
   "typeName": "Player",
-  "active": true,
+  "active": false,
   "startDate": "2026-08-12T07:37:54.036",
-  "endDate": "2027-06-30T00:00:00",
+  "endDate": "2026-12-28T08:15:28.203",
   "order": 0,
   "dorsal": "6",
   "dorsalRaw": "6",

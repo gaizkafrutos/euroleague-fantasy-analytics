@@ -9521,12 +9521,12 @@
   "roundAlias": "Round 29",
   "roundName": "Round 29",
   "played": false,
-  "date": "2027-03-05T17:00:00",
+  "date": "2027-03-05T18:00:00",
   "confirmedDate": true,
   "confirmedHour": true,
   "localTimeZone": 4,
-  "localDate": "2027-03-05T20:00:00",
-  "utcDate": "2027-03-05T16:00:00Z",
+  "localDate": "2027-03-05T21:00:00",
+  "utcDate": "2027-03-05T17:00:00Z",
   "local": {
    "club": {
     "code": "DUB",
@@ -18766,9 +18766,45 @@
   "audienceConfirmed": false,
   "socialFeed": "",
   "operationsCode": null,
-  "referee1": null,
-  "referee2": null,
-  "referee3": null,
+  "referee1": {
+   "code": "OJLL",
+   "name": "DIFALLAH, MEHDI",
+   "alias": "DIFALLAH, M.",
+   "country": {
+    "code": "FRA",
+    "name": "France"
+   },
+   "images": {
+    "verticalSmall": "87ytu4ivn6qtsqni"
+   },
+   "active": true
+  },
+  "referee2": {
+   "code": "OJLP",
+   "name": "SUKYS, ARTURAS",
+   "alias": "SUKYS, A.",
+   "country": {
+    "code": "LTU",
+    "name": "Lithuania"
+   },
+   "images": {
+    "verticalSmall": "89oview3i6xl9tp4"
+   },
+   "active": true
+  },
+  "referee3": {
+   "code": "KAU4",
+   "name": "TIGANIS, IOANNIS",
+   "alias": "TIGANIS, I.",
+   "country": {
+    "code": "GRE",
+    "name": "Greece"
+   },
+   "images": {
+    "verticalSmall": null
+   },
+   "active": true
+  },
   "referee4": null,
   "venue": {
    "name": "MOVISTAR ARENA",
@@ -18867,9 +18903,45 @@
   "audienceConfirmed": false,
   "socialFeed": "",
   "operationsCode": null,
-  "referee1": null,
-  "referee2": null,
-  "referee3": null,
+  "referee1": {
+   "code": "OAEO",
+   "name": "PEREZ, EMILIO",
+   "alias": "PEREZ PIZARRO, E.",
+   "country": {
+    "code": "ESP",
+    "name": "Spain"
+   },
+   "images": {
+    "verticalSmall": "885xkxloq8i9e9yf"
+   },
+   "active": true
+  },
+  "referee2": {
+   "code": "QJMN",
+   "name": "BISSUEL, THOMAS",
+   "alias": "BISSUEL, T.",
+   "country": {
+    "code": "FRA",
+    "name": "France"
+   },
+   "images": {
+    "verticalSmall": null
+   },
+   "active": true
+  },
+  "referee3": {
+   "code": "QJMC",
+   "name": "CELIK, HUSEYIN",
+   "alias": "CELIK, H.",
+   "country": {
+    "code": "TUR",
+    "name": "Turkiye"
+   },
+   "images": {
+    "verticalSmall": "awygpbjer97vgknx"
+   },
+   "active": true
+  },
   "referee4": null,
   "venue": {
    "name": "BELGRADE ARENA",
@@ -18968,9 +19040,45 @@
   "audienceConfirmed": false,
   "socialFeed": "",
   "operationsCode": null,
-  "referee1": null,
-  "referee2": null,
-  "referee3": null,
+  "referee1": {
+   "code": "OADJ",
+   "name": "PUKL,SASA",
+   "alias": "PUKL,S.",
+   "country": {
+    "code": "SLO",
+    "name": "Slovenia"
+   },
+   "images": {
+    "verticalSmall": "8863itxgormdtqhs"
+   },
+   "active": true
+  },
+  "referee2": {
+   "code": "OJDL",
+   "name": "MOGULKOC, EMIN",
+   "alias": "MOGULKOC, E.",
+   "country": {
+    "code": "TUR",
+    "name": "Turkiye"
+   },
+   "images": {
+    "verticalSmall": "885ubsvbyuo7gpso"
+   },
+   "active": true
+  },
+  "referee3": {
+   "code": "OJFP",
+   "name": "DRAGOJEVIC, IGOR",
+   "alias": "DRAGOJEVIC, I.",
+   "country": {
+    "code": "MNE",
+    "name": "Montenegro"
+   },
+   "images": {
+    "verticalSmall": "87yus4cpo4p8q56s"
+   },
+   "active": true
+  },
   "referee4": null,
   "venue": {
    "name": "BUESA ARENA",
@@ -19069,9 +19177,45 @@
   "audienceConfirmed": false,
   "socialFeed": "",
   "operationsCode": null,
-  "referee1": null,
-  "referee2": null,
-  "referee3": null,
+  "referee1": {
+   "code": "OJFC",
+   "name": "JAVOR, DAMIR",
+   "alias": "JAVOR, D.",
+   "country": {
+    "code": "SLO",
+    "name": "Slovenia"
+   },
+   "images": {
+    "verticalSmall": "883i7yokjhfy7pih"
+   },
+   "active": true
+  },
+  "referee2": {
+   "code": "QJLV",
+   "name": "VILIUS, GYTIS",
+   "alias": "VILIUS, G.",
+   "country": {
+    "code": "LTU",
+    "name": "Lithuania"
+   },
+   "images": {
+    "verticalSmall": "94qq99ojsab3pjud"
+   },
+   "active": true
+  },
+  "referee3": {
+   "code": "QJMP",
+   "name": "POROBIC, DRAGAN",
+   "alias": "POROBIC, D.",
+   "country": {
+    "code": "BIH",
+    "name": "Bosnia and Herzegovina"
+   },
+   "images": {
+    "verticalSmall": null
+   },
+   "active": true
+  },
   "referee4": null,
   "venue": {
    "name": "ARENA 8888 SOFIA",
@@ -19170,9 +19314,45 @@
   "audienceConfirmed": false,
   "socialFeed": "",
   "operationsCode": null,
-  "referee1": null,
-  "referee2": null,
-  "referee3": null,
+  "referee1": {
+   "code": "OJIZ",
+   "name": "PERUGA, CARLOS",
+   "alias": "PERUGA, C.",
+   "country": {
+    "code": "ESP",
+    "name": "Spain"
+   },
+   "images": {
+    "verticalSmall": "885qkoqdo5npvomj"
+   },
+   "active": true
+  },
+  "referee2": {
+   "code": "OACY",
+   "name": "JOVCIC, MILIVOJE",
+   "alias": "JOVCIC, M.",
+   "country": {
+    "code": "SRB",
+    "name": "Serbia"
+   },
+   "images": {
+    "verticalSmall": "8844kualjiu9jr5p"
+   },
+   "active": true
+  },
+  "referee3": {
+   "code": "OJFV",
+   "name": "TRAWICKI, TOMASZ",
+   "alias": "TRAWICKI, T.",
+   "country": {
+    "code": "POL",
+    "name": "Poland"
+   },
+   "images": {
+    "verticalSmall": "886bu66ca97fclyr"
+   },
+   "active": true
+  },
   "referee4": null,
   "venue": {
    "name": "ULKER SPORTS AND EVENT HALL",
