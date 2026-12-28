@@ -568,7 +568,7 @@
   "valuePerCredit": 1.064,
   "valueProjected": 0.999,
   "valueMarket": 1.07,
-  "bargainScore": 48.1,
+  "bargainScore": 47.8,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -686,7 +686,7 @@
   "valuePerCredit": 1.054,
   "valueProjected": 0.991,
   "valueMarket": 1.053,
-  "bargainScore": 44.3,
+  "bargainScore": 44.2,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -1048,7 +1048,7 @@
   "valuePerCredit": 1.161,
   "valueProjected": 1.019,
   "valueMarket": 1.16,
-  "bargainScore": 58.4,
+  "bargainScore": 58.1,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -1528,7 +1528,7 @@
   "valuePerCredit": 1.041,
   "valueProjected": 1.064,
   "valueMarket": 1.042,
-  "bargainScore": 64.7,
+  "bargainScore": 64.4,
   "schedule": {
    "difficulty": 84.0,
    "next": {
@@ -1646,7 +1646,7 @@
   "valuePerCredit": 0.705,
   "valueProjected": 0.603,
   "valueMarket": 0.709,
-  "bargainScore": 22.1,
+  "bargainScore": 21.8,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -1764,7 +1764,7 @@
   "valuePerCredit": 0.806,
   "valueProjected": 0.963,
   "valueMarket": 0.812,
-  "bargainScore": 59.3,
+  "bargainScore": 59.0,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -1882,7 +1882,7 @@
   "valuePerCredit": 0.848,
   "valueProjected": 0.902,
   "valueMarket": 0.847,
-  "bargainScore": 36.3,
+  "bargainScore": 36.0,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -2000,7 +2000,7 @@
   "valuePerCredit": 1.116,
   "valueProjected": 0.0,
   "valueMarket": 1.113,
-  "bargainScore": 1.2,
+  "bargainScore": 1.5,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -2109,9 +2109,9 @@
    "plusMinusAvg": 1.7,
    "minutesPrior": null
   },
-  "projectedFp": 3.43,
+  "projectedFp": 0.0,
   "projectedIfPlays": 11.43,
-  "playProb": 0.3,
+  "playProb": 0.0,
   "playForm": {
    "last5": 3.0,
    "of5": 5.0,
@@ -2124,9 +2124,9 @@
    "calibration": 0.961
   },
   "valuePerCredit": 1.022,
-  "valueProjected": 0.291,
+  "valueProjected": 0.0,
   "valueMarket": 1.025,
-  "bargainScore": 3.2,
+  "bargainScore": 1.2,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -2149,25 +2149,25 @@
   },
   "registered": true,
   "availability": {
-   "level": "doubt",
+   "level": "out",
    "kind": "injury",
-   "label": "Duda",
-   "untilRound": null,
-   "detail": "DNP in Rounds 18-19 (lower back muscle spasm). DNP in domestic league (27.12)",
-   "reported": "Uncertain · Round 20",
+   "label": "Baja en la J20",
+   "untilRound": 20,
+   "detail": "DNP in Rounds 18-19 (lower back muscle spasm). DNP in domestic league (12.27)",
+   "reported": "Out · Round 20",
    "source": "BasketNews"
   },
   "outlook": {
    "breakEven": 12.8,
-   "expectedChange": -0.09,
-   "riseProb": 0.121,
-   "sd": 7.85,
+   "expectedChange": -0.1,
+   "riseProb": 0.0,
+   "sd": 0.0,
    "floor": 5.5,
    "ceiling": 17.0,
    "p90": 23.0,
    "bandIfPlays": true
   },
-  "valueOverPrice": -9.2,
+  "valueOverPrice": -12.63,
   "thumb": "/fotos/3787.webp?v=c2b5e769",
   "clubCrestThumb": "/escudos/PAN.webp?v=d697b66c"
  },
@@ -2252,7 +2252,7 @@
   "valuePerCredit": 0.952,
   "valueProjected": 0.908,
   "valueMarket": 0.949,
-  "bargainScore": 48.7,
+  "bargainScore": 48.4,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -2370,7 +2370,7 @@
   "valuePerCredit": 0.981,
   "valueProjected": 0.978,
   "valueMarket": 0.992,
-  "bargainScore": 48.7,
+  "bargainScore": 48.4,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -2724,7 +2724,7 @@
   "valuePerCredit": 1.148,
   "valueProjected": 0.324,
   "valueMarket": 1.145,
-  "bargainScore": 2.2,
+  "bargainScore": 2.8,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -2751,7 +2751,7 @@
    "kind": "injury",
    "label": "Duda",
    "untilRound": null,
-   "detail": "DNP in Rounds 18-19 (toe injury)",
+   "detail": "DNP in Rounds 18-19 (toe injury). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -2850,7 +2850,7 @@
   "valuePerCredit": 1.168,
   "valueProjected": 1.072,
   "valueMarket": 1.172,
-  "bargainScore": 65.7,
+  "bargainScore": 65.4,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -2968,7 +2968,7 @@
   "valuePerCredit": 1.197,
   "valueProjected": 1.01,
   "valueMarket": 1.206,
-  "bargainScore": 45.6,
+  "bargainScore": 45.3,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -3086,7 +3086,7 @@
   "valuePerCredit": 0.668,
   "valueProjected": 0.809,
   "valueMarket": 0.679,
-  "bargainScore": 47.4,
+  "bargainScore": 47.1,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -3928,7 +3928,7 @@
   "valuePerCredit": 1.083,
   "valueProjected": 1.036,
   "valueMarket": 1.081,
-  "bargainScore": 58.9,
+  "bargainScore": 58.6,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -4046,7 +4046,7 @@
   "valuePerCredit": 0.911,
   "valueProjected": 0.964,
   "valueMarket": 0.909,
-  "bargainScore": 53.6,
+  "bargainScore": 53.3,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -4164,7 +4164,7 @@
   "valuePerCredit": 1.024,
   "valueProjected": 0.866,
   "valueMarket": 1.038,
-  "bargainScore": 37.2,
+  "bargainScore": 36.9,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -4282,7 +4282,7 @@
   "valuePerCredit": 0.898,
   "valueProjected": 0.89,
   "valueMarket": 0.902,
-  "bargainScore": 34.9,
+  "bargainScore": 34.6,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -4400,7 +4400,7 @@
   "valuePerCredit": 0.738,
   "valueProjected": 0.784,
   "valueMarket": 0.74,
-  "bargainScore": 38.1,
+  "bargainScore": 37.8,
   "schedule": {
    "difficulty": 84.0,
    "next": {
@@ -4644,7 +4644,7 @@
   "valuePerCredit": 0.868,
   "valueProjected": 0.78,
   "valueMarket": 0.862,
-  "bargainScore": 34.3,
+  "bargainScore": 34.0,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -4762,7 +4762,7 @@
   "valuePerCredit": 0.958,
   "valueProjected": 0.944,
   "valueMarket": 0.96,
-  "bargainScore": 47.1,
+  "bargainScore": 46.8,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -4880,7 +4880,7 @@
   "valuePerCredit": 0.987,
   "valueProjected": 1.05,
   "valueMarket": 0.989,
-  "bargainScore": 65.1,
+  "bargainScore": 64.8,
   "schedule": {
    "difficulty": 89.0,
    "next": {
@@ -5124,7 +5124,7 @@
   "valuePerCredit": 0.83,
   "valueProjected": 0.84,
   "valueMarket": 0.828,
-  "bargainScore": 39.1,
+  "bargainScore": 38.8,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -5242,7 +5242,7 @@
   "valuePerCredit": 0.839,
   "valueProjected": 1.031,
   "valueMarket": 0.839,
-  "bargainScore": 66.0,
+  "bargainScore": 65.7,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -5360,7 +5360,7 @@
   "valuePerCredit": 0.625,
   "valueProjected": 0.804,
   "valueMarket": 0.615,
-  "bargainScore": 49.6,
+  "bargainScore": 49.3,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -5832,7 +5832,7 @@
   "valuePerCredit": 1.221,
   "valueProjected": 1.079,
   "valueMarket": 1.222,
-  "bargainScore": 64.2,
+  "bargainScore": 64.0,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -6059,9 +6059,9 @@
    "plusMinusAvg": 2.7,
    "minutesPrior": null
   },
-  "projectedFp": 2.59,
+  "projectedFp": 3.65,
   "projectedIfPlays": 4.87,
-  "playProb": 0.531,
+  "playProb": 0.75,
   "playForm": {
    "last5": 1.0,
    "of5": 5.0,
@@ -6074,9 +6074,9 @@
    "calibration": 1.179
   },
   "valuePerCredit": 1.344,
-  "valueProjected": 0.498,
+  "valueProjected": 0.702,
   "valueMarket": 1.346,
-  "bargainScore": 33.1,
+  "bargainScore": 40.4,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -6099,25 +6099,25 @@
   },
   "registered": true,
   "availability": {
-   "level": "doubt",
+   "level": "probable",
    "kind": "injury",
-   "label": "Duda",
+   "label": "Se espera que juegue",
    "untilRound": null,
-   "detail": "Played for almost 3 minutes in Round 19 after DNP in Rounds 16-18 (hamstring)",
-   "reported": "Uncertain · Round 20",
+   "detail": "Played for almost 3 minutes in Round 19 after DNP in Rounds 16-18 (hamstring).Played in the domestic league (12.27)",
+   "reported": "Ready · Round 20",
    "source": "BasketNews"
   },
   "outlook": {
    "breakEven": 5.6,
-   "expectedChange": -0.06,
-   "riseProb": 0.201,
-   "sd": 5.2,
+   "expectedChange": -0.05,
+   "riseProb": 0.283,
+   "sd": 5.86,
    "floor": 0.5,
    "ceiling": 8.4,
    "p90": 13.0,
    "bandIfPlays": true
   },
-  "valueOverPrice": -2.65,
+  "valueOverPrice": -1.59,
   "thumb": "/fotos/3836.webp?v=ffeb3261",
   "clubCrestThumb": "/escudos/PAN.webp?v=d697b66c"
  },
@@ -6202,7 +6202,7 @@
   "valuePerCredit": 1.355,
   "valueProjected": 0.0,
   "valueMarket": 1.358,
-  "bargainScore": 1.7,
+  "bargainScore": 2.3,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -6328,7 +6328,7 @@
   "valuePerCredit": 1.001,
   "valueProjected": 0.0,
   "valueMarket": 1.0,
-  "bargainScore": 2.9,
+  "bargainScore": 3.5,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -7170,7 +7170,7 @@
   "valuePerCredit": 1.043,
   "valueProjected": 0.966,
   "valueMarket": 1.034,
-  "bargainScore": 60.6,
+  "bargainScore": 60.3,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -7288,7 +7288,7 @@
   "valuePerCredit": 0.933,
   "valueProjected": 0.864,
   "valueMarket": 0.928,
-  "bargainScore": 46.8,
+  "bargainScore": 46.5,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -7532,7 +7532,7 @@
   "valuePerCredit": 1.093,
   "valueProjected": 1.076,
   "valueMarket": 1.097,
-  "bargainScore": 65.4,
+  "bargainScore": 65.1,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -7894,7 +7894,7 @@
   "valuePerCredit": 0.692,
   "valueProjected": 0.984,
   "valueMarket": 0.694,
-  "bargainScore": 61.3,
+  "bargainScore": 61.0,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -8157,7 +8157,7 @@
    "kind": "injury",
    "label": "Duda",
    "untilRound": null,
-   "detail": "DNP in Rounds 18-19 (sprained right ankle)",
+   "detail": "DNP in Rounds 18-19 (sprained right ankle). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -8283,7 +8283,7 @@
    "kind": "injury",
    "label": "Duda",
    "untilRound": null,
-   "detail": "DNP in Rounds 18-19 (illness, tested positive for COVID-19)",
+   "detail": "DNP in Rounds 18-19 (illness, tested positive for COVID-19). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -8617,7 +8617,7 @@
   "valuePerCredit": 0.948,
   "valueProjected": 1.044,
   "valueMarket": 0.955,
-  "bargainScore": 61.9,
+  "bargainScore": 61.6,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -8852,7 +8852,7 @@
   "valuePerCredit": 1.18,
   "valueProjected": 0.0,
   "valueMarket": 1.183,
-  "bargainScore": 1.5,
+  "bargainScore": 2.0,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -9104,7 +9104,7 @@
   "valuePerCredit": 0.638,
   "valueProjected": 0.785,
   "valueMarket": 0.638,
-  "bargainScore": 36.6,
+  "bargainScore": 36.3,
   "schedule": {
    "difficulty": 95.0,
    "next": {
@@ -9222,7 +9222,7 @@
   "valuePerCredit": 0.775,
   "valueProjected": 0.997,
   "valueMarket": 0.778,
-  "bargainScore": 62.5,
+  "bargainScore": 62.2,
   "schedule": {
    "difficulty": 42.0,
    "next": {
@@ -9466,7 +9466,7 @@
   "valuePerCredit": 1.018,
   "valueProjected": 0.908,
   "valueMarket": 1.015,
-  "bargainScore": 53.6,
+  "bargainScore": 53.3,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -9945,7 +9945,7 @@
   "valuePerCredit": 1.049,
   "valueProjected": 0.932,
   "valueMarket": 1.05,
-  "bargainScore": 37.5,
+  "bargainScore": 37.2,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -10063,7 +10063,7 @@
   "valuePerCredit": 1.017,
   "valueProjected": 0.967,
   "valueMarket": 1.022,
-  "bargainScore": 52.9,
+  "bargainScore": 52.6,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -10326,7 +10326,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 17-19 (coach's decision)",
+   "detail": "DNP in Rounds 17-19 (coach's decision). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -10542,7 +10542,7 @@
   "valuePerCredit": 1.017,
   "valueProjected": 0.969,
   "valueMarket": 1.019,
-  "bargainScore": 51.2,
+  "bargainScore": 50.9,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -11022,7 +11022,7 @@
   "valuePerCredit": 1.69,
   "valueProjected": 1.015,
   "valueMarket": 1.69,
-  "bargainScore": 62.8,
+  "bargainScore": 62.5,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -11140,7 +11140,7 @@
   "valuePerCredit": 0.991,
   "valueProjected": 0.997,
   "valueMarket": 1.0,
-  "bargainScore": 57.1,
+  "bargainScore": 56.8,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -11375,7 +11375,7 @@
   "valuePerCredit": 0.906,
   "valueProjected": 0.74,
   "valueMarket": 0.907,
-  "bargainScore": 21.7,
+  "bargainScore": 21.4,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -11737,7 +11737,7 @@
   "valuePerCredit": 0.867,
   "valueProjected": 0.924,
   "valueMarket": 0.873,
-  "bargainScore": 57.7,
+  "bargainScore": 57.4,
   "schedule": {
    "difficulty": 95.0,
    "next": {
@@ -12334,7 +12334,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.228,
   "valueMarket": 0.0,
-  "bargainScore": 21.7,
+  "bargainScore": 21.4,
   "schedule": {
    "difficulty": 89.0,
    "next": {
@@ -12695,7 +12695,7 @@
   "valuePerCredit": 1.029,
   "valueProjected": 0.909,
   "valueMarket": 1.032,
-  "bargainScore": 36.9,
+  "bargainScore": 36.6,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -13528,7 +13528,7 @@
   "valuePerCredit": 0.728,
   "valueProjected": 0.878,
   "valueMarket": 0.73,
-  "bargainScore": 46.5,
+  "bargainScore": 46.2,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -13646,7 +13646,7 @@
   "valuePerCredit": 0.506,
   "valueProjected": 0.217,
   "valueMarket": 0.511,
-  "bargainScore": 20.9,
+  "bargainScore": 20.6,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -15444,7 +15444,7 @@
   "valuePerCredit": 1.221,
   "valueProjected": 0.688,
   "valueMarket": 1.256,
-  "bargainScore": 45.9,
+  "bargainScore": 45.6,
   "schedule": {
    "difficulty": 42.0,
    "next": {
@@ -15570,7 +15570,7 @@
   "valuePerCredit": 0.265,
   "valueProjected": 0.767,
   "valueMarket": 0.275,
-  "bargainScore": 53.2,
+  "bargainScore": 52.9,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -16049,7 +16049,7 @@
   "valuePerCredit": 0.398,
   "valueProjected": 0.708,
   "valueMarket": 0.4,
-  "bargainScore": 49.1,
+  "bargainScore": 48.8,
   "schedule": {
    "difficulty": 42.0,
    "next": {
@@ -16312,8 +16312,8 @@
    "kind": "injury",
    "label": "Baja en la J20",
    "untilRound": 20,
-   "detail": "",
-   "reported": "Out",
+   "detail": "Played in Round 19 and in the doemstic league (12.27)",
+   "reported": "Out · Round 20",
    "source": "BasketNews"
   },
   "outlook": {
@@ -16411,7 +16411,7 @@
   "valuePerCredit": 1.12,
   "valueProjected": 0.947,
   "valueMarket": 1.127,
-  "bargainScore": 54.1,
+  "bargainScore": 53.8,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -16765,7 +16765,7 @@
   "valuePerCredit": 0.519,
   "valueProjected": 0.474,
   "valueMarket": 0.524,
-  "bargainScore": 36.0,
+  "bargainScore": 35.8,
   "schedule": {
    "difficulty": 84.0,
    "next": {
@@ -17724,7 +17724,7 @@
   "valuePerCredit": 0.12,
   "valueProjected": 0.69,
   "valueMarket": 0.125,
-  "bargainScore": 48.1,
+  "bargainScore": 47.8,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -17842,7 +17842,7 @@
   "valuePerCredit": -0.15,
   "valueProjected": 0.0,
   "valueMarket": -0.15,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -17968,7 +17968,7 @@
   "valuePerCredit": 0.688,
   "valueProjected": 0.79,
   "valueMarket": 0.7,
-  "bargainScore": 54.4,
+  "bargainScore": 54.1,
   "schedule": {
    "difficulty": 84.0,
    "next": {
@@ -18321,7 +18321,7 @@
   "valuePerCredit": 0.441,
   "valueProjected": 0.768,
   "valueMarket": 0.439,
-  "bargainScore": 52.5,
+  "bargainScore": 52.2,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -18801,7 +18801,7 @@
   "valuePerCredit": -0.25,
   "valueProjected": 0.135,
   "valueMarket": -0.25,
-  "bargainScore": 23.4,
+  "bargainScore": 23.1,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -18828,7 +18828,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 2-19 (coach's decision)",
+   "detail": "DNP in Rounds 2-19 (coach's decision). Played in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -19044,7 +19044,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.087,
   "valueMarket": 0.0,
-  "bargainScore": 21.2,
+  "bargainScore": 20.9,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -19071,7 +19071,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 12-19 (coach's decision)",
+   "detail": "DNP in Rounds 12-19 (coach's decision). Played in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -19567,7 +19567,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 9-19 (coach's decision)",
+   "detail": "DNP in Rounds 9-19 (coach's decision). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -19784,7 +19784,7 @@
   "valuePerCredit": 0.985,
   "valueProjected": 0.971,
   "valueMarket": 0.986,
-  "bargainScore": 57.7,
+  "bargainScore": 57.4,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -20381,7 +20381,7 @@
   "valuePerCredit": 0.871,
   "valueProjected": 0.215,
   "valueMarket": 0.877,
-  "bargainScore": 3.8,
+  "bargainScore": 4.1,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -20869,7 +20869,7 @@
   "valuePerCredit": 0.372,
   "valueProjected": 0.897,
   "valueMarket": 0.375,
-  "bargainScore": 60.6,
+  "bargainScore": 60.3,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -20987,7 +20987,7 @@
   "valuePerCredit": 0.202,
   "valueProjected": 0.542,
   "valueMarket": 0.208,
-  "bargainScore": 35.5,
+  "bargainScore": 35.2,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -21576,7 +21576,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -21702,7 +21702,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -21828,7 +21828,7 @@
   "valuePerCredit": 1.008,
   "valueProjected": 0.953,
   "valueMarket": 1.013,
-  "bargainScore": 54.9,
+  "bargainScore": 54.7,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -22190,7 +22190,7 @@
   "valuePerCredit": 0.908,
   "valueProjected": 0.885,
   "valueMarket": 0.905,
-  "bargainScore": 47.7,
+  "bargainScore": 47.4,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -22560,7 +22560,7 @@
   "valuePerCredit": 1.163,
   "valueProjected": 0.957,
   "valueMarket": 1.165,
-  "bargainScore": 38.5,
+  "bargainScore": 38.2,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -22678,7 +22678,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -22804,7 +22804,7 @@
   "valuePerCredit": 0.55,
   "valueProjected": 0.0,
   "valueMarket": 0.55,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 32.0,
    "next": {
@@ -23166,7 +23166,7 @@
   "valuePerCredit": 0.654,
   "valueProjected": 0.658,
   "valueMarket": 0.654,
-  "bargainScore": 39.5,
+  "bargainScore": 39.2,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -23527,7 +23527,7 @@
   "valuePerCredit": 0.962,
   "valueProjected": 0.972,
   "valueMarket": 0.949,
-  "bargainScore": 56.7,
+  "bargainScore": 56.4,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -23763,7 +23763,7 @@
   "valuePerCredit": 0.438,
   "valueProjected": 0.754,
   "valueMarket": 0.444,
-  "bargainScore": 40.1,
+  "bargainScore": 39.8,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -24243,7 +24243,7 @@
   "valuePerCredit": 0.105,
   "valueProjected": 0.542,
   "valueMarket": 0.1,
-  "bargainScore": 39.8,
+  "bargainScore": 39.5,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -24632,7 +24632,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Round 19 (coach's decision). Played in te domestic league (12.26)",
+   "detail": "DNP in Round 19 (coach's decision). Played in the domestic league (12.26)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -24849,7 +24849,7 @@
   "valuePerCredit": 1.252,
   "valueProjected": 0.284,
   "valueMarket": 1.269,
-  "bargainScore": 4.9,
+  "bargainScore": 5.2,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -24975,7 +24975,7 @@
   "valuePerCredit": -0.075,
   "valueProjected": 0.91,
   "valueMarket": -0.075,
-  "bargainScore": 61.3,
+  "bargainScore": 61.0,
   "schedule": {
    "difficulty": 84.0,
    "next": {
@@ -25093,7 +25093,7 @@
   "valuePerCredit": 0.847,
   "valueProjected": 0.89,
   "valueMarket": 0.843,
-  "bargainScore": 45.2,
+  "bargainScore": 44.9,
   "schedule": {
    "difficulty": 84.0,
    "next": {
@@ -25447,7 +25447,7 @@
   "valuePerCredit": 0.937,
   "valueProjected": 0.0,
   "valueMarket": 0.939,
-  "bargainScore": 2.2,
+  "bargainScore": 2.8,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -25573,7 +25573,7 @@
   "valuePerCredit": 1.053,
   "valueProjected": 1.05,
   "valueMarket": 1.06,
-  "bargainScore": 63.8,
+  "bargainScore": 63.5,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -25809,7 +25809,7 @@
   "valuePerCredit": 1.064,
   "valueProjected": 1.0,
   "valueMarket": 1.062,
-  "bargainScore": 59.9,
+  "bargainScore": 59.6,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -25927,7 +25927,7 @@
   "valuePerCredit": 1.069,
   "valueProjected": 1.024,
   "valueMarket": 1.068,
-  "bargainScore": 59.6,
+  "bargainScore": 59.3,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -26045,7 +26045,7 @@
   "valuePerCredit": 1.216,
   "valueProjected": 0.878,
   "valueMarket": 1.225,
-  "bargainScore": 33.4,
+  "bargainScore": 33.1,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -26281,7 +26281,7 @@
   "valuePerCredit": 0.858,
   "valueProjected": 0.933,
   "valueMarket": 0.864,
-  "bargainScore": 55.5,
+  "bargainScore": 55.2,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -26662,7 +26662,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Round 19 (coach's decision)",
+   "detail": "DNP in Round 19 (coach's decision). Played in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -26887,7 +26887,7 @@
   "valuePerCredit": 0.829,
   "valueProjected": 1.025,
   "valueMarket": 0.821,
-  "bargainScore": 66.4,
+  "bargainScore": 66.1,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -27241,7 +27241,7 @@
   "valuePerCredit": 1.089,
   "valueProjected": 1.064,
   "valueMarket": 1.087,
-  "bargainScore": 63.4,
+  "bargainScore": 63.1,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -27485,7 +27485,7 @@
   "valuePerCredit": 0.724,
   "valueProjected": 0.843,
   "valueMarket": 0.729,
-  "bargainScore": 44.8,
+  "bargainScore": 44.5,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -27704,9 +27704,9 @@
    "plusMinusAvg": -4.5,
    "minutesPrior": null
   },
-  "projectedFp": 3.54,
+  "projectedFp": 5.0,
   "projectedIfPlays": 6.66,
-  "playProb": 0.531,
+  "playProb": 0.75,
   "playForm": {
    "last5": 1.0,
    "of5": 5.0,
@@ -27719,9 +27719,9 @@
    "calibration": 1.066
   },
   "valuePerCredit": 1.276,
-  "valueProjected": 0.722,
+  "valueProjected": 1.02,
   "valueMarket": 1.286,
-  "bargainScore": 44.3,
+  "bargainScore": 66.7,
   "schedule": {
    "difficulty": 95.0,
    "next": {
@@ -27744,25 +27744,25 @@
   },
   "registered": true,
   "availability": {
-   "level": "doubt",
+   "level": "probable",
    "kind": "coach",
-   "label": "Duda · decisión técnica",
+   "label": "Se espera que juegue",
    "untilRound": null,
-   "detail": "Played in Round 19 after DNP in Rounds 17-18 (coach's decision)",
-   "reported": "Uncertain · Round 20",
+   "detail": "Played in Round 19 after DNP in Rounds 17-18 (coach's decision). Played in the domestic league (12.27)",
+   "reported": "Expected · Round 20",
    "source": "BasketNews"
   },
   "outlook": {
    "breakEven": 5.3,
-   "expectedChange": -0.02,
-   "riseProb": 0.272,
-   "sd": 5.18,
+   "expectedChange": 0.02,
+   "riseProb": 0.384,
+   "sd": 5.54,
    "floor": 1.6,
    "ceiling": 11.0,
    "p90": 16.3,
    "bandIfPlays": true
   },
-  "valueOverPrice": -1.36,
+  "valueOverPrice": 0.1,
   "thumb": "/fotos/7223.webp?v=c5270370",
   "clubCrestThumb": "/escudos/BAS.webp?v=9ea920ed"
  },
@@ -28445,7 +28445,7 @@
   "valuePerCredit": 0.852,
   "valueProjected": 0.94,
   "valueMarket": 0.86,
-  "bargainScore": 60.2,
+  "bargainScore": 59.9,
   "schedule": {
    "difficulty": 89.0,
    "next": {
@@ -28563,7 +28563,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.254,
   "valueMarket": 0.0,
-  "bargainScore": 22.7,
+  "bargainScore": 22.4,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -28806,7 +28806,7 @@
   "valuePerCredit": 1.025,
   "valueProjected": 0.0,
   "valueMarket": 1.024,
-  "bargainScore": 4.2,
+  "bargainScore": 4.5,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -29420,7 +29420,7 @@
   "valuePerCredit": 0.018,
   "valueProjected": 0.0,
   "valueMarket": 0.025,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -29546,7 +29546,7 @@
   "valuePerCredit": 0.585,
   "valueProjected": 0.853,
   "valueMarket": 0.625,
-  "bargainScore": 58.1,
+  "bargainScore": 57.8,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -29664,7 +29664,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -29916,7 +29916,7 @@
   "valuePerCredit": 0.435,
   "valueProjected": 0.863,
   "valueMarket": 0.425,
-  "bargainScore": 58.9,
+  "bargainScore": 58.6,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -30034,7 +30034,7 @@
   "valuePerCredit": 1.057,
   "valueProjected": 0.978,
   "valueMarket": 1.066,
-  "bargainScore": 54.7,
+  "bargainScore": 54.4,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -30152,7 +30152,7 @@
   "valuePerCredit": 1.033,
   "valueProjected": 1.044,
   "valueMarket": 1.038,
-  "bargainScore": 62.2,
+  "bargainScore": 61.9,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -30270,7 +30270,7 @@
   "valuePerCredit": 0.489,
   "valueProjected": 0.162,
   "valueMarket": 0.489,
-  "bargainScore": 20.3,
+  "bargainScore": 20.1,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -30297,7 +30297,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 15-19 (coach's decision)",
+   "detail": "DNP in Rounds 15-19 (coach's decision). DNP in domestic action (12.26)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -30514,7 +30514,7 @@
   "valuePerCredit": 2.349,
   "valueProjected": 0.0,
   "valueMarket": 2.354,
-  "bargainScore": 2.6,
+  "bargainScore": 3.2,
   "schedule": {
    "difficulty": 95.0,
    "next": {
@@ -30667,7 +30667,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 1-19 (coach's decision)",
+   "detail": "DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -31002,7 +31002,7 @@
   "valuePerCredit": 0.621,
   "valueProjected": 0.887,
   "valueMarket": 0.625,
-  "bargainScore": 57.1,
+  "bargainScore": 56.8,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -31482,7 +31482,7 @@
   "valuePerCredit": 0.625,
   "valueProjected": 0.668,
   "valueMarket": 0.619,
-  "bargainScore": 34.6,
+  "bargainScore": 34.3,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -31600,7 +31600,7 @@
   "valuePerCredit": 0.974,
   "valueProjected": 0.911,
   "valueMarket": 0.974,
-  "bargainScore": 50.6,
+  "bargainScore": 50.3,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -31836,7 +31836,7 @@
   "valuePerCredit": 0.5,
   "valueProjected": 0.44,
   "valueMarket": 0.5,
-  "bargainScore": 35.8,
+  "bargainScore": 35.5,
   "schedule": {
    "difficulty": 63.0,
    "next": {
@@ -32107,7 +32107,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 17-19 (coach's decision)",
+   "detail": "DNP in Rounds 17-19 (coach's decision). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -32206,7 +32206,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.0,
   "valueMarket": 0.0,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -32450,7 +32450,7 @@
   "valuePerCredit": 0.951,
   "valueProjected": 0.0,
   "valueMarket": 0.953,
-  "bargainScore": 4.2,
+  "bargainScore": 4.5,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -32820,7 +32820,7 @@
   "valuePerCredit": 1.198,
   "valueProjected": 0.814,
   "valueMarket": 1.207,
-  "bargainScore": 35.2,
+  "bargainScore": 34.9,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -33198,7 +33198,7 @@
   "valuePerCredit": 0.946,
   "valueProjected": 0.983,
   "valueMarket": 0.955,
-  "bargainScore": 55.8,
+  "bargainScore": 55.5,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -33434,7 +33434,7 @@
   "valuePerCredit": 0.042,
   "valueProjected": 0.135,
   "valueMarket": 0.05,
-  "bargainScore": 23.4,
+  "bargainScore": 23.1,
   "schedule": {
    "difficulty": 32.0,
    "next": {
@@ -34410,7 +34410,7 @@
   "valuePerCredit": 0.941,
   "valueProjected": 0.944,
   "valueMarket": 0.943,
-  "bargainScore": 51.5,
+  "bargainScore": 51.2,
   "schedule": {
    "difficulty": 32.0,
    "next": {
@@ -35000,7 +35000,7 @@
   "valuePerCredit": 0.723,
   "valueProjected": 0.862,
   "valueMarket": 0.738,
-  "bargainScore": 50.9,
+  "bargainScore": 50.6,
   "schedule": {
    "difficulty": 58.0,
    "next": {
@@ -35236,7 +35236,7 @@
   "valuePerCredit": 0.961,
   "valueProjected": 1.052,
   "valueMarket": 0.975,
-  "bargainScore": 66.4,
+  "bargainScore": 66.1,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -35507,7 +35507,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "Included in 12-man roster but DNP in Round 19 after DNP in Rounds 16-18 (coach's decision)",
+   "detail": "DNP in Rounds 16-19 (coach's decision). Played in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -35606,7 +35606,7 @@
   "valuePerCredit": 0.77,
   "valueProjected": 0.0,
   "valueMarket": 0.775,
-  "bargainScore": 18.9,
+  "bargainScore": 18.6,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -35732,7 +35732,7 @@
   "valuePerCredit": 1.1,
   "valueProjected": 0.573,
   "valueMarket": 1.1,
-  "bargainScore": 40.4,
+  "bargainScore": 40.1,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -35759,7 +35759,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 1-17 and 19 (coach's decision)",
+   "detail": "DNP in Rounds 1-17 and 19 (coach's decision). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -35984,7 +35984,7 @@
   "valuePerCredit": 0.807,
   "valueProjected": 0.786,
   "valueMarket": 0.808,
-  "bargainScore": 39.1,
+  "bargainScore": 38.8,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -36102,7 +36102,7 @@
   "valuePerCredit": 0.65,
   "valueProjected": 0.791,
   "valueMarket": 0.643,
-  "bargainScore": 46.2,
+  "bargainScore": 45.9,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -36220,7 +36220,7 @@
   "valuePerCredit": 0.999,
   "valueProjected": 0.91,
   "valueMarket": 1.0,
-  "bargainScore": 50.0,
+  "bargainScore": 49.7,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -36338,7 +36338,7 @@
   "valuePerCredit": 1.018,
   "valueProjected": 0.528,
   "valueMarket": 1.014,
-  "bargainScore": 20.6,
+  "bargainScore": 20.3,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -36365,7 +36365,7 @@
    "kind": "injury",
    "label": "Duda",
    "untilRound": null,
-   "detail": "DNP in Round 19 (physical discomfort)",
+   "detail": "DNP in Round 19 (physical discomfort). Played in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -36464,7 +36464,7 @@
   "valuePerCredit": 0.779,
   "valueProjected": 0.0,
   "valueMarket": 0.791,
-  "bargainScore": 3.5,
+  "bargainScore": 3.8,
   "schedule": {
    "difficulty": 5.0,
    "next": {
@@ -36708,7 +36708,7 @@
   "valuePerCredit": 0.948,
   "valueProjected": 0.978,
   "valueMarket": 0.953,
-  "bargainScore": 56.2,
+  "bargainScore": 56.0,
   "schedule": {
    "difficulty": 84.0,
    "next": {
@@ -36944,7 +36944,7 @@
   "valuePerCredit": 0.635,
   "valueProjected": 0.814,
   "valueMarket": 0.635,
-  "bargainScore": 37.8,
+  "bargainScore": 37.5,
   "schedule": {
    "difficulty": 0.0,
    "next": {
@@ -37424,7 +37424,7 @@
   "valuePerCredit": 1.057,
   "valueProjected": 1.039,
   "valueMarket": 1.061,
-  "bargainScore": 64.7,
+  "bargainScore": 64.4,
   "schedule": {
    "difficulty": 95.0,
    "next": {
@@ -37569,7 +37569,7 @@
    "kind": "injury",
    "label": "Duda",
    "untilRound": null,
-   "detail": "DNP in Rounds 17-19 (illness)",
+   "detail": "DNP in Rounds 17-19 (illness). DNP in the domestice league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -37786,7 +37786,7 @@
   "valuePerCredit": 0.999,
   "valueProjected": 1.031,
   "valueMarket": 1.0,
-  "bargainScore": 63.1,
+  "bargainScore": 62.8,
   "schedule": {
    "difficulty": 89.0,
    "next": {
@@ -38140,7 +38140,7 @@
   "valuePerCredit": 0.909,
   "valueProjected": 0.0,
   "valueMarket": 0.909,
-  "bargainScore": 5.2,
+  "bargainScore": 5.5,
   "schedule": {
    "difficulty": 89.0,
    "next": {
@@ -38628,7 +38628,7 @@
   "valuePerCredit": 0.547,
   "valueProjected": 0.732,
   "valueMarket": 0.545,
-  "bargainScore": 38.5,
+  "bargainScore": 38.2,
   "schedule": {
    "difficulty": 47.0,
    "next": {
@@ -38872,7 +38872,7 @@
   "valuePerCredit": 0.062,
   "valueProjected": 0.715,
   "valueMarket": 0.075,
-  "bargainScore": 50.3,
+  "bargainScore": 50.0,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -38990,7 +38990,7 @@
   "valuePerCredit": 0.0,
   "valueProjected": 0.261,
   "valueMarket": 0.0,
-  "bargainScore": 23.0,
+  "bargainScore": 22.7,
   "schedule": {
    "difficulty": 21.0,
    "next": {
@@ -39017,7 +39017,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 1-19 (coach's decision)",
+   "detail": "DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -39099,9 +39099,9 @@
    "plusMinusAvg": 1.0,
    "minutesPrior": null
   },
-  "projectedFp": 4.09,
+  "projectedFp": 0.0,
   "projectedIfPlays": 8.54,
-  "playProb": 0.479,
+  "playProb": 0.0,
   "playForm": {
    "last5": 4.0,
    "of5": 5.0,
@@ -39114,9 +39114,9 @@
    "calibration": 1.008
   },
   "valuePerCredit": 0.893,
-  "valueProjected": 0.362,
+  "valueProjected": 0.0,
   "valueMarket": 0.894,
-  "bargainScore": 5.5,
+  "bargainScore": 1.7,
   "schedule": {
    "difficulty": 68.0,
    "next": {
@@ -39139,25 +39139,25 @@
   },
   "registered": true,
   "availability": {
-   "level": "doubt",
+   "level": "out",
    "kind": "injury",
-   "label": "Duda",
-   "untilRound": null,
-   "detail": "Suffering from left knee bone edema after early exit vs. Bayern in Round 18, no clear timetable for return. DNP in domestic league (27.12)",
-   "reported": "Uncertain · Round 20",
+   "label": "Baja en la J20",
+   "untilRound": 20,
+   "detail": "Suffering from left knee bone edema after early exit vs. Bayern in Round 18, no clear timetable for return. DNP in domestic league (12.27)",
+   "reported": "Out · Round 20",
    "source": "BasketNews"
   },
   "outlook": {
    "breakEven": 12.3,
-   "expectedChange": -0.12,
-   "riseProb": 0.114,
-   "sd": 6.46,
+   "expectedChange": -0.1,
+   "riseProb": 0.0,
+   "sd": 0.0,
    "floor": 2.7,
    "ceiling": 13.1,
    "p90": 18.6,
    "bandIfPlays": true
   },
-  "valueOverPrice": -7.98,
+  "valueOverPrice": -12.07,
   "thumb": "/fotos/11526.webp?v=8cb40bd4",
   "clubCrestThumb": "/escudos/PAN.webp?v=d697b66c"
  },
@@ -39242,7 +39242,7 @@
   "valuePerCredit": 0.863,
   "valueProjected": 0.0,
   "valueMarket": 0.869,
-  "bargainScore": 4.7,
+  "bargainScore": 4.9,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -39368,7 +39368,7 @@
   "valuePerCredit": 0.92,
   "valueProjected": 0.966,
   "valueMarket": 0.915,
-  "bargainScore": 55.2,
+  "bargainScore": 54.9,
   "schedule": {
    "difficulty": 79.0,
    "next": {
@@ -39612,7 +39612,7 @@
   "valuePerCredit": 0.848,
   "valueProjected": 0.972,
   "valueMarket": 0.852,
-  "bargainScore": 56.2,
+  "bargainScore": 56.0,
   "schedule": {
    "difficulty": 42.0,
    "next": {
@@ -39883,7 +39883,7 @@
    "kind": "injury",
    "label": "Duda",
    "untilRound": null,
-   "detail": "DNP in Rounds 17-19 (foot)",
+   "detail": "DNP in Rounds 17-19 (foot). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -39982,7 +39982,7 @@
   "valuePerCredit": 0.897,
   "valueProjected": 0.919,
   "valueMarket": 0.903,
-  "bargainScore": 52.5,
+  "bargainScore": 52.2,
   "schedule": {
    "difficulty": 100.0,
    "next": {
@@ -40201,9 +40201,9 @@
    "plusMinusAvg": 0.5,
    "minutesPrior": null
   },
-  "projectedFp": 1.74,
+  "projectedFp": 2.46,
   "projectedIfPlays": 3.28,
-  "playProb": 0.531,
+  "playProb": 0.75,
   "playForm": {
    "last5": 2.0,
    "of5": 5.0,
@@ -40216,9 +40216,9 @@
    "calibration": 1.458
   },
   "valuePerCredit": 0.261,
-  "valueProjected": 0.305,
+  "valueProjected": 0.432,
   "valueMarket": 0.263,
-  "bargainScore": 17.4,
+  "bargainScore": 23.5,
   "schedule": {
    "difficulty": 53.0,
    "next": {
@@ -40241,25 +40241,25 @@
   },
   "registered": true,
   "availability": {
-   "level": "doubt",
+   "level": "probable",
    "kind": "coach",
-   "label": "Duda · decisión técnica",
+   "label": "Se espera que juegue",
    "untilRound": null,
-   "detail": "Played for 9 minutes in Round 19 after DNP in Rounds 16-18 (coach's decision)",
-   "reported": "Uncertain · Round 20",
+   "detail": "Played for 9 minutes in Round 19 after DNP in Rounds 16-18 (coach's decision). Played in the domestic league (12.27)",
+   "reported": "Expected · Round 20",
    "source": "BasketNews"
   },
   "outlook": {
    "breakEven": 6.1,
    "expectedChange": -0.11,
-   "riseProb": 0.083,
-   "sd": 3.37,
+   "riseProb": 0.117,
+   "sd": 3.78,
    "floor": 0.0,
    "ceiling": 6.1,
    "p90": 10.0,
    "bandIfPlays": true
   },
-  "valueOverPrice": -4.06,
+  "valueOverPrice": -3.34,
   "thumb": "/fotos/11538.webp?v=08575298",
   "clubCrestThumb": "/escudos/PAM.webp?v=1b054be1"
  },
@@ -40607,7 +40607,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 11-19 (coach's decision)",
+   "detail": "DNP in Rounds 11-19 (coach's decision). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -40706,7 +40706,7 @@
   "valuePerCredit": 0.705,
   "valueProjected": 0.911,
   "valueMarket": 0.709,
-  "bargainScore": 49.6,
+  "bargainScore": 49.3,
   "schedule": {
    "difficulty": 32.0,
    "next": {
@@ -40824,7 +40824,7 @@
   "valuePerCredit": 0.95,
   "valueProjected": 1.028,
   "valueMarket": 0.946,
-  "bargainScore": 61.3,
+  "bargainScore": 61.0,
   "schedule": {
    "difficulty": 32.0,
    "next": {
@@ -41060,7 +41060,7 @@
   "valuePerCredit": 0.886,
   "valueProjected": 0.935,
   "valueMarket": 0.892,
-  "bargainScore": 51.7,
+  "bargainScore": 51.5,
   "schedule": {
    "difficulty": 32.0,
    "next": {
@@ -41296,7 +41296,7 @@
   "valuePerCredit": 0.731,
   "valueProjected": 0.76,
   "valueMarket": 0.738,
-  "bargainScore": 52.0,
+  "bargainScore": 51.7,
   "schedule": {
    "difficulty": 32.0,
    "next": {
@@ -41414,7 +41414,7 @@
   "valuePerCredit": 1.181,
   "valueProjected": 0.943,
   "valueMarket": 1.182,
-  "bargainScore": 33.9,
+  "bargainScore": 33.6,
   "schedule": {
    "difficulty": 16.0,
    "next": {
@@ -41658,7 +41658,7 @@
   "valuePerCredit": 1.067,
   "valueProjected": 1.027,
   "valueMarket": 1.067,
-  "bargainScore": 63.8,
+  "bargainScore": 63.5,
   "schedule": {
    "difficulty": 37.0,
    "next": {
@@ -41803,7 +41803,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "Traveled with the team for Round 19 but did not play after another DNP in Round 18 (coach's decision)",
+   "detail": "Traveled with the team for Round 19 but did not play after another DNP in Round 18 (coach's decision). Played in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -42020,7 +42020,7 @@
   "valuePerCredit": -0.675,
   "valueProjected": 0.12,
   "valueMarket": -0.675,
-  "bargainScore": 22.4,
+  "bargainScore": 22.1,
   "schedule": {
    "difficulty": 74.0,
    "next": {
@@ -42535,7 +42535,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 18-19 (coach's decision)",
+   "detail": "DNP in Rounds 18-19 (coach's decision). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -42661,7 +42661,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 1-19 (coach's decision)",
+   "detail": "DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -42787,7 +42787,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 1-19 (coach's decision)",
+   "detail": "DNP in Rounds 1-19 (coach's decision). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -42913,7 +42913,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 18-19 (coach's decision)",
+   "detail": "DNP in Rounds 18-19 (coach's decision). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
@@ -43012,7 +43012,7 @@
   "valuePerCredit": 1.075,
   "valueProjected": 1.068,
   "valueMarket": 1.086,
-  "bargainScore": 66.9,
+  "bargainScore": 66.7,
   "schedule": {
    "difficulty": 26.0,
    "next": {
@@ -43130,7 +43130,7 @@
   "valuePerCredit": 0.256,
   "valueProjected": 0.767,
   "valueMarket": 0.259,
-  "bargainScore": 45.2,
+  "bargainScore": 44.9,
   "schedule": {
    "difficulty": 42.0,
    "next": {
@@ -43484,7 +43484,7 @@
   "valuePerCredit": 0.4,
   "valueProjected": 0.73,
   "valueMarket": 0.403,
-  "bargainScore": 33.9,
+  "bargainScore": 33.6,
   "schedule": {
    "difficulty": 11.0,
    "next": {
@@ -43747,7 +43747,7 @@
    "kind": "coach",
    "label": "Duda · decisión técnica",
    "untilRound": null,
-   "detail": "DNP in Rounds 15-19 despite being included in roster (coach's decision)",
+   "detail": "DNP in Rounds 15-19 despite being included in roster (coach's decision). DNP in the domestic league (12.27)",
    "reported": "Uncertain · Round 20",
    "source": "BasketNews"
   },
