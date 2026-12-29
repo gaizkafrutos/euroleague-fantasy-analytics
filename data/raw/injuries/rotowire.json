@@ -1,7 +1,7 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-29T03:03:34.486717+00:00",
+ "fetchedAt": "2026-12-29T12:47:41.621994+00:00",
  "updatedAt": null,
  "rows": [
   {
@@ -96,7 +96,7 @@
    "team": "EFS",
    "position": "G",
    "name": "Isaia Cordinier",
-   "status": "Out",
+   "status": "Game time",
    "round": "",
    "comment": "Knee"
   },
@@ -149,6 +149,14 @@
    "comment": "Finger"
   },
   {
+   "team": "PAO",
+   "position": "G",
+   "name": "Sylvain Francisco",
+   "status": "Game time",
+   "round": "",
+   "comment": "Personal"
+  },
+  {
    "team": "BJK",
    "position": "C",
    "name": "Wenyen Gabriel",
@@ -184,7 +192,7 @@
    "team": "PAO",
    "position": "F",
    "name": "Nigel Hayes-Davis",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Back"
   },
@@ -384,7 +392,7 @@
    "team": "PAO",
    "position": "F",
    "name": "Guerschon Yabusele",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Knee"
   }
