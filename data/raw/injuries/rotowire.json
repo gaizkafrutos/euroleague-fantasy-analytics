@@ -1,22 +1,22 @@
 {
  "source": "RotoWire",
  "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
- "fetchedAt": "2026-12-29T12:47:41.621994+00:00",
+ "fetchedAt": "2026-12-29T21:19:59.158298+00:00",
  "updatedAt": null,
  "rows": [
   {
-   "team": "VIR",
-   "position": "F",
-   "name": "Derrick Alston Jr",
-   "status": "Game time",
+   "team": "MTA",
+   "position": "G",
+   "name": "Kamar Baldwin",
+   "status": "Out",
    "round": "",
-   "comment": "Hand"
+   "comment": "Ankle"
   },
   {
    "team": "BAY",
    "position": "F",
    "name": "MarJon Beauchamp",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Thumb"
   },
@@ -32,9 +32,9 @@
    "team": "BJK",
    "position": "C",
    "name": "Metecan Birsen",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
-   "comment": "Back"
+   "comment": "Ankle"
   },
   {
    "team": "HTA",
@@ -48,7 +48,7 @@
    "team": "MIL",
    "position": "G",
    "name": "Leandro Bolmaro",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Concussion"
   },
@@ -70,19 +70,19 @@
   },
   {
    "team": "HTA",
-   "position": "G",
-   "name": "Jared Butler",
-   "status": "Game time",
-   "round": "",
-   "comment": "Thigh"
-  },
-  {
-   "team": "HTA",
    "position": "C",
    "name": "Bruno Caboclo",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Calf"
+  },
+  {
+   "team": "RMB",
+   "position": "G",
+   "name": "Facundo Campazzo",
+   "status": "Out",
+   "round": "",
+   "comment": "Ribs"
   },
   {
    "team": "VIR",
@@ -149,14 +149,6 @@
    "comment": "Finger"
   },
   {
-   "team": "PAO",
-   "position": "G",
-   "name": "Sylvain Francisco",
-   "status": "Game time",
-   "round": "",
-   "comment": "Personal"
-  },
-  {
    "team": "BJK",
    "position": "C",
    "name": "Wenyen Gabriel",
@@ -184,7 +176,7 @@
    "team": "MIL",
    "position": "G",
    "name": "Marko Guduric",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Ankle"
   },
@@ -214,11 +206,19 @@
   },
   {
    "team": "FBT",
-   "position": "F",
-   "name": "Braxton Key",
+   "position": "G",
+   "name": "Shane Larkin",
    "status": "Out",
    "round": "",
-   "comment": "Finger"
+   "comment": ""
+  },
+  {
+   "team": "OLY",
+   "position": "G",
+   "name": "Jordan Loyd",
+   "status": "Out",
+   "round": "",
+   "comment": "Not Injury Related"
   },
   {
    "team": "MTA",
@@ -261,6 +261,22 @@
    "comment": ""
   },
   {
+   "team": "PAR",
+   "position": "F",
+   "name": "Vanja Marinkovic",
+   "status": "Out",
+   "round": "",
+   "comment": "Knee"
+  },
+  {
+   "team": "ASV",
+   "position": "F",
+   "name": "Bodian Massa",
+   "status": "Game time",
+   "round": "",
+   "comment": ""
+  },
+  {
    "team": "FBT",
    "position": "F",
    "name": "Nicolo Melli",
@@ -272,7 +288,7 @@
    "team": "CZV",
    "position": "G",
    "name": "Stefan Miljenovic",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Ankle"
   },
@@ -288,7 +304,7 @@
    "team": "DUB",
    "position": "G",
    "name": "Davion Mintz",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Ribs"
   },
@@ -320,7 +336,7 @@
    "team": "OLY",
    "position": "F",
    "name": "Kostas Papanikolaou",
-   "status": "Game time",
+   "status": "Out",
    "round": "",
    "comment": "Illness"
   },
@@ -349,6 +365,14 @@
    "comment": "Foot"
   },
   {
+   "team": "KBA",
+   "position": "C",
+   "name": "Marcio Santos",
+   "status": "Out",
+   "round": "",
+   "comment": "Calf"
+  },
+  {
    "team": "RMB",
    "position": "C",
    "name": "Olivier Sarr",
@@ -360,6 +384,22 @@
    "team": "RMB",
    "position": "F",
    "name": "Max Shulga",
+   "status": "Out",
+   "round": "",
+   "comment": "Not Injury Related"
+  },
+  {
+   "team": "PAR",
+   "position": "F",
+   "name": "Lamar Stevens",
+   "status": "Game time",
+   "round": "",
+   "comment": "Knee"
+  },
+  {
+   "team": "MTA",
+   "position": "C",
+   "name": "Daniel Theis",
    "status": "Out",
    "round": "",
    "comment": "Not Injury Related"
@@ -379,14 +419,6 @@
    "status": "Game time",
    "round": "",
    "comment": ""
-  },
-  {
-   "team": "DUB",
-   "position": "G",
-   "name": "McKinley Wright IV",
-   "status": "Game time",
-   "round": "",
-   "comment": "Knee"
   },
   {
    "team": "PAO",

@@ -80,16 +80,6 @@
   "match_confidence": 90.0
  },
  {
-  "fantaking_id": 3792,
-  "fantaking_name": "J. Loyd",
-  "fantaking_team": "EFS",
-  "club_code": "IST",
-  "person_code": "009754",
-  "official_name": "LOYD, JORDAN",
-  "match_method": "initial-open",
-  "match_confidence": 93.0
- },
- {
   "fantaking_id": 3961,
   "fantaking_name": "O. Kattash",
   "fantaking_team": "MTA",
@@ -346,6 +336,16 @@
   "club_code": "PAR",
   "person_code": "013369",
   "official_name": "JONES, CARLIK",
+  "match_method": "initial-club",
+  "match_confidence": 99.0
+ },
+ {
+  "fantaking_id": 3792,
+  "fantaking_name": "J. Loyd",
+  "fantaking_team": "OLY",
+  "club_code": "OLY",
+  "person_code": "009754",
+  "official_name": "LOYD, JORDAN",
   "match_method": "initial-club",
   "match_confidence": 99.0
  },
