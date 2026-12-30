@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2026-12-30T02:48:30.543052+00:00",
+ "generatedAt": "2026-12-30T12:00:17.323154+00:00",
  "currentRound": 20,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 115,
  "lastPriceCapture": "2026-12-30T02:47:48.023034+00:00",
- "lastPriceCheck": "2026-12-30T02:47:48.023034+00:00",
+ "lastPriceCheck": "2026-12-30T11:59:41.243400+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.76
  },
  "modelBacktest": {
-  "generatedAt": "2026-12-30T02:47:52.040658+00:00",
+  "generatedAt": "2026-12-30T11:59:45.520342+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1369,7 +1369,7 @@
  },
  "formulaCheck": {
   "ok": false,
-  "checkedAt": "2026-12-30T02:48:25.262478+00:00",
+  "checkedAt": "2026-12-30T12:00:12.925653+00:00",
   "capturedAt": "2026-12-30T02:47:48.023034+00:00",
   "players": 146,
   "exact": 128,
@@ -1420,10 +1420,10 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-12-29T16:45:00",
-  "fetchedAt": "2026-12-30T02:47:46.999382+00:00",
-  "rows": 180,
-  "matched": 120,
+  "updatedAt": "2026-12-30T07:48:00",
+  "fetchedAt": "2026-12-30T11:59:40.152540+00:00",
+  "rows": 169,
+  "matched": 110,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
    "Vojin Medarevic (Crvena zvezda Meridianbet)",
@@ -1431,7 +1431,6 @@
    "Lorenz Sanz (LDLC ASVEL Villeurbanne)",
    "Gabriel Lundberg (Maccabi Rapyd Tel Aviv)",
    "Nobel Boungou-Colo (Paris Basketball)",
-   "T.J. Warren (Paris Basketball)",
    "Mitar Bosnjakovic (Partizan Mozzart Bet)",
    "Max Shulga (RMB)"
   ],
@@ -1439,28 +1438,28 @@
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-12-29T16:45:00",
-    "fetchedAt": "2026-12-30T02:47:46.841927+00:00",
-    "rows": 127,
-    "matched": 119,
-    "flagged": 99
+    "updatedAt": "2026-12-30T07:48:00",
+    "fetchedAt": "2026-12-30T11:59:39.980623+00:00",
+    "rows": 116,
+    "matched": 109,
+    "flagged": 104
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2026-12-30T02:47:46.999382+00:00",
+    "fetchedAt": "2026-12-30T11:59:40.152540+00:00",
     "rows": 53,
     "matched": 52,
     "flagged": 1
    }
   ],
   "nextRound": 20,
-  "unregistered": 7,
+  "unregistered": 8,
   "flagged": {
-   "out": 27,
-   "doubt": 73,
-   "probable": 7
+   "out": 40,
+   "doubt": 63,
+   "probable": 10
   }
  },
  "warnings": [
