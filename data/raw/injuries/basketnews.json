@@ -1,22 +1,22 @@
 {
  "source": "BasketNews",
  "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
- "fetchedAt": "2026-12-30T11:59:39.980623+00:00",
- "updatedAt": "2026-12-30T07:48:00",
+ "fetchedAt": "2026-12-30T19:43:38.961365+00:00",
+ "updatedAt": "2026-12-30T18:57:00",
  "rows": [
   {
    "team": "Anadolu Efes Istanbul",
    "position": "SG",
    "name": "Isaia Cordinier",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "Expected to make comeback in Round 20, per Turkish media, after being out indefinitely (rehab after surgery)"
+   "comment": "Included in 12-man lineup for Round 20 after being out indefinitely (rehab after surgery)"
   },
   {
    "team": "Anadolu Efes Istanbul",
    "position": "PG",
    "name": "Ruzgar Fenemen",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 1-19 (coach's decision). DNP in the domestic league (12.26)"
   },
@@ -24,7 +24,7 @@
    "team": "Anadolu Efes Istanbul",
    "position": "C",
    "name": "Bruno Fernando",
-   "status": "Game-time",
+   "status": "Out",
    "round": "Round 20",
    "comment": "Undisclosed"
   },
@@ -40,25 +40,25 @@
    "team": "Anadolu Efes Istanbul",
    "position": "SF",
    "name": "D. Karutasu",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "DNP in Rounds 1-19 (coach's decision)"
+   "comment": "Included in 12-man lineup for Round 20. DNP in Rounds 1-19 (coach's decision)"
   },
   {
    "team": "Anadolu Efes Istanbul",
    "position": "SF",
    "name": "Collin Malcolm",
-   "status": "Game-time",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "Upgraded to GTD ahead of Round 20 after hamstring injury in Round 16"
+   "comment": "Included in 12-man lineup for Round 20 after hamstring injury in Round 16"
   },
   {
    "team": "Anadolu Efes Istanbul",
    "position": "SG",
    "name": "David Mutaf",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.26)"
+   "comment": "Included in 12-man lineup for Round 20. DNP in Rounds 1-19 (coach's decision). Played in the domestic league (12.26)"
   },
   {
    "team": "Anadolu Efes Istanbul",
@@ -72,7 +72,7 @@
    "team": "Armani Olimpia Milan",
    "position": "C",
    "name": "Nicola Akele",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 12-19 (coach's decision). Played in the domestic league (12.27)"
   },
@@ -96,9 +96,9 @@
    "team": "Armani Olimpia Milan",
    "position": "SG",
    "name": "Diego Flaccadori",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "DNP in Rounds 2-19 (coach's decision). Played in the domestic league (12.27)"
+   "comment": "Included in 12-man lineup for Round 20. DNP in Rounds 2-19 (coach's decision). Played in the domestic league (12.27)"
   },
   {
    "team": "Armani Olimpia Milan",
@@ -112,15 +112,23 @@
    "team": "Armani Olimpia Milan",
    "position": "C",
    "name": "Ze'rik Onyema",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "DNP in Rounds 15-19 despite being included in roster (coach's decision). DNP in the domestic league (12.27)"
+   "comment": "Included in 12-man lineup for Round 20. DNP in Rounds 15-19 despite being included on the roster (coach's decision). DNP in the domestic league (12.27)"
+  },
+  {
+   "team": "Barça",
+   "position": "SG",
+   "name": "Killian Hayes",
+   "status": "Out",
+   "round": "Round 20",
+   "comment": "Coach's decision"
   },
   {
    "team": "Barça",
    "position": "C",
    "name": "Abdu Kone",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 18-19 (coach's decision). DNP in the domestic league (12.27)"
   },
@@ -152,7 +160,7 @@
    "team": "Barça",
    "position": "PF",
    "name": "Olivier Nkamhoua",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 20",
    "comment": "DNP in Round 19 (physical discomfort). Played in the domestic league (12.27)"
   },
@@ -160,7 +168,7 @@
    "team": "Barça",
    "position": "PG",
    "name": "Juan Nunez",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 17-19 (coach's decision). DNP in the domestic league (12.27)"
   },
@@ -168,7 +176,7 @@
    "team": "Besiktas Istanbul",
    "position": "PG",
    "name": "Yagiz Aksu",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 1-19 (coach's decision)"
   },
@@ -192,7 +200,7 @@
    "team": "Besiktas Istanbul",
    "position": "C",
    "name": "Mady Sissoko",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Round 19 (undisclosed). DNP in the domestic league (12.26)"
   },
@@ -200,7 +208,7 @@
    "team": "Besiktas Istanbul",
    "position": "PG",
    "name": "Berk Ugurlu",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 11-19 (coach's decision). Played in the domestic league (12.26)"
   },
@@ -208,9 +216,9 @@
    "team": "Besiktas Istanbul",
    "position": "SG",
    "name": "Lonnie Walker IV",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "DNP in Rounds 17-19 (undisclosed injury). DNP in the domestic league (12.26). He is expected to rejoin team training this week (as of 12.28)"
+   "comment": "Included in 12-man lineup after DNP in Rounds 17-19 (undisclosed injury). DNP in the domestic league (12.26)"
   },
   {
    "team": "Crvena zvezda Meridianbet",
@@ -218,7 +226,7 @@
    "name": "Patrick Baldwin Jr.",
    "status": "Out",
    "round": "Round 20",
-   "comment": "Deregistered from EuroLeague roster (12.28)"
+   "comment": "Deregistered from EuroLeague roster (12.28), expected to be loaned to ASVEL"
   },
   {
    "team": "Crvena zvezda Meridianbet",
@@ -232,9 +240,9 @@
    "team": "Crvena zvezda Meridianbet",
    "position": "PG",
    "name": "Andrej Bjelic",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "DNP in Rounds 1-17 and 19 (coach's decision). DNP in the domestic league (12.27)"
+   "comment": "Included in 12-man lineup for Round 20. DNP in Rounds 1-17 and 19 (coach's decision). DNP in the domestic league (12.27)"
   },
   {
    "team": "Crvena zvezda Meridianbet",
@@ -328,7 +336,7 @@
    "team": "FC Bayern Munich",
    "position": "SF",
    "name": "Kilian Fischer",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 2-19 (coach's decision)"
   },
@@ -336,7 +344,7 @@
    "team": "FC Bayern Munich",
    "position": "PG",
    "name": "Eugene German",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 19",
    "comment": "New signing (12.21). Played in the domestic league (12.26-28)"
   },
@@ -344,7 +352,7 @@
    "team": "FC Bayern Munich",
    "position": "SG",
    "name": "Justus Hollatz",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 20",
    "comment": "DNP in Round 19 (illness). Played in the domestic league (12.26-28)"
   },
@@ -352,7 +360,7 @@
    "team": "FC Bayern Munich",
    "position": "C",
    "name": "Johannes Voigtmann",
-   "status": "Expected",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Round 19 (undisclosed). Played in the domestic league (12.26-28)"
   },
@@ -480,7 +488,7 @@
    "team": "LDLC ASVEL Villeurbanne",
    "position": "SG",
    "name": "Juhann Begarin",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 17-19 (hamstring muscle injury). DNP in the domestic league (12.28)"
   },
@@ -496,7 +504,7 @@
    "team": "LDLC ASVEL Villeurbanne",
    "position": "C",
    "name": "Bodian Massa",
-   "status": "Doubtful",
+   "status": "Out",
    "round": "Round 20",
    "comment": "Suffered an injury in the domestic league on Monday"
   },
@@ -512,9 +520,9 @@
    "team": "LDLC ASVEL Villeurbanne",
    "position": "PG",
    "name": "Lorenz Sanz",
-   "status": "Uncertain",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "DNP in Rounds 10-19 (coach's decision). Played in the domestic eague (12.28)"
+   "comment": "Included in 12-man lineup for Round 20. DNP in Rounds 10-19 (coach's decision). Played in the domesticleaguee (12.28)"
   },
   {
    "team": "Maccabi Rapyd Tel Aviv",
@@ -592,9 +600,9 @@
    "team": "Olympiacos",
    "position": "C",
    "name": "Bryant Dunston",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
-   "comment": "Missed domestic game (12.27)"
+   "comment": "Not registered for Round 20 (coach's decision), missed domestic game (12.27)"
   },
   {
    "team": "Olympiacos",
@@ -720,7 +728,7 @@
    "team": "Paris Basketball",
    "position": "SF",
    "name": "Maozinha Pereira",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 20",
    "comment": "DNP in Rounds 15-19 (undisclosed). Played in the domestic league (12.26)"
   },
@@ -728,7 +736,7 @@
    "team": "Paris Basketball",
    "position": "SG",
    "name": "Jared Rhoden",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 20",
    "comment": "DNP in Rounds 17-19 (undisclosed). Played in the domestic league (12.26)"
   },
@@ -864,15 +872,15 @@
    "team": "Virtus Bologna",
    "position": "PF",
    "name": "Derrick Alston Jr.",
-   "status": "Expected",
+   "status": "Ready",
    "round": "Round 20",
-   "comment": "Expected to return after DNP in Round 19 (significant right-hand contusion). DNP in the domestic league (12.26)"
+   "comment": "Included in 12-man lineup for Round 20 after DNP in Round 19 (significant right-hand contusion). DNP in the domestic league (12.26)"
   },
   {
    "team": "Virtus Bologna",
    "position": "SG",
    "name": "Matteo Baiocchi",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 1-19 (coach's decision). DNP in the domestic league (12.26)"
   },
@@ -888,7 +896,7 @@
    "team": "Virtus Bologna",
    "position": "PF",
    "name": "Francesco Ferrari",
-   "status": "Uncertain",
+   "status": "Out",
    "round": "Round 20",
    "comment": "DNP in Rounds 13-19 (coach's decision). Played in the domestic league (12.26)"
   },
