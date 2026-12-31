@@ -1,87 +1,71 @@
 {
  "method": "ilp",
- "totalPrice": 100.0,
- "totalProjection": 119.19,
- "scoredProjection": 145.56,
- "captain": "3766",
+ "totalPrice": 99.9,
+ "totalProjection": 122.42,
+ "scoredProjection": 148.21,
+ "captain": "3843",
  "starters": [
-  "3766",
+  "3843",
   "7424",
+  "4247",
   "3851",
-  "3846",
-  "3884"
+  "3916"
  ],
  "sixth": "7217",
  "bench": [
-  "7230",
   "3936",
-  "3977",
-  "3830"
+  "3950",
+  "7230",
+  "11541"
  ],
  "coach": {
-  "key": "7235",
-  "name": "PASCUAL, XAVI",
+  "key": "3938",
+  "name": "NAVARRO, IBON",
   "position": "E",
-  "club": "DUB",
-  "price": 8.5,
-  "projection": 15.4
+  "club": "RED",
+  "price": 7.3,
+  "projection": 17.24
  },
  "players": [
+  {
+   "key": "4247",
+   "name": "JONES, CHRIS",
+   "position": "G",
+   "club": "RED",
+   "price": 14.3,
+   "projection": 18.02
+  },
   {
    "key": "3851",
    "name": "FELIZ, ANDRES",
    "position": "G",
    "club": "MAD",
    "price": 10.6,
-   "projection": 13.81
+   "projection": 13.72
   },
   {
    "key": "7217",
    "name": "CARTER, TYSON",
    "position": "G",
    "club": "RED",
-   "price": 9.3,
-   "projection": 12.21
+   "price": 9.7,
+   "projection": 13.57
   },
   {
-   "key": "3977",
-   "name": "LLULL, SERGIO",
+   "key": "11541",
+   "name": "CARDENAS, ALVARO",
    "position": "G",
+   "club": "PAM",
+   "price": 4.9,
+   "projection": 5.95
+  },
+  {
+   "key": "3916",
+   "name": "PROCIDA, GABRIELE",
+   "position": "F",
    "club": "MAD",
-   "price": 4.6,
-   "projection": 5.88
-  },
-  {
-   "key": "3830",
-   "name": "SIRVYDIS, DEIVIDAS",
-   "position": "G",
-   "club": "ZAL",
-   "price": 4.1,
-   "projection": 4.87
-  },
-  {
-   "key": "3766",
-   "name": "VEZENKOV, SASHA",
-   "position": "F",
-   "club": "OLY",
-   "price": 19.8,
-   "projection": 23.74
-  },
-  {
-   "key": "3846",
-   "name": "WARD, TYSON",
-   "position": "F",
-   "club": "OLY",
-   "price": 9.1,
-   "projection": 12.69
-  },
-  {
-   "key": "7230",
-   "name": "ABASS, AWUDU",
-   "position": "F",
-   "club": "VIR",
-   "price": 5.0,
-   "projection": 7.56
+   "price": 6.5,
+   "projection": 9.29
   },
   {
    "key": "3936",
@@ -92,20 +76,36 @@
    "projection": 7.22
   },
   {
+   "key": "3950",
+   "name": "DOBRIC, OGNJEN",
+   "position": "F",
+   "club": "RED",
+   "price": 4.8,
+   "projection": 7.02
+  },
+  {
+   "key": "7230",
+   "name": "ABASS, AWUDU",
+   "position": "F",
+   "club": "VIR",
+   "price": 4.8,
+   "projection": 6.83
+  },
+  {
+   "key": "3843",
+   "name": "WRIGHT, MOSES",
+   "position": "C",
+   "club": "MIL",
+   "price": 18.2,
+   "projection": 22.06
+  },
+  {
    "key": "7424",
    "name": "DIARRA, ALIOU",
    "position": "C",
    "club": "VIR",
    "price": 14.3,
-   "projection": 18.79
-  },
-  {
-   "key": "3884",
-   "name": "SAKO, NEAL",
-   "position": "C",
-   "club": "PAM",
-   "price": 10.2,
-   "projection": 12.42
+   "projection": 18.74
   }
  ],
  "available": true,
