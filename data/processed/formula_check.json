@@ -1,31 +1,20 @@
 {
  "ok": false,
- "checkedAt": "2026-12-31T01:09:07.395664+00:00",
- "capturedAt": "2026-12-31T01:08:34.706491+00:00",
- "players": 153,
- "exact": 127,
- "exactShare": 0.83,
- "meanAbsoluteError": 0.047,
- "correlation": 0.9998,
+ "checkedAt": "2026-12-31T09:36:35.721678+00:00",
+ "capturedAt": "2026-12-31T09:36:07.612958+00:00",
+ "players": 303,
+ "exact": 259,
+ "exactShare": 0.855,
+ "meanAbsoluteError": 0.07,
+ "correlation": 0.9967,
  "coaches": {
-  "coaches": 10,
+  "coaches": 20,
   "maxAbsError": 0.1,
   "overtimeGames": 18
  },
  "foulGap": {
-  "players": 12,
-  "fouls": 16
+  "players": 22,
+  "fouls": 31
  },
- "settlingClubs": [
-  "ASV",
-  "BAR",
-  "BES",
-  "IST",
-  "MIL",
-  "MUN",
-  "OLY",
-  "PRS",
-  "RED",
-  "VIR"
- ]
+ "settlingClubs": []
 }
