@@ -196,10 +196,6 @@
   min-width: 0;
 }
 
-.filter-search .input {
-  width: 100%;
-}
-
 .filter-toggle {
   display: inline-flex;
   align-items: center;
@@ -611,8 +607,7 @@
   /* 16 px exactos: por debajo de eso, Safari hace zoom al enfocar un campo y
      deja la página descuadrada. */
   .input,
-  .select,
-  .search-input {
+  .select {
     font-size: 16px;
     min-height: 44px;
   }

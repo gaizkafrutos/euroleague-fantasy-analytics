@@ -4,17 +4,16 @@
  *  aquel?". La ficha contesta la primera; esto, la segunda. La selección vive
  *  en la URL (`?ids=1,2,3`) para poder compartir la comparación.
  */
-import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import Comparator from "@/components/compare/Comparator";
 import { compareIndex } from "@/lib/compare";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Comparar jugadores",
-  description:
-    "Dos, tres o cuatro jugadores del EuroLeague Fantasy Challenge cara a cara: proyección, probabilidad de jugar, minutos, precio, revalorización, calendario y techo.",
-};
+export const metadata = pageMeta(
+  "Comparar jugadores",
+  "Dos, tres o cuatro jugadores del EuroLeague Fantasy Challenge cara a cara: proyección, probabilidad de jugar, minutos, precio, revalorización, calendario y techo.",
+);
 
 export default function ComparePage() {
   return (

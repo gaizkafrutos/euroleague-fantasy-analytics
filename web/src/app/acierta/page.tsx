@@ -5,7 +5,6 @@
  *  se copia ninguna cifra a mano: si una jornada se reevalúa, la página cambia
  *  sola en el siguiente build.
  */
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import LineupRounds, { type LineupRound } from "@/components/charts/LineupRounds";
@@ -15,12 +14,12 @@ import RoundLines from "@/components/charts/RoundLines";
 import { StatTile } from "@/components/ui/primitives";
 import { meta } from "@/lib/data";
 import { dateTime, num, percent, signed } from "@/lib/format";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "¿Acierta HoopIQ?",
-  description:
-    "Lo que proyectó la web antes de cada jornada frente a lo que pasó: error, sesgo, orden del mercado, probabilidad de jugar y el once óptimo.",
-};
+export const metadata = pageMeta(
+  "¿Acierta HoopIQ?",
+  "Lo que proyectó la web antes de cada jornada frente a lo que pasó: error, sesgo, orden del mercado, probabilidad de jugar y el once óptimo.",
+);
 
 /** Estados del parte, en el orden en que se leen (de más a menos seguro). */
 const STATES: Array<[string, string]> = [

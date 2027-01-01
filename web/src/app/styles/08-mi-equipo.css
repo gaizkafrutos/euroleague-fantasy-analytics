@@ -1031,8 +1031,8 @@
 /* --------------------------------------------------------------------------
    Mi equipo — fichar
 
-   Buscador en línea, no desplegable: en el móvil un popover flotante queda
-   debajo del teclado. La lista vive en la página y crece hacia abajo.
+   Solo lo propio de fichar: puestos con su cupo y la fila de cada jugador. El
+   campo, la lista y la hoja del móvil son de 13-buscador.css.
    -------------------------------------------------------------------------- */
 .fichar {
   display: grid;
@@ -1051,50 +1051,6 @@
 .fichar-free {
   font-size: 0.75rem;
   color: var(--credit);
-}
-
-.fichar-box {
-  position: relative;
-}
-
-.fichar-icon {
-  position: absolute;
-  left: 13px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16px;
-  height: 16px;
-  color: var(--ink-muted);
-  pointer-events: none;
-}
-
-.fichar-input {
-  width: 100%;
-  appearance: none;
-  min-height: 46px;
-  padding: 10px 14px 10px 38px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  color: var(--ink);
-  font: inherit;
-  /* 16 px: por debajo, Safari de iPhone hace zoom al enfocar. */
-  font-size: 1rem;
-  transition: border-color 0.15s, background 0.15s;
-}
-
-.fichar-input::placeholder {
-  color: var(--ink-muted);
-}
-
-.fichar-input::-webkit-search-cancel-button {
-  filter: grayscale(1) opacity(0.6);
-}
-
-.fichar-input:focus {
-  outline: none;
-  border-color: var(--accent);
-  background: var(--surface);
 }
 
 .fichar-filters {
@@ -1130,55 +1086,17 @@
   opacity: 0.8;
 }
 
-.fichar-caption,
-.fichar-empty {
-  margin: 2px 0 0;
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-}
-
-.fichar-empty {
-  padding: 10px 2px 4px;
-  font-size: 0.8125rem;
-}
-
-.fichar-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 2px;
-}
-
 .fichar-opt {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr) auto 28px;
   align-items: center;
   gap: 11px;
-  min-height: 56px;
-  padding: 8px 8px 8px 9px;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  border-left: 2px solid transparent;
-  transition: background 0.12s;
+  min-height: 42px;
 }
 
-.fichar-opt.is-active {
-  background: var(--surface-2);
-  border-left-color: var(--pos-color, var(--ink-muted));
-}
-
-.fichar-opt.pos-E {
-  --pos-color: var(--ink-muted);
-}
-
-.fichar-opt.is-blocked {
-  cursor: default;
-}
-
-.fichar-opt.is-blocked .avatar,
-.fichar-opt.is-blocked .fichar-name,
-.fichar-opt.is-blocked .fichar-figs {
+.is-blocked > .fichar-opt .avatar,
+.is-blocked > .fichar-opt .fichar-name,
+.is-blocked > .fichar-opt .fichar-figs {
   opacity: 0.5;
 }
 
@@ -1270,34 +1188,16 @@
   height: 15px;
 }
 
-.fichar-opt.is-active .fichar-add {
+.is-active > .fichar-opt .fichar-add {
   background: var(--accent);
   color: var(--accent-ink);
 }
 
 @media (hover: none) {
   /* Sin ratón no hay "fila activa" que seguir: el + se ve siempre. */
-  .fichar-opt:not(.is-blocked) .fichar-add {
+  .sb-option:not(.is-blocked) .fichar-add {
     background: var(--accent-soft);
     color: var(--accent);
-  }
-}
-
-@media (min-width: 761px) {
-  .fichar-list {
-    max-height: 460px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-}
-
-/* En escritorio una fila a todo el ancho separa el nombre de su cifra por
-   900 px de nada: dos columnas, y el ojo lee cada fila de un tirón. */
-@media (min-width: 900px) {
-  .fichar-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 10px;
-    align-content: start;
   }
 }
 

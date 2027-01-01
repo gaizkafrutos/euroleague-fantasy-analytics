@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
+import SearchBox from "@/components/search/SearchBox";
 import Avatar from "@/components/ui/Avatar";
-import { credits, normalize, num, percent, positionLabel, signed } from "@/lib/format";
+import { credits, num, percent, positionLabel, signed } from "@/lib/format";
 import { fixtureName } from "@/lib/projection";
+import { isSearching, search, searchKey } from "@/lib/search";
 import type { NextGame } from "@/lib/types";
 
 export interface CompareRow {
@@ -50,6 +52,8 @@ export interface CompareRow {
 export interface CompareIndexEntry {
   id: number;
   name: string;
+  /** El nombre del mercado, si no es el que se enseña. */
+  alias?: string;
   club: string;
   position: string | null;
   isCoach: boolean;
@@ -291,17 +295,16 @@ export default function Comparator({ index: entries }: { index: CompareIndexEntr
 
   const [query, setQuery] = useState("");
   const index = useMemo(
-    () => entries.map((row) => ({ row, haystack: normalize(`${row.name} ${row.club}`) })),
+    () => entries.map((row) => ({ row, key: searchKey([row.name, row.alias], [row.club]) })),
     [entries],
   );
-  const needle = normalize(query);
-  const results =
-    needle.length >= 2
-      ? index
-          .filter((entry) => entry.haystack.includes(needle) && !ids.includes(entry.row.id))
-          .slice(0, 6)
-          .map((entry) => entry.row)
-      : [];
+  const searching = isSearching(query);
+  const results = search(
+    index.filter((entry) => !ids.includes(entry.row.id)),
+    query,
+    (entry) => entry.key,
+    12,
+  ).map((entry) => entry.row);
 
   function setIds(next: number[]) {
     const search = next.length ? `?ids=${next.join(",")}` : "";
@@ -315,39 +318,32 @@ export default function Comparator({ index: entries }: { index: CompareIndexEntr
     <div className="stack" style={{ "--gap": "18px" } as React.CSSProperties}>
       {ids.length < MAX ? (
         <div className="compare-picker">
-          <label className="control">
-            <span className="control-label">
-              Añadir jugador ({ids.length}/{MAX})
-            </span>
-            <input
-              className="input"
-              type="search"
-              placeholder="Nombre o equipo"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </label>
-          {results.length ? (
-            <ul className="compare-results">
-              {results.map((row) => (
-                <li key={row.id}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIds([...ids, row.id]);
-                      setQuery("");
-                    }}
-                  >
-                    <b>{row.name}</b>{" "}
-                    <span className="muted">
-                      {row.club} · {row.isCoach ? "Entrenador" : positionLabel(row.position)} ·{" "}
-                      {credits(row.price)}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
+          <span className="control-label">
+            Añadir jugador ({ids.length}/{MAX})
+          </span>
+          <SearchBox
+            label="Añadir jugador a la comparación"
+            placeholder="Nombre o equipo"
+            query={query}
+            onQuery={setQuery}
+            results={results}
+            keyOf={(row) => row.id}
+            desktop="popover"
+            empty={searching ? `Nadie con «${query.trim()}».` : null}
+            renderItem={(row) => (
+              <span className="sb-text">
+                <b>{row.name}</b>
+                <span>
+                  {row.club} · {row.isCoach ? "Entrenador" : positionLabel(row.position)} ·{" "}
+                  {credits(row.price)}
+                </span>
+              </span>
+            )}
+            onPick={(row) => {
+              setIds([...ids, row.id]);
+              setQuery("");
+            }}
+          />
         </div>
       ) : null}
 

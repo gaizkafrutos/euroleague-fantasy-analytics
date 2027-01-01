@@ -8,7 +8,6 @@
  *  de la temporada anterior. Un club sin histórico va al final y lo dice, en vez
  *  de pintar un cero que parecería un equipo malísimo.
  */
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -17,12 +16,12 @@ import { getTeam, meta, teams } from "@/lib/data";
 import { clubMatch } from "@/lib/matchday";
 import { num, percent, signed } from "@/lib/format";
 import type { Team } from "@/lib/types";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Equipos",
-  description:
-    "Clasificación de los 20 clubes de la Euroliga: balance, diferencial, próximo rival y probabilidad de ganar.",
-};
+export const metadata = pageMeta(
+  "Equipos",
+  "Clasificación de los 20 clubes de la Euroliga: balance, diferencial, próximo rival y probabilidad de ganar.",
+);
 
 export default function TeamsPage() {
   const ranked = [...teams].sort(byNetRating);

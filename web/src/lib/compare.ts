@@ -13,14 +13,18 @@ import { displayName } from "./format";
 const comparable = players.filter((player) => (player.price ?? 0) > 0 || player.projectedFp !== null);
 
 export function compareIndex(): CompareIndexEntry[] {
-  return comparable.map((player) => ({
-    id: player.id,
-    name: displayName(player),
-    club: player.clubShort ?? player.club ?? "",
-    position: player.isCoach ? "E" : player.position,
-    isCoach: player.isCoach,
-    price: player.price,
-  }));
+  // Por proyección: entre los que casan, arriba el que más importa.
+  return [...comparable]
+    .sort((a, b) => (b.projectedFp ?? 0) - (a.projectedFp ?? 0))
+    .map((player) => ({
+      id: player.id,
+      name: displayName(player),
+      alias: player.marketName ?? undefined,
+      club: player.clubShort ?? player.club ?? "",
+      position: player.isCoach ? "E" : player.position,
+      isCoach: player.isCoach,
+      price: player.price,
+    }));
 }
 
 export function compareRows(): CompareRow[] {

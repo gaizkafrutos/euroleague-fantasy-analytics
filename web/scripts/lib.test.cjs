@@ -44,6 +44,7 @@ const advanced = load("@/lib/advanced");
 const squad = load("@/lib/squad");
 const matchday = load("@/lib/matchday");
 const data = load("@/lib/data");
+const finder = load("@/lib/search");
 
 /* ------------------------------------------------------------------ nombres */
 
@@ -230,4 +231,43 @@ test("el umbral de revalorización sale del modelo de precio publicado", () => {
   assert.ok(Math.abs(advanced.breakEvenAt(10) - expected) < 1e-9);
   // Más caro, más puntos para mantener el precio.
   assert.ok(advanced.breakEvenAt(18) > advanced.breakEvenAt(6));
+});
+
+/* ---------------------------------------------------------------- búsqueda */
+
+const people = [
+  ["Sasha Vezenkov", "S. Vezenkov", "Olympiacos"],
+  ["Facundo Campazzo", "F. Campazzo", "Real Madrid Baloncesto"],
+  ["Codi Miller-McIntyre", "C. Miller-McIntyre", "Crvena Zvezda"],
+  ["A.J. Lawson", "A. Lawson", "Dubai Basketball"],
+  ["Nikola Đurišić", "N. Djurisic", "Crvena Zvezda"],
+  ["Devon Hall", "D. Hall", "Baskonia"],
+  ["Mario Realini", "M. Realini", "Dubai Basketball"],
+].map(([name, market, club]) => ({ name, key: finder.searchKey([name, market], [club]) }));
+const find = (query) => finder.search(people, query, (row) => row.key).map((row) => row.name);
+
+test("se busca sin tildes, por apellido, con guiones y con iniciales", () => {
+  assert.deepEqual(find("vez"), ["Sasha Vezenkov"]);
+  assert.deepEqual(find("VEZENKOV sasha"), ["Sasha Vezenkov"]);
+  assert.deepEqual(find("durisic"), ["Nikola Đurišić"]);
+  assert.deepEqual(find("Đuri"), ["Nikola Đurišić"]);
+  assert.deepEqual(find("mcint"), ["Codi Miller-McIntyre"]);
+  assert.deepEqual(find("aj law"), ["A.J. Lawson"]);
+  assert.deepEqual(find("a.j."), ["A.J. Lawson"]);
+});
+
+test("el nombre va antes que el club, y se pueden juntar", () => {
+  assert.deepEqual(find("real"), ["Mario Realini", "Facundo Campazzo"]);
+  assert.deepEqual(find("campazzo real"), ["Facundo Campazzo"]);
+  assert.deepEqual(find("campazzo zvezda"), []);
+});
+
+test("«basket» no llena la lista de media liga", () => {
+  assert.deepEqual(find("bask"), ["Devon Hall"]);
+  assert.deepEqual(find("dubai basketball"), ["A.J. Lawson", "Mario Realini"]);
+});
+
+test("con una letra no se busca todavía", () => {
+  assert.deepEqual(find("v"), []);
+  assert.deepEqual(find("  "), []);
 });

@@ -39,6 +39,10 @@ const nextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
+  // Los navegadores piden /favicon.ico sin que nadie se lo diga.
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/iconos/favicon.ico" }];
+  },
   images: {
     // Los escudos y fotos vienen de los CDN oficiales de la EuroLeague.
     remotePatterns: [

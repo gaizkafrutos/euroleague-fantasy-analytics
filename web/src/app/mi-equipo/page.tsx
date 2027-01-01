@@ -1,16 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import SquadConsole from "@/components/team/SquadConsole";
 import { meta, players, pricedPlayers, rosterPlayers } from "@/lib/data";
 import { optimalTrack, roundInPlay } from "@/lib/projection";
 import type { Player } from "@/lib/types";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Mi equipo",
-  description:
-    "Tu plantilla del EuroLeague Fantasy Challenge sobre la cancha: quinteto, sexto hombre, banquillo y entrenador, con lo que de verdad puntúa cada uno.",
-};
+export const metadata = pageMeta(
+  "Mi equipo",
+  "Tu plantilla del EuroLeague Fantasy Challenge sobre la cancha: quinteto, sexto hombre, banquillo y entrenador, con lo que de verdad puntúa cada uno.",
+);
 
 export default function TeamPage() {
   const market = meta.hasPrices ? pricedPlayers : rosterPlayers;

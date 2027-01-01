@@ -8,9 +8,15 @@
  *  mediana de puntos por crédito se calcula aquí porque es una derivada pura
  *  del JSON que ya existe y no justifica tocar el pipeline.
  */
+import type { Viewport } from "next";
+
 import Portada from "@/components/home/Portada";
 import { meta, pricedPlayers, rosterPlayers } from "@/lib/data";
+import { BRAND_RASTER } from "@/lib/brand";
 import { num, percent } from "@/lib/format";
+
+/** La portada es oscura: la barra del navegador, también. */
+export const viewport: Viewport = { themeColor: BRAND_RASTER.bg };
 
 export default function HomePage() {
   const universe = (meta.hasPrices ? pricedPlayers : rosterPlayers).filter(

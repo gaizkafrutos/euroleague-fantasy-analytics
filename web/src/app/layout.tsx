@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 
 import Header from "@/components/ui/Header";
 import MobileNav from "@/components/ui/MobileNav";
@@ -24,10 +25,21 @@ export const metadata: Metadata = {
     "Cruce de los precios del EuroLeague Fantasy Challenge con las estadísticas oficiales de la Euroliga: valor por crédito, tendencias de precio, consistencia y cambios de rol.",
   applicationName: "HoopIQ",
   manifest: "/manifest.webmanifest",
+  // Cada página se señala a sí misma, sin filtros ni `?ids=`: para un buscador,
+  // el mercado filtrado de mil maneras es una sola página.
+  alternates: { canonical: "./" },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/favicon.ico", sizes: "48x48" },
+    ],
+  },
   appleWebApp: {
     capable: true,
     title: "HoopIQ",
-    statusBarStyle: "black-translucent",
+    // "black-translucent" pinta la hora y la batería en blanco: sobre las
+    // páginas claras, en la app instalada, no se veían.
+    statusBarStyle: "default",
   },
   // Lo que enseña LinkedIn al compartir el enlace: "HoopIQ" a secas no decía
   // de qué va la web.
@@ -53,7 +65,7 @@ export const viewport: Viewport = {
   // El contenido llega hasta los bordes del móvil; los huecos del notch y de la
   // barra de gestos se compensan luego con env(safe-area-inset-*).
   viewportFit: "cover",
-  // El fondo de la paleta (Parquet). No hay tema oscuro.
+  // El fondo de la paleta (Parquet). La portada, oscura, pone el suyo.
   themeColor: "#faf9f7",
 };
 
@@ -91,8 +103,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   ? `, comprobados el ${dateTime(meta.lastPriceCheck)}`
                   : ""}
               </span>
-              <a href="/metodologia">Cómo se calcula</a>
-              <a href="/acierta">¿Acierta HoopIQ?</a>
+              <Link href="/metodologia">Cómo se calcula</Link>
+              <Link href="/acierta">¿Acierta HoopIQ?</Link>
             </p>
           </div>
         </footer>

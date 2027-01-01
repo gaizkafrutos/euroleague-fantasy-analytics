@@ -1073,12 +1073,6 @@ table.data th.num {
     padding-block: 8px;
   }
 
-  .search {
-    order: 0;
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
   .round-pill {
     display: inline-flex;
     gap: 2px;
@@ -1129,13 +1123,6 @@ table.data th.num {
 ul.card-note,
 .card-note ul {
   padding-left: 20px;
-}
-
-/* El aspa de borrar de los campos de búsqueda, en el tono del sitio y no el
-   azul del navegador (ya se hacía en el buscador de la cabecera). */
-.input[type="search"]::-webkit-search-cancel-button {
-  filter: grayscale(1) opacity(0.6);
-  cursor: pointer;
 }
 
 /* Pie en dos líneas: el aviso y los datos con sus enlaces. */

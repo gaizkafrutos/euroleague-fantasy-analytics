@@ -1,0 +1,346 @@
+/* El buscador, uno para toda la web (components/search/SearchBox.tsx).
+   Escritorio: campo en la página. Móvil: botón que abre una hoja. */
+.sb {
+  position: relative;
+  min-width: 0;
+}
+
+.sb-field {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.sb-loupe {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.sb-input,
+.sb-trigger {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px 8px 38px;
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-raised);
+  color: var(--ink);
+  font: inherit;
+  /* 16 px: por debajo, el iPhone amplía la página al enfocar. */
+  font-size: 1rem;
+  transition: border-color 0.15s;
+}
+
+.sb-input::placeholder {
+  color: var(--ink-3);
+}
+
+/* El aspa de borrar, en el tono del sitio y no el azul del navegador. */
+.sb-input::-webkit-search-cancel-button {
+  filter: grayscale(1) opacity(0.6);
+  cursor: pointer;
+}
+
+.sb-input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: -1px;
+  border-color: var(--focus);
+}
+
+.sb-trigger {
+  position: relative;
+  display: none;
+  align-items: center;
+  text-align: left;
+  cursor: text;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sb-trigger > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-trigger .is-placeholder {
+  color: var(--ink-3);
+}
+
+.sb-caption,
+.sb-empty {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.sb-empty {
+  padding: 12px 10px;
+}
+
+/* ---------------------------------------------------------------- lista */
+.sb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.sb-option {
+  min-height: 48px;
+  display: grid;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sb-option.is-active {
+  background: var(--bg-sunken);
+}
+
+.sb-option:active:not(.is-blocked) {
+  background: var(--line);
+}
+
+.sb-option.is-blocked {
+  cursor: default;
+}
+
+.sb-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  font-size: 0.875rem;
+}
+
+.sb-text b {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sb-text span {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.sb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sb-figs {
+  display: grid;
+  justify-items: end;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.sb-figs b {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------ escritorio */
+.sb-page {
+  display: grid;
+  gap: 10px;
+}
+
+.sb-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  min-width: 280px;
+  max-height: min(60vh, 400px);
+  padding: 5px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-float);
+}
+
+@media (min-width: 761px) {
+  .sb.is-inline .sb-list {
+    max-height: 460px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* A todo el ancho, una fila separa el nombre de su cifra por 900 px de nada:
+   dos columnas, y el ojo lee cada fila de un tirón. */
+@media (min-width: 900px) {
+  .sb.is-inline .sb-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
+    align-content: start;
+  }
+}
+
+/* --------------------------------------------------------------- cabecera */
+.masthead .sb {
+  margin-left: auto;
+  flex: 0 1 230px;
+}
+
+.masthead .sb-input,
+.masthead .sb-trigger {
+  border-radius: 999px;
+}
+
+@media (min-width: 761px) {
+  .masthead .sb-input {
+    min-height: 36px;
+    font-size: 0.875rem;
+  }
+}
+
+/* ------------------------------------------------------------------ móvil */
+@media (max-width: 760px) {
+  .sb-trigger {
+    display: flex;
+  }
+
+  .sb-page {
+    display: none;
+  }
+
+  .masthead .sb {
+    flex: 1 1 auto;
+  }
+}
+
+/* La hoja ocupa lo que se ve de verdad: `useVisibleViewport` mide lo que deja
+   libre el teclado. La página de detrás no se mueve ni cambia de alto. */
+.sb-sheet {
+  position: fixed;
+  inset: 0 auto auto 0;
+  top: var(--visible-top, 0px);
+  width: 100%;
+  max-width: none;
+  height: var(--visible-h, 100dvh);
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top, 0px) 0 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.sb-sheet[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Entra lo de dentro, no la hoja: si la hoja se funde, durante un instante se
+   leen a la vez sus letras y las de la página. */
+.sb-sheet .sb-scroll {
+  animation: sb-in 0.18s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes sb-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+html:has(.sb-sheet[open]) {
+  overflow: hidden;
+}
+
+.sb-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px 8px 16px;
+}
+
+.sb-close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sb-close:active {
+  opacity: 0.6;
+}
+
+/* En una fila, aunque el último puesto asome cortado: cada línea de filtros es
+   un resultado menos sobre el teclado. */
+.sb-sheet > .fichar-filters {
+  flex: none;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin: 0;
+  padding: 2px 16px 10px;
+}
+
+/* Lo que acaba de pasar, a la vista: con el teclado abierto no se ve la cancha. */
+.sb-status {
+  flex: none;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.sb-status.is-on {
+  padding: 9px 16px;
+  background: var(--brand-soft);
+}
+
+.sb-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 6px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+}
+
+.sb-scroll .sb-caption {
+  padding: 2px 10px 6px;
+}
+
+.sb-sheet .sb-option {
+  min-height: 56px;
+}
+
+.sb-foot:not(:empty) {
+  flex: none;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+}
+
+.sb-foot .button-primary {
+  width: 100%;
+  justify-content: center;
+}

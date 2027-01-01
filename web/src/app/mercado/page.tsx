@@ -5,7 +5,6 @@
  *  once óptimo con 100 créditos; a estas alturas nadie tiene 100, así que el
  *  mejor equipo se calcula en Mi equipo, con el presupuesto de cada uno.
  */
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import MarketExplorer from "@/components/market/MarketExplorer";
@@ -17,13 +16,13 @@ import { checkedLater, credits, dateTime, num, percent } from "@/lib/format";
 import { fixtureName, roundInPlay } from "@/lib/projection";
 import { isSignable } from "@/lib/squad";
 import type { Player } from "@/lib/types";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Mercado",
-  description:
-    "Los precios del EuroLeague Fantasy Challenge cruzados con las estadísticas oficiales: " +
+export const metadata = pageMeta(
+  "Mercado",
+  "Los precios del EuroLeague Fantasy Challenge cruzados con las estadísticas oficiales: " +
     "chollos, rol al alza, los más regulares y el explorador completo.",
-};
+);
 
 export default function MercadoPage() {
   const universe = meta.hasPrices ? pricedPlayers : rosterPlayers;

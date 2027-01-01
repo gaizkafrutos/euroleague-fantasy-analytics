@@ -21,6 +21,7 @@ import { credits, dateShort, displayName, num, signed } from "@/lib/format";
 import { clubMatch } from "@/lib/matchday";
 import { AvailabilityTag } from "@/components/ui/primitives";
 import type { Player, TeamBox } from "@/lib/types";
+import { pageMeta } from "@/lib/page-meta";
 
 export function generateStaticParams() {
   return teams.map((team) => ({ code: team.code }));
@@ -35,10 +36,10 @@ export async function generateMetadata({
   const team = getTeam(code);
   if (!team) return { title: "Equipo no encontrado" };
   const name = team.name ?? team.code;
-  return {
-    title: name,
-    description: `${name}: balance, cuatro factores, ataque y defensa, próximos rivales y plantilla del EuroLeague Fantasy Challenge.`,
-  };
+  return pageMeta(
+    name,
+    `${name} en el EuroLeague Fantasy: probabilidad de ganar el próximo partido, plantilla con precios y proyección, y cómo juega.`,
+  );
 }
 
 const POS_WORD = { G: "Bases", F: "Aleros", C: "Pívots" } as const;

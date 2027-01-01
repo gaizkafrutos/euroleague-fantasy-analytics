@@ -11,13 +11,16 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "Precios del EuroLeague Fantasy Challenge cruzados con las estadísticas oficiales de la Euroliga.",
     lang: "es",
+    id: "/",
     start_url: "/",
     display: "standalone",
     background_color: BRAND_RASTER.bg,
     theme_color: BRAND_RASTER.bg,
     icons: [
+      { src: "/iconos/192.png", type: "image/png", sizes: "192x192", purpose: "any" },
+      { src: "/iconos/512.png", type: "image/png", sizes: "512x512", purpose: "any" },
+      { src: "/iconos/recortable-512.png", type: "image/png", sizes: "512x512", purpose: "maskable" },
       { src: "/icon.svg", type: "image/svg+xml", sizes: "any", purpose: "any" },
-      { src: "/apple-icon", type: "image/png", sizes: "180x180" },
     ],
   };
 }

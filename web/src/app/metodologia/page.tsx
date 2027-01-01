@@ -1,6 +1,9 @@
+import Link from "next/link";
+
 import { matching, meta } from "@/lib/data";
 import { dateTime, num, percent } from "@/lib/format";
 import { METHOD_LABEL } from "@/lib/matching";
+import { pageMeta } from "@/lib/page-meta";
 
 function signedNum(value: number | null | undefined): string {
   if (value === null || value === undefined) return "—";
@@ -32,11 +35,10 @@ function FormulaCheckNote() {
   );
 }
 
-export const metadata = {
-  title: "Metodología",
-  description:
-    "De dónde salen los datos, cómo se calcula cada métrica y qué límites tiene el modelo.",
-};
+export const metadata = pageMeta(
+  "Metodología",
+  "De dónde salen los datos, cómo se calcula cada métrica y qué límites tiene el modelo.",
+);
 
 export default function MethodologyPage() {
   const bandCheck = meta.modelBacktest?.current?.bandCheck;
@@ -615,7 +617,7 @@ function ProjectionModel() {
         ) : null}
         {published && published.rounds.length > 1 ? (
           <p style={{ margin: 0 }}>
-            Jornada a jornada, en gráficos: <a href="/acierta">¿Acierta HoopIQ?</a>
+            Jornada a jornada, en gráficos: <Link href="/acierta">¿Acierta HoopIQ?</Link>
           </p>
         ) : null}
         {bt ? (

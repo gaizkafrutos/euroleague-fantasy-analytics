@@ -15,20 +15,13 @@ import AddToSquad from "@/components/team/AddToSquad";
 import { PositionBadge, prettyName } from "@/components/ui/primitives";
 import { seasonLabel, sequentialClass } from "@/lib/advanced";
 import { getDetail, getPlayer, getTeam, meta, players } from "@/lib/data";
-import {
-  POSITION_PLURAL,
-  credits,
-  dateShort,
-  displayName,
-  num,
-  percent,
-  signed,
-} from "@/lib/format";
+import { POSITION_PLURAL, credits, dateShort, displayName, num, percent, positionLabel, signed } from "@/lib/format";
 import { percentileOf, poolSize, type PercentileKey } from "@/lib/percentiles";
 import { absenceNote, fixtureName, playRisk, turnLabel } from "@/lib/projection";
 import { METHOD_LABEL } from "@/lib/matching";
 import { coachVerdict, verdictFor } from "@/lib/verdict";
 import type { Player } from "@/lib/types";
+import { pageMeta } from "@/lib/page-meta";
 import Explain from "@/components/ui/Explain";
 
 export function generateStaticParams() {
@@ -40,10 +33,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const player = getPlayer(Number(id));
   if (!player) return { title: "Jugador no encontrado" };
   const name = displayName(player);
-  return {
-    title: name,
-    description: `${name} — ${player.clubName ?? ""}. Precio, proyección, consistencia y evolución en el EuroLeague Fantasy Challenge.`,
-  };
+  const role = player.isCoach ? "Entrenador" : positionLabel(player.position);
+  const facts = [
+    player.price ? `cuesta ${credits(player.price)}` : null,
+    player.projectedFp !== null ? `proyecta ${num(player.projectedFp)} puntos` : null,
+  ].filter(Boolean);
+  return pageMeta(
+    name,
+    `${name}, ${role.toLowerCase()} de ${player.clubShort ?? player.clubName ?? "la Euroliga"}` +
+      `${facts.length ? `: ${facts.join(" y ")} para la jornada ${meta.currentRound}` : ""}. ` +
+      "Si sube o baja de precio, próximos rivales y cómo ha jugado.",
+  );
 }
 
 /** Un globo: el número que importa, y dónde cae ese número entre los suyos.

@@ -309,6 +309,20 @@ export default function SquadConsole({
       if (ids.includes(id) || ids.length >= SQUAD_SIZE) return;
       setIds((previous) => [...previous, id]);
     }
+    // Con el último fichaje el buscador deja su sitio a la cancha. Se dice y se
+    // lleva hasta ella: antes la página saltaba arriba del todo sin explicarlo.
+    const players = ids.length + (player.isCoach ? 0 : 1);
+    if (!full && players === SQUAD_SIZE && (player.isCoach || coachId !== null)) {
+      keepForUndo("Equipo completo");
+      showCourt();
+    }
+  }
+
+  /** Lleva a la cancha cuando ya está pintada. */
+  function showCourt() {
+    afterPaint(() =>
+      document.getElementById("quinteto")?.scrollIntoView({ behavior: "instant", block: "start" }),
+    );
   }
 
   function remove(id: number) {
@@ -318,18 +332,27 @@ export default function SquadConsole({
     else setIds((previous) => previous.filter((value) => value !== id));
   }
 
+  const [building, setBuilding] = useState(false);
+
   function autofill() {
-    keepForUndo(ids.length || coachId !== null ? "Plantilla sustituida" : "Equipo montado", true);
-    setPane("equipo");
-    if (window.innerWidth < 760) {
-      window.requestAnimationFrame(() =>
-        document.getElementById("quinteto")?.scrollIntoView({ behavior: "smooth", block: "start" }),
-      );
-    }
-    const built = best?.budget === budget ? best : buildSquad(market, budget, coaches);
-    setIds(built.players.map((player) => player.id));
-    setCoachId(built.coach?.id ?? null);
-    setManual(null);
+    if (building) return;
+    setBuilding(true);
+    // El cálculo ocupa el hilo unas décimas en un móvil: primero se pinta que
+    // el botón ha respondido y luego se calcula.
+    afterPaint(() => {
+      const built = best?.budget === budget ? best : buildSquad(market, budget, coaches);
+      keepForUndo(ids.length || coachId !== null ? "Plantilla sustituida" : "Equipo montado", true);
+      setPane("equipo");
+      setIds(built.players.map((player) => player.id));
+      setCoachId(built.coach?.id ?? null);
+      setManual(null);
+      // Es el mejor para este presupuesto: así no se vuelve a calcular.
+      if (built.players.length === SQUAD_SIZE) {
+        setBest({ ...built, budget, scored: checkSquad(built.players, budget, built.coach).scored });
+      }
+      setBuilding(false);
+      if (window.innerWidth <= 760) showCourt();
+    });
   }
 
   // Vaciar o rellenar machaca la plantilla de un toque: se guarda la anterior
@@ -372,7 +395,7 @@ export default function SquadConsole({
   // deslizador, hacerlo en cada décima lo dejaba a tirones.
   const [best, setBest] = useState<(BuiltSquad & { budget: number; scored: number }) | null>(null);
   useEffect(() => {
-    if (!full) return;
+    if (!full || best?.budget === budget) return;
     const timer = setTimeout(() => {
       const built = buildSquad(market, budget, coaches);
       setBest(
@@ -382,7 +405,7 @@ export default function SquadConsole({
       );
     }, 120);
     return () => clearTimeout(timer);
-  }, [full, budget, market, coaches]);
+  }, [full, budget, market, coaches, best?.budget]);
   const optimalScored = best?.budget === budget ? best.scored : null;
 
   // La jornada se juega en varios días: las fichas llevan T1/T2/T3.
@@ -483,8 +506,13 @@ export default function SquadConsole({
             className={full ? "button-ghost" : "button-primary"}
             onClick={autofill}
             disabled={atOptimum}
+            aria-busy={building}
           >
-            {atOptimum ? "Ya es el mejor equipo" : `Montar el mejor equipo con ${credits(budget)}`}
+            {building
+              ? "Montando el equipo…"
+              : atOptimum
+                ? "Ya es el mejor equipo"
+                : `Montar el mejor equipo con ${credits(budget)}`}
           </button>
           {rosterConfigured ? (
             // Es el equipo de la cuenta configurada en el despliegue (la del autor),
@@ -857,6 +885,11 @@ export default function SquadConsole({
       </div>
     </div>
   );
+}
+
+/** Después del próximo pintado: lo que acaba de cambiar ya se ve. */
+function afterPaint(run: () => void): void {
+  window.requestAnimationFrame(() => window.setTimeout(run, 0));
 }
 
 /** Los créditos del juego van en décimas: 100,70000000001 es 100,7. */

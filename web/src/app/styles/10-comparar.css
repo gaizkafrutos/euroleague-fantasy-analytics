@@ -4,41 +4,9 @@
    Comparador
    -------------------------------------------------------------------------- */
 .compare-picker {
-  position: relative;
+  display: grid;
+  gap: 6px;
   max-width: 420px;
-}
-
-.compare-results {
-  list-style: none;
-  margin: 6px 0 0;
-  padding: 4px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  box-shadow: var(--shadow-float);
-}
-
-.compare-results button {
-  width: 100%;
-  min-height: 40px;
-  padding: 8px 10px;
-  text-align: left;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--ink);
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
-.compare-results button:focus-visible {
-  background: var(--surface-2);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .compare-results button:hover {
-    background: var(--surface-2);
-  }
 }
 
 .compare-table th[scope="row"] {
@@ -89,10 +57,6 @@
   font-weight: 700;
   color: var(--ink);
   background: var(--accent-soft);
-}
-
-.compare-picker .control {
-  display: flex;
 }
 
 /* Comparador en el móvil: cabecera fija con las caras y una fila de valores

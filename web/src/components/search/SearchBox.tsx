@@ -1,0 +1,285 @@
+"use client";
+
+/** El buscador de la web. Lo usan la cabecera, Mi equipo, Comparar y Mercado:
+ *  cada uno trae sus resultados y decide qué pasa al elegir; escribir, moverse
+ *  con el teclado y tocar funciona igual en los cuatro.
+ *
+ *  - Escritorio: el campo está en la página y los resultados salen debajo,
+ *    flotando (`popover`), en la propia página (`inline`) o no salen porque el
+ *    campo filtra otra cosa (`field`).
+ *  - Móvil: el campo es un botón que abre una hoja a pantalla completa, con el
+ *    campo arriba y la lista en lo que deja libre el teclado. Antes la lista
+ *    salía debajo de los filtros: con el teclado abierto no se veía NINGÚN
+ *    resultado entero, y cada letra cambiaba el alto de la página.
+ *
+ *  Elegir va en `click`, no en `mousedown`: si el dedo desliza, el navegador no
+ *  manda `click`, así que bajar por la lista no puede fichar a nadie. El
+ *  `mousedown` solo se anula para que el campo no pierda el foco (y el teclado
+ *  no se cierre) al tocar una fila.
+ */
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+
+import { useVisibleViewport } from "./useVisibleViewport";
+
+interface Props<T> {
+  /** Qué hace: «Buscar jugador», «Fichar»… Es el nombre accesible del campo. */
+  label: string;
+  placeholder: string;
+  query: string;
+  onQuery: (query: string) => void;
+  results: T[];
+  keyOf: (item: T) => string | number;
+  renderItem: (item: T) => ReactNode;
+  /** Se ve pero no se puede elegir (al tocarla se sigue llamando a `onPick`,
+   *  que es quien explica por qué). */
+  isBlocked?: (item: T) => boolean;
+  /** Devuelve "stay" para seguir buscando (fichar varios seguidos). */
+  onPick: (item: T) => "stay" | void;
+  desktop: "popover" | "inline" | "field";
+  filters?: ReactNode;
+  caption?: ReactNode;
+  /** Cuando no hay resultados. */
+  empty?: ReactNode;
+  /** Qué acaba de pasar: se ve en la hoja y se lee en voz alta. */
+  status?: string;
+  /** Pie de la hoja del móvil. Recibe cómo cerrarla. */
+  footer?: (close: () => void) => ReactNode;
+  /** Abrir con la tecla «/». */
+  shortcut?: boolean;
+  /** «Cerrar» o, si se eligen varios, «Listo». */
+  closeLabel?: string;
+}
+
+export default function SearchBox<T>({
+  label,
+  placeholder,
+  query,
+  onQuery,
+  results,
+  keyOf,
+  renderItem,
+  isBlocked,
+  onPick,
+  desktop,
+  filters,
+  caption,
+  empty,
+  status,
+  footer,
+  shortcut = false,
+  closeLabel = "Cerrar",
+}: Props<T>) {
+  const id = useId();
+  const pageInput = useRef<HTMLInputElement>(null);
+  const sheetInput = useRef<HTMLInputElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDialogElement>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [popoverOpen, setPopoverOpen] = useState(false);
+  const [moved, setMoved] = useState(0);
+  const active = Math.min(moved, Math.max(results.length - 1, 0));
+
+  useVisibleViewport(sheet, sheetOpen);
+
+  function openSheet() {
+    // Todo dentro del mismo toque: el iPhone solo saca el teclado si el foco
+    // llega mientras atiende el gesto. Por eso `flushSync` y no un efecto.
+    flushSync(() => setSheetOpen(true));
+    sheet.current?.showModal();
+    sheetInput.current?.focus();
+  }
+
+  function closeSheet() {
+    sheet.current?.close();
+  }
+
+  useEffect(() => {
+    if (!shortcut) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, dialog, [contenteditable]")) return;
+      event.preventDefault();
+      if (trigger.current?.offsetParent) trigger.current.click();
+      else pageInput.current?.focus();
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [shortcut]);
+
+  function pick(item: T | undefined) {
+    if (item === undefined) return;
+    if (isBlocked?.(item)) {
+      onPick(item);
+      return;
+    }
+    const next = onPick(item);
+    setMoved(0);
+    sheet.current?.querySelector(".sb-scroll")?.scrollTo({ top: 0, behavior: "instant" });
+    if (next === "stay") return;
+    if (sheetOpen) closeSheet();
+    else {
+      setPopoverOpen(false);
+      if (desktop === "popover") pageInput.current?.blur();
+    }
+  }
+
+  function move(step: number, where: string) {
+    const next = (active + step + results.length) % results.length;
+    setMoved(next);
+    document.getElementById(`${id}-${where}-${next}`)?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
+
+  function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>, where: "page" | "sheet") {
+    const listed = where === "sheet" || desktop !== "field";
+    if (event.key === "Escape") {
+      if (where === "sheet") {
+        // Sin esto, el primer Escape solo borra lo escrito (es lo que hace un
+        // campo de búsqueda) y hay que pulsarlo dos veces para salir.
+        event.preventDefault();
+        closeSheet();
+        return;
+      }
+      if (desktop === "inline" && query) onQuery("");
+      else event.currentTarget.blur();
+      setPopoverOpen(false);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      if (listed) pick(results[active]);
+      else event.currentTarget.blur();
+    } else if (listed && results.length && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+      event.preventDefault();
+      setPopoverOpen(true);
+      move(event.key === "ArrowDown" ? 1 : -1, where);
+    }
+  }
+
+  function field(where: "page" | "sheet", listed: boolean) {
+    const combobox = listed
+      ? ({
+          role: "combobox",
+          "aria-expanded": results.length > 0,
+          "aria-controls": `${id}-${where}`,
+          "aria-autocomplete": "list",
+          "aria-activedescendant": results.length ? `${id}-${where}-${active}` : undefined,
+        } as const)
+      : {};
+    return (
+      <span className="sb-field">
+        <Loupe />
+        <input
+          ref={where === "page" ? pageInput : sheetInput}
+          className="sb-input"
+          type="search"
+          {...combobox}
+          aria-label={label}
+          autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint={desktop === "field" ? "search" : "go"}
+          placeholder={placeholder}
+          value={query}
+          onChange={(event) => {
+            onQuery(event.target.value);
+            setMoved(0);
+            setPopoverOpen(true);
+          }}
+          onFocus={() => setPopoverOpen(true)}
+          onBlur={() => setPopoverOpen(false)}
+          onKeyDown={(event) => onKeyDown(event, where)}
+        />
+      </span>
+    );
+  }
+
+  function list(where: "page" | "sheet") {
+    if (!results.length) return empty ? <div className="sb-empty">{empty}</div> : null;
+    return (
+      <ul className="sb-list" id={`${id}-${where}`} role="listbox" aria-label="Resultados">
+        {results.map((item, position) => {
+          const blocked = isBlocked?.(item) ?? false;
+          return (
+            <li
+              key={keyOf(item)}
+              id={`${id}-${where}-${position}`}
+              role="option"
+              aria-selected={position === active}
+              aria-disabled={blocked || undefined}
+              className={`sb-option${position === active ? " is-active" : ""}${blocked ? " is-blocked" : ""}`}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => pick(item)}
+              onPointerMove={(event) => {
+                if (event.pointerType === "mouse" && position !== active) setMoved(position);
+              }}
+            >
+              {renderItem(item)}
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
+
+  const inline = desktop === "inline";
+  return (
+    <div className={`sb is-${desktop}`}>
+      <button ref={trigger} type="button" className="sb-trigger" aria-haspopup="dialog" aria-label={query ? `${label}: ${query}` : label} onClick={openSheet}>
+        <Loupe />
+        <span className={query ? undefined : "is-placeholder"}>{query || placeholder}</span>
+      </button>
+
+      <div className="sb-page">
+        {field("page", desktop !== "field")}
+        {inline ? filters : null}
+        {inline && caption ? <p className="sb-caption">{caption}</p> : null}
+        {inline ? list("page") : null}
+        {desktop === "popover" && popoverOpen && (results.length || empty) ? (
+          <div className="sb-popover">{list("page")}</div>
+        ) : null}
+      </div>
+
+      {sheetOpen ? (
+        <dialog
+          ref={sheet}
+          className="sb-sheet"
+          aria-label={label}
+          onClose={() => {
+            setSheetOpen(false);
+            // Salvo donde buscar es filtrar, lo escrito no sobrevive a la hoja.
+            if (desktop !== "field") onQuery("");
+          }}
+        >
+          <div className="sb-bar">
+            {field("sheet", true)}
+            <button type="button" className="sb-close" onClick={closeSheet}>
+              {closeLabel}
+            </button>
+          </div>
+          {filters}
+          <p className={`sb-status${status ? " is-on" : ""}`} aria-live="polite">
+            {status}
+          </p>
+          <div className="sb-scroll">
+            {caption ? <p className="sb-caption">{caption}</p> : null}
+            {list("sheet")}
+          </div>
+          {footer ? <div className="sb-foot">{footer(closeSheet)}</div> : null}
+        </dialog>
+      ) : (
+        <p className="sr-only" aria-live="polite">
+          {status}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Loupe() {
+  return (
+    <svg className="sb-loupe" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden>
+      <circle cx="9" cy="9" r="5.6" />
+      <path d="M13.2 13.2 17 17" />
+    </svg>
+  );
+}
