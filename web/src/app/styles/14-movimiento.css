@@ -76,156 +76,45 @@ button:not(:disabled, .tok-pick),
   }
 }
 
-/* ------------------------------------------------------ cambio de página */
-.masthead {
-  view-transition-name: cabecera;
+/* ------------------------------------------------------ cambio de página
+   Lo mueve components/motion/page-move.ts; aquí, quién queda encima de quién:
+   la vieja, la hoja nueva (opaca), la foto que viaja y, arriba, la cabecera. */
+.se-mueve {
+  overflow-x: clip;
 }
 
-.tabbar {
-  view-transition-name: barra;
-}
-
-.ficha-portrait img {
-  view-transition-name: foto-jugador;
-}
-
-.eq-hero-crest {
-  view-transition-name: escudo-club;
-}
-
-::view-transition {
+.pagina-vieja {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
-/* Cabecera y barra no se mueven: se pinta la nueva encima, sin fundido. */
-::view-transition-group(cabecera),
-::view-transition-group(barra) {
-  animation: none;
-  z-index: 10;
+/* Al volver a colgarla, sus animaciones de entrada empezarían de nuevo. */
+.se-va,
+.se-va * {
+  animation: none !important;
 }
 
-::view-transition-old(cabecera),
-::view-transition-old(barra) {
-  display: none;
-}
-
-::view-transition-new(cabecera),
-::view-transition-new(barra) {
-  animation: none;
-}
-
-/* La página nueva es una hoja opaca que entra por un lado y tapa a la vieja,
-   que se aparta un poco y se oscurece. Nunca se ven los dos textos a la vez:
-   fundir dos páginas transparentes los superponía. */
-::view-transition-old(.avanza),
-::view-transition-old(.atras),
-::view-transition-new(.avanza),
-::view-transition-new(.atras) {
+.pagina.entra {
+  position: relative;
+  z-index: 1;
   background: var(--bg);
-  animation: var(--pasa) var(--hoja) both;
-  mix-blend-mode: normal;
+  will-change: transform;
 }
 
-::view-transition-old(.avanza) {
-  animation-name: hoja-cede-izquierda;
-}
-
-::view-transition-new(.avanza) {
-  animation-name: hoja-entra-derecha;
-}
-
-::view-transition-old(.atras) {
-  animation-name: hoja-cede-derecha;
-}
-
-::view-transition-new(.atras) {
-  animation-name: hoja-entra-izquierda;
-}
-
-@keyframes hoja-entra-derecha {
-  from {
-    transform: translateX(100vw);
-  }
-}
-
-@keyframes hoja-entra-izquierda {
-  from {
-    transform: translateX(-100vw);
-  }
-}
-
-@keyframes hoja-cede-izquierda {
-  to {
-    transform: translateX(-24vw);
-    opacity: 0.3;
-  }
-}
-
-@keyframes hoja-cede-derecha {
-  to {
-    transform: translateX(24vw);
-    opacity: 0.3;
-  }
-}
-
-/* Lo demás (y los navegadores que no entienden las clases de arriba): primero
-   se va lo viejo y después llega lo nuevo. */
-::view-transition-old(*) {
-  animation: desaparece 90ms linear both;
-}
-
-::view-transition-new(*) {
-  animation: aparece 160ms linear 90ms both;
-}
-
-@keyframes aparece {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes desaparece {
-  to {
-    opacity: 0;
-  }
-}
-
-/* El protagonista: la foto (o el escudo) cruza la pantalla por encima. */
-::view-transition-group(foto-jugador),
-::view-transition-group(escudo-club) {
-  animation-duration: var(--pasa);
-  animation-timing-function: var(--hoja);
-  z-index: 5;
-}
-
-::view-transition-old(foto-jugador),
-::view-transition-new(foto-jugador),
-::view-transition-old(escudo-club),
-::view-transition-new(escudo-club) {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-/* La foto pequeña aguanta debajo hasta que la grande está encima. */
-::view-transition-old(foto-jugador),
-::view-transition-old(escudo-club) {
-  animation: desaparece 0.1s linear 0.1s both;
-}
-
-::view-transition-new(foto-jugador),
-::view-transition-new(escudo-club) {
-  animation: aparece 0.1s linear both;
+.foto-vuela {
+  position: fixed;
+  z-index: 2;
+  margin: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-
   .add-squad.is-fresh,
   .add-squad.is-fresh::after {
     animation: none;

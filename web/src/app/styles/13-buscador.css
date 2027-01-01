@@ -297,8 +297,8 @@
   }
 }
 
-/* La hoja ocupa lo que se ve de verdad: `useVisibleViewport` mide lo que deja
-   libre el teclado. La página de detrás no se mueve ni cambia de alto. */
+/* Al abrirse solo se ve el campo: la hoja es transparente y deja ver la página,
+   que no se mueve ni cambia de alto. */
 .sb-sheet {
   position: fixed;
   inset: 0 auto auto 0;
@@ -310,9 +310,29 @@
   margin: 0;
   padding: env(safe-area-inset-top, 0px) 0 0;
   border: 0;
-  background: var(--bg);
+  background: none;
   color: var(--ink);
   overscroll-behavior: contain;
+}
+
+.sb-sheet::backdrop {
+  background: none;
+}
+
+/* Con resultados tapa la pantalla ENTERA. El iPhone no encoge la página al
+   sacar el teclado, así que una hoja del alto visible dejaba la web asomando
+   por debajo: ahora mide la pantalla y reserva por dentro lo que ocupa el
+   teclado (`useVisibleViewport`). Además la página se esconde: por los bordes
+   translúcidos del teclado y de la barra de Safari tampoco se ve. */
+.sb-sheet.is-on {
+  height: 100lvh;
+  padding-bottom: calc(100lvh - var(--visible-h, 100lvh));
+  background: var(--bg);
+  visibility: visible;
+}
+
+html:has(.sb-sheet[open].is-on) body {
+  visibility: hidden;
 }
 
 .sb-sheet[open] {
@@ -361,6 +381,7 @@ html:has(.sb-sheet[open]) {
   align-items: center;
   gap: 4px;
   padding: 10px 4px 8px 16px;
+  background: var(--bg);
 }
 
 .sb-close {
@@ -388,6 +409,7 @@ html:has(.sb-sheet[open]) {
   overflow-x: auto;
   margin: 0;
   padding: 2px 16px 10px;
+  background: var(--bg);
 }
 
 /* Lo que acaba de pasar, a la vista: con el teclado abierto no se ve la cancha. */
@@ -400,7 +422,7 @@ html:has(.sb-sheet[open]) {
 
 .sb-status.is-on {
   padding: 9px 16px;
-  background: var(--brand-soft);
+  background: linear-gradient(var(--brand-soft), var(--brand-soft)) var(--bg);
 }
 
 .sb-scroll {

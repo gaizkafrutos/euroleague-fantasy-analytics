@@ -8,6 +8,9 @@
  *  sin él ni iPhone ni Chrome dejan que arranque solo. El póster es su primer
  *  fotograma: se ve mientras tanto y no hay salto.
  *
+ *  Solo MP4: el motor de Safari se queda colgado con la versión WebM, y en
+ *  Chrome el MP4 arranca igual de rápido aunque pese más.
+ *
  *  Con `prefers-reduced-motion` no se descarga (el `media` de las fuentes); con
  *  ahorro de datos se para. Fuera de pantalla se detiene y siempre hay botón
  *  para pararlo (WCAG 2.2.2: movimiento de más de 5 s).
@@ -17,7 +20,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const CALM = "(prefers-reduced-motion: no-preference)";
-const VIDEO = `<video class="stage-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source media="${CALM}" src="/portada/mate-1.webm" type='video/webm; codecs="vp9"'><source media="${CALM}" src="/portada/mate-1.mp4" type="video/mp4"></video>`;
+const VIDEO = `<video class="stage-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source media="${CALM}" src="/portada/mate-1.mp4" type="video/mp4"></video>`;
 
 export default function HeroVideo() {
   const stage = useRef<HTMLDivElement>(null);

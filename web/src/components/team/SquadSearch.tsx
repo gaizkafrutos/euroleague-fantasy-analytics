@@ -7,8 +7,8 @@
  *  lista, y bajar por ella; y con la plantilla llena el selector se apagaba.
  *  Aquí se escribe el nombre (o el club) y sale todo el mercado.
  *
- *  Sin escribir nada, la lista enseña sugerencias para los huecos que quedan,
- *  que es lo único útil que hacía el selector antiguo.
+ *  Sin escribir nada, la lista enseña sugerencias para los huecos que quedan.
+ *  En el móvil, solo si se ha elegido un puesto: hasta entonces no sale nada.
  *
  *  Cada fila dice si se puede fichar y, si no, por qué (cupo del puesto lleno,
  *  seis del mismo club, ya en la plantilla). Lo que no bloquea pero conviene
@@ -238,6 +238,7 @@ export default function SquadSearch({ market, coaches, ids, coach, check, onAdd 
         isBlocked={(player) => !verdict(player).ok}
         onPick={pick}
         desktop="inline"
+        asked={filter !== "all"}
         filters={filters}
         caption={caption}
         status={announce}

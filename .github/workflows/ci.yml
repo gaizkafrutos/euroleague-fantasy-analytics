@@ -47,7 +47,7 @@ jobs:
         run: npm run build
         working-directory: web
       - name: Instalar Chromium para las pruebas en navegador
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --with-deps chromium webkit
         working-directory: web
       - name: Pruebas en navegador (consola, scroll, axe y flujos)
         run: npm run test:e2e

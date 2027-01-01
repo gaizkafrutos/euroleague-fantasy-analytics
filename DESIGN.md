@@ -96,7 +96,9 @@ texto cumple AA; lo comprueba `npm test`.
 - **Cambio de página** (`--pasa`, 340 ms): cabecera y barra quietas; lo nuevo es una
   hoja opaca que entra por la derecha al avanzar y por la izquierda al volver, y
   tapa a lo anterior. Nunca se funden dos páginas: se superponen los textos. Foto y
-  escudo viajan a su destino.
+  escudo viajan a su destino. Lo hace `motion/page-move.ts` con elementos normales:
+  nada de `view-transition` en la web, que en el motor de Safari deja el texto de la
+  página nueva quieto encima del de la vieja.
 - Con «reducir movimiento» no se anima nada y todo funciona igual.
 
 ## Prohibido

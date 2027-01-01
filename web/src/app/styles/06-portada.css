@@ -5,19 +5,19 @@
    del scroll (animation-timeline). Sin letra pequeña ni pie.
    -------------------------------------------------------------------------- */
 /* El vídeo llega hasta arriba: la cabecera flota encima hasta que se baja. */
-:root:has(.portada) .masthead {
+:root:has(.pagina:not(.se-va) .portada) .masthead {
   background: transparent;
   backdrop-filter: none;
   border-bottom-color: transparent;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-:root:has(.portada) .masthead.is-scrolled {
+:root:has(.pagina:not(.se-va) .portada) .masthead.is-scrolled {
   background: var(--bg);
   border-bottom-color: var(--line);
 }
 
-:root:has(.portada) .footer {
+:root:has(.pagina:not(.se-va) .portada) .footer {
   display: none;
 }
 

@@ -31,7 +31,7 @@ export default function Header({ round, totalRounds, searchIndex }: Props) {
   return (
     <header className={`masthead${scrolled ? " is-scrolled" : ""}`}>
       <div className="shell masthead-inner">
-        <Link href="/" className="wordmark" transitionTypes={["atras"]} aria-label="HoopIQ, inicio">
+        <Link href="/" className="wordmark" data-mueve="atras" aria-label="HoopIQ, inicio">
           {/* El símbolo del logotipo original, partido en dos máscaras (aro y
               barras) que el CSS pinta con tokens: sigue a la paleta y al tema. */}
           <span className="wordmark-mark" aria-hidden>
@@ -53,7 +53,7 @@ export default function Header({ round, totalRounds, searchIndex }: Props) {
             <Link
               key={item.href}
               href={item.href}
-              transitionTypes={sectionMove(item.href, pathname)}
+              data-mueve={sectionMove(item.href, pathname)}
               aria-current={isCurrent(item.href, pathname) ? "page" : undefined}
             >
               {item.label}

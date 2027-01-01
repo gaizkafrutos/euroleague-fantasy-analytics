@@ -97,6 +97,7 @@ test("mi equipo: al fichar al último se cierra la hoja y se ve la cancha", asyn
   });
   await page.reload();
   const sheet = await open(page, "Buscar a quién fichar");
+  await sheet.getByRole("button", { name: /^Entrenador/ }).tap();
   await sheet.getByRole("option").first().tap();
   await expect(sheet).toBeHidden();
   await expect(page.getByText("Equipo completo")).toBeVisible();

@@ -25,7 +25,7 @@ export default function MobileNav() {
             key={item.href}
             href={item.href}
             className="tabbar-item"
-            transitionTypes={sectionMove(item.href, pathname)}
+            data-mueve={sectionMove(item.href, pathname)}
             aria-current={current ? "page" : undefined}
           >
             <NavIcon name={item.icon} />

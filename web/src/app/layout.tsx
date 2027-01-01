@@ -2,7 +2,6 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 
-import TravelingPhoto from "@/components/motion/TravelingPhoto";
 import Header from "@/components/ui/Header";
 import MobileNav from "@/components/ui/MobileNav";
 import { meta } from "@/lib/data";
@@ -109,7 +108,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <MobileNav />
-        <TravelingPhoto />
         {/* Solo en Vercel: el script sale de su propio dominio (/_vercel/…), que
             en local no existe y dejaba un 404 en la consola. */}
         {process.env.VERCEL ? <Analytics /> : null}

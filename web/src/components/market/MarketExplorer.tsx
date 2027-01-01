@@ -16,7 +16,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
-import { markTraveler } from "@/components/motion/TravelingPhoto";
+import { markTraveler } from "@/components/motion/page-move";
 import SearchBox from "@/components/search/SearchBox";
 import Sparkline from "@/components/charts/Sparkline";
 import AddToSquad from "@/components/team/AddToSquad";
