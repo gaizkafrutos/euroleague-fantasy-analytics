@@ -146,18 +146,33 @@ function move() {
   slide.onfinish = finish;
 }
 
-/** Despega la foto: una copia vuela de donde se tocó a donde va. */
+const quick = { duration: 340, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "both" } as const;
+
+/** Despega la foto de donde se tocó y aterriza donde va. */
 function takeOff(flight: Trip, page: HTMLElement, host: HTMLElement, timing: KeyframeAnimationOptions) {
   const target = page.querySelector<HTMLImageElement>(flight.target);
-  const to = target?.getBoundingClientRect();
-  const { from } = flight;
-  if (!target || !to || !to.width || !from.width) return null;
+  return target ? launch(flight.photo, flight.from, target, host, timing).land : null;
+}
+
+/** El mismo vuelo dentro de una página, entre dos vistas. `from` se mide antes
+ *  de cambiar de vista. */
+export function flyPhoto(photo: HTMLImageElement, from: DOMRect, target: HTMLImageElement, host: HTMLElement) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const { animation, land } = launch(photo, from, target, host, quick);
+  if (animation) animation.onfinish = land;
+}
+
+function launch(photo: HTMLImageElement, from: DOMRect, target: HTMLImageElement, host: HTMLElement, timing: KeyframeAnimationOptions) {
+  const to = target.getBoundingClientRect();
+  if (!to.width || !from.width) return { animation: null, land: () => {} };
 
   const ready = target instanceof HTMLImageElement && target.complete && target.naturalWidth > 0;
-  const plane = (ready ? target : flight.photo).cloneNode() as HTMLImageElement;
-  const style = getComputedStyle(ready ? target : flight.photo);
+  const plane = (ready ? target : photo).cloneNode() as HTMLImageElement;
+  const style = getComputedStyle(ready ? target : photo);
   plane.removeAttribute("id");
   plane.alt = "";
+  plane.loading = "eager";
+  plane.decoding = "sync";
   plane.className = "foto-vuela";
   plane.style.cssText =
     `left:${to.left}px;top:${to.top}px;width:${to.width}px;height:${to.height}px;` +
@@ -175,9 +190,10 @@ function takeOff(flight: Trip, page: HTMLElement, host: HTMLElement, timing: Key
     ],
     timing,
   );
-  return () => {
+  const land = () => {
     animation.cancel();
     plane.remove();
     target.style.visibility = "";
   };
+  return { animation, land };
 }

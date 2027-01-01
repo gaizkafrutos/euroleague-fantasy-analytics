@@ -70,7 +70,7 @@ export default function AddToSquad({
         aria-label="Plantilla llena: abre Mi equipo para hacer sitio"
         title="Ya tienes diez jugadores: quita a alguien en Mi equipo"
       >
-        {compact ? <span aria-hidden>↗</span> : <span>Plantilla llena · Mi equipo</span>}
+        {compact ? <span aria-hidden>↗</span> : <span>Plantilla llena<i className="add-extra"> · Mi equipo</i></span>}
       </Link>
     );
   }
@@ -94,7 +94,10 @@ export default function AddToSquad({
     >
       {inSquad ? "✓" : "+"}
       {compact ? null : (
-        <span>{inSquad ? " En tu equipo" : full ? " Plantilla llena" : swapsCoach ? " Cambiar entrenador" : " Fichar"}</span>
+        <span>
+          {inSquad ? " En tu equipo" : swapsCoach ? " Cambiar" : " Fichar"}
+          {swapsCoach ? <i className="add-extra"> entrenador</i> : null}
+        </span>
       )}
     </button>
   );

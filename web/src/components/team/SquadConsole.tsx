@@ -54,12 +54,9 @@ import {
   type ManualLineup,
   type TradePlan,
 } from "@/lib/squad";
-import { readSquad, writeSquad } from "@/lib/squad-storage";
+import { BUDGET_KEY, readSquad, writeSquad } from "@/lib/squad-storage";
 import type { Player } from "@/lib/types";
 
-/** Aparte de la plantilla: el botón "Fichar" la reescribe con solo
- *  `{ ids, coach }` y se llevaría el presupuesto por delante. */
-const BUDGET_KEY = "efa-budget";
 /** La alineación elegida a mano, si la hay. Sin ella, la consola coloca sola. */
 const LINEUP_KEY = "efa-lineup";
 

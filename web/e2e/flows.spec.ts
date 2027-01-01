@@ -42,7 +42,7 @@ test("mi equipo: montar el mejor equipo y vaciar", async ({ page }) => {
 });
 
 test("mercado: de la tabla a la nube y vuelta", async ({ page }) => {
-  await page.goto("/mercado");
+  await page.goto("/mercado?vista=tabla");
   const tabla = page.getByRole("button", { name: "Tabla", exact: true });
   const nube = page.getByRole("button", { name: "Nube", exact: true });
   const region = page.getByRole("region", { name: "Tabla del mercado" });
@@ -94,9 +94,11 @@ test("equipo: probabilidad de ganar el próximo partido", async ({ page }) => {
 test("móvil: las listas del mercado y las vistas de Mi equipo cambian al tocar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/mercado");
+  const stage = page.getByRole("region", { name: /^Para la jornada/ });
+  await expect(stage.getByText("sobre lo normal")).toBeVisible();
   await page.getByRole("button", { name: "Entrenador", exact: true }).click();
-  await expect(page.getByText("Entrenadores", { exact: true })).toBeVisible();
-  await expect(page.getByText("Mejores chollos", { exact: true })).toBeHidden();
+  await expect(stage.getByText("de ganar")).toBeVisible();
+  await expect(stage.getByText("sobre lo normal")).toHaveCount(0);
 
   await page.goto("/mi-equipo");
   await page.getByRole("button", { name: /^Montar el mejor equipo/ }).click();

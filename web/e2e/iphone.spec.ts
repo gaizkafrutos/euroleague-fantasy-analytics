@@ -11,7 +11,7 @@ const SEARCHES = [
   { name: "cabecera", path: "/equipos", label: "Buscar jugador o equipo" },
   { name: "mi equipo", path: "/mi-equipo", label: "Buscar a quién fichar" },
   { name: "comparar", path: "/comparar", label: "Añadir jugador a la comparación" },
-  { name: "mercado", path: "/mercado", label: "Filtrar por jugador o equipo" },
+  { name: "mercado", path: "/mercado?vista=tabla", label: "Filtrar por jugador o equipo" },
 ];
 
 async function fakeKeyboard(page: Page) {
@@ -105,17 +105,11 @@ test("al cambiar de página, la nueva tapa a la vieja: nunca se leen dos textos 
 });
 
 test("volver atrás conserva el filtro y el sitio", async ({ page }) => {
-  await page.goto("/mercado?pos=C");
+  await page.goto("/mercado?vista=tabla&pos=C");
   await page.waitForLoadState("networkidle");
-  // Hasta que la lista no está entera no hay página para bajar tanto.
-  await expect
-    .poll(() =>
-      page.evaluate(() => {
-        window.scrollTo({ top: 1500, behavior: "instant" });
-        return window.scrollY;
-      }),
-    )
-    .toBe(1500);
+  // Hasta que la lista no está filtrada, su alto cambia y mueve el sitio.
+  await expect(page.getByRole("button", { name: "Pívots" }).first()).toHaveAttribute("aria-pressed", "true");
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
   await page.locator('main a[href^="/jugador/"]:visible').last().evaluate((node: HTMLElement) => node.click());
   await page.waitForURL(/jugador/);
   await page.goBack();

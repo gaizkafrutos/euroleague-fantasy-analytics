@@ -236,8 +236,8 @@ table.data td.num,
   /* La isla dinámica del iPhone se comía la cabecera: el inset de arriba
      nunca se había puesto, solo el de abajo (barra de navegación móvil). */
   padding-top: env(safe-area-inset-top, 0px);
-  background: color-mix(in srgb, var(--plane) 97%, transparent);
-  backdrop-filter: saturate(150%) blur(16px);
+  /* Opaca: con un 3 % de transparencia se leía lo que pasaba por detrás. */
+  background: var(--plane);
   border-bottom: 1px solid var(--hairline);
 }
 

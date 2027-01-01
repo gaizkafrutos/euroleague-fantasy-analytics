@@ -826,32 +826,6 @@
   margin-bottom: 14px;
 }
 
-.signals {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 36px 28px;
-}
-
-.signals .rank-value {
-  flex: none;
-  text-align: right;
-}
-
-.signals .rank-list li {
-  min-height: 56px;
-}
-
-.signals .player-cell {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-@media (max-width: 980px) {
-  .signals {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* El puesto, siempre a la vista. */
 .filter-pos {
   display: flex;
@@ -860,23 +834,6 @@
 }
 
 @media (max-width: 760px) {
-  .signals {
-    display: block;
-  }
-
-  .signal:not(.is-active) {
-    display: none;
-  }
-
-  /* Tres por fila: las seis se ven sin deslizar de lado. */
-  .signal-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .signal-tabs .chip,
   .filter-pos .chip {
     justify-content: center;
     padding-inline: 6px;

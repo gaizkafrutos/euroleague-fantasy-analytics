@@ -12,6 +12,8 @@ const player = players.find((row) => !row.isCoach && row.price)?.id ?? players[0
 const PAGES = [
   "/",
   "/mercado",
+  "/mercado?vista=cromos",
+  "/mercado?vista=tabla",
   "/mi-equipo",
   "/equipos",
   `/equipos/${team}`,

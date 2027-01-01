@@ -30,7 +30,7 @@ const OUT = arg("json", null);
 /** Página y lo que se toca para medir el INP (lo que exista de la lista). */
 const PAGES = [
   { path: "/", taps: [] },
-  { path: "/mercado", taps: [".filter-toggle", ".filter-pos .chip:nth-child(2)", "[data-inp]"] },
+  { path: "/mercado", taps: [".mk-strip button:nth-child(2)", ".mk-tabs button:nth-child(2)", ".mk-all", ".mk-tabs button:nth-child(4)"] },
   { path: "/mi-equipo", taps: ["button:has-text('Montar el mejor equipo')", "[data-inp]"] },
   { path: "/comparar", taps: ["input[type=search]", "[data-inp]"] },
   { path: "/equipos/RED", taps: ["summary", "[data-inp]"] },

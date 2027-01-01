@@ -55,7 +55,7 @@ test("el manifiesto y el favicon sirven imágenes del tamaño que dicen", async 
 
 test("los enlaces internos no recargan la web entera", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/mercado");
+  await page.goto("/mercado?vista=tabla");
   await page.evaluate(() => Object.assign(window, { mismaCarga: true }));
   await page.locator("a.market-row").first().click();
   await page.waitForURL(/\/jugador\/\d+$/);

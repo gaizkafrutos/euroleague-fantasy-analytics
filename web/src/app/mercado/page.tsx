@@ -1,22 +1,12 @@
-/** El mercado: la página que se abre para trabajar.
- *
- *  Cinco listas cortas (chollos, capitanes, entrenadores, quién va a subir y
- *  rol) y el explorador completo. Hubo una sexta, la de los regulares: medida
- *  en J7–J20, los primeros no rinden más de lo normal a su precio (docs/auditoria).
- *  Hasta diciembre de 2026 enseñaba el
- *  once óptimo con 100 créditos; a estas alturas nadie tiene 100, así que el
- *  mejor equipo se calcula en Mi equipo, con el presupuesto de cada uno.
- */
+/** El mercado: la página que se abre para trabajar. Aquí se preparan los datos;
+ *  lo que se ve está en `components/market/Market.tsx`. */
 import Link from "next/link";
 
-import MarketExplorer from "@/components/market/MarketExplorer";
-import Signals from "@/components/market/Signals";
-import { PlayerCell } from "@/components/ui/primitives";
+import Market from "@/components/market/Market";
 import detailsJson from "@/data/details.json";
 import { meta, players, pricedPlayers, rosterPlayers, teams } from "@/lib/data";
-import { checkedLater, credits, dateTime, num, percent } from "@/lib/format";
-import { fixtureName, roundInPlay } from "@/lib/projection";
-import { isSignable } from "@/lib/squad";
+import { checkedLater, dateTime, percent } from "@/lib/format";
+import { roundInPlay } from "@/lib/projection";
 import type { Player } from "@/lib/types";
 import { pageMeta } from "@/lib/page-meta";
 
@@ -43,71 +33,31 @@ export default function MercadoPage() {
       ),
   );
 
-  // Las señales se adaptan al punto de la temporada: con una jornada jugada no
-  // hay "últimas cinco", y exigirlas dejaba las tres listas vacías hasta
-  // octubre. Hasta la J5, el rol se mide contra la temporada anterior.
+  // Con pocas jornadas jugadas no se pueden exigir cinco partidos para
+  // recomendar a alguien: la baraja saldría vacía hasta octubre.
   const inPlay = roundInPlay(meta.schedule);
   const roundsPlayed = Math.max(meta.currentRound - 1, 0);
-  const early = roundsPlayed < 5;
   const minGames = Math.min(5, Math.max(1, roundsPlayed));
 
-  // Ni bajas ni dudas: una lista de recomendados no puede empezar por alguien
-  // que quizá no juegue. Las dudas siguen en el explorador, con su aviso.
-  const recommendable = (player: Player) => isSignable(player) && player.availability?.level !== "doubt";
-  const topBargains = [...universe]
-    .filter((player) => (player.perf.gamesPlayed ?? 0) >= minGames && recommendable(player))
-    .sort((a, b) => (b.bargainScore ?? 0) - (a.bargainScore ?? 0))
-    .slice(0, 5);
-
-  const minutesGain = (player: Player) =>
-    (player.perf.minutesAvg ?? 0) - (player.perf.minutesPrior ?? player.perf.minutesAvg ?? 0);
-  const risingRole = early
-    ? [...universe]
-        .filter(
-          (player) =>
-            (player.perf.gamesPlayed ?? 0) >= 1 &&
-            typeof player.perf.minutesPrior === "number" &&
-            recommendable(player),
-        )
-        .sort((a, b) => minutesGain(b) - minutesGain(a))
-        .slice(0, 5)
-    : [...universe]
-        .filter(
-          (player) =>
-            (player.perf.gamesPlayed ?? 0) >= 5 &&
-            (player.perf.minutesShareTrend ?? 0) > 0 &&
-            recommendable(player),
-        )
-        .sort((a, b) => (b.perf.minutesShareTrend ?? 0) - (a.perf.minutesShareTrend ?? 0))
-        .slice(0, 5);
-
-  const byProjection = (a: Player, b: Player) => (b.projectedFp ?? 0) - (a.projectedFp ?? 0);
-  const captains = universe.filter(recommendable).sort(byProjection).slice(0, 5);
-  const coaches = players
-    .filter((player) => player.isCoach && (player.price ?? 0) > 0 && player.schedule.next)
-    .sort(byProjection)
-    .slice(0, 5);
-  const aboutToRise = universe
-    .filter((player) => recommendable(player) && player.outlook)
-    .sort(
-      (a, b) =>
-        (b.outlook?.riseProb ?? 0) - (a.outlook?.riseProb ?? 0) ||
-        (b.outlook?.expectedChange ?? 0) - (a.outlook?.expectedChange ?? 0),
-    )
-    .slice(0, 5);
-
+  const coaches = players.filter((player) => player.isCoach && (player.price ?? 0) > 0 && player.schedule.next);
   const isBaseline = meta.performanceSource.isBaseline;
 
   return (
     <>
-      <section className="shell hero is-compact">
-        <h1>Mercado</h1>
-        <p className="lede">
-          Jornada {meta.currentRound}
-          {inPlay ? ` en juego (${inPlay.played} de ${inPlay.games} partidos)` : ""}
-          {" · "}
-          {meta.lastPriceCapture ? `precios del ${dateTime(meta.lastPriceCapture)}` : "sin precios todavía"}
+      <h1 className="sr-only">Mercado, jornada {meta.currentRound}</h1>
+      <Market
+        players={universe.map(row)}
+        coaches={coaches.map(row)}
+        teams={teams}
+        details={details}
+        hasPrices={meta.hasPrices}
+        minGames={minGames}
+      />
+      <section className="shell mk-source">
+        <p>
+          {meta.lastPriceCapture ? `Precios del ${dateTime(meta.lastPriceCapture)}` : "Sin precios todavía"}
           {meta.priceFreshness?.stale ? " (pendientes de revalorizar)" : ""}
+          {inPlay ? `. Jornada en juego: ${inPlay.played} de ${inPlay.games} partidos` : ""}.
         </p>
         <details className="explain">
           <summary>De dónde salen los datos</summary>
@@ -124,186 +74,21 @@ export default function MercadoPage() {
             <Link href="/metodologia">Metodología</Link>.
           </p>
         </details>
-        <div className="hero-actions">
-          <Link className="button-primary" href="/mi-equipo">
-            Montar mi equipo
-          </Link>
-          <a className="button-ghost" href="#explorador">
-            Buscar jugadores
-          </a>
-        </div>
-      </section>
-
-      {/* -------------------------------------------------------- señales */}
-      <section className="section shell is-first">
-        <h2 className="section-title">Para la jornada {meta.currentRound}</h2>
-        <Signals
-          items={[
-            {
-              key: "chollos",
-              tab: "Chollos",
-              content: (
-                <RankCard
-                  title="Mejores chollos"
-                  note="Puntos que proyectan por encima de lo normal a su precio."
-                  detail={(player) => `${num(player.projectedFp)} pts · ${credits(player.price)}`}
-                  players={topBargains}
-                  render={(player) => (typeof player.valueOverPrice === "number" ? signedNum(player.valueOverPrice) : num(player.bargainScore, 0))}
-                />
-              ),
-            },
-            {
-              key: "capitan",
-              tab: "Capitán",
-              content: (
-                <RankCard
-                  title="Para capitán"
-                  note="Los que más proyectan. El capitán puntúa doble."
-                  players={captains}
-                  render={(player) => num(player.projectedFp)}
-                  detail={(player) =>
-                    typeof player.outlook?.p90 === "number" ? `techo ${num(player.outlook.p90, 0)} pts` : credits(player.price)
-                  }
-                />
-              ),
-            },
-            {
-              key: "entrenadores",
-              tab: "Entrenador",
-              content: (
-                <RankCard
-                  title="Entrenadores"
-                  note="Puntúan solo por el resultado: probabilidad de ganar su próximo partido."
-                  players={coaches}
-                  meta={(player) => fixtureName(player.schedule.next)}
-                  render={(player) => percent(player.schedule.next?.winProb ?? null)}
-                  detail={(player) => `${num(player.projectedFp)} pts · ${credits(player.price)}`}
-                />
-              ),
-            },
-            {
-              key: "suben",
-              tab: "Suben",
-              content: (
-                <RankCard
-                  title="Van a subir de precio"
-                  note="Probabilidad de que su precio suba tras la jornada."
-                  players={aboutToRise}
-                  render={(player) => percent(player.outlook?.riseProb ?? null)}
-                  detail={(player) => `${num(player.projectedFp)} pts · ${credits(player.price)}`}
-                />
-              ),
-            },
-            {
-              key: "rol",
-              tab: "Más minutos",
-              content: (
-                <RankCard
-                  title="Rol al alza"
-                  note={
-                    early
-                      ? "Más minutos por partido que el año pasado: rol nuevo, o ganado."
-                      : "Más minutos por partido en sus últimos partidos que en los primeros. Debajo, cuánto más del total de su equipo."
-                  }
-                  players={risingRole}
-                  // Se ordena por la parte de los minutos del equipo (las prórrogas no
-                  // la inflan), pero se enseña en minutos: "+6,5 pp" se leía como
-                  // puntos fantasy.
-                  render={(player) =>
-                    early
-                      ? `${minutesGain(player) >= 0 ? "+" : "−"}${num(Math.abs(minutesGain(player)))} min`
-                      : `${signedNum(player.perf.minutesTrend ?? 0)} min`
-                  }
-                  detail={
-                    early
-                      ? undefined
-                      : (player) => `${num((player.perf.minutesShareTrend ?? 0) * 100, 1)} % más del equipo`
-                  }
-                />
-              ),
-            },
-          ]}
-        />
-      </section>
-
-      {/* ---------------------------------------------------- explorador */}
-      <section className="section shell" id="explorador">
-        <div className="section-head">
-          <div>
-            <h2>Todos los jugadores</h2>
-          </div>
-        </div>
-        <MarketExplorer
-          players={universe.map(explorerRow)}
-          teams={teams}
-          details={details}
-          hasPrices={meta.hasPrices}
-        />
       </section>
     </>
   );
 }
 
-function signedNum(value: number): string {
-  return `${value >= 0 ? "+" : "−"}${num(Math.abs(value))}`;
-}
-
-function RankCard({
-  title,
-  note,
-  players,
-  render,
-  detail,
-  meta,
-}: {
-  title: string;
-  note: string;
-  players: Player[];
-  render: (player: Player) => string;
-  /** Una segunda cifra, pequeña, bajo la principal. */
-  detail?: (player: Player) => string;
-  /** Lo que va bajo el nombre, si no es club y puesto. */
-  meta?: (player: Player) => string;
-}) {
-  return (
-    <div className="card">
-      <div className="card-head" style={{ display: "block", marginBottom: 16 }}>
-        <div className="card-title">{title}</div>
-        <p className="card-note" style={{ margin: "6px 0 0" }}>
-          {note}
-        </p>
-      </div>
-      {players.length ? (
-        <ol className="rank-list">
-          {players.map((player, index) => (
-            <li key={player.id} className={index === 0 ? "is-lead" : undefined}>
-              <PlayerCell player={player} meta={meta?.(player)} />
-              <span className="rank-value">
-                {render(player)}
-                {detail ? <small className="rank-detail">{detail(player)}</small> : null}
-              </span>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
-          Aún no hay partidos suficientes para este ranking.
-        </p>
-      )}
-    </div>
-  );
-}
-
-/** Lo que el explorador necesita de cada jugador. Pasarle el registro entero
+/** Lo que Mercado necesita de cada jugador. Pasarle el registro entero
  *  serializaba unos 660 KB en el HTML de /mercado; esto lo deja en un tercio. */
 const EXPLORER_PERF = [
-  "games", "gamesPlayed", "minutesAvg", "minutesTrend", "minutesShareTrend",
+  "games", "gamesPlayed", "minutesAvg", "minutesRecent", "minutesPrior", "minutesTrend", "minutesShareTrend",
   "fpAvg", "form", "formDelta", "lastFp", "consistency",
 ] as const;
 
 /** Lo que el explorador lee de cada jugador, nada más: son 336 filas
  *  serializadas en la página y cada campo de sobra se paga al cargarla. */
-function explorerRow(player: Player): Player {
+function row(player: Player): Player {
   const perf = Object.fromEntries(EXPLORER_PERF.map((key) => [key, player.perf[key] ?? null]));
   const outlook = player.outlook
     ? {
@@ -313,13 +98,15 @@ function explorerRow(player: Player): Player {
         p90: player.outlook.p90,
       }
     : null;
-  const row = {
+  const fields = {
     id: player.id,
     name: player.name,
     marketName: player.marketName,
     club: player.club,
     clubName: player.clubName,
     clubShort: player.clubShort,
+    // El escudo, solo para quien no tiene foto.
+    clubCrestThumb: player.thumb ? undefined : player.clubCrestThumb,
     position: player.position,
     isCoach: player.isCoach,
     // La foto grande solo si no hay miniatura: la URL del CDN es larga.
@@ -334,6 +121,7 @@ function explorerRow(player: Player): Player {
     playProb: player.playProb,
     playForm: player.playForm,
     expectedMinutes: player.expectedMinutes,
+    valueOverPrice: player.valueOverPrice,
     valuePerCredit: player.valuePerCredit,
     valueProjected: player.valueProjected,
     bargainScore: player.bargainScore,
@@ -345,6 +133,6 @@ function explorerRow(player: Player): Player {
   };
   // Lo que no tiene valor no viaja: "$undefined" ocupaba sitio en cada fila.
   return Object.fromEntries(
-    Object.entries(row).filter(([, value]) => value !== undefined),
+    Object.entries(fields).filter(([, value]) => value !== undefined),
   ) as unknown as Player;
 }

@@ -15,7 +15,7 @@ const SEARCHES = [
   { name: "cabecera", path: "/equipos", label: "Buscar jugador o equipo" },
   { name: "mi equipo", path: "/mi-equipo", label: "Buscar a quién fichar" },
   { name: "comparar", path: "/comparar", label: "Añadir jugador a la comparación" },
-  { name: "mercado", path: "/mercado", label: "Filtrar por jugador o equipo" },
+  { name: "mercado", path: "/mercado?vista=tabla", label: "Filtrar por jugador o equipo" },
 ];
 
 async function open(page: Page, label: string) {
@@ -131,7 +131,7 @@ test("comparar: tocar un resultado lo añade", async ({ page }) => {
 });
 
 test("mercado: «ver en la lista» deja el filtro puesto", async ({ page }) => {
-  await page.goto("/mercado");
+  await page.goto("/mercado?vista=tabla");
   const sheet = await open(page, "Filtrar por jugador o equipo");
   await sheet.getByRole("combobox").fill("baskonia");
   await sheet.getByRole("button", { name: /^Ver los \d+ en la lista$/ }).tap();

@@ -1,6 +1,6 @@
 "use client";
 
-/** Explorador de mercado.
+/** La tabla y la nube de Mercado, con todos los datos: la vista secundaria.
  *
  *  Tres decisiones de diseño que no son obvias:
  *
@@ -26,6 +26,7 @@ import { credits, displayName, num, percent } from "@/lib/format";
 import { absenceNote, fixtureLabel, fixtureName, playRisk, projectionNote, turnLabel } from "@/lib/projection";
 import { isSearching, matchRank, search, searchKey, type SearchKey } from "@/lib/search";
 import type { Player, Team } from "@/lib/types";
+import { patchUrl } from "@/lib/url-state";
 
 type SortKey =
   | "bargainScore"
@@ -144,9 +145,10 @@ interface Props {
   /** Puntos de los últimos partidos jugados de cada uno, por id. */
   details: Record<string, number[]>;
   hasPrices: boolean;
+  view: "tabla" | "grafico";
 }
 
-export default function MarketExplorer({ players, teams, details, hasPrices }: Props) {
+export default function MarketExplorer({ players, teams, details, hasPrices, view }: Props) {
   const router = useRouter();
 
   const [query, setQuery] = useState("");
@@ -161,7 +163,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
     key: hasPrices ? "bargainScore" : "fpAvg",
     desc: true,
   });
-  const [view, setView] = useState<"tabla" | "grafico">("tabla");
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [extraColumns, setExtraColumns] = useState<Set<SortKey>>(new Set());
@@ -190,7 +191,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
     const floor = Number(params.get("desde"));
     if (floor > 0) setMinPrice(floor);
     if (params.get("sinbajas") === "1") setHideOut(true);
-    if (params.get("vista") === "grafico") setView("grafico");
     const cols = params.get("cols");
     if (cols) {
       setExtraColumns(
@@ -212,25 +212,20 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
   useEffect(() => {
     // Antes de leer la URL no se escribe: si no, el primer render la borraría.
     if (!hydrated.current) return;
-    const params = new URLSearchParams();
-    if (query.trim()) params.set("q", query.trim());
-    if (positions.size) params.set("pos", [...positions].join(","));
-    if (team) params.set("club", team);
-    if (maxPrice !== null && maxPrice < priceCeiling) params.set("max", String(maxPrice));
-    if (minGames) params.set("min", String(minGames));
-    if (risingOnly) params.set("alza", "1");
-    if (minPrice) params.set("desde", String(minPrice));
-    if (hideOut) params.set("sinbajas", "1");
-    if (view === "grafico") params.set("vista", "grafico");
-    if (extraColumns.size) params.set("cols", [...extraColumns].join(","));
-    const isDefaultSort = sort.key === (hasPrices ? "bargainScore" : "fpAvg") && sort.desc;
-    if (!isDefaultSort) {
-      params.set("orden", sort.key);
-      if (!sort.desc) params.set("dir", "asc");
-    }
-    const search = params.toString();
-    const url = `${window.location.pathname}${search ? `?${search}` : ""}`;
-    window.history.replaceState(null, "", url);
+    const defaultSort = sort.key === (hasPrices ? "bargainScore" : "fpAvg") && sort.desc;
+    patchUrl({
+      q: query.trim() || null,
+      pos: [...positions].join(",") || null,
+      club: team || null,
+      max: maxPrice !== null && maxPrice < priceCeiling ? String(maxPrice) : null,
+      min: minGames ? String(minGames) : null,
+      alza: risingOnly ? "1" : null,
+      desde: minPrice ? String(minPrice) : null,
+      sinbajas: hideOut ? "1" : null,
+      cols: [...extraColumns].join(",") || null,
+      orden: defaultSort ? null : sort.key,
+      dir: defaultSort || sort.desc ? null : "asc",
+    });
   }, [
     query,
     positions,
@@ -240,7 +235,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
     hideOut,
     minGames,
     risingOnly,
-    view,
     sort,
     priceCeiling,
     hasPrices,
@@ -533,15 +527,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
             {extraColumns.size ? <span className="chip-count">{extraColumns.size}</span> : null}
           </button>
         ) : null}
-
-        <div className="segmented filter-view">
-          <button type="button" aria-pressed={view === "tabla"} onClick={() => setView("tabla")}>
-            Tabla
-          </button>
-          <button type="button" aria-pressed={view === "grafico"} onClick={() => setView("grafico")}>
-            Nube
-          </button>
-        </div>
       </div>
 
       {/* El puesto es el filtro que se usa siempre: a la vista, no plegado. */}
