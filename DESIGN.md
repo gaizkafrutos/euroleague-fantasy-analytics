@@ -32,6 +32,13 @@ En Mi equipo la cifra de cada placa es lo que de verdad suma en ese sitio: el
 capitán ya doblado, el banquillo ya a la mitad. El fondo lo repite: color entero
 si suma entero, hasta media altura si suma la mitad.
 
+## El duelo
+
+Cuando hay que elegir entre dos, la pantalla se parte en los dos colores con una
+grieta en diagonal (`Corner` en `compare/Duel.tsx`). Cada dato es una franja con la
+misma grieta, movida hacia el que pierde: se ve quién gana antes de leer. Se usa
+entre dos jugadores y entre dos clubes. Nunca se suman franjas para dar un ganador.
+
 ## Cómo se enseña a un jugador
 
 Siempre estas cinco cosas, en este orden de importancia: **foto, nombre, club,

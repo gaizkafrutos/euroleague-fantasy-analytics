@@ -1,23 +1,40 @@
 "use client";
 
+/** Comparar. Dos jugadores son un duelo (Duel.tsx); tres o cuatro, la tabla
+ *  (CompareTable.tsx). La selección vive en la URL (`?ids=1,2`) para poder
+ *  compartirla. */
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import SearchBox from "@/components/search/SearchBox";
-import Avatar from "@/components/ui/Avatar";
-import { credits, num, percent, positionLabel, signed } from "@/lib/format";
-import { fixtureName } from "@/lib/projection";
+import { clubColor } from "@/lib/club-colors";
+import { rivals } from "@/lib/duel";
+import { credits, num, positionLabel } from "@/lib/format";
 import { isSearching, search, searchKey } from "@/lib/search";
 import type { NextGame } from "@/lib/types";
+
+import CompareTable from "./CompareTable";
+import Duel, { Corner, type Fighter } from "./Duel";
 
 export interface CompareRow {
   id: number;
   name: string;
+  /** «Vezenkov»: para el cartel y el veredicto. */
+  surname: string;
   club: string;
   position: string | null;
   isCoach: boolean;
   image: string | null;
+  poster: string | null;
+  card: string | null;
+  crest: string | null;
+  color: string;
+  ink: string;
+  /** Puntos por encima de lo normal a su precio. */
+  extra: number | null;
+  /** Se puede recomendar: ni duda, ni baja, ni casi sin jugar. */
+  fit: boolean;
   price: number | null;
   projectedFp: number | null;
   projectedIfPlays: number | null;
@@ -58,212 +75,35 @@ export interface CompareIndexEntry {
   position: string | null;
   isCoach: boolean;
   price: number | null;
+  surname: string;
+  /** Código del club, para su color. */
+  code: string;
+  /** Tiene foto propia en `/carteles/<id>.webp`. */
+  photo: boolean;
 }
+
+/** Lo que basta para salir a la pista mientras llegan las filas completas. La
+ *  foto va sin versión: es la misma dirección que pide antes de tiempo el guion
+ *  de `comparar/page.tsx`. */
+function toStage(entry: CompareIndexEntry): Fighter {
+  const { bg, ink } = clubColor(entry.code);
+  return { ...entry, color: bg, ink, card: null, crest: null, poster: entry.photo ? `/carteles/${entry.id}.webp` : null };
+}
+
+/** Un duelo ya montado, para quien llega sin nadie en mente. */
+export interface SuggestedDuel {
+  label: string;
+  pair: [Contender, Contender];
+}
+
+export type Contender = Pick<CompareRow, "id" | "surname" | "card" | "crest" | "color" | "ink" | "projectedFp" | "price">;
 
 /** Filas completas: se piden a `/comparar/datos` cuando hay a quién comparar. */
 const DATA_URL = "/comparar/datos";
 
 const MAX = 4;
 
-interface Metric {
-  label: string;
-  title?: string;
-  value: (row: CompareRow) => number | null;
-  show: (row: CompareRow) => string;
-  /** Qué es mejor. Sin él, la fila no marca a nadie. */
-  better?: "high" | "low";
-  /** No aplica a entrenadores. */
-  playersOnly?: boolean;
-}
-
-const METRICS: Array<{ group: string; rows: Metric[] }> = [
-  {
-    group: "Próxima jornada",
-    rows: [
-      {
-        label: "Proyección",
-        title: "Puntos esperados, enteros salvo que esté en el parte de lesiones",
-        value: (r) => r.projectedFp,
-        show: (r) => num(r.projectedFp),
-        better: "high",
-      },
-      {
-        label: "Si juega",
-        value: (r) => r.projectedIfPlays,
-        show: (r) => num(r.projectedIfPlays),
-        better: "high",
-        playersOnly: true,
-      },
-      {
-        label: "Probabilidad de jugar",
-        value: (r) => r.playProb,
-        show: (r) => percent(r.playProb),
-        better: "high",
-        playersOnly: true,
-      },
-      {
-        label: "Minutos esperados",
-        value: (r) => r.expectedMinutes,
-        show: (r) => num(r.expectedMinutes),
-        better: "high",
-        playersOnly: true,
-      },
-      {
-        label: "Rango si juega",
-        title: "Entre qué cifras cae la mitad de las veces que juega (percentiles 25 y 75)",
-        value: (r) => r.floor,
-        show: (r) => (r.floor === null ? "—" : `${num(r.floor)}–${num(r.ceiling)}`),
-        better: "high",
-      },
-      {
-        label: "Techo",
-        title: "Lo que hace en una buena noche, una de cada diez que juega: lo que importa para el capitán",
-        value: (r) => r.p90,
-        show: (r) => num(r.p90),
-        better: "high",
-      },
-      {
-        label: "Rival",
-        value: () => null,
-        show: (r) => (r.next ? fixtureName(r.next) : "—"),
-      },
-      // El turno, como el día en que juega: "turno 1" en una columna de un
-      // tercio de pantalla partía en dos líneas y dejaba el número suelto.
-      {
-        label: "Juega el",
-        value: () => null,
-        show: (r) => (r.next ? playDay(r.next.date) : "—"),
-      },
-      {
-        label: "Probabilidad de ganar",
-        value: (r) => r.next?.winProb ?? null,
-        show: (r) => percent(r.next?.winProb ?? null),
-        better: "high",
-      },
-    ],
-  },
-  {
-    group: "Precio",
-    rows: [
-      { label: "Precio", value: (r) => r.price, show: (r) => credits(r.price) },
-      {
-        label: "Puntos por crédito",
-        value: (r) => r.valueProjected,
-        show: (r) => num(r.valueProjected, 2),
-        better: "high",
-      },
-      {
-        label: "Revalorización esperada",
-        value: (r) => (r.out ? null : r.expectedChange),
-        show: (r) => (r.out || r.expectedChange === null ? "—" : `${signed(r.expectedChange)} cr`),
-        better: "high",
-      },
-      {
-        label: "Probabilidad de subir",
-        value: (r) => (r.out ? null : r.riseProb),
-        show: (r) => (r.out ? "—" : percent(r.riseProb)),
-        better: "high",
-      },
-      {
-        label: "Índice de chollo",
-        title: "En qué percentil del mercado cae lo que proyecta por encima de lo normal a su precio",
-        value: (r) => r.bargainScore,
-        show: (r) => num(r.bargainScore, 0),
-        better: "high",
-      },
-    ],
-  },
-  {
-    group: "Temporada",
-    rows: [
-      {
-        label: "Media fantasy",
-        value: (r) => r.fpAvg,
-        show: (r) => num(r.fpAvg),
-        better: "high",
-      },
-      {
-        label: "Último partido",
-        value: (r) => r.lastFp,
-        show: (r) => num(r.lastFp),
-        better: "high",
-      },
-      {
-        label: "Partidos jugados",
-        value: (r) => r.gamesPlayed,
-        show: (r) => num(r.gamesPlayed, 0),
-        playersOnly: true,
-      },
-      {
-        label: "Suele hacer",
-        title:
-          "Entre qué cifras ha caído la mitad de sus partidos. Se marca al más regular: el de menor dispersión para su media.",
-        value: (r) => r.consistency,
-        show: (r) =>
-          r.consistency === null || r.fpFloor === null || r.fpCeiling === null
-            ? "—"
-            : `${num(r.fpFloor, 0)}–${num(r.fpCeiling, 0)}`,
-        better: "high",
-        playersOnly: true,
-      },
-      {
-        label: "Titular",
-        value: (r) => r.startedRate,
-        show: (r) => percent(r.startedRate),
-        better: "high",
-        playersOnly: true,
-      },
-      { label: "Puntos", value: (r) => r.ptsAvg, show: (r) => num(r.ptsAvg), better: "high", playersOnly: true },
-      { label: "Rebotes", value: (r) => r.rebAvg, show: (r) => num(r.rebAvg), better: "high", playersOnly: true },
-      {
-        label: "Asistencias",
-        value: (r) => r.astAvg,
-        show: (r) => num(r.astAvg),
-        better: "high",
-        playersOnly: true,
-      },
-      {
-        label: "Valoración",
-        value: (r) => r.pirAvg,
-        show: (r) => num(r.pirAvg),
-        better: "high",
-        playersOnly: true,
-      },
-      {
-        label: "Dureza del calendario",
-        title: "Sus tres próximos rivales, por puesto entre los veinte clubes: 100 es el calendario más duro y 0 el más fácil",
-        value: (r) => r.difficulty,
-        show: (r) => (r.difficulty === null ? "—" : `${num(r.difficulty, 0)} de 100`),
-      },
-    ],
-  },
-];
-
-/** Valores de una métrica y quién la gana. El empate se decide con la cifra
- *  que se ve: 24,83 contra 24,79 se lee "24,8 y 24,8" y no puede marcar a uno
- *  solo. */
-function rankMetric(metric: Metric, picked: CompareRow[]) {
-  const values = picked.map((row) => (metric.playersOnly && row.isCoach ? null : metric.value(row)));
-  const shown = picked.map((row) => (metric.playersOnly && row.isCoach ? "—" : metric.show(row)));
-  const numeric = values.filter((value): value is number => typeof value === "number");
-  const winners = new Set<number>();
-  if (metric.better && numeric.length > 1) {
-    const best = metric.better === "high" ? Math.max(...numeric) : Math.min(...numeric);
-    const top = shown[values.indexOf(best)];
-    const leaders = shown.flatMap((text, index) => (text === top ? [index] : []));
-    // Si empatan todos, no hay mejor que marcar.
-    if (leaders.length < numeric.length) leaders.forEach((index) => winners.add(index));
-  }
-  return { shown, winners };
-}
-
-/** Apellido para la cabecera estrecha del móvil. */
-function surname(name: string): string {
-  const parts = name.trim().split(" ");
-  return parts.length > 1 ? parts.slice(1).join(" ") : name;
-}
-
-export default function Comparator({ index: entries }: { index: CompareIndexEntry[] }) {
+export default function Comparator({ index: entries, duels }: { index: CompareIndexEntry[]; duels: SuggestedDuel[] }) {
   const router = useRouter();
   const params = useSearchParams();
   const known = useMemo(() => new Set(entries.map((entry) => entry.id)), [entries]);
@@ -292,8 +132,12 @@ export default function Comparator({ index: entries }: { index: CompareIndexEntr
     };
   }, [wanted, full]);
   const picked = full ? ids.map((id) => full.get(id)).filter((row): row is CompareRow => Boolean(row)) : [];
+  const duel = picked.length === 2 ? ([picked[0], picked[1]] as const) : null;
 
   const [query, setQuery] = useState("");
+  /** Al buscar con dos en pista: a quién se cambia. Null añade a un tercero. */
+  const [changing, setChanging] = useState<number | null>(null);
+  const picker = useRef<HTMLDivElement>(null);
   const index = useMemo(
     () => entries.map((row) => ({ row, key: searchKey([row.name, row.alias], [row.club]) })),
     [entries],
@@ -307,185 +151,162 @@ export default function Comparator({ index: entries }: { index: CompareIndexEntr
   ).map((entry) => entry.row);
 
   function setIds(next: number[]) {
-    const search = next.length ? `?ids=${next.join(",")}` : "";
-    router.replace(`/comparar${search}`, { scroll: false });
+    // El primero ya estaba en pantalla sin animar; los siguientes sí entran.
+    document.documentElement.classList.remove("duelo-pintado");
+    router.replace(`/comparar${next.length ? `?ids=${next.join(",")}` : ""}`, { scroll: false });
+    setQuery("");
+    setChanging(null);
   }
 
-  const onlyCoaches = picked.length > 0 && picked.every((row) => row.isCoach);
-  const anyCoach = picked.some((row) => row.isCoach);
+  function choose(id: number) {
+    setIds(changing !== null && ids.includes(changing) ? ids.map((other) => (other === changing ? id : other)) : [...ids, id]);
+  }
 
-  return (
-    <div className="stack" style={{ "--gap": "18px" } as React.CSSProperties}>
-      {ids.length < MAX ? (
-        <div className="compare-picker">
-          <span className="control-label">
-            Añadir jugador ({ids.length}/{MAX})
+  /** El mismo buscador sirve para añadir y para cambiar. Se abre dentro del
+   *  toque: el iPhone solo saca el teclado así. */
+  function openSearch(replace: number | null) {
+    setChanging(replace);
+    const box = picker.current;
+    const visible = [...(box?.querySelectorAll<HTMLElement>(".sb-trigger, .sb-page input") ?? [])].find((node) => node.offsetParent);
+    if (visible?.matches("input")) {
+      visible.focus({ preventScroll: true });
+      box?.scrollIntoView({ block: "center" });
+    } else visible?.click();
+  }
+
+  const changed = changing !== null ? full?.get(changing) : null;
+  const searchBox =
+    ids.length < MAX || changing !== null ? (
+      <div className="duel-picker" ref={picker}>
+        {ids.length ? (
+          <span className="control-label" aria-live="polite">
+            {changed ? `Cambiar a ${changed.surname} por…` : ids.length === 1 ? "Elige rival" : "Añadir a otro"}
           </span>
-          <SearchBox
-            label="Añadir jugador a la comparación"
-            placeholder="Nombre o equipo"
-            query={query}
-            onQuery={setQuery}
-            results={results}
-            keyOf={(row) => row.id}
-            desktop="popover"
-            empty={searching ? `Nadie con «${query.trim()}».` : null}
-            renderItem={(row) => (
-              <span className="sb-text">
-                <b>{row.name}</b>
-                <span>
-                  {row.club} · {row.isCoach ? "Entrenador" : positionLabel(row.position)} ·{" "}
-                  {credits(row.price)}
-                </span>
+        ) : null}
+        <SearchBox
+          label="Añadir jugador a la comparación"
+          placeholder="Nombre o equipo"
+          query={query}
+          onQuery={setQuery}
+          results={results}
+          keyOf={(row) => row.id}
+          desktop="popover"
+          empty={searching ? `Nadie con «${query.trim()}».` : null}
+          renderItem={(row) => (
+            <span className="sb-text">
+              <b>{row.name}</b>
+              <span>
+                {row.club} · {row.isCoach ? "Entrenador" : positionLabel(row.position)} · {credits(row.price)}
               </span>
-            )}
-            onPick={(row) => {
-              setIds([...ids, row.id]);
-              setQuery("");
-            }}
-          />
-        </div>
-      ) : null}
+            </span>
+          )}
+          onPick={(row) => choose(row.id)}
+        />
+      </div>
+    ) : null;
 
-      {ids.length === 0 ? (
-        <p className="muted">
-          Busca a dos o más jugadores para verlos cara a cara. También puedes llegar aquí con el
-          botón «Comparar» de cualquier ficha.
-        </p>
-      ) : failed ? (
-        <p className="muted">No se han podido cargar los datos. Recarga la página para reintentarlo.</p>
-      ) : !full ? (
-        <p className="muted">Cargando la comparación…</p>
-      ) : (
-        <div className="table-wrap compare-desktop" tabIndex={0} role="region" aria-label="Comparación">
-          <table className="data compare-table">
-            <thead>
-              <tr>
-                <th scope="col">
-                  <span className="sr-only">Métrica</span>
-                </th>
-                {picked.map((row) => (
-                  <th key={row.id} scope="col" className="num">
-                    <Link href={`/jugador/${row.id}`} className="player-name">
-                      {row.name}
-                    </Link>
-                    <span className="compare-sub">
-                      {row.club} · {row.isCoach ? "Entrenador" : positionLabel(row.position)}
-                    </span>
-                    {row.availability ? <span className="compare-avail">{row.availability}</span> : null}
-                    <button
-                      type="button"
-                      className="button-ghost compare-remove"
-                      onClick={() => setIds(ids.filter((id) => id !== row.id))}
-                      aria-label={`Quitar a ${row.name} de la comparación`}
-                    >
-                      Quitar
-                    </button>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            {METRICS.map((group) => (
-              <tbody key={group.group}>
-                <tr className="compare-group">
-                  <th scope="rowgroup" colSpan={picked.length + 1}>
-                    {group.group}
-                  </th>
-                </tr>
-                {group.rows
-                  .filter((metric) => !(metric.playersOnly && onlyCoaches))
-                  .map((metric) => {
-                    const { shown, winners } = rankMetric(metric, picked);
-                    return (
-                      <tr key={metric.label}>
-                        <th scope="row" title={metric.title}>
-                          {metric.label}
-                        </th>
-                        {picked.map((row, column) => (
-                          <td key={row.id} className={`num${winners.has(column) ? " is-best" : ""}`}>
-                            {shown[column]}
-                          </td>
-                        ))}
-                      </tr>
-                    );
-                  })}
-              </tbody>
-            ))}
-          </table>
-        </div>
-      )}
+  if (!ids.length) {
+    return (
+      <div className="shell duel-start">
+        <h1>¿A quién fichas?</h1>
+        <p>Pon a dos frente a frente.</p>
+        {searchBox}
+        <ul className="duel-list" aria-label="Duelos de la jornada">
+          {duels.map(({ label, pair }) => (
+            <li key={label}>
+              <Link href={`/comparar?ids=${pair[0].id},${pair[1].id}`} scroll={false} replace aria-label={`${pair[0].surname} contra ${pair[1].surname}`}>
+                <Corner row={pair[0]} side={0} />
+                <Corner row={pair[1]} side={1} />
+                <span className="duel-tag">{label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
 
-      {/* Móvil: la tabla dejaba ver un jugador y pico con la cabecera fuera de
-          la pantalla. Aquí la cabecera se queda fija arriba y cada métrica
-          es una fila de valores en el mismo orden que las fotos. */}
-      {full && picked.length ? (
-        <div className="compare-mobile" style={{ "--n": picked.length } as React.CSSProperties}>
-          <div className="compare-heads">
-            {picked.map((row) => (
-              <div key={row.id} className="compare-head">
-                <Link href={`/jugador/${row.id}`} className="compare-head-link">
-                  <Avatar src={row.image} name={row.name} className="avatar compare-avatar" />
-                  <span className="compare-head-name">{surname(row.name)}</span>
-                  <span className="compare-head-sub">{row.club}</span>
-                </Link>
+  if (failed) {
+    return (
+      <div className="shell duel-start">
+        <h1>¿A quién fichas?</h1>
+        <p>No se han podido cargar los datos. Recarga la página para reintentarlo.</p>
+      </div>
+    );
+  }
+  // El escenario sale con lo que ya trae la página; los asaltos, al llegar los
+  // datos. Con tres o cuatro no hay escenario: se espera a la tabla.
+  const onStage = ids.map((id) => {
+    const stage = toStage(entries.find((entry) => entry.id === id)!);
+    return { ...stage, ...full?.get(id), poster: stage.poster };
+  });
+  if (!full && ids.length > 2) return <div className="duel-wait" role="status" aria-label="Cargando la comparación" />;
+
+  const suggestions = full && picked.length <= 2 ? rivals(picked[0], full.values()).filter((row) => !ids.includes(row.id)) : [];
+  const rest = (
+    <>
+      {suggestions.length ? (
+        <section className="duel-rivals">
+          <h2>{duel ? `Otros rivales para ${picked[0].surname}` : `Rivales para ${picked[0].surname}`}</h2>
+          <p>Mismo puesto y los más cercanos en precio.</p>
+          <ul>
+            {suggestions.map((row) => (
+              <li key={row.id}>
                 <button
                   type="button"
-                  className="compare-head-remove"
-                  onClick={() => setIds(ids.filter((id) => id !== row.id))}
-                  aria-label={`Quitar a ${row.name} de la comparación`}
+                  style={{ "--a": row.color, "--tinta": row.ink } as React.CSSProperties}
+                  onClick={() => {
+                    setIds([picked[0].id, row.id]);
+                    window.scrollTo({ top: 0, behavior: "instant" });
+                  }}
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <path d="M7 7l10 10M17 7 7 17" strokeLinecap="round" />
-                  </svg>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={row.card ?? row.crest ?? ""} alt="" className={row.card ? undefined : "is-crest"} loading="lazy" />
+                  <b>{row.surname}</b>
+                  <span>
+                    {num(row.projectedFp)} · {credits(row.price)}
+                  </span>
                 </button>
-              </div>
+              </li>
             ))}
-          </div>
-          {METRICS.map((group) => (
-            <section key={group.group} className="compare-sec" aria-label={group.group}>
-              <h2 className="compare-sec-title">{group.group}</h2>
-              <dl>
-                {group.rows
-                  .filter((metric) => !(metric.playersOnly && onlyCoaches))
-                  .map((metric) => {
-                    const { shown, winners } = rankMetric(metric, picked);
-                    return (
-                      <div key={metric.label} className="compare-metric">
-                        <dt title={metric.title}>{metric.label}</dt>
-                        <dd className="compare-vals">
-                          {picked.map((row, column) => (
-                            <span
-                              key={row.id}
-                              className={`num${winners.has(column) ? " is-best" : ""}`}
-                              aria-label={`${row.name}: ${shown[column]}`}
-                            >
-                              {shown[column]}
-                            </span>
-                          ))}
-                        </dd>
-                      </div>
-                    );
-                  })}
-              </dl>
-            </section>
-          ))}
+          </ul>
+        </section>
+      ) : null}
+      {searchBox}
+    </>
+  );
+
+  if (ids.length <= 2) {
+    return (
+      <>
+        <Duel
+          // Otro rival es otro duelo: la entrada se repite.
+          key={ids.join()}
+          a={onStage[0]}
+          b={onStage[1] ?? null}
+          rows={duel}
+          onChange={openSearch}
+          onRemove={(id) => setIds(ids.filter((other) => other !== id))}
+        />
+        <div key={full ? "listo" : "espera"} className={`shell duel-rest${full ? "" : " is-waiting"}`}>
+          {full ? rest : <p role="status">Cargando los datos…</p>}
+          {duel ? (
+            <details className="duel-all">
+              <summary>Ver todos los datos</summary>
+              <CompareTable picked={picked} onRemove={(id) => setIds(ids.filter((other) => other !== id))} />
+            </details>
+          ) : null}
         </div>
-      ) : null}
-      {anyCoach && !onlyCoaches ? (
-        <p className="card-note" style={{ margin: 0 }}>
-          El entrenador puntúa solo por el resultado de su equipo: las filas de minutos y medias de
-          caja no le aplican.
-        </p>
-      ) : null}
+      </>
+    );
+  }
+
+  return (
+    <div className="shell duel-table">
+      <h1>{picked.length === 3 ? "Tres candidatos" : "Cuatro candidatos"}</h1>
+      <p>En cada fila, el mejor va marcado. Quita a uno hasta quedarte con dos y será un duelo.</p>
+      <CompareTable picked={picked} onRemove={(id) => setIds(ids.filter((other) => other !== id))} />
+      {searchBox}
     </div>
   );
-}
-
-/** "jueves 22": el día de la jornada en que juega, en hora de Madrid. */
-function playDay(date: string): string {
-  return new Intl.DateTimeFormat("es-ES", {
-    weekday: "long",
-    day: "numeric",
-    timeZone: "Europe/Madrid",
-  }).format(new Date(date));
 }

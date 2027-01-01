@@ -27,7 +27,7 @@ export default defineConfig({
   },
   projects: [
     { name: "chromium", testIgnore: "iphone.spec.ts" },
-    { name: "iphone", testMatch: ["iphone.spec.ts", "mercado.spec.ts", "equipo.spec.ts"], use: devices["iPhone 15"] },
+    { name: "iphone", testMatch: ["iphone.spec.ts", "mercado.spec.ts", "equipo.spec.ts", "duelo.spec.ts"], use: devices["iPhone 15"] },
   ],
   webServer: {
     command: `npx next start -p ${PORT} -H 127.0.0.1`,

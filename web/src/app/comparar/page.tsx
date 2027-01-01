@@ -1,37 +1,55 @@
-/** Comparador: de dos a cuatro jugadores, cara a cara.
+/** Comparar: dos jugadores frente a frente y un veredicto.
  *
  *  La pregunta que más se hace en un fantasy no es "¿es bueno?", es "¿este o
  *  aquel?". La ficha contesta la primera; esto, la segunda. La selección vive
- *  en la URL (`?ids=1,2,3`) para poder compartir la comparación.
+ *  en la URL (`?ids=1,2`) para poder compartir el duelo.
  */
 import { Suspense } from "react";
 
 import Comparator from "@/components/compare/Comparator";
-import { compareIndex } from "@/lib/compare";
+import { clubColor } from "@/lib/club-colors";
+import { compareIndex, roundDuels } from "@/lib/compare";
 import { pageMeta } from "@/lib/page-meta";
+import { POSTER_LETTER, POSTER_WIDTHS } from "@/lib/poster";
 
 export const metadata = pageMeta(
   "Comparar jugadores",
-  "Dos, tres o cuatro jugadores del EuroLeague Fantasy Challenge cara a cara: proyección, probabilidad de jugar, minutos, precio, revalorización, calendario y techo.",
+  "Dos jugadores del EuroLeague Fantasy Challenge frente a frente: quién proyecta más, quién rinde más por crédito y a cuál fichar.",
 );
+
+const index = compareIndex();
+
+/** La página es estática y no sabe a quién se compara hasta que arranca React.
+ *  Este guion lo mira antes: pinta el escenario en el hueco de espera con el
+ *  mismo marcado que `Corner` y pide los datos. Sin él, en un móvil lento la
+ *  foto tardaba tres segundos. */
+const roster = index.map((entry) => [entry.id, entry.surname, entry.code, entry.photo ? 1 : 0].join(":")).join("|");
+const colors = Object.fromEntries([...new Set(index.map((entry) => entry.code))].map((code) => [code, Object.values(clubColor(code))]));
+const EARLY = `(function(){var ids=(new URLSearchParams(location.search).get("ids")||"").split(",").filter(function(id){return /^\\d+$/.test(id)});
+if(!ids.length)return;var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.fetchPriority="low";l.href="/comparar/datos";document.head.appendChild(l);
+if(ids.length>2)return;var who={},C=${JSON.stringify(colors)},W=${JSON.stringify(POSTER_WIDTHS)},halves=document.querySelectorAll(".duel-wait .corner");
+${JSON.stringify(roster)}.split("|").forEach(function(r){r=r.split(":");who[r[0]]=r});
+ids.forEach(function(id,i){var r=who[id],h=halves[i];if(!r||!h)return;var c=C[r[2]],w=0;r[1].toUpperCase().split("").forEach(function(x){w+=W[x]||${POSTER_LETTER}});
+h.style.setProperty("--a",c[0]);h.style.setProperty("--tinta",c[1]);h.style.setProperty("--ancho",w.toFixed(2));
+var b=document.createElement("b");b.className="corner-name";b.textContent=r[1];h.appendChild(b);
+if(r[3]==="1"){var m=new Image();m.alt="";m.fetchPriority="high";m.src="/carteles/"+id+".webp";h.appendChild(m)}});
+document.documentElement.classList.add("duelo-pintado")})()`;
 
 export default function ComparePage() {
   return (
-    // compare-page reserva una pantalla de alto: los jugadores llegan después
-    // de pintar la página y, sin ese hueco, el pie aparecía arriba y luego
-    // bajaba de golpe (CLS 0,88 en escritorio).
-    <section className="section shell compare-page">
-      <header className="cancha-head">
-        <h1>Comparar jugadores</h1>
-        <p className="lede">
-          Hasta cuatro, cara a cara. En cada fila se marca el mejor; el precio y el calendario no
-          se marcan porque lo mejor depende de lo que busques.
-        </p>
-      </header>
+    <>
       {/* useSearchParams necesita un límite de Suspense en una página estática. */}
-      <Suspense fallback={<p className="muted">Cargando…</p>}>
-        <Comparator index={compareIndex()} />
+      <Suspense
+        fallback={
+          <div className="duel-wait" suppressHydrationWarning>
+            <span className="corner is-a" suppressHydrationWarning />
+            <span className="corner is-b" suppressHydrationWarning />
+          </div>
+        }
+      >
+        <Comparator index={index} duels={roundDuels()} />
       </Suspense>
-    </section>
+      <script dangerouslySetInnerHTML={{ __html: EARLY }} />
+    </>
   );
 }

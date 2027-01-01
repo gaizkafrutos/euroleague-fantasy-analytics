@@ -302,3 +302,54 @@ test("los textos de la paleta cumplen AA sobre los tres fondos", () => {
     assert.ok(contrast(token(`seq-${step}`), token(`seq-ink-${step}`)) >= 4.5, `rampa ${step}`);
   }
 });
+
+/* ------------------------------------------------------------------ duelo */
+const duel = load("@/lib/duel");
+const fighter = (over) => ({
+  id: 1, name: "Ana Uno", surname: "Uno", club: "X", position: "G", isCoach: false, price: 10, projectedFp: 12, valueProjected: 1.2,
+  expectedMinutes: 25, difficulty: 50, riseProb: 0.4, extra: 0, availability: null, out: false, fit: true, next: null, ...over,
+});
+
+test("duelo: el que proyecta más y cuesta menos gana", () => {
+  const result = duel.verdict(fighter({}), fighter({ surname: "Dos", projectedFp: 9, price: 11 }));
+  assert.equal(result.pick, 0);
+  assert.equal(result.title, "Ficha a Uno");
+  assert.match(result.lines.join(" "), /3,0 puntos más y encima cuesta 1,0 crédito menos/);
+  assert.match(result.lines.join(" "), /59 de cada 100/);
+});
+
+test("duelo: con menos de un punto están igualados y decide el precio", () => {
+  const result = duel.verdict(fighter({}), fighter({ surname: "Dos", projectedFp: 11.4, price: 8 }));
+  assert.equal(result.pick, 1);
+  assert.match(result.title, /Igualados: ficha a Dos/);
+  const same = duel.verdict(fighter({}), fighter({ surname: "Dos", projectedFp: 11.6 }));
+  assert.equal(same.pick, null);
+  assert.equal(same.title, "Igualados");
+});
+
+test("duelo: el caro que puntúa más no se vende como ganador absoluto", () => {
+  const result = duel.verdict(fighter({ price: 16, projectedFp: 17, extra: -1 }), fighter({ surname: "Dos", extra: 2 }));
+  assert.equal(result.title, "Uno si buscas puntos, Dos si te faltan créditos");
+  assert.equal(result.pick, 1);
+});
+
+test("duelo: bajas y entrenadores", () => {
+  const out = fighter({ out: true, projectedFp: 0, availability: "Baja indefinida" });
+  assert.equal(duel.verdict(out, fighter({ surname: "Dos" })).pick, 1);
+  assert.equal(duel.verdict(out, out).pick, null);
+  assert.equal(duel.verdict(fighter({ isCoach: true }), fighter({})).pick, null);
+  assert.ok(!duel.rounds(out, fighter({})).some((round) => round.key === "minutos"), "un lesionado no gana por minutos");
+});
+
+test("duelo: la franja se corre hacia el que pierde, también cuando gana el menor", () => {
+  const list = duel.rounds(fighter({ difficulty: 20 }), fighter({ difficulty: 80 }));
+  const calendar = list.find((round) => round.key === "calendario");
+  assert.equal(calendar.winner, 0);
+  assert.ok(calendar.share > 0.5);
+  assert.equal(list.find((round) => round.key === "puntos").winner, null);
+});
+
+test("duelo: los rivales son del mismo puesto y nunca él mismo", () => {
+  const all = [fighter({}), fighter({ id: 2, price: 10.5 }), fighter({ id: 3, position: "C" }), fighter({ id: 4, fit: false }), fighter({ id: 5, price: 20 })];
+  assert.deepEqual(duel.rivals(all[0], all, 1).map((row) => row.id), [2]);
+});

@@ -1,14 +1,8 @@
-/* Comparador: tabla en escritorio, cabecera fija y filas en el móvil. */
+/* Comparar: el duelo y, con tres o cuatro, la tabla. */
 
 /* --------------------------------------------------------------------------
    Comparador
    -------------------------------------------------------------------------- */
-.compare-picker {
-  display: grid;
-  gap: 6px;
-  max-width: 420px;
-}
-
 .compare-table th[scope="row"] {
   text-align: left;
   font-weight: 500;
@@ -205,8 +199,611 @@
   }
 }
 
-/* Comparar: una pantalla de alto desde el principio, para que el pie no
-   salte cuando llegan los datos de los jugadores. */
-.compare-page {
+/* --------------------------------------------------------------------------
+   El duelo: dos colores partidos en diagonal. La misma grieta baja por los
+   asaltos y se mueve hacia el que pierde.
+   -------------------------------------------------------------------------- */
+.duel-start,
+.duel-table {
+  padding-block: 20px 48px;
   min-height: 100svh;
+}
+
+.duel-start h1,
+.duel-table h1 {
+  margin: 0;
+}
+
+.duel-start > p,
+.duel-table > p {
+  margin: 4px 0 16px;
+  color: var(--ink-2);
+}
+
+.duel-picker {
+  display: grid;
+  gap: 6px;
+  max-width: 460px;
+}
+
+/* ---------------------------------------------------------------- esquinas */
+.corner {
+  --giro: 22px;
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: var(--a);
+  color: var(--tinta);
+  overflow: hidden;
+}
+
+.corner.is-a {
+  right: calc(50% - var(--giro) / 2);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--giro)) 100%, 0 100%);
+}
+
+.corner.is-b {
+  left: calc(50% - var(--giro) / 2);
+  clip-path: polygon(calc(var(--giro) + 3px) 0, 100% 0, 100% 100%, 3px 100%);
+}
+
+/* El apellido, al ancho de su esquina. */
+.corner-name {
+  position: absolute;
+  top: 2cqh;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  height: 26cqh;
+  font-family: var(--font-cartel);
+  font-weight: 400;
+  font-size: min(calc((100cqw - var(--giro) * 2) / var(--ancho)), 25cqh);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.corner img {
+  position: relative;
+  height: 76cqh;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 220 / 319;
+  object-fit: cover;
+  object-position: top;
+}
+
+.corner .is-crest {
+  width: 42cqh;
+  height: 42cqh;
+  margin-bottom: 12cqh;
+  padding: 6cqh;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* ------------------------------------------------------- duelos propuestos */
+.duel-list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+}
+
+.duel-list a {
+  position: relative;
+  display: block;
+  height: 148px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  transition: transform var(--pulsa) var(--sale);
+}
+
+.duel-list a:active {
+  transform: scale(0.98);
+}
+
+.duel-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--t2);
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+/* --------------------------------------------------------------- escenario */
+.duel {
+  overflow: clip;
+}
+
+.duel-wait,
+.duel-stage {
+  position: relative;
+  height: clamp(270px, 46svh, 520px);
+}
+
+.duel-wait .corner {
+  background: var(--a, var(--bg-sunken));
+}
+
+/* El escenario ya lo ha pintado el guion de la página: no vuelve a entrar. */
+.duelo-pintado .is-set .duel-half.duel-half,
+.duelo-pintado .duel-half img {
+  animation: none;
+}
+
+/* Mientras llegan los datos, una pantalla: el pie no salta. */
+.duel-wait {
+  margin-bottom: 100svh;
+}
+
+/* Cada mitad solo se toca en su lado: la esquina se recorta a sí misma. */
+.duel-half {
+  position: absolute;
+  inset: 0 50% 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.duel-half:nth-child(2) {
+  inset: 0 0 0 50%;
+}
+
+.duel-half .corner.is-a {
+  right: calc(var(--giro) / -2);
+}
+
+.duel-half .corner.is-b {
+  left: calc(var(--giro) / -2);
+}
+
+.duel-half:focus-visible {
+  outline: none;
+}
+
+.duel-half:focus-visible .corner::after {
+  content: "";
+  position: absolute;
+  inset: 8px 24px;
+  border: 3px solid var(--tinta, var(--ink));
+  border-radius: 8px;
+}
+
+.duel-empty {
+  cursor: pointer;
+}
+
+.duel-empty .corner {
+  --a: var(--bg-sunken);
+  --tinta: var(--ink);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.duel-empty i {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px dashed currentColor;
+  border-radius: 50%;
+  font: 400 2rem / 1 var(--font-title);
+}
+
+/* La entrada: chocan y se asientan. */
+@keyframes duelo-izq {
+  from { transform: translateX(-100%); }
+  70% { transform: translateX(1.5%); }
+}
+
+@keyframes duelo-dcha {
+  from { transform: translateX(100%); }
+  70% { transform: translateX(-1.5%); }
+}
+
+@keyframes duelo-sube {
+  from { transform: translateY(18%) scale(1.06); }
+}
+
+.is-set .duel-half:first-child {
+  animation: duelo-izq 0.42s var(--sale) both;
+}
+
+.is-set .duel-half:nth-child(2) {
+  animation: duelo-dcha 0.42s var(--sale) both;
+}
+
+.duel-half img {
+  transform-origin: bottom;
+  animation: duelo-sube 0.5s var(--sale) 0.12s both;
+}
+
+/* ------------------------------------------------------- quién es cada uno */
+.duel-who {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+
+.duel-who > div {
+  position: relative;
+  padding: 10px 12px 10px 16px;
+  background: color-mix(in srgb, var(--a) 100%, #000 18%);
+  color: var(--a-tinta);
+}
+
+.duel-who > div:nth-child(2) {
+  background: color-mix(in srgb, var(--b) 100%, #000 18%);
+  color: var(--b-tinta);
+}
+
+.duel-who p {
+  display: grid;
+  align-content: start;
+  margin: 0;
+  font-size: var(--t2);
+  line-height: 1.35;
+}
+
+.duel-who b {
+  font-size: var(--t3);
+}
+
+.duel-who button {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.duel-avail {
+  font-weight: 700;
+}
+
+/* ----------------------------------------------------------------- asaltos */
+.duel-rounds {
+  list-style: none;
+  display: grid;
+  gap: 3px;
+  margin: 3px 0 0;
+  padding: 0;
+}
+
+.duel-rounds li {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 84px;
+  padding: 0 16px 8px;
+}
+
+.round-a,
+.round-b {
+  position: absolute;
+  inset: 0;
+  transition: clip-path 0.55s var(--sale);
+}
+
+.round-a {
+  background: var(--a);
+  clip-path: polygon(0 0, calc(50% + 8px) 0, calc(50% - 8px) 100%, 0 100%);
+}
+
+.round-b {
+  background: var(--b);
+  clip-path: polygon(calc(50% + 11px) 0, 100% 0, 100% 100%, calc(50% - 5px) 100%);
+}
+
+.is-on .round-a {
+  clip-path: polygon(0 0, calc(var(--corte) + 8px) 0, calc(var(--corte) - 8px) 100%, 0 100%);
+}
+
+.is-on .round-b {
+  clip-path: polygon(calc(var(--corte) + 11px) 0, 100% 0, 100% 100%, calc(var(--corte) - 5px) 100%);
+}
+
+.round-label {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--t1);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.round-label i {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.round-value {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--a-tinta);
+  font-family: var(--font-cartel);
+  line-height: 1;
+}
+
+.round-value ~ .round-value {
+  flex-direction: row-reverse;
+  color: var(--b-tinta);
+}
+
+.round-value b {
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.round-value.is-win b {
+  font-size: 2.6rem;
+}
+
+.round-value i {
+  font: 600 var(--t2) / 1 var(--font);
+}
+
+/* --------------------------------------------------------------- veredicto */
+.duel-verdict {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 16px 8px;
+}
+
+.duel-verdict h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-cartel);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.4rem + 2.8vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.duel-verdict p {
+  margin: 0 0 8px;
+  font-size: var(--t3);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.duel-verdict p:first-of-type {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.duel-go {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0 8px;
+}
+
+.duel-go > span {
+  display: grid;
+  gap: 6px;
+  align-content: end;
+}
+
+.duel-go small {
+  font-size: var(--t2);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duel-go .add-squad {
+  width: 100%;
+  min-height: 52px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: none;
+  color: var(--ink);
+  font-size: var(--t3);
+  transition: transform var(--pulsa) var(--sale);
+}
+
+.duel-go .add-squad:active {
+  transform: scale(0.97);
+}
+
+.duel-go .is-pick .add-squad:not(.is-in, .is-full) {
+  border-color: transparent;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.duel-go .is-in {
+  border-color: var(--ink);
+}
+
+.duel-how summary,
+.duel-all summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Mientras llegan los datos, una pantalla: el pie no salta. */
+.duel-rest.is-waiting {
+  min-height: 100svh;
+}
+
+/* ----------------------------------------------------------- otros rivales */
+.duel-rest {
+  display: grid;
+  gap: 28px;
+  padding-block: 28px 48px;
+}
+
+.duel-rest > * {
+  min-width: 0;
+}
+
+.duel-rivals h2 {
+  margin: 0;
+}
+
+.duel-rivals p {
+  margin: 2px 0 12px;
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.duel-rivals ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.duel-rivals button {
+  display: grid;
+  gap: 1px;
+  width: 112px;
+  padding: 0 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t2);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--pulsa) var(--sale);
+}
+
+.duel-rivals button:active {
+  transform: scale(0.97);
+}
+
+.duel-rivals img {
+  width: 100%;
+  height: 112px;
+  margin-bottom: 6px;
+  object-fit: cover;
+  object-position: top;
+  background: var(--a);
+  border-radius: var(--radius-sm);
+}
+
+.duel-rivals .is-crest {
+  padding: 24px;
+  object-fit: contain;
+}
+
+.duel-rivals b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duel-rivals span {
+  color: var(--ink-2);
+}
+
+@media (min-width: 760px) {
+  .duel-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .duel-list a {
+    height: 220px;
+  }
+
+  .corner {
+    --giro: 60px;
+  }
+
+  .duel-list .corner {
+    --giro: 30px;
+  }
+
+  .duel-who > div {
+    padding-inline: 32px;
+  }
+
+  .duel-rounds li {
+    padding-inline: 32px;
+  }
+
+  .duel-verdict {
+    text-align: center;
+  }
+
+  .duel-go {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .duel-how summary {
+    justify-content: center;
+  }
+
+  .duel-rivals ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  .duel-rivals button {
+    width: 150px;
+  }
+
+  .duel-rivals img {
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-half,
+  .duel-half img {
+    animation: none !important;
+  }
+
+  .round-a,
+  .round-b {
+    transition: none;
+  }
 }
