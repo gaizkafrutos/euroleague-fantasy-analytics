@@ -1,14 +1,4 @@
-/* --------------------------------------------------------------------------
-   Portada
-   -------------------------------------------------------------------------- */
-.hero {
-  padding-block: clamp(44px, 7vw, 84px) 36px;
-}
 
-.hero h1 {
-  max-width: 17ch;
-  margin-block: 18px 16px;
-}
 
 /* --------------------------------------------------------------------------
    Tarjetas
@@ -578,20 +568,6 @@ table.data th.num {
   font-variant-numeric: tabular-nums;
 }
 
-.rank-detail {
-  display: block;
-  margin-top: 3px;
-  font-family: var(--font-body), system-ui, sans-serif;
-  /* Proporcionales: la coma tabular de Schibsted se separa ("6 , 1 %"). */
-  font-variant-numeric: proportional-nums;
-  font-size: var(--t1);
-  font-weight: 400;
-  letter-spacing: 0;
-  color: var(--ink-muted);
-  text-align: right;
-  white-space: nowrap;
-}
-
 /* --------------------------------------------------------------------------
    Gráficos
    -------------------------------------------------------------------------- */
@@ -1067,16 +1043,6 @@ table.data th.num {
 .play-risk.is-out {
   color: var(--avail-out);
   border-color: color-mix(in srgb, var(--avail-out) 40%, transparent);
-}
-
-.turn-tag {
-  font-size: var(--t1);
-  font-weight: 600;
-  padding: 0 4px;
-  border-radius: var(--r1);
-  color: var(--ink-muted);
-  border: 1px solid var(--rule);
-  font-variant-numeric: tabular-nums;
 }
 
 /* --------------------------------------------------------------------------

@@ -13,11 +13,8 @@
   touch-action: manipulation;
 }
 
-/* La cabecera de la web forma parte de la pista. */
-.masthead {
-  transition: background-color 0.35s ease;
-}
-
+/* La cabecera de la web forma parte de la pista. El fundido, solo entre pistas:
+   al salir, el texto cambia de golpe y sobre el color viejo no se leía. */
 :root:has(.pagina:not(.se-va) .is-pista) .masthead {
   --ink: var(--pista-tinta);
   --ink-2: var(--pista-tinta);
@@ -26,6 +23,7 @@
   --logo: var(--pista-tinta);
   --focus: var(--pista-tinta);
   background: var(--pista);
+  transition: background-color 0.35s ease;
   backdrop-filter: none;
   border-bottom-color: transparent;
   color: var(--pista-tinta);

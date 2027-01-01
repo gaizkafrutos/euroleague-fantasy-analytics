@@ -26,11 +26,9 @@
    -------------------------------------------------------------------------- */
 .eq-section-head p,
 .cancha-section-head p,
-.section-head .card-note,
 .court-caption,
 .fxm-note,
-.mix-read,
-.qm-read {
+.mix-read {
   max-width: 70ch;
 }
 
@@ -71,15 +69,6 @@ dl dd.dl-note {
   padding-block: 4px;
 }
 
-/* Texto con cifras dentro de una celda tabular: proporcional y en la letra
-   del texto ("6,1 %", no "6 , 1 %"; "sin proy.", no "sin proy ."). */
-.rank-detail,
-.eq-grp-proj.is-none {
-  font-family: var(--font);
-  font-variant-numeric: proportional-nums;
-  font-feature-settings: normal;
-}
-
 /* Enlaces dentro de una frase: subrayados, como el resto (antes algunos eran
    del mismo gris que el texto y no se sabía que eran enlaces). */
 main p a:not([class]),
@@ -111,10 +100,6 @@ main p a:not([class]),
 .cancha-section-head h2,
 .cancha .card-title {
   font-size: var(--t4);
-}
-
-.eq-factor dd em {
-  font-size: max(0.5em, 12px);
 }
 
 /* Fichar y Comparar, el mismo alto y el mismo radio: en escritorio uno medía

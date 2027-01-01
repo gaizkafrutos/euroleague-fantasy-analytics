@@ -12,7 +12,6 @@
  *  Las filas se ordenan por la media de las cinco: arriba, los calendarios más
  *  amables para fichar jugadores de ese club.
  */
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
@@ -30,7 +29,9 @@ const OPTIONS: Array<{ key: Pos; label: string }> = [
   { key: "C", label: "Pívots" },
 ];
 
-export default function FixtureMatrix({ teams, league }: { teams: Team[]; league: Record<Pos, number> | null }) {
+type Row = Pick<Team, "code" | "short" | "name" | "upcoming" | "allowed">;
+
+export default function FixtureMatrix({ teams, league }: { teams: Row[]; league: Record<Pos, number> | null }) {
   const [pos, setPos] = useState<Pos>("all");
   const byCode = useMemo(() => new Map(teams.map((team) => [team.code, team])), [teams]);
   const rounds = useMemo(
@@ -114,7 +115,8 @@ export default function FixtureMatrix({ teams, league }: { teams: Team[]; league
                     className="fxm-team"
                     title={team.short ?? team.name ?? team.code}
                   >
-                    {team.crest ? <Image src={team.crest} alt="" width={18} height={18} /> : null}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`/escudos/${team.code}.webp`} alt="" width={22} height={22} loading="lazy" />
                     <span>{clubAbbr(team.code)}</span>
                   </Link>
                 </th>

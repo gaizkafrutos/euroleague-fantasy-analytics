@@ -186,8 +186,7 @@ h2.card-title {
   gap: 14px;
 }
 
-.mix-read,
-.qm-read {
+.mix-read {
   margin: 0;
   font-size: var(--t2);
   color: var(--ink-2);
@@ -333,8 +332,7 @@ h2.card-title {
   background: var(--ink-2);
 }
 
-.court-q-label,
-.qm-label {
+.court-q-label {
   font-size: var(--t1);
   color: var(--ink-muted);
 }
@@ -870,7 +868,7 @@ h2.card-title {
 .fxm-team {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 36px;
   gap: 6px;
   font-weight: 600;
   color: var(--ink);
@@ -878,9 +876,12 @@ h2.card-title {
 }
 
 .fxm-team img {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
+  padding: 2px;
   object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
 }
 
 .fxm-table tbody th {
@@ -931,103 +932,8 @@ h2.card-title {
   padding-left: 6px;
 }
 
-/* --------------------------------------------------------------------------
-   Ficha de club — cuartos, quintetos, lo que concede
-   -------------------------------------------------------------------------- */
-.qm {
-  display: grid;
-  gap: 12px;
-}
-
-.qm-plot {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 520px;
-}
-
-.qm-col {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-}
-
-.qm-area {
-  position: relative;
-  width: min(34px, 70%);
-  height: 120px;
-  margin-bottom: -4px;
-}
-
-.qm-zero {
-  position: absolute;
-  left: -8px;
-  right: -8px;
-  top: 50%;
-  height: 1px;
-  background: var(--axis);
-}
-
-.qm-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  background: var(--zone);
-}
-
-.qm-bar.is-up {
-  bottom: 50%;
-  border-radius: 4px 4px 0 0;
-}
-
-.qm-bar.is-down {
-  top: 50%;
-  border-radius: 0 0 4px 4px;
-}
-
-.qm-ref {
-  position: absolute;
-  left: -5px;
-  right: -5px;
-  height: 2px;
-  margin-block: -1px;
-  background: var(--ink);
-  border-radius: 2px;
-}
-
-.qm-ref-key {
-  display: inline-block;
-  width: 12px;
-  height: 2px;
-  background: var(--ink);
-  border-radius: 2px;
-}
-
-.qm-value {
-  font-size: var(--t2);
-  font-weight: 600;
-}
-
 .lineups th[scope="row"] {
   padding-right: 10px;
-}
-
-.lineup-names {
-  display: block;
-  line-height: 1.55;
-  color: var(--ink-3);
-}
-
-.lineup-names a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .lineup-names a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
 }
 
 .lineups td {
@@ -1039,114 +945,9 @@ h2.card-title {
   padding-left: 12px;
 }
 
-.lineup-net {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.lineup-net-track {
-  position: relative;
-  width: 64px;
-  height: 8px;
-}
-
-.lineup-net-track::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -3px;
-  bottom: -3px;
-  width: 1px;
-  background: var(--axis);
-}
-
-.lineup-net-track span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: var(--zone);
-  border-radius: 3px;
-}
-
-.lineup-net b {
-  min-width: 3rem;
-  font-weight: 600;
-}
-
-/* Poca muestra: la cifra baja de tono (sin opacidad, que rompe el contraste). */
-.lineup-net.is-few b {
-  color: var(--ink-3);
-}
-
-.lineup-net.is-few .lineup-net-track {
-  opacity: 0.5;
-}
-
-/* El número no se apaga con opacidad (3,5:1): se pasa a tinta secundaria. */
-.lineup-net.is-few b {
-  color: var(--ink-muted);
-}
-
 .lineups td small {
   display: block;
   font-size: var(--t1);
-}
-
-.allowed {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-  max-width: 560px;
-}
-
-.allowed li {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) 5.6rem;
-  align-items: center;
-  gap: 12px;
-}
-
-.allowed-label {
-  font-size: var(--t2);
-  color: var(--ink-2);
-}
-
-.allowed-track {
-  position: relative;
-  height: 14px;
-  border-radius: var(--r1);
-  background: var(--surface-2);
-}
-
-.allowed-track span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-radius: var(--r1);
-  background: var(--seq);
-}
-
-.allowed-league {
-  position: absolute;
-  top: -4px;
-  bottom: -4px;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--ink);
-  border-radius: 2px;
-}
-
-.allowed-value {
-  text-align: right;
-  font-weight: 600;
-}
-
-.allowed-value small {
-  font-size: var(--t1);
-  font-weight: 500;
-  color: var(--ink-muted);
 }
 
 @media (max-width: 420px) {
@@ -1163,5 +964,21 @@ h2.card-title {
 
   .outlook-facts dd {
     font-size: var(--t3);
+  }
+}
+
+/* Con el dedo, 44 px: los botones de puesto y el nombre de cada club. */
+@media (pointer: coarse) {
+  .fxm .segmented {
+    height: auto;
+  }
+
+  .fxm .segmented button,
+  .fxm-team {
+    min-height: 44px;
+  }
+
+  .fxm-table td {
+    height: 44px;
   }
 }

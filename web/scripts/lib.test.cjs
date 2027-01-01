@@ -353,3 +353,33 @@ test("duelo: los rivales son del mismo puesto y nunca él mismo", () => {
   const all = [fighter({}), fighter({ id: 2, price: 10.5 }), fighter({ id: 3, position: "C" }), fighter({ id: 4, fit: false }), fighter({ id: 5, price: 20 })];
   assert.deepEqual(duel.rivals(all[0], all, 1).map((row) => row.id), [2]);
 });
+
+/* ------------------------------------------------------- perfil de equipo */
+const profile = load("@/lib/team-profile");
+const box = (over) => ({ games: 10, offRating: 110, defRating: 110, pace: 75, efg: 55, tovRate: 15, orbRate: 30, ftRate: 30, astPerGame: 19, threeRate: 40, ppg: 85, papg: 85, ...over });
+const league = Array.from({ length: 20 }, (_, i) => box({ pace: 70 + i, tovRate: 10 + i, efg: 50 + i }));
+
+test("perfil: el puesto cuenta al revés donde menos es mejor", () => {
+  const all = profile.standings(league[0], league);
+  assert.equal(all.find((item) => item.key === "pace").rank, 20);
+  assert.equal(all.find((item) => item.key === "tovRate").rank, 1);
+  assert.equal(all.find((item) => item.key === "tovRate").trait, "Cuida el balón");
+  assert.equal(all.find((item) => item.key === "efg").trait, "Falla mucho");
+});
+
+test("perfil: solo destaca lo que se sale de la mitad de la tabla", () => {
+  const middle = profile.standings(league[10], league).filter((item) => ["pace", "tovRate", "efg"].includes(item.key));
+  assert.deepEqual(profile.traits(middle), []);
+  const edge = profile.standings(league[19], league).filter((item) => ["pace", "tovRate", "efg"].includes(item.key));
+  assert.equal(profile.traits(edge).length, 3);
+});
+
+test("perfil: quién se lleva los puntos del equipo", () => {
+  const person = (club, position, fpAvg) => ({ club, position, isCoach: false, perf: { fpAvg, gamesPlayed: 10 } });
+  const teams = ["A", "B"].map((code) => ({ code, box: box({}) }));
+  const made = profile.output(teams[0], teams, [person("A", "G", 30), person("A", "C", 10), person("B", "G", 10), person("B", "C", 10)]);
+  assert.equal(made.total, 40);
+  assert.equal(made.rank, 1);
+  assert.equal(made.best, "G");
+  assert.equal(made.star.share, 0.75);
+});

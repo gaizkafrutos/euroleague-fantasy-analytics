@@ -265,7 +265,7 @@ export default function MethodologyPage() {
                 : ""}{" "}
               La del entrenador es exacta: solo puede sacar seis cifras.
             </Definition>
-            <Definition term="En pista, on/off y quintetos">
+            <Definition term="En pista y on/off">
               Se reconstruye quién está en pista cada segundo con los cambios del jugada a
               jugada oficial. En la J1 los minutos cuadran con el boxscore a menos de 30
               segundos en los 240 jugadores. Las posesiones se estiman como tiros + 0,44 ×
@@ -652,7 +652,7 @@ function OfficialData() {
     ],
     [
       "Jugada a jugada",
-      "Quién está en pista cada segundo: on/off, quintetos, minutos por cuarto y en los finales apretados",
+      "Quién está en pista cada segundo: on/off, minutos por cuarto y en los finales apretados",
       "—",
     ],
     [

@@ -88,9 +88,9 @@ test("equipo: probabilidad de ganar el próximo partido", async ({ page }) => {
   await page.goto("/equipos");
   await page.locator("a.eq-row").first().click();
   await page.waitForURL(/\/equipos\/[A-Z]+$/);
-  const card = page.locator(".nm");
+  const card = page.locator(".scene");
   await expect(card).toBeVisible();
-  const [win, lose] = (await card.locator(".nm-side b").allInnerTexts()).map(parseEs);
+  const [win, lose] = (await card.locator(".scene-prob").allInnerTexts()).map(parseEs);
   expect(win + lose).toBe(100);
 });
 

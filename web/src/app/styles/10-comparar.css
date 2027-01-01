@@ -497,7 +497,9 @@
 }
 
 .duel-rounds li {
+  container-type: inline-size;
   position: relative;
+  overflow: clip;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -509,7 +511,7 @@
 .round-b {
   position: absolute;
   inset: 0;
-  transition: clip-path 0.55s var(--sale);
+  transition: clip-path 0.55s var(--sale), transform 0.55s var(--sale);
 }
 
 .round-a {
@@ -517,9 +519,12 @@
   clip-path: polygon(0 0, calc(50% + 8px) 0, calc(50% - 8px) 100%, 0 100%);
 }
 
+/* Solo ocupa su lado; lo que sobresale por fuera es para la entrada. */
 .round-b {
+  inset: 0 -30% 0 calc(var(--corte) - 5px);
   background: var(--b);
-  clip-path: polygon(calc(50% + 11px) 0, 100% 0, 100% 100%, calc(50% - 5px) 100%);
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%);
+  transform: translateX(calc((50 - var(--n)) * 1cqw));
 }
 
 .is-on .round-a {
@@ -527,7 +532,7 @@
 }
 
 .is-on .round-b {
-  clip-path: polygon(calc(var(--corte) + 11px) 0, 100% 0, 100% 100%, calc(var(--corte) - 5px) 100%);
+  transform: none;
 }
 
 .round-label {

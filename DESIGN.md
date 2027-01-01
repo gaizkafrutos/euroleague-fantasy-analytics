@@ -39,6 +39,15 @@ grieta en diagonal (`Corner` en `compare/Duel.tsx`). Cada dato es una franja con
 misma grieta, movida hacia el que pierde: se ve quién gana antes de leer. Se usa
 entre dos jugadores y entre dos clubes. Nunca se suman franjas para dar un ganador.
 
+El próximo partido de un club es la misma escena (`team/MatchScene.tsx`): en el móvil
+la grieta corta en horizontal y en escritorio en vertical. Los diez partidos de la
+jornada, en `/equipos`, son franjas. El escudo va siempre sobre un círculo blanco.
+
+## Un puesto, no un percentil
+
+«3.º de 20» se entiende; «p88» no. Un equipo se cuenta con puestos y con una escalera
+de veinte casillas (`team/Profile.tsx`), y solo con los rasgos en los que se sale.
+
 ## Cómo se enseña a un jugador
 
 Siempre estas cinco cosas, en este orden de importancia: **foto, nombre, club,

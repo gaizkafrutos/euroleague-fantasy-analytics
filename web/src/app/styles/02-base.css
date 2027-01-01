@@ -129,24 +129,17 @@ table.data td.num,
 .rank-value,
 .bar-cell-value,
 .fact-list dd,
-.eq-rows dd,
-.eq-grp-proj,
-.eq-grp-price,
-.allowed-value,
 .mix-value,
 .pstrip-value,
 .outlook-facts dd,
 .mix-total dd,
 .court-facts dd,
 .court-q-value,
-.qm-value,
-.lineup-net b,
 .fichar-proj,
 .srange-axis,
 .fxm-mean,
 .cancha-legend b,
 .eq-net,
-.eq-factor dd,
 .shots-profile dd,
 .tile-value,
 .single-reading-value {
@@ -161,8 +154,7 @@ table.data td.num,
    cifras proporcionales se ven mejor que las tabulares. */
 .tile-value,
 .single-reading-value,
-.srange-axis .is-mean,
-.nm-side b {
+.srange-axis .is-mean {
   font-variant-numeric: proportional-nums;
   font-feature-settings: "tnum" 0;
   font-variation-settings: "wdth" 90, "wght" 700;
@@ -208,17 +200,6 @@ table.data td.num,
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-}
-
-/* Encabezado de sección: título a la izquierda, apunte a la derecha. Sin
-   regla: la pone el bloque de debajo, una sola vez. */
-.section-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
 }
 
 /* --------------------------------------------------------------------------

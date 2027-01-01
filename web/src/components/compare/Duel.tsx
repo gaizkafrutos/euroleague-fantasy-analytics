@@ -38,6 +38,12 @@ export type Fighter = Pick<
 > &
   Partial<Pick<CompareRow, "next" | "availability">>;
 
+/** Dónde cae la grieta. Nunca deja a nadie sin sitio para su cifra. */
+function splitAt(share: number): CSSProperties {
+  const at = (Math.min(0.76, Math.max(0.24, share)) * 100).toFixed(1);
+  return { "--corte": `${at}%`, "--n": at } as CSSProperties;
+}
+
 interface Props {
   a: Fighter;
   b: Fighter | null;
@@ -126,7 +132,7 @@ export default function Duel({ a: first, b: second, rows, onChange, onRemove }: 
         <>
           <ol className="duel-rounds" ref={list}>
             {rounds(...cards).map((round) => (
-              <li key={round.key} style={{ "--corte": `${(Math.min(0.76, Math.max(0.24, round.share)) * 100).toFixed(1)}%` } as CSSProperties}>
+              <li key={round.key} style={splitAt(round.share)}>
                 <span className="round-a" aria-hidden />
                 <span className="round-b" aria-hidden />
                 <span className="round-label">
