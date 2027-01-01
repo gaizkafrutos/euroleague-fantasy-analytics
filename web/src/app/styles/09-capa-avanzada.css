@@ -31,7 +31,7 @@
 .dv-1 { --seq: var(--div-m2); --seq-ink: var(--div-ink-m2); }
 .dv-2 { --seq: var(--div-m1); --seq-ink: var(--ink); }
 .dv-3 { --seq: var(--div-0); --seq-ink: var(--ink); }
-.dv-4 { --seq: var(--div-p1); --seq-ink: var(--ink); }
+.dv-4 { --seq: var(--div-p1); --seq-ink: var(--on-brand-mark); }
 .dv-5 { --seq: var(--div-p2); --seq-ink: var(--div-ink-p2); }
 
 /* Encabezado de tarjeta como h2 real (antes eran div): mismo aspecto. */
@@ -51,7 +51,7 @@ h2.card-title {
   margin: 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 100, "wght" 600;
-  font-size: clamp(1.15rem, 3.6vw, 1.5rem);
+  font-size: var(--t4);
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -111,13 +111,13 @@ h2.card-title {
 
 .outlook-threshold b {
   top: calc(100% + 6px);
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
 .outlook-threshold i {
   top: calc(100% + 24px);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -146,7 +146,7 @@ h2.card-title {
   translate: -50% 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 700;
-  font-size: 1.0625rem;
+  font-size: var(--t3);
   white-space: nowrap;
 }
 
@@ -154,7 +154,7 @@ h2.card-title {
   display: flex;
   justify-content: space-between;
   margin-top: 44px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -168,13 +168,13 @@ h2.card-title {
 }
 
 .outlook-facts dt {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
 .outlook-facts dd {
   margin: 3px 0 0;
-  font-size: 1.0625rem;
+  font-size: var(--t3);
   font-weight: 600;
 }
 
@@ -189,7 +189,7 @@ h2.card-title {
 .mix-read,
 .qm-read {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--t2);
   color: var(--ink-2);
   text-wrap: pretty;
 }
@@ -211,7 +211,7 @@ h2.card-title {
 }
 
 .mix-label {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   line-height: 1.2;
   color: var(--ink-2);
 }
@@ -253,7 +253,7 @@ h2.card-title {
 
 .mix-value {
   text-align: right;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
@@ -272,21 +272,21 @@ h2.card-title {
 
 .mix-total dt,
 .court-facts dt {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
 .mix-total dd,
 .court-facts dd {
   margin: 3px 0 0;
-  font-size: 1rem;
+  font-size: var(--t3);
   font-weight: 600;
 }
 
 .mix-total .is-total {
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 700;
-  font-size: 1.25rem;
+  font-size: var(--t4);
 }
 
 /* --------------------------------------------------------------------------
@@ -311,7 +311,7 @@ h2.card-title {
 }
 
 .court-q-value {
-  font-size: 0.875rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
@@ -335,7 +335,7 @@ h2.card-title {
 
 .court-q-label,
 .qm-label {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -345,7 +345,7 @@ h2.card-title {
 .shots-source,
 .fxm-note {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   line-height: 1.5;
   color: var(--ink-muted);
 }
@@ -360,13 +360,13 @@ h2.card-title {
 }
 
 .court-facts small {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 500;
   color: var(--ink-muted);
 }
 
 .court-facts span {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -380,12 +380,12 @@ h2.card-title {
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-2);
 }
 
 .onoff-head b {
-  font-size: 0.875rem;
+  font-size: var(--t2);
 }
 
 /* Una recta: "con él" encima, "sin él" debajo, así no se pisan aunque
@@ -398,14 +398,14 @@ h2.card-title {
 }
 
 .onoff-figures dt {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-3);
 }
 
 .onoff-figures dd {
   margin: 2px 0 0;
   font-family: var(--font-num);
-  font-size: 1.5rem;
+  font-size: var(--t5);
   font-variant-numeric: tabular-nums;
   font-variation-settings: "wdth" 90, "wght" 700;
 }
@@ -422,7 +422,7 @@ h2.card-title {
   display: grid;
   grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 3.2rem;
   gap: 10px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -458,14 +458,14 @@ h2.card-title {
 }
 
 .pstrip-label {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-2);
   line-height: 1.25;
 }
 
 .pstrip-label small {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -504,7 +504,7 @@ h2.card-title {
   border-radius: 50%;
   background: var(--zone);
   box-shadow: 0 0 0 2px var(--surface);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
@@ -519,7 +519,7 @@ h2.card-title {
 
 .pstrip-value {
   text-align: right;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
@@ -551,7 +551,7 @@ h2.card-title {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
 
@@ -654,7 +654,7 @@ h2.card-title {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -711,7 +711,7 @@ h2.card-title {
 }
 
 .shots-profile dt {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -719,14 +719,14 @@ h2.card-title {
   margin: 2px 0 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 700;
-  font-size: 1.25rem;
+  font-size: var(--t4);
 }
 
 .shots-table,
 .lineups {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
 }
 
 .shots-table th,
@@ -742,7 +742,7 @@ h2.card-title {
 .shots-table thead th,
 .lineups thead th {
   border-top: 0;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -760,7 +760,7 @@ h2.card-title {
 }
 
 .shots-table small {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
 }
 
@@ -786,10 +786,10 @@ h2.card-title {
 .fixture-allowed {
   min-width: 3.4rem;
   padding: 2px 7px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--seq);
   color: var(--seq-ink);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -820,7 +820,7 @@ h2.card-title {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -851,12 +851,12 @@ h2.card-title {
   min-width: 330px;
   border-collapse: separate;
   border-spacing: 4px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
 }
 
 .fxm-table thead th {
   padding: 2px 0 6px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--ink-muted);
@@ -894,7 +894,7 @@ h2.card-title {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
   height: 36px;
   padding: 0 2px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--seq);
   color: var(--seq-ink);
   text-align: center;
@@ -903,7 +903,7 @@ h2.card-title {
 
 .fxm-table td b {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -911,7 +911,7 @@ h2.card-title {
 .fxm-table td i {
   display: block;
   font-style: normal;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 500;
 }
 
@@ -1004,7 +1004,7 @@ h2.card-title {
 }
 
 .qm-value {
-  font-size: 0.875rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
@@ -1090,7 +1090,7 @@ h2.card-title {
 
 .lineups td small {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--t1);
 }
 
 .allowed {
@@ -1110,21 +1110,21 @@ h2.card-title {
 }
 
 .allowed-label {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-2);
 }
 
 .allowed-track {
   position: relative;
   height: 14px;
-  border-radius: 4px;
+  border-radius: var(--r1);
   background: var(--surface-2);
 }
 
 .allowed-track span {
   position: absolute;
   inset: 0 auto 0 0;
-  border-radius: 4px;
+  border-radius: var(--r1);
   background: var(--seq);
 }
 
@@ -1144,7 +1144,7 @@ h2.card-title {
 }
 
 .allowed-value small {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 500;
   color: var(--ink-muted);
 }
@@ -1162,6 +1162,6 @@ h2.card-title {
   }
 
   .outlook-facts dd {
-    font-size: 0.9375rem;
+    font-size: var(--t3);
   }
 }

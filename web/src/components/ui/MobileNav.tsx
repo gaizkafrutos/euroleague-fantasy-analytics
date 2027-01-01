@@ -9,7 +9,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { NavIcon, TAB_ITEMS, isCurrent } from "./nav-items";
+import { NavIcon, TAB_ITEMS, isCurrent, sectionMove } from "./nav-items";
 
 export default function MobileNav() {
   const pathname = usePathname();
@@ -25,6 +25,7 @@ export default function MobileNav() {
             key={item.href}
             href={item.href}
             className="tabbar-item"
+            transitionTypes={sectionMove(item.href, pathname)}
             aria-current={current ? "page" : undefined}
           >
             <NavIcon name={item.icon} />

@@ -31,7 +31,7 @@ test("cada página tiene título, descripción y tarjeta propios, y se señala a
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(new URL(canonical ?? "").pathname, `${path}: canónica`).toBe(path);
     expect(canonical).not.toContain("utm_source");
-    expect(await content('meta[name="theme-color"]'), `${path}: barra`).toBe(path === "/" ? "#141210" : "#faf9f7");
+    expect(await content('meta[name="theme-color"]'), `${path}: barra`).toBe("#0a0a0b");
   }
   expect(titles.size, "títulos repetidos").toBe(PAGES.length);
 });

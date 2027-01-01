@@ -2,13 +2,14 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 
+import TravelingPhoto from "@/components/motion/TravelingPhoto";
 import Header from "@/components/ui/Header";
 import MobileNav from "@/components/ui/MobileNav";
 import { meta } from "@/lib/data";
 import { checkedLater, dateTime } from "@/lib/format";
 import { searchIndex } from "@/lib/search-index";
 import PriceNotice from "@/components/ui/PriceNotice";
-import { body, display } from "@/lib/fonts";
+import { body, display, poster } from "@/lib/fonts";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
@@ -37,9 +38,8 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "HoopIQ",
-    // "black-translucent" pinta la hora y la batería en blanco: sobre las
-    // páginas claras, en la app instalada, no se veían.
-    statusBarStyle: "default",
+    // Hora y batería en blanco sobre el fondo de la página: toda la web es oscura.
+    statusBarStyle: "black-translucent",
   },
   // Lo que enseña LinkedIn al compartir el enlace: "HoopIQ" a secas no decía
   // de qué va la web.
@@ -65,8 +65,8 @@ export const viewport: Viewport = {
   // El contenido llega hasta los bordes del móvil; los huecos del notch y de la
   // barra de gestos se compensan luego con env(safe-area-inset-*).
   viewportFit: "cover",
-  // El fondo de la paleta (Parquet). La portada, oscura, pone el suyo.
-  themeColor: "#faf9f7",
+  // `--bg` de 01-tokens.css.
+  themeColor: "#0a0a0b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="es"
-      className={`${display.variable} ${body.variable}`}
+      className={`${display.variable} ${body.variable} ${poster.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -109,6 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <MobileNav />
+        <TravelingPhoto />
         {/* Solo en Vercel: el script sale de su propio dominio (/_vercel/…), que
             en local no existe y dejaba un 404 en la consola. */}
         {process.env.VERCEL ? <Analytics /> : null}

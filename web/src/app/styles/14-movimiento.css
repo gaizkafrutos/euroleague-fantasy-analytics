@@ -1,0 +1,196 @@
+/* Movimiento de toda la web: qué pasa al pulsar y al cambiar de página.
+   Duraciones y curvas, en 01-tokens.css. */
+
+/* ---------------------------------------------------------------- pulsar
+   Todo lo que se toca cede un poco en el mismo instante. `scale` y no
+   `transform`, para no pisar a quien ya usa `transform` para colocarse. */
+:where(button, summary, [role="tab"], .chip, .button-primary, .button-ghost, .tabbar-item, .market-row, .eq-row, .wordmark, .player-cell, .text-button) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button:not(:disabled, .tok-pick),
+.chip,
+.button-primary,
+.button-ghost,
+.tabbar-item,
+.market-row,
+.eq-row,
+.wordmark {
+  transition: scale var(--pulsa) ease-out, background-color 0.15s, color 0.15s, border-color 0.15s, filter 0.15s;
+}
+
+:is(button:not(:disabled, .tok-pick), .chip, .button-primary, .button-ghost, .tabbar-item, .wordmark):active {
+  scale: 0.95;
+}
+
+/* Lo ancho, menos: un 5 % de una fila entera marea. */
+:is(.market-row, .eq-row, .sb-trigger):active {
+  scale: 0.985;
+}
+
+.tabbar-item svg {
+  transition: translate var(--cambia) var(--bota);
+}
+
+.tabbar-item[aria-current="page"] svg {
+  translate: 0 -2px;
+}
+
+/* Fichar pesa más que un filtro: el botón se llena de verde, da un salto y
+   suelta un aro. */
+.add-squad {
+  position: relative;
+}
+
+.add-squad.is-in {
+  background: var(--pos);
+  border-color: var(--pos);
+  color: var(--on-brand-mark);
+}
+
+.add-squad.is-fresh {
+  animation: ficha-salto 0.36s var(--bota);
+}
+
+.add-squad.is-fresh::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--pos);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: ficha-aro 0.5s var(--sale) both;
+}
+
+@keyframes ficha-salto {
+  35% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes ficha-aro {
+  to {
+    transform: scale(1.35, 1.7);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------ cambio de página */
+.masthead {
+  view-transition-name: cabecera;
+}
+
+.tabbar {
+  view-transition-name: barra;
+}
+
+.ficha-portrait img {
+  view-transition-name: foto-jugador;
+}
+
+.eq-hero-crest {
+  view-transition-name: escudo-club;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+/* Cabecera y barra no se mueven: se pinta la nueva encima, sin fundido. */
+::view-transition-group(cabecera),
+::view-transition-group(barra) {
+  animation: none;
+  z-index: 10;
+}
+
+::view-transition-old(cabecera),
+::view-transition-old(barra) {
+  display: none;
+}
+
+::view-transition-new(cabecera),
+::view-transition-new(barra) {
+  animation: none;
+}
+
+::view-transition-old(.avanza),
+::view-transition-old(.atras) {
+  animation: pagina-sale 0.14s ease-in both;
+}
+
+::view-transition-new(.avanza),
+::view-transition-new(.atras) {
+  animation: pagina-entra var(--mueve) var(--sale) 0.06s both;
+}
+
+::view-transition-old(.avanza) {
+  --va: -28px;
+}
+
+::view-transition-new(.avanza) {
+  --viene: 72px;
+}
+
+::view-transition-old(.atras) {
+  --va: 28px;
+}
+
+::view-transition-new(.atras) {
+  --viene: -72px;
+}
+
+@keyframes pagina-sale {
+  to {
+    opacity: 0;
+    translate: var(--va);
+  }
+}
+
+@keyframes pagina-entra {
+  from {
+    opacity: 0;
+    translate: var(--viene);
+  }
+}
+
+/* El protagonista: la foto (o el escudo) cruza la pantalla por encima. */
+::view-transition-group(foto-jugador),
+::view-transition-group(escudo-club) {
+  animation-duration: var(--mueve);
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 5;
+}
+
+::view-transition-old(foto-jugador),
+::view-transition-new(foto-jugador),
+::view-transition-old(escudo-club),
+::view-transition-new(escudo-club) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  animation-duration: 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .add-squad.is-fresh,
+  .add-squad.is-fresh::after {
+    animation: none;
+  }
+
+  .add-squad.is-fresh::after {
+    display: none;
+  }
+
+  button,
+  .tabbar-item svg {
+    transition: none !important;
+  }
+}

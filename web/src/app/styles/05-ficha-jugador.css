@@ -73,7 +73,7 @@
   justify-content: center;
   gap: 10px;
   margin: 18px 0 10px;
-  font-size: 0.7rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -133,7 +133,7 @@
   border-radius: 999px;
   padding: 4px 12px;
   font-weight: 600;
-  font-size: 0.82rem;
+  font-size: var(--t2);
 }
 
 .ficha-price small {
@@ -280,7 +280,7 @@
 }
 
 .orb-label {
-  font-size: 0.6875rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -293,7 +293,7 @@
   left: 50%;
   bottom: -17px;
   transform: translateX(-50%);
-  font-size: 0.6875rem;
+  font-size: var(--t1);
   /* Tinta, no el color del club: un p9 en el verde del Zalgiris parecía
      bueno y un p100 en el rojo del Olympiacos parecía malo. El club se
      queda en el aro. */
@@ -319,7 +319,7 @@
   }
 
   .orb-label {
-    font-size: 0.625rem;
+    font-size: var(--t1);
     letter-spacing: 0.05em;
   }
 }
@@ -336,7 +336,7 @@
 
 .ficha-band-label {
   margin: 0 0 12px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -359,7 +359,7 @@
 
 .ficha-band-grid dt {
   flex: 1 0 100%;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -369,7 +369,7 @@
   margin: 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 88, "wght" 700;
-  font-size: 1.5rem;
+  font-size: var(--t5);
   line-height: 1.1;
 }
 
@@ -381,7 +381,7 @@
 }
 
 .ficha-band-grid span {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--brand-ink);
 }
 
@@ -391,7 +391,7 @@
   background: var(--bg);
   margin: 0;
   padding-top: 14px;
-  font-size: 0.78rem;
+  font-size: var(--t1);
   line-height: 1.55;
   color: var(--ink-muted);
   max-width: 66ch;
@@ -510,21 +510,21 @@
 
 /* Nada por debajo de 12 px: cabecera de la ficha y unidades de las cifras. */
 .ficha-eyebrow {
-  font-size: 0.75rem;
+  font-size: var(--t1);
 }
 
 .orb-label,
 .orb-pct {
-  font-size: 0.75rem;
+  font-size: var(--t1);
 }
 
 .ficha-price {
-  font-size: 0.875rem;
+  font-size: var(--t2);
 }
 
 @media (max-width: 400px) {
   .orb-label {
-    font-size: 0.75rem;
+    font-size: var(--t1);
     letter-spacing: 0.04em;
   }
 }
@@ -567,12 +567,12 @@
 
 .profile-fold-title {
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--t4);
 }
 
 .profile-fold-note {
   color: var(--ink-muted);
-  font-size: 0.875rem;
+  font-size: var(--t2);
 }
 
 .profile-fold-body {

@@ -28,13 +28,13 @@
 
 .card-title {
   font-family: var(--font-title);
-  font-size: var(--text-md);
+  font-size: var(--t3);
   font-weight: 600;
   font-variation-settings: "wdth" 100, "wght" 640;
 }
 
 .card-note {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   line-height: 1.5;
   color: var(--ink-muted);
   max-width: 46ch;
@@ -62,7 +62,7 @@
 }
 
 .tile-label {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -72,7 +72,7 @@
 .tile-value {
   margin-top: 10px;
   font-family: var(--font-title);
-  font-size: 2rem;
+  font-size: var(--t6);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -81,7 +81,7 @@
 
 .tile-sub {
   margin-top: 9px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -92,7 +92,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   font-weight: 500;
   color: var(--ink-2);
   white-space: nowrap;
@@ -101,10 +101,10 @@
 /* La cabecera de la ficha de jugador se queda como estaba. */
 .ficha-meta .badge {
   padding: 3px 9px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--bg-sunken);
-  font-size: 0.75rem;
+  font-size: var(--t1);
 }
 
 /* La posición no lleva color: se dice con la letra y se filtra. */
@@ -120,7 +120,7 @@
   gap: 3px;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   font-family: var(--font-num);
 }
 
@@ -146,7 +146,7 @@
 }
 
 .control-label {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -164,7 +164,7 @@
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   padding: 0 12px;
-  font-size: 0.875rem;
+  font-size: var(--t2);
   color: var(--ink);
   height: var(--control-h);
   transition: border-color 0.15s;
@@ -207,8 +207,8 @@
   border: 0;
   background: transparent;
   padding: 0 12px;
-  border-radius: 5px;
-  font-size: 0.8125rem;
+  border-radius: var(--r1);
+  font-size: var(--t2);
   font-weight: 500;
   color: var(--ink-2);
   cursor: pointer;
@@ -216,8 +216,8 @@
 }
 
 .segmented button[aria-pressed="true"] {
-  background: var(--surface);
-  color: var(--ink);
+  background: var(--brand);
+  color: var(--on-brand);
   font-weight: 600;
   box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent);
 }
@@ -228,9 +228,9 @@
   height: var(--control-h);
   border: 1px solid var(--line-strong);
   background: var(--bg-raised);
-  border-radius: var(--radius-sm);
-  padding: 0 12px;
-  font-size: 0.875rem;
+  border-radius: 999px;
+  padding: 0 14px;
+  font-size: var(--t2);
   font-weight: 500;
   cursor: pointer;
   color: var(--ink-2);
@@ -259,13 +259,14 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
+  min-height: 48px;
+  padding: 10px 22px;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--accent);
   color: var(--accent-ink);
-  font-size: 0.875rem;
-  font-weight: 600;
+  font-size: var(--t3);
+  font-weight: 700;
   cursor: pointer;
   transition: filter 0.15s;
 }
@@ -281,12 +282,13 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-height: 44px;
   padding: 10px 20px;
   border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  font-size: 0.875rem;
+  font-size: var(--t2);
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
@@ -326,13 +328,13 @@
 
 .table-wrap::-webkit-scrollbar-thumb {
   background: var(--surface-3);
-  border-radius: 99px;
+  border-radius: 999px;
 }
 
 table.data {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: var(--t2);
 }
 
 table.data th,
@@ -374,7 +376,7 @@ table.data thead th {
   top: 0;
   z-index: 2;
   background: var(--bg);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -471,7 +473,7 @@ table.data tbody tr.is-clickable {
 /* Variación que acompaña a una cifra: pequeña y pegada a ella. */
 .cell-delta {
   margin-left: 6px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
 }
 
 .cell-delta:empty {
@@ -500,14 +502,14 @@ table.data th.num {
 }
 
 .player-meta {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
 .avatar {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface-3);
   object-fit: cover;
   flex: none;
@@ -518,7 +520,7 @@ table.data th.num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--ink-muted);
@@ -540,7 +542,7 @@ table.data th.num {
   gap: 16px;
   flex-wrap: wrap;
   padding-top: 14px;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-muted);
 }
 
@@ -570,7 +572,7 @@ table.data th.num {
 .rank-value {
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--t3);
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
 }
@@ -581,7 +583,7 @@ table.data th.num {
   font-family: var(--font-body), system-ui, sans-serif;
   /* Proporcionales: la coma tabular de Schibsted se separa ("6 , 1 %"). */
   font-variant-numeric: proportional-nums;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 400;
   letter-spacing: 0;
   color: var(--ink-muted);
@@ -645,7 +647,7 @@ table.data th.num {
 }
 
 .price-figs dt {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-3);
 }
 
@@ -653,7 +655,7 @@ table.data th.num {
   margin: 4px 0 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 700;
-  font-size: 1.125rem;
+  font-size: var(--t4);
   line-height: 1.1;
   color: var(--ink);
 }
@@ -704,7 +706,7 @@ table.data th.num {
   display: flex;
   gap: 18px;
   flex-wrap: wrap;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-2);
 }
 
@@ -732,7 +734,7 @@ table.data th.num {
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-float);
   padding: 9px 11px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   line-height: 1.4;
   white-space: nowrap;
   transform: translate(-50%, calc(-100% - 10px));
@@ -750,7 +752,7 @@ table.data th.num {
 .chart-frame:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 4px;
-  border-radius: 4px;
+  border-radius: var(--r1);
 }
 
 /* Dibujados a escala 1:1 (useChartWidth): el texto mide lo que dice. */
@@ -823,7 +825,7 @@ table.data th.num {
 .ac-decisions dd {
   margin: 2px 0 0;
   max-width: 60ch;
-  font-size: 0.875rem;
+  font-size: var(--t2);
   color: var(--ink-2);
 }
 
@@ -850,7 +852,7 @@ table.data th.num {
   align-items: center;
   min-height: 44px;
   cursor: pointer;
-  font-size: 0.875rem;
+  font-size: var(--t2);
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -869,7 +871,7 @@ table.data th.num {
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   background: var(--bg-sunken);
-  font-size: 0.875rem;
+  font-size: var(--t2);
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -889,7 +891,7 @@ table.data th.num {
   border-top: 1px solid var(--hairline);
   margin-top: 56px;
   padding-block: 32px 48px;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   line-height: 1.6;
   color: var(--ink-muted);
 }
@@ -926,7 +928,7 @@ table.data th.num {
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: var(--t2);
   transform: translateY(-160%);
   transition: transform 0.16s ease;
 }
@@ -960,7 +962,7 @@ table.data th.num {
   background: color-mix(in srgb, var(--accent) 10%, var(--surface));
   border-bottom: 1px solid var(--hairline);
   color: var(--ink);
-  font-size: 0.875rem;
+  font-size: var(--t2);
   line-height: 1.5;
 }
 
@@ -1052,7 +1054,7 @@ table.data th.num {
 }
 
 .play-risk {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   padding: 0 5px;
   border-radius: 999px;
@@ -1067,10 +1069,10 @@ table.data th.num {
 }
 
 .turn-tag {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   padding: 0 4px;
-  border-radius: 4px;
+  border-radius: var(--r1);
   color: var(--ink-muted);
   border: 1px solid var(--rule);
   font-variant-numeric: tabular-nums;

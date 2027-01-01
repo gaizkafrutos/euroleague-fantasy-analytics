@@ -16,6 +16,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
+import { markTraveler } from "@/components/motion/TravelingPhoto";
 import SearchBox from "@/components/search/SearchBox";
 import Sparkline from "@/components/charts/Sparkline";
 import AddToSquad from "@/components/team/AddToSquad";
@@ -369,6 +370,7 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
   function openPlayer(event: React.MouseEvent<HTMLTableRowElement>, id: number) {
     const target = event.target as HTMLElement;
     if (target.closest("a, button")) return;
+    markTraveler(target);
     router.push(`/jugador/${id}`);
   }
 

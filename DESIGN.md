@@ -1,0 +1,108 @@
+# DESIGN.md · HoopIQ
+
+Manda en lo visual. Si una pantalla y este archivo no coinciden, se cambia uno de
+los dos a propósito. Dirección elegida por Gaizka el 1 de enero de 2027: «La
+presentación» (B).
+
+## La idea
+
+Cada jugador sale a la pista como en la presentación de un partido: solo, a
+pantalla completa, con el color de su club y su apellido enorme detrás. Los datos
+van debajo, en negro, y son tres.
+
+**Por lo que se recuerda HoopIQ:** la pantalla entera cambia al color del club
+según pasas de jugador.
+
+## De cerca y de lejos
+
+Una lista no es otra pantalla: es la misma baraja vista desde más lejos.
+
+- **De cerca**: un jugador ocupa la pantalla y se desliza al siguiente.
+- **De lejos**: todos, como cromos de tres en tres, con la misma cifra que ordena.
+- Se pasa de una a otra sin perder el sitio: la foto elegida viaja entre las dos.
+- Lo que ordena (fichar, capitán, entrenador, suben, minutos) es común a ambas.
+
+## Cómo se enseña a un jugador
+
+Siempre estas cinco cosas, en este orden de importancia: **foto, nombre, club,
+proyección y precio**. Según el sitio:
+
+| Sitio | Foto | Nombre | Club | Cifras |
+|---|---|---|---|---|
+| Escenario y ficha | `carteles/`, recortada, sobre el color del club | Apellido en cartel detrás; completo debajo | Fondo de color y texto | Tres, en cartel |
+| Cromo | `cromos/`, recortada, sobre el color del club | Apellido | Fondo de color | La que ordena, arriba a la izquierda; precio debajo |
+| Fila de tabla o buscador | `fotos/`, 36 px | Completo | En texto | Alineadas a la derecha |
+
+Sin foto (entrenadores), el escudo sobre un círculo blanco. La foto no se
+recorta en círculo, no lleva sombra ni brillo. Duda y baja se dicen con palabras,
+no solo con color.
+
+## Tipografía
+
+| Nombre | Tamaño | Para |
+|---|---|---|
+| `--t1` | 12 | Etiquetas y pies |
+| `--t2` | 14 | Secundario y tablas |
+| `--t3` | 16 | Texto, botones y campos |
+| `--t4` | 20 | Nombre de jugador y subtítulo |
+| `--t5` | 24 | Título de sección |
+| `--t6` | 32 | Cifra |
+| `--t7` | 40 | Cifra protagonista |
+| `--cartel` | 48 a 88 | Título de página; un apellido puede ser mayor |
+
+- **Anton** (`--font-cartel`): títulos de página, apellidos y cifras grandes.
+  Nunca por debajo de 24 px ni en frases largas.
+- **Archivo** (`--font-title`, `--font-num`): títulos de sección y cifras en columna.
+- **Schibsted Grotesk** (`--font`): todo lo demás.
+
+Excepciones escritas: portada y cabecera de la ficha, hasta sus tareas (5 y 10), y
+los textos dentro de gráficos, que van en unidades del dibujo.
+
+## Color por función
+
+Viven en `web/src/app/styles/01-tokens.css`. Cambiar de paleta es tocar ese bloque.
+
+| Función | Variables |
+|---|---|
+| Fondo | `--bg`, `--bg-raised`, `--bg-sunken`, `--line`, `--line-strong` |
+| Texto | `--ink`, `--ink-2`, `--ink-3` |
+| Acción y dato destacado | `--brand`, `--on-brand` (blanco con texto negro) |
+| Sube / baja | `--pos`, `--neg`, siempre con signo o palabra |
+| Club | `--club`, `--sobre`, de `web/src/lib/club-colors.ts` |
+| Logotipo | `--logo`; el naranja no se usa para nada más |
+
+El color de la pantalla lo ponen los clubes; la interfaz es negra y blanca. Todo
+texto cumple AA; lo comprueba `npm test`.
+
+## Espacio, formas y sombra
+
+- Espacios: 4, 8, 12, 16, 24, 40. Margen lateral: 16 en el móvil, 24 en escritorio.
+- Radios: 4 (piezas pequeñas), 8 (campos), 14 (paneles) y píldora (botones y filtros).
+- Sombra: solo en lo que flota (menús y resultados del buscador).
+
+## Movimiento
+
+| Variable | Valor | Para |
+|---|---|---|
+| `--pulsa` | 120 ms | Todo lo pulsable cede al tocarlo |
+| `--cambia` | 200 ms | Cambio de estado |
+| `--mueve` | 380 ms | Algo cruza la pantalla: página, foto |
+| `--sale` | curva de salida | Entradas |
+| `--bota` | curva con rebote | Solo al confirmar |
+
+- **Fichar** es lo único que celebra: se llena de verde, salta y suelta un aro.
+- **Cambio de página**: cabecera y barra quietas; lo nuevo entra por la derecha al
+  avanzar y por la izquierda al volver. Foto y escudo viajan a su destino.
+- Con «reducir movimiento» no se anima nada y todo funciona igual.
+
+## Prohibido
+
+- Crema, naranja como color de interfaz y cajas con borde para agrupar.
+- Un jugador sin foto o sin el color de su club en una pantalla de decisión.
+- Más de tres cifras junto a una foto grande.
+- Degradados, brillos, cristal esmerilado, sombras decorativas.
+- Tamaños, colores o radios sueltos fuera de las variables.
+- Textos que no quepan y se corten con puntos suspensivos en un nombre principal.
+- Eslóganes y cifras que no se puedan justificar.
+
+**Prueba final:** tapa el logo. Si podría ser la web de otra empresa, no está.

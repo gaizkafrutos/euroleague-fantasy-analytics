@@ -35,7 +35,7 @@
   color: var(--ink);
   font: inherit;
   /* 16 px: por debajo, el iPhone amplía la página al enfocar. */
-  font-size: 1rem;
+  font-size: var(--t3);
   transition: border-color 0.15s;
 }
 
@@ -77,7 +77,7 @@
 .sb-caption,
 .sb-empty {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-3);
 }
 
@@ -120,7 +120,7 @@
   display: grid;
   gap: 1px;
   min-width: 0;
-  font-size: 0.875rem;
+  font-size: var(--t2);
 }
 
 .sb-text b {
@@ -131,7 +131,7 @@
 }
 
 .sb-text span {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-3);
 }
 
@@ -145,12 +145,12 @@
 .sb-figs {
   display: grid;
   justify-items: end;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-3);
 }
 
 .sb-figs b {
-  font-size: 1rem;
+  font-size: var(--t3);
   font-weight: 600;
   color: var(--ink);
 }
@@ -196,22 +196,82 @@
   }
 }
 
-/* --------------------------------------------------------------- cabecera */
+/* --------------------------------------------------------------- cabecera
+   Una lupa a la derecha. En escritorio se despliega hacia la izquierda; en el
+   móvil abre la hoja, y el campo crece desde donde estaba la lupa. */
 .masthead .sb {
-  margin-left: auto;
-  flex: 0 1 230px;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0 -10px 0 auto;
 }
 
-.masthead .sb-input,
 .masthead .sb-trigger {
-  border-radius: 999px;
+  display: block;
+  width: 44px;
+  height: 44px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
-@media (min-width: 761px) {
-  .masthead .sb-input {
-    min-height: 36px;
-    font-size: 0.875rem;
-  }
+.masthead .sb-trigger > span {
+  display: none;
+}
+
+.masthead .sb-trigger .sb-loupe {
+  left: 11px;
+  width: 22px;
+  height: 22px;
+  color: var(--ink);
+}
+
+.masthead .sb-page {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  visibility: hidden;
+  clip-path: inset(0 0 0 276px round 999px);
+  transition: clip-path 0.26s var(--sale), visibility 0s 0.26s;
+}
+
+.masthead .is-unfolded .sb-page {
+  visibility: visible;
+  clip-path: inset(-4px -4px -460px -4px round 22px);
+  transition: clip-path 0.26s var(--sale);
+}
+
+.masthead .is-unfolded .sb-trigger {
+  visibility: hidden;
+}
+
+.masthead .sb-input {
+  border-radius: 999px;
+  border-color: transparent;
+  background: var(--bg-sunken);
+  padding-right: 46px;
+}
+
+.masthead .sb-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.sb-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  cursor: pointer;
 }
 
 /* ------------------------------------------------------------------ móvil */
@@ -225,7 +285,15 @@
   }
 
   .masthead .sb {
-    flex: 1 1 auto;
+    margin-left: 0;
+  }
+
+  .masthead .sb-page {
+    display: none;
+  }
+
+  .masthead .sb-sheet .sb-field {
+    animation: sb-crece 0.28s var(--sale);
   }
 }
 
@@ -256,6 +324,24 @@
    leen a la vez sus letras y las de la página. */
 .sb-sheet .sb-scroll {
   animation: sb-in 0.18s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes sb-crece {
+  from {
+    clip-path: inset(0 0 0 calc(100% - 44px) round 999px);
+  }
+  to {
+    clip-path: inset(0 round 999px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead .sb-page,
+  .masthead .sb-sheet .sb-field,
+  .sb-sheet .sb-scroll {
+    animation: none;
+    transition: none !important;
+  }
 }
 
 @keyframes sb-in {
@@ -308,7 +394,7 @@ html:has(.sb-sheet[open]) {
 .sb-status {
   flex: none;
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--t2);
   font-weight: 500;
 }
 

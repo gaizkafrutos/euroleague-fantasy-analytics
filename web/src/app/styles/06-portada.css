@@ -508,11 +508,11 @@
 .portada .outro-links .t {
   font-family: var(--font-title);
   font-variation-settings: "wdth" 104, "wght" 650;
-  font-size: 1.05rem;
+  font-size: var(--t3);
 }
 
 .portada .outro-links .d {
-  font-size: 0.82rem;
+  font-size: var(--t2);
   color: var(--ink-soft);
   text-align: right;
 }
@@ -535,14 +535,14 @@
 
 .portada .outro-links .arrow {
   color: var(--accent);
-  font-size: 0.95rem;
+  font-size: var(--t3);
 }
 
 .portada .outro-strip {
   margin-bottom: 0;
   line-height: 1.6;
   margin-top: 30px;
-  font-size: 0.78rem;
+  font-size: var(--t1);
   color: var(--ink-soft);
 }
 

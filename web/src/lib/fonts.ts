@@ -15,7 +15,7 @@
  *  carácter. Sus cifras tabulares son de verdad: comprobado que "1111" y
  *  "0000" miden lo mismo con `tnum`. Libre Franklin quedó fuera justo por eso.
  */
-import { Archivo, Schibsted_Grotesk } from "next/font/google";
+import { Anton, Archivo, Schibsted_Grotesk } from "next/font/google";
 
 export const display = Archivo({
   subsets: ["latin"],
@@ -28,4 +28,13 @@ export const body = Schibsted_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-body",
+});
+
+/** Anton para lo que va a tamaño de cartel: apellidos, cifras grandes y títulos
+ *  de página. Solo tiene un grosor, así que pesa poco. */
+export const poster = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-poster",
 });

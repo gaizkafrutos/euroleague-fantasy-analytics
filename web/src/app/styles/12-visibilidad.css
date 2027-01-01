@@ -51,14 +51,14 @@ dl dd.dl-note {
   font-family: var(--font);
   font-variation-settings: normal;
   font-weight: 400;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   line-height: 1.35;
   letter-spacing: normal;
   color: var(--ink-muted);
 }
 
 .ficha-band-grid dd.dl-note {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--brand-ink);
 }
 
@@ -115,7 +115,7 @@ main p a:not([class]),
   .bench-head p,
   .cancha-section-head p,
   .eq-section-head p {
-    font-size: 0.875rem;
+    font-size: var(--t2);
     line-height: 1.5;
   }
 
@@ -129,7 +129,7 @@ main p a:not([class]),
 .cancha-section-head h2,
 .bench-head h2,
 .cancha .card-title {
-  font-size: var(--text-lg);
+  font-size: var(--t4);
 }
 
 .cancha-figures dd em,
@@ -145,5 +145,5 @@ main p a:not([class]),
   padding-block: 0;
   padding-inline: 18px;
   border-radius: var(--radius);
-  font-size: 0.9375rem;
+  font-size: var(--t3);
 }

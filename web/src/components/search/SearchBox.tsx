@@ -5,7 +5,7 @@
  *  con el teclado y tocar funciona igual en los cuatro.
  *
  *  - Escritorio: el campo está en la página y los resultados salen debajo,
- *    flotando (`popover`), en la propia página (`inline`) o no salen porque el
+ *    flotando (`popover`, el de la cabecera: una lupa que se despliega), en la propia página (`inline`) o no salen porque el
  *    campo filtra otra cosa (`field`).
  *  - Móvil: el campo es un botón que abre una hoja a pantalla completa, con el
  *    campo arriba y la lista en lo que deja libre el teclado. Antes la lista
@@ -77,6 +77,9 @@ export default function SearchBox<T>({
   const sheet = useRef<HTMLDialogElement>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [popoverOpen, setPopoverOpen] = useState(false);
+  /** Solo en la cabecera: la lupa está desplegada en campo. */
+  const [unfolded, setUnfolded] = useState(false);
+  const folds = desktop === "popover";
   const [moved, setMoved] = useState(0);
   const active = Math.min(moved, Math.max(results.length - 1, 0));
 
@@ -88,6 +91,26 @@ export default function SearchBox<T>({
     flushSync(() => setSheetOpen(true));
     sheet.current?.showModal();
     sheetInput.current?.focus();
+  }
+
+  function open() {
+    if (!folds || matchMedia("(max-width: 760px)").matches) {
+      openSheet();
+      return;
+    }
+    flushSync(() => setUnfolded(true));
+    pageInput.current?.focus();
+  }
+
+  /** Pliega la lupa. `back`: el foco vuelve a ella (no si se ha pulsado fuera,
+   *  que ya lo ha llevado a otro sitio). */
+  function fold(back: boolean) {
+    flushSync(() => {
+      setUnfolded(false);
+      setPopoverOpen(false);
+    });
+    onQuery("");
+    if (back) trigger.current?.focus();
   }
 
   function closeSheet() {
@@ -121,7 +144,7 @@ export default function SearchBox<T>({
     if (sheetOpen) closeSheet();
     else {
       setPopoverOpen(false);
-      if (desktop === "popover") pageInput.current?.blur();
+      if (folds) fold(true);
     }
   }
 
@@ -139,6 +162,11 @@ export default function SearchBox<T>({
         // campo de búsqueda) y hay que pulsarlo dos veces para salir.
         event.preventDefault();
         closeSheet();
+        return;
+      }
+      if (folds) {
+        event.preventDefault();
+        fold(true);
         return;
       }
       if (desktop === "inline" && query) onQuery("");
@@ -186,7 +214,7 @@ export default function SearchBox<T>({
             setPopoverOpen(true);
           }}
           onFocus={() => setPopoverOpen(true)}
-          onBlur={() => setPopoverOpen(false)}
+          onBlur={() => (folds && where === "page" ? fold(false) : setPopoverOpen(false))}
           onKeyDown={(event) => onKeyDown(event, where)}
         />
       </span>
@@ -223,14 +251,27 @@ export default function SearchBox<T>({
 
   const inline = desktop === "inline";
   return (
-    <div className={`sb is-${desktop}`}>
-      <button ref={trigger} type="button" className="sb-trigger" aria-haspopup="dialog" aria-label={query ? `${label}: ${query}` : label} onClick={openSheet}>
+    <div className={`sb is-${desktop}${unfolded ? " is-unfolded" : ""}`}>
+      <button ref={trigger} type="button" className="sb-trigger" aria-haspopup="dialog" aria-label={query ? `${label}: ${query}` : label} onClick={open}>
         <Loupe />
         <span className={query ? undefined : "is-placeholder"}>{query || placeholder}</span>
       </button>
 
       <div className="sb-page">
         {field("page", desktop !== "field")}
+        {folds ? (
+          <button
+            type="button"
+            className="sb-fold"
+            aria-label="Cerrar el buscador"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => fold(true)}
+          >
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+              <path d="M5 5l10 10M15 5 5 15" />
+            </svg>
+          </button>
+        ) : null}
         {inline ? filters : null}
         {inline && caption ? <p className="sb-caption">{caption}</p> : null}
         {inline ? list("page") : null}
@@ -260,7 +301,13 @@ export default function SearchBox<T>({
           <p className={`sb-status${status ? " is-on" : ""}`} aria-live="polite">
             {status}
           </p>
-          <div className="sb-scroll">
+          {/* Tocar donde no hay nada es tocar fuera: cierra. */}
+          <div
+            className="sb-scroll"
+            onClick={(event) => {
+              if (folds && event.target === event.currentTarget) closeSheet();
+            }}
+          >
             {caption ? <p className="sb-caption">{caption}</p> : null}
             {list("sheet")}
           </div>

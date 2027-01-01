@@ -271,3 +271,34 @@ test("con una letra no se busca todavía", () => {
   assert.deepEqual(find("v"), []);
   assert.deepEqual(find("  "), []);
 });
+
+/* Contraste WCAG de dos colores #rrggbb. */
+function contrast(a, b) {
+  const light = (hex) => {
+    const [r, g, bl] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [light(a), light(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+test("el texto se lee sobre el color de los 20 clubes", () => {
+  const { CLUB_COLORS } = load("@/lib/club-colors");
+  assert.equal(Object.keys(CLUB_COLORS).length, 20);
+  for (const [club, { bg, ink }] of Object.entries(CLUB_COLORS)) {
+    assert.ok(contrast(bg, ink) >= 4.5, `${club}: ${contrast(bg, ink).toFixed(2)}`);
+  }
+});
+
+test("los textos de la paleta cumplen AA sobre los tres fondos", () => {
+  const css = fs.readFileSync(path.join(root, "src/app/styles/01-tokens.css"), "utf8");
+  const token = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1];
+  for (const ink of ["ink", "ink-2", "ink-3", "brand-ink", "pos", "neg"]) {
+    for (const bg of ["bg", "bg-raised", "bg-sunken"]) {
+      assert.ok(contrast(token(ink), token(bg)) >= 4.5, `${ink} sobre ${bg}`);
+    }
+  }
+  for (const step of [1, 2, 3, 4, 5]) {
+    assert.ok(contrast(token(`seq-${step}`), token(`seq-ink-${step}`)) >= 4.5, `rampa ${step}`);
+  }
+});

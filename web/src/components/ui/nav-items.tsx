@@ -73,6 +73,14 @@ export function NavIcon({ name }: { name: NavItem["icon"] }) {
   );
 }
 
+/** Las secciones van en fila: ir a una que queda a la izquierda es volver. Desde
+ *  una ficha, su propia sección también es volver. */
+export function sectionMove(href: string, pathname: string): string[] | undefined {
+  const from = NAV_ITEMS.findIndex((item) => isCurrent(item.href, pathname));
+  const to = NAV_ITEMS.findIndex((item) => item.href === href);
+  return from >= to && from !== -1 ? ["atras"] : undefined;
+}
+
 /** ¿Este enlace corresponde a la ruta actual?
  *
  *  Las fichas de jugador cuelgan del mercado: se llega a ellas desde ahí y no

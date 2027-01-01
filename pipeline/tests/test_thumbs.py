@@ -7,7 +7,7 @@ import json
 import pytest
 from PIL import Image
 
-from efa.thumbs import PHOTO_WIDTH, apply_thumbs, build_thumbs, make_thumb
+from efa.thumbs import PHOTO_WIDTH, apply_thumbs, build_thumbs, make_cutout, make_thumb
 
 
 def png(width=750, height=1000) -> bytes:
@@ -113,3 +113,22 @@ def test_apply_thumbs_rellena_foto_y_escudo(dirs):
     assert records[1]["clubCrestThumb"] == records[0]["clubCrestThumb"]
     assert records[2]["clubCrestThumb"] is None
     assert records[3]["thumb"] is None  # NaN de pandas: sin foto, no una URL "nan"
+
+
+def test_el_recorte_quita_el_aire_y_corta_a_la_misma_altura():
+    image = Image.new("RGBA", (400, 1000), (0, 0, 0, 0))
+    image.paste((200, 30, 30, 255), (100, 50, 300, 1000))
+    out = io.BytesIO()
+    image.save(out, "PNG")
+    with Image.open(io.BytesIO(make_cutout(out.getvalue(), 100))) as cut:
+        assert cut.size == (100, 145)
+        assert cut.convert("RGBA").getpixel((50, 70))[3] > 250
+
+
+def test_las_tres_medidas_de_una_foto_se_sacan_de_una_sola_descarga(dirs):
+    cdn = FakeCdn()
+    records = [{"id": 1, "image": "https://cdn/a.png", "club": None, "clubCrest": None}]
+    apply_thumbs(records, fetch=cdn, **dirs)
+    assert cdn.calls == ["https://cdn/a.png"]
+    for folder in ("fotos", "carteles", "cromos"):
+        assert (dirs["root"] / folder / "1.webp").exists()

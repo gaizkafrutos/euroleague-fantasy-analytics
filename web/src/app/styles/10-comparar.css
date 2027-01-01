@@ -28,7 +28,7 @@
 .compare-sub,
 .compare-avail {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 400;
   color: var(--ink-muted);
 }
@@ -40,13 +40,13 @@
 .compare-remove {
   margin-top: 6px;
   min-height: 28px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   padding: 2px 8px;
 }
 
 .compare-group th {
   text-align: left;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -106,12 +106,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
 .compare-head-sub {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-3);
 }
 
@@ -149,7 +149,7 @@
 .compare-sec-title {
   margin: 0 0 6px;
   font-family: var(--font);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -166,7 +166,7 @@
 }
 
 .compare-metric dt {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-2);
 }
 
@@ -180,10 +180,10 @@
 
 .compare-vals span {
   padding: 5px 2px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 600;
-  font-size: 1rem;
+  font-size: var(--t3);
   line-height: 1.2;
   color: var(--ink-2);
   overflow-wrap: anywhere;

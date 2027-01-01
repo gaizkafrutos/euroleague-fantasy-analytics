@@ -25,6 +25,8 @@ export default function AddToSquad({
   compact?: boolean;
 }) {
   const [squad, setSquad] = useState<StoredSquad | null>(null);
+  // Recién fichado aquí: dispara la confirmación una vez, no al cargar.
+  const [fresh, setFresh] = useState(false);
 
   useEffect(() => {
     const sync = () => setSquad(readSquad());
@@ -51,6 +53,7 @@ export default function AddToSquad({
     event.preventDefault();
     event.stopPropagation();
     const current = readSquad();
+    setFresh(!inSquad);
     if (isCoach) writeSquad({ ...current, coach: current.coach === id ? null : id });
     else if (current.ids.includes(id)) writeSquad({ ...current, ids: current.ids.filter((value) => value !== id) });
     else if (current.ids.length < SQUAD_SIZE) writeSquad({ ...current, ids: [...current.ids, id] });
@@ -82,7 +85,7 @@ export default function AddToSquad({
   return (
     <button
       type="button"
-      className={`chip add-squad${inSquad ? " is-in" : ""}${compact ? " is-compact" : ""}`}
+      className={`chip add-squad${inSquad ? " is-in" : ""}${inSquad && fresh ? " is-fresh" : ""}${compact ? " is-compact" : ""}`}
       aria-pressed={inSquad}
       aria-label={label}
       title={full ? "Ya tienes diez jugadores: quita a alguien en Mi equipo" : label}

@@ -53,7 +53,7 @@ a.eq-row:focus-visible {
 .eq-thead {
   border-top: 0;
   color: var(--ink-muted);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -64,7 +64,7 @@ a.eq-row:focus-visible {
 
 .eq-pos {
   color: var(--ink-muted);
-  font-size: 0.8125rem;
+  font-size: var(--t2);
 }
 
 .eq-club-cell {
@@ -103,7 +103,7 @@ a.eq-row:focus-visible {
   align-items: center;
   gap: 5px;
   margin-top: 3px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   white-space: nowrap;
   color: var(--ink-muted);
 }
@@ -156,7 +156,7 @@ a.eq-row:focus-visible {
 
 .eq-nodata {
   color: var(--ink-muted);
-  font-size: 0.75rem;
+  font-size: var(--t1);
 }
 
 .eq-wide {
@@ -173,7 +173,7 @@ a.eq-row:focus-visible {
 
 .eq-next b {
   font-weight: 500;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-2);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -183,7 +183,7 @@ a.eq-row:focus-visible {
 
 .eq-next i {
   font-style: normal;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -226,13 +226,13 @@ a.eq-row:focus-visible {
 }
 
 .eq-hero h1 {
-  font-size: clamp(2rem, 1.4rem + 3vw, 3.25rem);
+  font-size: var(--cartel);
 }
 
 .eq-hero-sub {
   margin: 10px 0 0;
   color: var(--ink-2);
-  font-size: 0.875rem;
+  font-size: var(--t2);
 }
 
 .eq-pills {
@@ -243,7 +243,7 @@ a.eq-row:focus-visible {
 }
 
 .eq-pill {
-  font-size: 0.9375rem;
+  font-size: var(--t3);
   color: var(--ink-2);
 }
 
@@ -267,19 +267,19 @@ a.eq-row:focus-visible {
 
 .eq-section-head h2 {
   margin: 0;
-  font-size: var(--text-lg);
+  font-size: var(--t4);
   font-variation-settings: "wdth" 104, "wght" 700;
 }
 
 .eq-section-head p {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
 .eq-foot-note {
   margin: 10px 0 0;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
   line-height: 1.55;
   max-width: 70ch;
@@ -300,7 +300,7 @@ a.eq-row:focus-visible {
 
 .eq-factor dt {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -310,7 +310,7 @@ a.eq-row:focus-visible {
   margin: 5px 0 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 700;
-  font-size: 1.5rem;
+  font-size: var(--t5);
   line-height: 1;
 }
 
@@ -341,7 +341,7 @@ a.eq-row:focus-visible {
 .eq-cap {
   display: block;
   margin-top: 5px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -362,7 +362,7 @@ a.eq-row:focus-visible {
 
 .eq-rows dt {
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-2);
 }
 
@@ -370,14 +370,14 @@ a.eq-row:focus-visible {
   margin: 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 600;
-  font-size: 1rem;
+  font-size: var(--t3);
   text-align: right;
 }
 
 .eq-rows dd small {
   margin-left: 6px;
   font-family: var(--font);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 400;
   color: var(--ink-muted);
 }
@@ -410,7 +410,7 @@ a.eq-row:focus-visible {
 }
 
 .eq-fx-round {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -424,7 +424,7 @@ a.eq-row:focus-visible {
 }
 
 .eq-fx-rival b {
-  font-size: 0.875rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
@@ -436,7 +436,7 @@ a.eq-row:focus-visible {
 }
 
 .eq-fx-date {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -454,7 +454,7 @@ a.eq-row:focus-visible {
   margin: 0;
   padding: 0 0 9px;
   border-bottom: 1px solid var(--line-strong);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -482,7 +482,7 @@ a.eq-row:focus-visible {
 }
 
 .eq-grp-name {
-  font-size: 0.875rem;
+  font-size: var(--t2);
   color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -497,7 +497,7 @@ a.eq-row:focus-visible {
 }
 
 .eq-grp-price {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--credit);
   text-align: right;
 }
@@ -518,12 +518,12 @@ a.eq-row:focus-visible {
   text-align: right;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 600;
-  font-size: 0.9375rem;
+  font-size: var(--t3);
 }
 
 .eq-grp-proj.is-none {
   font-family: var(--font);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -549,7 +549,7 @@ a.eq-grp-name,
 }
 
 .eq-factor dd.eq-meter {
-  font-size: 0.75rem;
+  font-size: var(--t1);
 }
 
 /* Los apellidos de un quinteto van en línea con su punto pegado: como
@@ -567,7 +567,7 @@ a.eq-grp-name,
 
 @media (max-width: 560px) {
   .eq-hero h1.is-long {
-    font-size: clamp(1.75rem, 8vw, 2.25rem);
+    font-size: var(--t7);
     line-height: 1.08;
   }
 }
@@ -628,13 +628,13 @@ a.eq-grp-name {
 
 .nm h2 {
   margin: 0;
-  font-size: var(--text-md);
+  font-size: var(--t3);
 }
 
 .nm-when,
 .nm-margin {
   margin: 4px 0 0;
-  font-size: 0.875rem;
+  font-size: var(--t2);
   color: var(--ink-3);
 }
 
@@ -664,14 +664,14 @@ a.eq-grp-name {
 }
 
 .nm-side b {
-  font-size: 1.75rem;
+  font-size: var(--t6);
   line-height: 1;
 }
 
 .nm-side > span {
   grid-column: 1 / -1;
   margin-top: 6px;
-  font-size: 0.875rem;
+  font-size: var(--t2);
   color: var(--ink-2);
 }
 
@@ -737,7 +737,7 @@ a.eq-grp-name {
 }
 
 .nm-coach-meta {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-3);
 }
 
@@ -759,7 +759,7 @@ a.eq-grp-name {
   min-width: 38px;
   text-align: right;
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: var(--t2);
 }
 
 .eq-grp-name .avail {

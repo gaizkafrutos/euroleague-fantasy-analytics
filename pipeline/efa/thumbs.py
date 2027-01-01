@@ -35,6 +35,15 @@ PHOTO_WIDTH = 96
 #: Los escudos van con `object-fit: contain` y 5 px de relleno en 36 px.
 CREST_WIDTH = 72
 WEBP_QUALITY = 80
+#: Figura recortada, sin el aire transparente de alrededor: `carteles/` para un
+#: jugador a pantalla completa (unos 320 px) y `cromos/` para la cuadrícula.
+POSTER_WIDTH = 480
+CARD_WIDTH = 220
+#: Carpetas con la figura recortada en vez de la foto entera.
+TRIMMED = ("carteles", "cromos")
+#: Alto máximo de la figura, en anchos: unas fotos llegan a la cintura y otras a
+#: la rodilla, y así todos quedan a la misma escala.
+TRIM_RATIO = 1.45
 
 Fetch = Callable[[str], bytes]
 
@@ -61,6 +70,23 @@ def make_thumb(content: bytes, width: int) -> bytes:
             image = image.resize((width, height), Image.Resampling.LANCZOS)
         out = io.BytesIO()
         image.save(out, "WEBP", quality=WEBP_QUALITY, method=6)
+    return out.getvalue()
+
+
+def make_cutout(content: bytes, width: int) -> bytes:
+    """WebP de la figura: sin bordes transparentes y cortada a la misma altura."""
+    from PIL import Image
+
+    with Image.open(io.BytesIO(content)) as image:
+        image = image.convert("RGBA")
+        box = image.getchannel("A").point(lambda alpha: 255 if alpha > 40 else 0).getbbox()
+        image = image.crop(box) if box else image
+        image = image.crop((0, 0, image.width, min(image.height, round(image.width * TRIM_RATIO))))
+        if image.width > width:
+            height = max(1, round(image.height * width / image.width))
+            image = image.resize((width, height), Image.Resampling.LANCZOS)
+        out = io.BytesIO()
+        image.save(out, "WEBP", quality=76, method=6)
     return out.getvalue()
 
 
@@ -93,16 +119,25 @@ def build_thumbs(
         if manifest.get(rel) != url or not (root / rel).exists()
     }
 
-    def work(item: tuple[str, tuple[str, int]]) -> tuple[str, bytes | None]:
-        rel, (url, width) = item
+    # De cada foto salen hasta tres ficheros: se descarga una sola vez.
+    by_url: dict[str, list[tuple[str, int]]] = {}
+    for rel, (url, width) in pending.items():
+        by_url.setdefault(url, []).append((rel, width))
+
+    def work(item: tuple[str, list[tuple[str, int]]]) -> list[tuple[str, bytes | None]]:
+        url, files = item
         try:
-            return rel, make_thumb(fetch(url), width)
+            content = fetch(url)
+            return [
+                (rel, (make_cutout if rel.split("/")[0] in TRIMMED else make_thumb)(content, width))
+                for rel, width in files
+            ]
         except Exception as exc:  # noqa: BLE001 - una foto rota no tumba el build
-            log.warning("Miniatura %s sin generar (%s): %s", rel, url, exc)
-            return rel, None
+            log.warning("Miniaturas de %s sin generar: %s", url, exc)
+            return [(rel, None) for rel, _ in files]
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        results = list(pool.map(work, pending.items()))
+        results = [pair for pairs in pool.map(work, by_url.items()) for pair in pairs]
 
     for rel, data in results:
         if data is None:
@@ -150,6 +185,9 @@ def apply_thumbs(records: Iterable[dict[str, Any]], **kwargs: Any) -> None:
         image, crest = record.get("image"), record.get("clubCrest")
         if isinstance(image, str) and image:
             wanted[f"fotos/{record['id']}.webp"] = (image, PHOTO_WIDTH)
+            # La web deduce estas dos rutas de la de la miniatura (lib/photos.ts).
+            wanted[f"carteles/{record['id']}.webp"] = (image, POSTER_WIDTH)
+            wanted[f"cromos/{record['id']}.webp"] = (image, CARD_WIDTH)
         if isinstance(crest, str) and crest and record.get("club"):
             wanted[f"escudos/{record['club']}.webp"] = (crest, CREST_WIDTH)
 
