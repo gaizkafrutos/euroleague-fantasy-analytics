@@ -42,6 +42,7 @@ from efa.config import (
 from efa.context import player_positions, season_boxscores, season_gamelog, season_label
 from efa.demo import has_demo_data
 from efa.gamelogs import build_coach_gamelog, build_gamelog, team_minutes_share
+from efa.ingest.coach_photos import load_coach_photos
 from efa.ingest.official import load_archive_people, load_reference
 from efa.ingest.prices import last_check, latest_snapshot, load_snapshots
 from efa.ingest.roster import current_round
@@ -216,6 +217,11 @@ def headshot_index(*seasons: str) -> dict[str, str]:
                     url = _pick_image(player.get("images"), person.get("images"))
                     if code and url:
                         index.setdefault(code, url)
+
+    # Los entrenadores: la API no trae su foto (ver ingest/coach_photos.py).
+    for season in seasons:
+        for code, url in load_coach_photos(season).items():
+            index.setdefault(code, url)
 
     return index
 
@@ -757,6 +763,11 @@ def build(*, budget: float = ROSTER_BUDGET) -> dict[str, Any]:
 
     # Avatares de 30-36 px: miniaturas propias en vez de los PNG de 750 KB.
     apply_thumbs(records)
+    # El original de un entrenador es de un servidor que la web no autoriza
+    # (CSP): se publica la copia propia o nada.
+    for record in records:
+        if record.get("isCoach"):
+            record["image"] = None
 
     write_json("players.json", records)
     write_json("details.json", details)

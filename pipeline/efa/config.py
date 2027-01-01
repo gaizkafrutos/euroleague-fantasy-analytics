@@ -72,6 +72,8 @@ FANTAKING_ORIGIN = "https://euroleaguefantasy.euroleaguebasketball.net"
 EUROLEAGUE_API_BASE = "https://api-live.euroleague.net/v2"
 #: API "live" (la del marcador en directo): jugada a jugada y tiros con coordenadas.
 LIVE_API_BASE = "https://live.euroleague.net/api"
+#: Web oficial: lo único que trae la foto de los entrenadores.
+OFFICIAL_SITE = "https://www.euroleaguebasketball.com"
 
 # Parte de lesiones (BasketNews, actualizado a diario). Ninguna API del
 # proyecto trae lesiones ni convocatorias.
