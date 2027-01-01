@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 
 import Header from "@/components/ui/Header";
@@ -96,6 +97,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <MobileNav />
+        {/* Solo en Vercel: el script sale de su propio dominio (/_vercel/…), que
+            en local no existe y dejaba un 404 en la consola. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );
