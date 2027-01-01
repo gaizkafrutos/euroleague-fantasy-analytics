@@ -63,12 +63,14 @@ export function verdictFor(player: Player): Verdict {
       direction: -1,
       weight: 0.7,
       clause: "está en duda para la próxima jornada",
-      reason: `${player.availability?.label ?? "En duda"}: su proyección cuenta la mitad`,
+      reason: `${player.availability?.label ?? "En duda"}: quien está así juega ${percent(player.playProb ?? null)} de las veces`,
     });
   }
 
   /* ------------------------------------------------- precio contra rendimiento */
-  if (valuePct !== null) {
+  // De baja o en duda proyecta menos porque quizá no juegue: eso no dice si vale
+  // lo que cuesta.
+  if (valuePct !== null && !level) {
     if (valuePct >= 0.72) {
       signals.push({
         direction: 1,
@@ -87,7 +89,7 @@ export function verdictFor(player: Player): Verdict {
   }
 
   /* --------------------------------------------------------- volumen de puntos */
-  if (projPct !== null) {
+  if (projPct !== null && !level) {
     if (projPct >= 0.85) {
       signals.push({
         direction: 1,
@@ -112,7 +114,10 @@ export function verdictFor(player: Player): Verdict {
       direction: up ? 1 : -1,
       weight: 0.5 + Math.min(Math.abs(minutesTrend) * 12, 0.45),
       clause: up ? "está ganando sitio en la rotación" : "está perdiendo sitio en la rotación",
-      reason: `${signed(minutesTrend * 100, 1)} puntos de cuota de minutos`,
+      reason:
+        typeof player.perf.minutesTrend === "number"
+          ? `${num(Math.abs(player.perf.minutesTrend))} minutos ${up ? "más" : "menos"} en sus últimos cinco partidos`
+          : `${signed(minutesTrend * 100, 1)} % de los minutos de su equipo`,
     });
   }
 
@@ -124,14 +129,14 @@ export function verdictFor(player: Player): Verdict {
         direction: 1,
         weight: 0.34,
         clause: "es de los que no te dan sustos",
-        reason: `Regularidad ${percent(consistency)}`,
+        reason: `De un partido a otro varía unos ${num(player.perf.fpStd)} puntos`,
       });
     } else if (consistency <= 0.45) {
       signals.push({
         direction: -1,
         weight: 0.32,
         clause: "es una lotería de una jornada a otra",
-        reason: `Regularidad ${percent(consistency)} · desviación ${num(player.perf.fpStd)} pts`,
+        reason: `De un partido a otro varía unos ${num(player.perf.fpStd)} puntos`,
       });
     }
   }
@@ -206,11 +211,5 @@ export function coachVerdict(player: Player, team: Team | null | undefined): Ver
       ? `${name}${record ? `, ${record},` : ""} sale por detrás ante ${rival}: el entrenador puede restar.`
       : `${name}${record ? `, ${record},` : ""} ante ${rival}, un partido abierto: el entrenador puede sumar o restar.`;
 
-  const reasons = [
-    `${percent(next.winProb)} de ganar`,
-    `margen esperado ${signed(next.expectedMargin)}`,
-    typeof player.projectedFp === "number" ? `proyección de ${num(player.projectedFp)} puntos` : null,
-  ].filter((reason): reason is string => Boolean(reason));
-
-  return { tone: favourite ? "good" : underdog ? "warn" : "neutral", headline, reasons };
+  return { tone: favourite ? "good" : underdog ? "warn" : "neutral", headline, reasons: [] };
 }

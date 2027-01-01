@@ -25,8 +25,12 @@ test("con uno solo se propone rival, y tocarlo monta el duelo", async ({ page })
 
 test("«Cambiar» abre el buscador y sustituye a ese jugador", async ({ page }) => {
   await page.goto("/comparar?ids=3766,3805");
-  await page.getByRole("button", { name: /^Cambiar a/ }).first().tap();
   const sheet = page.getByRole("dialog", { name: "Añadir jugador a la comparación" });
+  // Con las pruebas a la vez, el toque puede llegar antes que el JavaScript.
+  await expect(async () => {
+    await page.getByRole("button", { name: /^Cambiar a/ }).first().tap({ timeout: 2000 });
+    await expect(sheet).toBeVisible({ timeout: 2000 });
+  }).toPass();
   await sheet.getByRole("combobox").fill("real madrid");
   await sheet.getByRole("option").first().tap();
   await expect(page).toHaveURL(/ids=(?!3766)\d+(,|%2C)3805$/);

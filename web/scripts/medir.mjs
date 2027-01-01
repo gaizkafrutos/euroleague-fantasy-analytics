@@ -34,7 +34,7 @@ const PAGES = [
   { path: "/mi-equipo", taps: ["button:has-text('Montar el mejor equipo')", ".court .tok", "button:has-text('Mover')", ".once-row .tok"] },
   { path: "/comparar?ids=3766,3805", taps: [".duel-go .add-squad", ".duel-rivals li:nth-child(2) button", ".duel-who button"] },
   { path: "/equipos/RED", taps: [".coach .add-squad", ".profile-all summary"] },
-  { path: "/jugador/3770", taps: ["summary", "[data-inp]"] },
+  { path: "/jugador/3770", taps: [".bubble", ".profile-fold summary"] },
 ];
 
 const median = (list) => {

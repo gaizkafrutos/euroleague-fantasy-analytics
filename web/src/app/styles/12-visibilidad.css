@@ -37,10 +37,6 @@
   display: none;
 }
 
-.ficha-meta .add-squad {
-  min-height: 30px;
-}
-
 /* Notas dentro de <dl>: antes eran <span>/<small> sueltos junto a dt y dd, que
    el HTML no admite (axe "definition-list"). Ahora son <dd class="dl-note">. */
 dl dd.dl-note {
@@ -52,11 +48,6 @@ dl dd.dl-note {
   line-height: 1.35;
   letter-spacing: normal;
   color: var(--ink-muted);
-}
-
-.ficha-band-grid dd.dl-note {
-  font-size: var(--t1);
-  color: var(--brand-ink);
 }
 
 .game-log table.data td:first-child,
@@ -100,15 +91,4 @@ main p a:not([class]),
 .cancha-section-head h2,
 .cancha .card-title {
   font-size: var(--t4);
-}
-
-/* Fichar y Comparar, el mismo alto y el mismo radio: en escritorio uno medía
-   36 px y el otro 44, y se leían como dos piezas de sitios distintos. */
-.ficha-actions .add-squad,
-.ficha-actions .ficha-compare {
-  min-height: 44px;
-  padding-block: 0;
-  padding-inline: 18px;
-  border-radius: var(--radius);
-  font-size: var(--t3);
 }

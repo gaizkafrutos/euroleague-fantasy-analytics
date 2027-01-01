@@ -9,7 +9,6 @@
   touch-action: manipulation;
 }
 
-button:not(:disabled, .tok-pick),
 .chip,
 .button-primary,
 .button-ghost,
@@ -18,10 +17,6 @@ button:not(:disabled, .tok-pick),
 .eq-row,
 .wordmark {
   transition: scale var(--pulsa) ease-out, background-color 0.15s, color 0.15s, border-color 0.15s, filter 0.15s;
-}
-
-:is(button:not(:disabled, .tok-pick), .chip, .button-primary, .button-ghost, .tabbar-item, .wordmark):active {
-  scale: 0.95;
 }
 
 /* Lo ancho, menos: un 5 % de una fila entera marea. */

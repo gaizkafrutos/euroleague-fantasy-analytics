@@ -66,7 +66,7 @@ export default async function TeamPage({ params }: { params: Promise<{ code: str
       </div>
       <Roster club={team.code} roster={roster} minGames={minGames} />
       <Profile team={team} />
-      <Fixtures team={team} />
+      <Fixtures fixtures={team.fixtures} />
       <p className="shell club-foot">
         <Link href="/equipos">Todos los equipos</Link>
         <Link href="/metodologia">Cómo se calcula</Link>

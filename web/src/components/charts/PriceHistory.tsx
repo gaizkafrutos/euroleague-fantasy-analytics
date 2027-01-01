@@ -176,7 +176,7 @@ export default function PriceHistory({ points, height = 220 }: Props) {
           x={x(points.length - 1)}
           y={y(current) - 12}
           textAnchor="end"
-          className="bar-label"
+          className="bar-label is-over"
         >
           {credits(current)}
         </text>

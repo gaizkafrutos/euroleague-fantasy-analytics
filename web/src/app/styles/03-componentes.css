@@ -88,15 +88,6 @@
   white-space: nowrap;
 }
 
-/* La cabecera de la ficha de jugador se queda como estaba. */
-.ficha-meta .badge {
-  padding: 3px 9px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  background: var(--bg-sunken);
-  font-size: var(--t1);
-}
-
 /* La posición no lleva color: se dice con la letra y se filtra. */
 .pos-G,
 .pos-F,

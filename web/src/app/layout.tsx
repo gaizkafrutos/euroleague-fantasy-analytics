@@ -3,12 +3,14 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 
 import Header from "@/components/ui/Header";
+import Lab from "@/components/ui/Lab";
 import MobileNav from "@/components/ui/MobileNav";
 import { meta } from "@/lib/data";
 import { checkedLater, dateTime } from "@/lib/format";
 import { searchIndex } from "@/lib/search-index";
 import PriceNotice from "@/components/ui/PriceNotice";
 import { body, display, poster } from "@/lib/fonts";
+import { LAB_EARLY } from "@/lib/lab";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
@@ -68,6 +70,10 @@ export const viewport: Viewport = {
   themeColor: "#0a0a0b",
 };
 
+/** El selector de pruebas sale en la vista previa de Vercel (y en local con
+ *  `LAB=1`), nunca en la web publicada. */
+const LAB = process.env.VERCEL_ENV === "preview" || process.env.LAB === "1";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // `data-scroll-behavior`: el CSS pone `scroll-behavior: smooth` en <html>, y
   // este atributo le dice a Next que es intencionado, para que no lo desactive
@@ -80,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body>
+        {LAB ? <script dangerouslySetInnerHTML={{ __html: LAB_EARLY }} /> : null}
         <a className="skip-link" href="#contenido">
           Saltar al contenido
         </a>
@@ -108,6 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <MobileNav />
+        {LAB ? <Lab /> : null}
         {/* Solo en Vercel: el script sale de su propio dominio (/_vercel/…), que
             en local no existe y dejaba un 404 en la consola. */}
         {process.env.VERCEL ? <Analytics /> : null}

@@ -43,6 +43,13 @@ El próximo partido de un club es la misma escena (`team/MatchScene.tsx`): en el
 la grieta corta en horizontal y en escritorio en vertical. Los diez partidos de la
 jornada, en `/equipos`, son franjas. El escudo va siempre sobre un círculo blanco.
 
+## Las burbujas
+
+En la ficha, las medias flotan alrededor de la foto (`player/Bubbles.tsx`): disco del
+color del texto de la pista y cifra del color del club. El aro se llena según a cuántos
+de su puesto supera, y el movimiento lo repite: no hay movimiento que no diga algo. Lo
+que se pulsa está quieto; flota el dibujo.
+
 ## Un puesto, no un percentil
 
 «3.º de 20» se entiende; «p88» no. Un equipo se cuenta con puestos y con una escalera

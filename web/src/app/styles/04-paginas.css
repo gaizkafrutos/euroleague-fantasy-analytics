@@ -62,60 +62,6 @@
   color: var(--ink-muted);
 }
 
-/* --------------------------------------------------------------------------
-   Veredicto
-   -------------------------------------------------------------------------- */
-.verdict-headline {
-  margin: 0;
-  font-family: var(--font-title);
-  font-size: var(--t5);
-  font-weight: 600;
-  line-height: 1.2;
-  max-width: 30ch;
-  text-wrap: balance;
-}
-
-/* Cada razón es una pieza: con puntos entre medias, al partir la línea el
-   punto empezaba la siguiente. */
-.verdict-reasons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
-}
-
-.verdict-reasons li {
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--bg-sunken);
-  font-size: var(--t2);
-  line-height: 1.35;
-  color: var(--ink-2);
-}
-
-/* --------------------------------------------------------------------------
-   Ficha de jugador
-   -------------------------------------------------------------------------- */
-
-.crumb {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: var(--t2);
-  font-weight: 500;
-  color: var(--ink-muted);
-  padding: 6px 0;
-  transition: color 0.15s;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .crumb:hover {
-    color: var(--ink);
-  }
-}
-
 .provenance {
   margin: 16px 0 0;
   font-size: var(--t1);
@@ -153,24 +99,6 @@
   margin: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-.fixture-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.fixture-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  border-top: 1px solid var(--hairline);
-}
-
-.fixture-list li:first-child {
-  border-top: 0;
 }
 
 /* --------------------------------------------------------------------------

@@ -1,5 +1,5 @@
-/** Los cinco partidos que vienen y a quién de este club le convienen: junta el
- *  calendario con lo que concede cada rival. */
+/** Los partidos que vienen y a quién le convienen: junta el calendario con lo que
+ *  concede cada rival. En la ficha de un jugador, solo lo de su puesto. */
 import Link from "next/link";
 import type { CSSProperties } from "react";
 
@@ -19,13 +19,26 @@ function favours(rival: Team | undefined): string {
   return value >= 1.05 ? `Regala a ${PLURAL[pos]}: +${num((value - 1) * 100, 0)} %` : "No regala a ningún puesto";
 }
 
-export default function Fixtures({ team }: { team: Team }) {
-  if (!team.fixtures.length) return null;
+/** «+7 % para aleros». */
+export function gift(rival: Team | undefined, position: Position): string {
+  const index = rival?.allowed?.index?.[position];
+  if (typeof index !== "number") return "";
+  const change = Math.round((index - 1) * 100);
+  return change ? `${change > 0 ? "+" : "−"}${Math.abs(change)} % para ${PLURAL[position]}` : `Lo normal para ${PLURAL[position]}`;
+}
+
+interface Props {
+  fixtures: Team["fixtures"];
+  position?: Position | null;
+}
+
+export default function Fixtures({ fixtures, position = null }: Props) {
+  if (!fixtures.length) return null;
   return (
     <section className="ahead shell">
-      <h2>Lo que le viene</h2>
+      <h2>{position ? "Después" : "Lo que le viene"}</h2>
       <ol>
-        {team.fixtures.map((fixture) => {
+        {fixtures.map((fixture) => {
           const rival = getTeam(fixture.opponent);
           const { bg, ink } = clubColor(fixture.opponent);
           const net = rival?.box?.netRating;
@@ -43,7 +56,7 @@ export default function Fixtures({ team }: { team: Team }) {
                 <small>
                   J{fixture.round} · {dateShort(fixture.date)}
                 </small>
-                <span className="ahead-gift">{favours(rival)}</span>
+                <span className="ahead-gift">{position ? gift(rival, position) : favours(rival)}</span>
                 {typeof net === "number" ? <span className="ahead-rank">{rankOf(net, nets)}.º de {nets.length}</span> : null}
               </Link>
             </li>
