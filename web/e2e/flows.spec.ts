@@ -106,16 +106,41 @@ test("móvil: las listas del mercado y las vistas de Mi equipo cambian al tocar"
   await expect(page.getByRole("heading", { name: "Quinteto" })).toBeHidden();
 });
 
-test("portada: el fichaje del día es el primer chollo de Mercado y se ficha de verdad", async ({ page }) => {
+test("portada: el vídeo arranca solo, se puede parar y el final lleva a montar el equipo", async ({ page }) => {
   await page.goto("/");
-  const day = page.locator(".dia");
-  const name = await day.locator(".dia-quien a").innerText();
-  await day.getByRole("button", { name: `Fichar a ${name}` }).click();
-  await expect(day.getByRole("button", { name: `Quitar a ${name} de tu equipo` })).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("efa-squad") ?? "{}").ids.length)).toBe(1);
+  const clip = page.locator("video.stage-video");
+  await expect.poll(() => clip.evaluate((node: HTMLVideoElement) => !node.paused && node.currentTime > 0)).toBe(true);
+  await page.getByRole("button", { name: "Pausar el vídeo de fondo" }).click();
+  await expect(page.getByRole("button", { name: "Reproducir el vídeo de fondo" })).toBeVisible();
+  expect(await clip.evaluate((node: HTMLVideoElement) => node.paused)).toBe(true);
 
-  await page.goto("/mercado");
-  await expect(page.getByRole("link", { name }).first()).toBeVisible();
-  const first = await page.evaluate(() => document.querySelector('main a[href^="/jugador/"]')?.textContent);
-  expect(first).toContain(name);
+  for (const width of [375, 390, 430, 768, 1280]) {
+    await page.setViewportSize({ width, height: 700 });
+    const cut = await page.locator(".is-epic p span").evaluateAll((lines) => {
+      const range = document.createRange();
+      return lines.filter((line) => {
+        range.selectNodeContents(line);
+        return range.getBoundingClientRect().right > window.innerWidth - 12;
+      }).length;
+    });
+    expect(cut, `frases cortadas a ${width} px`).toBe(0);
+  }
+
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await page.locator(".is-last").getByRole("link", { name: "Montar mi equipo" }).click();
+  await page.waitForURL(/\/mi-equipo$/);
+});
+
+test.describe("con movimiento reducido", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+  test("portada: no se descarga el vídeo y las frases se leen", async ({ page }) => {
+    const videos: string[] = [];
+    page.on("request", (request) => {
+      if (/\.(webm|mp4)$/.test(request.url())) videos.push(request.url());
+    });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByText("Conviértete")).toBeVisible();
+    expect(videos).toEqual([]);
+  });
 });

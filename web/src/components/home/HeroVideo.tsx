@@ -2,57 +2,67 @@
 
 /** El mate en bucle de la portada.
  *
- *  El póster es el primer fotograma y se pinta con la página; el vídeo no se
- *  pide hasta que todo lo demás ha cargado, así que no retrasa nada. Nunca con
- *  `prefers-reduced-motion` ni con ahorro de datos, se para fuera de pantalla y
- *  siempre hay botón para pararlo (WCAG 2.2.2: movimiento de más de 5 s). */
+ *  El vídeo va escrito en el HTML con `autoplay`, así que el navegador lo pide
+ *  y lo arranca sin esperar al JavaScript: antes tardaba casi 3 s con una red
+ *  lenta. Va como HTML literal porque React no escribe `muted` como atributo, y
+ *  sin él ni iPhone ni Chrome dejan que arranque solo. El póster es su primer
+ *  fotograma: se ve mientras tanto y no hay salto.
+ *
+ *  Con `prefers-reduced-motion` no se descarga (el `media` de las fuentes); con
+ *  ahorro de datos se para. Fuera de pantalla se detiene y siempre hay botón
+ *  para pararlo (WCAG 2.2.2: movimiento de más de 5 s).
+ *
+ *  Los ficheros se guardan un año en el navegador (next.config.mjs): si cambia
+ *  el vídeo, cambia el número del nombre. */
 import { useEffect, useRef, useState } from "react";
+
+const CALM = "(prefers-reduced-motion: no-preference)";
+const VIDEO = `<video class="stage-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source media="${CALM}" src="/portada/mate-1.webm" type='video/webm; codecs="vp9"'><source media="${CALM}" src="/portada/mate-1.mp4" type="video/mp4"></video>`;
 
 export default function HeroVideo() {
   const stage = useRef<HTMLDivElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(true);
   // Si el visitante lo para, se queda parado: ni el scroll ni volver a la
   // pestaña lo arrancan de nuevo.
   const userPaused = useRef(false);
 
   useEffect(() => {
-    const clip = video.current;
     const node = stage.current;
-    if (!clip || !node) return;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || saveData) {
-      userPaused.current = true;
-      return;
-    }
+    const clip = node?.querySelector("video");
+    if (!node || !clip) return;
+    const sync = () => setPlaying(!clip.paused);
+    clip.addEventListener("play", sync);
+    clip.addEventListener("pause", sync);
 
-    // React no pinta `muted` como atributo y iOS lo exige para reproducir solo.
-    clip.muted = true;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    if (saveData || !matchMedia(CALM).matches) {
+      userPaused.current = true;
+      clip.pause();
+    }
+    sync();
+
     let inView = true;
-    const tryPlay = () => {
-      if (userPaused.current || document.hidden || !inView || document.readyState !== "complete") return;
+    const update = () => {
+      if (document.hidden || !inView) clip.pause();
       // Ahorro de batería o reproducción bloqueada: se queda el póster.
-      clip.play().catch(() => {});
+      else if (!userPaused.current && clip.paused) clip.play().catch(() => {});
     };
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry?.isIntersecting ?? true;
-      if (inView) tryPlay();
-      else clip.pause();
+      update();
     });
     observer.observe(node);
-    const onVisibility = () => (document.hidden ? clip.pause() : tryPlay());
-    document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("load", tryPlay);
-    tryPlay();
+    document.addEventListener("visibilitychange", update);
     return () => {
       observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("load", tryPlay);
+      document.removeEventListener("visibilitychange", update);
+      clip.removeEventListener("play", sync);
+      clip.removeEventListener("pause", sync);
     };
   }, []);
 
   function toggle() {
-    const clip = video.current;
+    const clip = stage.current?.querySelector("video");
     if (!clip) return;
     userPaused.current = !clip.paused;
     if (clip.paused) clip.play().catch(() => {});
@@ -60,27 +70,11 @@ export default function HeroVideo() {
   }
 
   return (
-    <div className="stage" ref={stage} data-playing={playing ? "" : undefined}>
+    <div className="stage" ref={stage}>
       <div className="stage-frame">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="stage-poster" src="/portada/mate-poster.webp" alt="" width={496} height={864} fetchPriority="high" />
-        <video
-          ref={video}
-          className="stage-video"
-          loop
-          muted
-          playsInline
-          preload="none"
-          disablePictureInPicture
-          disableRemotePlayback
-          aria-hidden
-          tabIndex={-1}
-          onPlaying={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-        >
-          <source src="/portada/mate.webm" type='video/webm; codecs="vp9"' />
-          <source src="/portada/mate.mp4" type="video/mp4" />
-        </video>
+        <img className="stage-poster" src="/portada/mate-1.webp" alt="" width={496} height={864} fetchPriority="high" />
+        <div dangerouslySetInnerHTML={{ __html: VIDEO }} />
         <button
           type="button"
           className="clip-toggle"
