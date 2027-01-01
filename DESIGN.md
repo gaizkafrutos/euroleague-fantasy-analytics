@@ -22,6 +22,16 @@ Una lista no es otra pantalla: es la misma baraja vista desde más lejos.
 - Se pasa de una a otra sin perder el sitio: la foto elegida viaja entre las dos.
 - Lo que ordena (fichar, capitán, entrenador, suben, minutos) es común a ambas.
 
+## La pista
+
+El escenario de una pantalla (`.is-pista`) y la cabecera comparten color,
+`--pista` y `--pista-tinta`. En Mercado es el club del jugador que se mira; en Mi
+equipo, el del capitán. Sin nadie, la pista es blanca.
+
+En Mi equipo la cifra de cada placa es lo que de verdad suma en ese sitio: el
+capitán ya doblado, el banquillo ya a la mitad. El fondo lo repite: color entero
+si suma entero, hasta media altura si suma la mitad.
+
 ## Cómo se enseña a un jugador
 
 Siempre estas cinco cosas, en este orden de importancia: **foto, nombre, club,

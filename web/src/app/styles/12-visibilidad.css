@@ -26,7 +26,6 @@
    -------------------------------------------------------------------------- */
 .eq-section-head p,
 .cancha-section-head p,
-.bench-head p,
 .section-head .card-note,
 .court-caption,
 .fxm-note,
@@ -60,22 +59,6 @@ dl dd.dl-note {
 .ficha-band-grid dd.dl-note {
   font-size: var(--t1);
   color: var(--brand-ink);
-}
-
-.cancha-figures dd.dl-note,
-.cancha-figures .is-credit dd.dl-note {
-  display: block;
-  margin-top: 6px;
-  color: var(--ink-muted);
-}
-
-.tok-proj .play-risk {
-  margin-left: 4px;
-  vertical-align: middle;
-}
-
-.tok-sub .turn-tag {
-  margin-left: 5px;
 }
 
 .game-log table.data td:first-child,
@@ -112,7 +95,6 @@ main p a:not([class]),
   /* Las explicaciones de cada módulo, de 12 a 14 px en el móvil: es donde se
      leen de pie y con una mano. */
   .card-note,
-  .bench-head p,
   .cancha-section-head p,
   .eq-section-head p {
     font-size: var(--t2);
@@ -127,12 +109,10 @@ main p a:not([class]),
 
 /* Escala de títulos de sección en Mi equipo: uno solo, como el resto. */
 .cancha-section-head h2,
-.bench-head h2,
 .cancha .card-title {
   font-size: var(--t4);
 }
 
-.cancha-figures dd em,
 .eq-factor dd em {
   font-size: max(0.5em, 12px);
 }

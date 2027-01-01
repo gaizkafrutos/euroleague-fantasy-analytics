@@ -33,12 +33,15 @@ test("mi equipo: montar el mejor equipo y vaciar", async ({ page }) => {
   expect(spent).toBeLessThanOrEqual(budget);
 
   await expect(page.getByRole("heading", { name: "Horquilla de la jornada" })).toBeVisible();
-  expect(parseEs(await figure(consola, "Proyección real").innerText())).toBeGreaterThan(0);
+  expect(parseEs(await consola.locator(".once-score .sr-only").innerText())).toBeGreaterThan(0);
 
   await page.getByRole("button", { name: "Vaciar" }).click();
   await expect(fichas).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Horquilla de la jornada" })).toHaveCount(0);
-  expect((await spending(consola)).spent).toBe(0);
+  // Sin nadie no se enseñan ceros: ni cifras ni gasto, solo cómo empezar.
+  await expect(consola.locator("dl.cancha-figures")).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("efa-squad") ?? "null"))).toMatchObject({ ids: [], coach: null });
+  await expect(page.getByRole("heading", { name: "Monta tu equipo" })).toBeVisible();
 });
 
 test("mercado: de la tabla a la nube y vuelta", async ({ page }) => {

@@ -31,7 +31,7 @@ const OUT = arg("json", null);
 const PAGES = [
   { path: "/", taps: [] },
   { path: "/mercado", taps: [".mk-strip button:nth-child(2)", ".mk-tabs button:nth-child(2)", ".mk-all", ".mk-tabs button:nth-child(4)"] },
-  { path: "/mi-equipo", taps: ["button:has-text('Montar el mejor equipo')", "[data-inp]"] },
+  { path: "/mi-equipo", taps: ["button:has-text('Montar el mejor equipo')", ".court .tok", "button:has-text('Mover')", ".once-row .tok"] },
   { path: "/comparar", taps: ["input[type=search]", "[data-inp]"] },
   { path: "/equipos/RED", taps: ["summary", "[data-inp]"] },
   { path: "/jugador/3770", taps: ["summary", "[data-inp]"] },

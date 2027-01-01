@@ -300,6 +300,7 @@
 /* Al abrirse solo se ve el campo: la hoja es transparente y deja ver la página,
    que no se mueve ni cambia de alto. */
 .sb-sheet {
+  outline: 0;
   position: fixed;
   inset: 0 auto auto 0;
   top: var(--visible-top, 0px);

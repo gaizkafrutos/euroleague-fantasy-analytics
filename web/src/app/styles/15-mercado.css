@@ -2,7 +2,8 @@
    Mercado: la misma baraja de cerca (escenario) y de lejos (cromos).
    El color lo pone el club: `--pista` en el escenario, `--club` en cada cromo.
    -------------------------------------------------------------------------- */
-.mk {
+.mk,
+.once {
   --cab: calc(63px + env(safe-area-inset-top, 0px));
   --barra: calc(55px + env(safe-area-inset-bottom, 0px));
 }
@@ -17,7 +18,7 @@
   transition: background-color 0.35s ease;
 }
 
-:root:has(.pagina:not(.se-va) .mk-stage) .masthead {
+:root:has(.pagina:not(.se-va) .is-pista) .masthead {
   --ink: var(--pista-tinta);
   --ink-2: var(--pista-tinta);
   --ink-3: var(--pista-tinta);
@@ -591,7 +592,8 @@
 
 /* ----------------------------------------------------------- escritorio */
 @media (min-width: 761px) {
-  .mk {
+  .mk,
+  .once {
     --cab: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 1px);
     --barra: 0px;
   }

@@ -1,0 +1,954 @@
+/* --------------------------------------------------------------------------
+   Mi equipo: la cancha con el color del club del capitán (`--pista`), la cifra
+   arriba y los once debajo. `--pista` lo pone SquadConsole.tsx.
+   -------------------------------------------------------------------------- */
+.once-stage {
+  --ficha: var(--pista);
+  --sobre-ficha: var(--pista-tinta);
+  background: var(--bg-raised);
+  color: var(--ink);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow: clip;
+}
+
+.once-stage.is-pista {
+  background: var(--pista);
+  color: var(--pista-tinta);
+  --focus: var(--pista-tinta);
+}
+
+/* Un equipo guardado que aún se está leyendo: su sitio reservado, sin decir
+   «Monta tu equipo» ni pintar la pista de un color que va a cambiar. */
+:root.equipo-guardado:has(.once:not(.is-ready)) {
+  --pista: var(--bg-raised);
+  --pista-tinta: var(--ink);
+}
+
+.equipo-guardado .once:not(.is-ready) .once-head {
+  height: 239px;
+}
+
+.equipo-guardado .once:not(.is-ready) .fichar {
+  display: none;
+}
+
+.equipo-guardado .once:not(.is-ready) :is(.once-head, .once-stage .once-pane) {
+  visibility: hidden;
+}
+
+.once-stage .mk-tabs {
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------ la respuesta */
+.once-head {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 16px 4px;
+  text-align: center;
+}
+
+.once-head h1 {
+  margin: 0;
+  font: 600 var(--t3) / 1.3 var(--font);
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+
+.once-head .once-start {
+  font: 400 min(17vw, 5.5rem) / 0.95 var(--font-cartel);
+  text-transform: uppercase;
+  margin-block: 6px 4px;
+}
+
+.once-score {
+  position: relative;
+  display: block;
+  width: max-content;
+  margin: 0 auto;
+  font: 400 clamp(4.5rem, 21vw, 6.5rem) / 1.08 var(--font-cartel);
+  font-variant-numeric: normal;
+}
+
+.once-score small {
+  position: absolute;
+  left: calc(100% + 8px);
+  bottom: 20%;
+  font: 600 var(--t3) / 1 var(--font);
+}
+
+.once-score i {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 20%;
+  font: 400 var(--t5) / 1 var(--font-cartel);
+  opacity: 0;
+}
+
+.once-head p {
+  max-width: 42ch;
+  margin: 0;
+  font-size: var(--t2);
+  line-height: 1.45;
+}
+
+.once-better,
+.once-go {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--pista-tinta);
+  color: var(--pista);
+  font: inherit;
+  font-size: var(--t3);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.once-better {
+  font-size: var(--t2);
+}
+
+.once-go {
+  min-height: 50px;
+  margin-block: 8px 4px;
+}
+
+.once-best {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t2);
+  font-weight: 700;
+}
+
+.once-stage.is-short {
+  padding-bottom: 18px;
+}
+
+/* ---------------------------------------------------------------- la pista */
+.once-stage .once-pane {
+  position: relative;
+}
+
+.once-stage h2 {
+  position: absolute;
+  left: 16px;
+  top: 4px;
+  z-index: 1;
+  margin: 0;
+  font: 600 var(--t2) / 1.3 var(--font);
+  color: inherit;
+}
+
+.once-stage h2 span {
+  font-weight: 400;
+}
+
+.court {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-width: 620px;
+  margin-inline: auto;
+  padding: 20px 8px;
+}
+
+.court-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.court-lines * {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.26;
+  vector-effect: non-scaling-stroke;
+}
+
+.court-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2.5%;
+}
+
+/* El del medio, más cerca del aro arriba y más lejos abajo. */
+.court-row.of-3 > :nth-child(2) {
+  margin-bottom: 20px;
+}
+
+.court-row.of-3:last-child > :nth-child(2) {
+  margin-bottom: 0;
+}
+
+.court-row.of-3:last-child > :not(:nth-child(2)) {
+  margin-bottom: 18px;
+}
+
+/* ------------------------------------------------------------- un jugador */
+.tok {
+  position: relative;
+  flex: 0 1 31%;
+  min-width: 0;
+  max-width: 168px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.tok-shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.16;
+  overflow: hidden;
+}
+
+.tok-shot img {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  width: 92%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 220 / 319;
+  translate: -50% 0;
+}
+
+.tok-shot .is-crest,
+.cambio-shot .is-crest,
+.once-panel .is-crest {
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.tok-shot .is-crest {
+  top: 18%;
+  width: 62%;
+  padding: 9%;
+}
+
+.tok-plate {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 7px 8px 8px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.tok-plate b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t2);
+  line-height: 1.2;
+}
+
+.tok-figs {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.tok-proj {
+  font: 400 var(--t5) / 1 var(--font-cartel);
+}
+
+.tok-figs small {
+  font-size: var(--t1);
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.tok-turn,
+.tok-status {
+  position: absolute;
+  z-index: 1;
+  font-size: var(--t1);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tok-turn {
+  left: 4px;
+  top: 0;
+}
+
+.tok-status {
+  right: 0;
+  bottom: 0;
+  padding: 1px 7px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.tok.is-out img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* El capitán: más grande, con la placa al revés y su letrero encima. */
+.tok.is-captain {
+  flex-basis: 36%;
+  max-width: 200px;
+  z-index: 1;
+}
+
+.court-row.of-3 .tok:not(.is-captain) {
+  flex-basis: 30%;
+}
+
+.tok.is-captain .tok-shot {
+  overflow: visible;
+}
+
+.tok.is-captain .tok-shot img {
+  clip-path: inset(0 0 15% 0);
+}
+
+.tok-cap {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  padding: 4px 11px;
+  border-radius: 99px 99px 0 0;
+  background: var(--pista-tinta);
+  color: var(--pista);
+  font-size: var(--t2);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tok.is-captain .tok-plate {
+  background: var(--pista-tinta);
+  color: var(--pista);
+}
+
+.tok.is-captain .tok-proj {
+  font-size: var(--t6);
+}
+
+.tok.is-captain .tok-figs small {
+  color: inherit;
+}
+
+/* Un hueco: se toca para fichar ahí. */
+.tok.is-empty .tok-shot {
+  display: grid;
+  place-items: center;
+  border: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
+  border-bottom: 0;
+}
+
+.tok.is-empty svg {
+  width: 34px;
+  height: 34px;
+}
+
+.tok.is-empty .tok-plate {
+  background: var(--sobre-ficha);
+  color: var(--ficha);
+  text-align: center;
+}
+
+.once-band .tok.is-empty .tok-plate {
+  background: var(--bg-sunken);
+  color: var(--ink);
+}
+
+/* Elegido, y a quién se puede cambiar. */
+.tok.is-picked {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Se mueve lo de dentro: el botón se queda quieto bajo el dedo. */
+.tok.is-target > * {
+  animation: once-late 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes once-late {
+  to {
+    translate: 0 -4px;
+  }
+}
+
+/* --------------------------------------------------------- los que no están
+   en la pista: color entero si suman todo, medio si suman la mitad */
+.once-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 26px;
+  padding: 22px 16px 8px;
+}
+
+.once-row h2,
+.once-money h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--t4);
+}
+
+.once-row h2 b {
+  flex: none;
+  white-space: nowrap;
+  font: 400 var(--t6) / 1 var(--font-cartel);
+}
+
+.once-row p {
+  margin: 0 0 12px;
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.once-row > div {
+  display: grid;
+  gap: 8px;
+}
+
+.once-row.is-full > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.once-row.is-half > div {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.once-row .tok {
+  max-width: none;
+}
+
+.once-row .tok:not(.is-empty) .tok-shot {
+  background: var(--club);
+  color: var(--sobre);
+}
+
+.once-row.is-full .tok-shot {
+  aspect-ratio: 1.34;
+}
+
+.once-row.is-full .tok-shot img {
+  width: 66%;
+}
+
+.once-row.is-full .tok-shot .is-crest {
+  top: 14%;
+  width: 46%;
+  padding: 6%;
+}
+
+.once-row .tok-plate {
+  background: var(--bg-raised);
+}
+
+.once-row.is-half .tok:not(.is-empty) .tok-shot {
+  background: linear-gradient(to top, var(--club) 50%, var(--bg-sunken) 50%);
+  color: var(--ink);
+}
+
+.once-row.is-half .tok-plate {
+  padding: 6px 6px 7px;
+}
+
+.once-row.is-half .tok-figs {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.once-manual {
+  margin: 0;
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+/* ---------------------------------------------------------------- créditos */
+.cancha-figures {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.cancha-figures > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.cancha-figures dt {
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.cancha-figures dd {
+  margin: 0;
+  font: 400 var(--t6) / 1.1 var(--font-cartel);
+}
+
+.cancha-figures em {
+  font: 400 var(--t3) / 1 var(--font-cartel);
+  color: var(--ink-2);
+}
+
+.cancha-figures .is-bad dd {
+  color: var(--neg);
+}
+
+.once-budget {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.once-money h2 + .once-budget {
+  margin-top: 12px;
+}
+
+.once-budget .input {
+  width: 100%;
+}
+
+.once-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ------------------------------------------------- cambios y análisis */
+.once-more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-top: 24px;
+}
+
+.once-gain {
+  margin: 0 0 4px;
+  font: 400 clamp(2.5rem, 11vw, 4rem) / 1 var(--font-cartel);
+  text-transform: uppercase;
+}
+
+.cambios {
+  display: grid;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.cambio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cambio-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+
+.cambio-pair + .cambio-pair {
+  margin-top: 8px;
+}
+
+.cambio-side {
+  display: grid;
+  gap: 5px;
+}
+
+.cambio-shot {
+  position: relative;
+  display: block;
+  height: 84px;
+  background: var(--club);
+  overflow: hidden;
+}
+
+.cambio-shot img {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 84px;
+  max-width: none;
+  translate: -50% 0;
+}
+
+.cambio-shot .is-crest {
+  top: 14px;
+  width: 56px;
+  padding: 8px;
+}
+
+.cambio-side:not(.is-in) .cambio-shot {
+  background: var(--bg-sunken);
+}
+
+.cambio-side:not(.is-in) img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.cambio-side > span:last-child {
+  display: grid;
+  min-width: 0;
+}
+
+.cambio-side b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t2);
+}
+
+.cambio-side small,
+.cambio-note,
+.cambio-gain small {
+  font-size: var(--t1);
+  color: var(--ink-2);
+}
+
+.cambio-gain {
+  display: grid;
+  justify-items: end;
+}
+
+.cambio-gain b {
+  font: 400 var(--t6) / 1 var(--font-cartel);
+  color: var(--pos);
+}
+
+/* ------------------------------------------------- opciones del elegido */
+.once-panel {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 460px;
+  padding: 10px 12px 12px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  --focus: var(--bg);
+  box-shadow: var(--shadow-float);
+}
+
+.once-panel.is-moving {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  padding-block: 4px;
+}
+
+.once-panel.is-moving .once-panel-who a,
+.once-panel.is-moving .once-panel-do {
+  display: none;
+}
+
+.once-panel.is-moving p {
+  flex: 1;
+  margin: 0;
+}
+
+.once-panel.is-moving .once-panel-close {
+  margin: 0;
+}
+
+.once-panel:focus {
+  outline: 0;
+}
+
+.once-panel-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.once-panel-who a {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.once-panel-who img {
+  flex: none;
+  width: 52px;
+  height: 56px;
+  object-fit: cover;
+  object-position: top;
+  background: var(--club);
+}
+
+.once-panel-who .is-crest {
+  width: 52px;
+  height: 52px;
+  padding: 7px;
+  object-fit: contain;
+}
+
+.once-panel-who span {
+  display: grid;
+  min-width: 0;
+}
+
+.once-panel-who b {
+  font-size: var(--t4);
+  line-height: 1.2;
+}
+
+.once-panel-who small {
+  font-size: var(--t2);
+}
+
+.once-panel-close {
+  flex: none;
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.once-panel p {
+  margin: 8px 0 0;
+  font-size: var(--t2);
+  line-height: 1.4;
+}
+
+.once-panel p.is-bad {
+  font-weight: 700;
+}
+
+.once-panel-do {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.once-panel-do:empty {
+  display: none;
+}
+
+.once-panel-do .button-ghost {
+  flex: 1;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent);
+  background: none;
+  color: inherit;
+  font-size: var(--t2);
+}
+
+/* ----------------------------------------------------- móvil: una vista */
+@media (max-width: 760px) {
+  .once-pane:not(.is-active),
+  .once-stage.is-short :is(.once-better, .once-best) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .plan-limit {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .plan-limit button {
+    padding-inline: 0;
+    white-space: nowrap;
+  }
+}
+
+/* ------------------------------------------------------------ escritorio */
+@media (min-width: 761px) {
+  .equipo-guardado .once:not(.is-ready) .once-head {
+    height: 219px;
+  }
+}
+
+@media (min-width: 900px) {
+  .once-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(400px, 1fr);
+  }
+
+  .once-stage {
+    position: sticky;
+    top: var(--cab);
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--cab));
+  }
+
+  .once-stage .once-pane {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  /* La cifra a un lado y lo que significa al otro: así cabe entera la cancha. */
+  .once-head:not(:has(.once-start)) {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: start;
+    align-items: center;
+    column-gap: 84px;
+    padding: 14px 32px 0;
+    text-align: left;
+  }
+
+  .once-head:not(:has(.once-start)) h1 {
+    grid-row: span 2;
+  }
+
+  .once-head:not(:has(.once-start)) .once-score {
+    margin: 0;
+  }
+
+  .once-head:not(:has(.once-start)) p {
+    align-self: end;
+  }
+
+  .once-head:not(:has(.once-start)) > :last-child {
+    align-self: start;
+  }
+
+  /* Las figuras crecen con el alto de la ventana: la cancha cabe entera. */
+  .court {
+    --tok: clamp(112px, calc((100svh - var(--cab) - 300px) * 0.35), 200px);
+    max-width: calc(var(--tok) * 4);
+  }
+
+  :root.equipo-guardado .once:not(.is-ready) .once-head {
+    height: 149px;
+  }
+
+  :is(.once.is-ready, :root:not(.equipo-guardado) .once) .once-head:has(.once-start) + .once-pane .court {
+    --tok: clamp(112px, calc((100svh - var(--cab) - 370px) * 0.35), 200px);
+  }
+
+  .court .tok {
+    max-width: var(--tok);
+  }
+
+  .court .tok.is-captain {
+    max-width: calc(var(--tok) * 1.18);
+  }
+
+  .once .sb.is-inline .sb-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .once-band {
+    padding: 28px clamp(20px, 3vw, 48px);
+  }
+
+  .once-head .once-start {
+    font-size: 5.5rem;
+  }
+
+  .once-more {
+    padding-block: 48px 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .cambio-shot {
+    height: 104px;
+  }
+
+  .cancha-panel > .cambios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+
+  .cambio-shot img:not(.is-crest) {
+    width: 104px;
+  }
+
+  .toast-region {
+    /* Al lado de la cancha, no encima: hay que ver a quién se mueve. */
+    justify-content: flex-end;
+    padding-right: clamp(20px, 3vw, 48px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .once-score i {
+    animation: once-sube 1.8s var(--sale);
+  }
+
+  .once-panel {
+    animation: toast-in 0.2s var(--sale);
+  }
+}
+
+@keyframes once-sube {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  18%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .once-stage {
+    transition: none;
+  }
+
+  .tok.is-target {
+    outline: 2px dashed currentColor;
+  }
+
+  .tok.is-target > * {
+    animation: none;
+  }
+}

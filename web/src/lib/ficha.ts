@@ -39,6 +39,11 @@ export interface Ficha {
 
 const POSITION: Record<string, string> = { G: "Base", F: "Alero", C: "Pívot" };
 
+/** «Rogkavopoulos»: lo que cabe en un cromo. */
+export function surnameOf(player: Player): string {
+  return prettyName((player.name ?? displayName(player)).split(",")[0]);
+}
+
 function warning(player: Player): string | null {
   if (player.isCoach) return null;
   if (player.availability?.level === "out") return "Baja";
@@ -61,7 +66,7 @@ export function toFicha(player: Player, minGames: number): Ficha {
     id: player.id,
     isCoach: player.isCoach,
     position: player.isCoach ? "" : (player.position ?? ""),
-    surname: prettyName((player.name ?? name).split(",")[0]),
+    surname: surnameOf(player),
     name,
     club,
     line: [club, player.isCoach ? "Entrenador" : POSITION[player.position ?? ""], player.schedule.next ? fixtureName(player.schedule.next) : null]

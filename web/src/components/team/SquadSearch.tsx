@@ -15,7 +15,8 @@
  *  saber —pasarse del presupuesto, estar de baja— se deja fichar y se avisa:
  *  la consola es para probar plantillas, no para impedirlas.
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { flushSync } from "react-dom";
 
 import SearchBox from "@/components/search/SearchBox";
 import Avatar from "@/components/ui/Avatar";
@@ -33,7 +34,7 @@ import {
 } from "@/lib/squad";
 import type { Player } from "@/lib/types";
 
-type Filter = "all" | "G" | "F" | "C" | "E";
+export type Filter = "all" | "G" | "F" | "C" | "E";
 
 const FILTERS: Array<{ key: Filter; label: string }> = [
   { key: "all", label: "Todos" },
@@ -52,6 +53,9 @@ interface Props {
   coach: Player | null;
   check: SquadCheck;
   onAdd: (id: number) => void;
+  /** Abre el buscador en un puesto, desde un hueco de la cancha: se elige a uno
+   *  y se vuelve a ella. */
+  opener?: RefObject<((filter: Filter) => void) | null>;
 }
 
 interface Verdict {
@@ -63,10 +67,24 @@ interface Verdict {
   warn: boolean;
 }
 
-export default function SquadSearch({ market, coaches, ids, coach, check, onAdd }: Props) {
+export default function SquadSearch({ market, coaches, ids, coach, check, onAdd, opener }: Props) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [announce, setAnnounce] = useState("");
+  const openBox = useRef<(() => void) | null>(null);
+  /** Abierto desde un hueco: con uno basta. */
+  const once = useRef(false);
+  useEffect(() => {
+    if (!opener) return;
+    opener.current = (wanted) => {
+      flushSync(() => setFilter(wanted));
+      once.current = true;
+      openBox.current?.();
+    };
+    return () => {
+      opener.current = null;
+    };
+  }, [opener]);
 
   // Ya ordenado por proyección: buscar "Real" es para fichar, no para leer, y
   // entre los que casan igual de bien manda el que más proyecta.
@@ -179,6 +197,11 @@ export default function SquadSearch({ market, coaches, ids, coach, check, onAdd 
         (free >= 0 ? `${credits(free)} libres` : `${credits(-free)} de más`),
     );
     setQuery("");
+    if (once.current) {
+      once.current = false;
+      setFilter("all");
+      return;
+    }
     return "stay" as const;
   }
 
@@ -233,6 +256,11 @@ export default function SquadSearch({ market, coaches, ids, coach, check, onAdd 
         placeholder="Nombre o club"
         query={query}
         onQuery={setQuery}
+        opener={openBox}
+        onClosed={() => {
+          once.current = false;
+          setFilter("all");
+        }}
         results={results}
         keyOf={(player) => player.id}
         isBlocked={(player) => !verdict(player).ok}
@@ -262,14 +290,14 @@ export default function SquadSearch({ market, coaches, ids, coach, check, onAdd 
 
 function Option({ player, outcome }: { player: Player; outcome: Verdict }) {
   return (
-    <span className="fichar-opt">
-      {player.image ? (
+    <span className="fichar-opt" data-fichar={player.id}>
+      {(player.thumb ?? player.image) ? (
         <Avatar src={player.thumb ?? player.image} name={player.name ?? player.marketName ?? "?"} />
-      ) : player.clubCrest ? (
+      ) : player.clubCrestThumb ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           className="avatar avatar-crest"
-          src={player.clubCrestThumb ?? player.clubCrest}
+          src={player.clubCrestThumb}
           alt=""
           loading="lazy"
         />

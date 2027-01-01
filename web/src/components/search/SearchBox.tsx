@@ -17,7 +17,7 @@
  *  `mousedown` solo se anula para que el campo no pierda el foco (y el teclado
  *  no se cierre) al tocar una fila.
  */
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { flushSync } from "react-dom";
 
 import { isSearching } from "@/lib/search";
@@ -51,6 +51,11 @@ interface Props<T> {
   footer?: (close: () => void) => ReactNode;
   /** Abrir con la tecla «/». */
   shortcut?: boolean;
+  /** Para abrirlo desde otro sitio de la página. Sin teclado: se abre para
+   *  elegir de una lista, y escribir queda a un toque. */
+  opener?: RefObject<(() => void) | null>;
+  /** La hoja del móvil se ha cerrado. */
+  onClosed?: () => void;
   /** «Cerrar» o, si se eligen varios, «Listo». */
   closeLabel?: string;
 }
@@ -74,6 +79,8 @@ export default function SearchBox<T>({
   footer,
   shortcut = false,
   closeLabel = "Cerrar",
+  opener,
+  onClosed,
 }: Props<T>) {
   const id = useId();
   const pageInput = useRef<HTMLInputElement>(null);
@@ -92,13 +99,28 @@ export default function SearchBox<T>({
 
   useVisibleViewport(sheet, sheetOpen);
 
-  function openSheet() {
+  function openSheet(typing = true) {
     // Todo dentro del mismo toque: el iPhone solo saca el teclado si el foco
     // llega mientras atiende el gesto. Por eso `flushSync` y no un efecto.
     flushSync(() => setSheetOpen(true));
     sheet.current?.showModal();
-    sheetInput.current?.focus();
+    if (typing) sheetInput.current?.focus();
+    else sheet.current?.focus();
   }
+
+  useEffect(() => {
+    if (!opener) return;
+    opener.current = () => {
+      if (trigger.current?.offsetParent) openSheet(false);
+      else {
+        pageInput.current?.scrollIntoView({ block: "center", behavior: "instant" });
+        pageInput.current?.focus({ preventScroll: true });
+      }
+    };
+    return () => {
+      opener.current = null;
+    };
+  });
 
   function open() {
     if (!folds || matchMedia("(max-width: 760px)").matches) {
@@ -260,7 +282,7 @@ export default function SearchBox<T>({
   const inline = desktop === "inline";
   return (
     <div className={`sb is-${desktop}${unfolded ? " is-unfolded" : ""}`}>
-      <button ref={trigger} type="button" className="sb-trigger" aria-haspopup="dialog" aria-label={query ? `${label}: ${query}` : label} onClick={open}>
+      <button ref={trigger} type="button" className="sb-trigger" aria-haspopup="dialog" aria-label={query ? `${label}: ${query}` : label} onClick={() => open()}>
         <Loupe />
         <span className={query ? undefined : "is-placeholder"}>{query || placeholder}</span>
       </button>
@@ -291,6 +313,7 @@ export default function SearchBox<T>({
       {sheetOpen ? (
         <dialog
           ref={sheet}
+          tabIndex={-1}
           className={`sb-sheet${sheetOn ? " is-on" : ""}`}
           aria-label={label}
           // Tocar la página que se ve detrás es tocar fuera: cierra.
@@ -299,6 +322,7 @@ export default function SearchBox<T>({
           }}
           onClose={() => {
             setSheetOpen(false);
+            onClosed?.();
             // Salvo donde buscar es filtrar, lo escrito no sobrevive a la hoja.
             if (desktop !== "field") onQuery("");
           }}

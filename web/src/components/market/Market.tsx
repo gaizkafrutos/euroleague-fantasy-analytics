@@ -385,7 +385,7 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
         <>
           {/* La cabecera de la web toma el color del club. */}
           <style>{`:root{--pista:${current.color};--pista-tinta:${current.ink}}`}</style>
-          <section className="mk-stage" aria-label={`Para la jornada: ${decision.label}`}>
+          <section className="mk-stage is-pista" aria-label={`Para la jornada: ${decision.label}`}>
             {tabs}
             {active ? (
               <button type="button" className="mk-need" onClick={() => filter(NO_FILTERS)} aria-label={`Quitar el filtro: ${need}`}>

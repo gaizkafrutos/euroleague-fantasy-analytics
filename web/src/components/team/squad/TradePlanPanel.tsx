@@ -1,8 +1,10 @@
 /** El plan de cambios de la jornada: cuántos cambios, qué pasos y lo que gana
  *  cada uno. Solo pinta: el plan se calcula en la consola. */
 import Explain from "@/components/ui/Explain";
-import { credits, displayName, num, positionLabel, signed } from "@/lib/format";
+import { credits, num, signed } from "@/lib/format";
 import { MIN_GAIN_PER_TRADE, TRADES_PER_ROUND, tradeWindow, type TradePlan } from "@/lib/squad";
+
+import SwapCard from "./SwapCard";
 
 export default function TradePlanPanel({
   round,
@@ -12,6 +14,7 @@ export default function TradePlanPanel({
   overBudget,
   planning,
   plan,
+  now,
   budget,
   onApply,
 }: {
@@ -23,6 +26,8 @@ export default function TradePlanPanel({
   overBudget: boolean;
   planning: boolean;
   plan: TradePlan | null;
+  /** Lo que suma ahora, con la alineación que se está viendo. */
+  now: number;
   budget: number;
   onApply: () => void;
 }) {
@@ -65,38 +70,22 @@ export default function TradePlanPanel({
           </p>
         ) : plan && plan.steps.length ? (
           <>
-            <ol className="plan-steps">
+            <p className="once-gain">
+              Gana {num(plan.after - now)} puntos
+            </p>
+            <ol className="cambios">
               {plan.steps.map((step, index) => (
-                <li key={index}>
-                  <div>
-                    {step.trades.map((trade) => (
-                      <div key={`${trade.out.id}-${trade.in.id}`} className="plan-trade">
-                        <span className="muted">Sale</span> {displayName(trade.out)}{" "}
-                        <span aria-hidden>→</span> <span className="muted">entra</span>{" "}
-                        <b>{displayName(trade.in)}</b>
-                        <i className="muted num">
-                          {" "}
-                          {trade.in.isCoach ? "entrenador" : positionLabel(trade.in.position)} ·{" "}
-                          {credits(trade.in.price)} ({signed(trade.costDelta)} cr)
-                        </i>
-                      </div>
-                    ))}
-                    {step.trades.length > 1 ? (
-                      <small className="muted">Van juntos: uno libera el dinero del otro.</small>
-                    ) : null}
-                  </div>
-                  <span className="plan-gain num">
-                    <b className="delta-up">{signed(step.gain)}</b>
-                    <i className="muted">→ {num(step.scored)}</i>
-                  </span>
-                </li>
+                <SwapCard key={index} trades={step.trades} gain={step.gain} />
               ))}
             </ol>
             <div className="plan-summary">
               <span className="num">
-                {num(plan.before)} → <b>{num(plan.after)}</b> pts ({signed(plan.after - plan.before)}) con{" "}
+                {num(now)} → <b>{num(plan.after)}</b> pts ({signed(plan.after - now)}) con{" "}
                 {plan.used} {plan.used === 1 ? "cambio" : "cambios"} · te quedan{" "}
                 {credits(budget - plan.spent)}
+                {plan.before - now > 0.05
+                  ? `. ${signed(plan.before - now)} son por volver a la alineación automática`
+                  : ""}
               </span>
               <button type="button" className="button-primary" onClick={onApply}>
                 Aplicar el plan

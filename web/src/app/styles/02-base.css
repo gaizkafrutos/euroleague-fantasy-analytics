@@ -141,15 +141,12 @@ table.data td.num,
 .court-q-value,
 .qm-value,
 .lineup-net b,
-.swap-gain b,
 .fichar-proj,
-.tok-proj,
 .srange-axis,
 .fxm-mean,
 .cancha-legend b,
 .eq-net,
 .eq-factor dd,
-.cancha-figures dd,
 .shots-profile dd,
 .tile-value,
 .single-reading-value {
@@ -165,7 +162,6 @@ table.data td.num,
 .tile-value,
 .single-reading-value,
 .srange-axis .is-mean,
-.cancha-figures dd,
 .nm-side b {
   font-variant-numeric: proportional-nums;
   font-feature-settings: "tnum" 0;
@@ -173,8 +169,7 @@ table.data td.num,
 }
 
 .tile-value,
-.single-reading-value,
-.cancha-figures dd {
+.single-reading-value {
   font-family: var(--font-cartel);
   font-weight: 400;
 }
@@ -383,6 +378,14 @@ table.data td.num,
 @media (max-width: 980px) {
   .wordmark-sub,
   .round-pill {
+    display: none;
+  }
+}
+
+/* En una tableta de pie no caben el nombre y las seis secciones: se queda el
+   símbolo, como en el móvil. */
+@media (max-width: 819px) {
+  .wordmark-text {
     display: none;
   }
 }
