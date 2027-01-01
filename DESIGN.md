@@ -55,7 +55,8 @@ no solo con color.
 - **Archivo** (`--font-title`, `--font-num`): títulos de sección y cifras en columna.
 - **Schibsted Grotesk** (`--font`): todo lo demás.
 
-Excepciones escritas: portada y cabecera de la ficha, hasta sus tareas (5 y 10), y
+Excepciones escritas: titular y relato de la portada, cabecera de la ficha (hasta
+la tarea 10) y
 los textos dentro de gráficos, que van en unidades del dibujo.
 
 ## Color por función
@@ -71,7 +72,8 @@ Viven en `web/src/app/styles/01-tokens.css`. Cambiar de paleta es tocar ese bloq
 | Club | `--club`, `--sobre`, de `web/src/lib/club-colors.ts` |
 | Logotipo | `--logo`; el naranja no se usa para nada más |
 
-El color de la pantalla lo ponen los clubes; la interfaz es negra y blanca. Todo
+El color de la pantalla lo ponen los clubes. El fondo negro es **provisional**: a
+Gaizka le apaga la web, y se decide con las paletas (tarea 11). Todo
 texto cumple AA; lo comprueba `npm test`.
 
 ## Espacio, formas y sombra
@@ -86,13 +88,15 @@ texto cumple AA; lo comprueba `npm test`.
 |---|---|---|
 | `--pulsa` | 120 ms | Todo lo pulsable cede al tocarlo |
 | `--cambia` | 200 ms | Cambio de estado |
-| `--mueve` | 380 ms | Algo cruza la pantalla: página, foto |
+| `--pasa` | 340 ms | Cambio de página, foto que viaja |
 | `--sale` | curva de salida | Entradas |
 | `--bota` | curva con rebote | Solo al confirmar |
 
 - **Fichar** es lo único que celebra: se llena de verde, salta y suelta un aro.
-- **Cambio de página**: cabecera y barra quietas; lo nuevo entra por la derecha al
-  avanzar y por la izquierda al volver. Foto y escudo viajan a su destino.
+- **Cambio de página** (`--pasa`, 340 ms): cabecera y barra quietas; lo nuevo es una
+  hoja opaca que entra por la derecha al avanzar y por la izquierda al volver, y
+  tapa a lo anterior. Nunca se funden dos páginas: se superponen los textos. Foto y
+  escudo viajan a su destino.
 - Con «reducir movimiento» no se anima nada y todo funciona igual.
 
 ## Prohibido
@@ -100,7 +104,7 @@ texto cumple AA; lo comprueba `npm test`.
 - Crema, naranja como color de interfaz y cajas con borde para agrupar.
 - Un jugador sin foto o sin el color de su club en una pantalla de decisión.
 - Más de tres cifras junto a una foto grande.
-- Degradados, brillos, cristal esmerilado, sombras decorativas.
+- Degradados (salvo el velo del vídeo de la portada), brillos, cristal esmerilado, sombras decorativas.
 - Tamaños, colores o radios sueltos fuera de las variables.
 - Textos que no quepan y se corten con puntos suspensivos en un nombre principal.
 - Eslóganes y cifras que no se puedan justificar.

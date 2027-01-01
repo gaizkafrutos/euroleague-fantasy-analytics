@@ -49,14 +49,6 @@
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a3a7af' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-/* La portada conserva su naranja hasta su tarea; el fondo ya es el mismo, así
-   que al entrar en la web no hay salto de claro a oscuro. */
-:root:has(.portada) {
-  --brand: #f47a2e;
-  --brand-ink: #f7924f;
-  --on-brand: #1c1512;
-}
-
 /* --------------------------------------------------------------------------
    Tokens derivados: no dependen de la paleta, se calculan de ella
    -------------------------------------------------------------------------- */
@@ -126,7 +118,8 @@
   /* Movimiento: pulsar, cambiar y mover. */
   --pulsa: 120ms;
   --cambia: 200ms;
-  --mueve: 380ms;
+  --pasa: 340ms;
+  --hoja: cubic-bezier(0.32, 0.72, 0, 1);
   --sale: cubic-bezier(0.16, 1, 0.3, 1);
   --bota: cubic-bezier(0.34, 1.56, 0.64, 1);
 

@@ -105,3 +105,17 @@ test("móvil: las listas del mercado y las vistas de Mi equipo cambian al tocar"
   await expect(page.getByRole("heading", { name: /^Plan de cambios/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Quinteto" })).toBeHidden();
 });
+
+test("portada: el fichaje del día es el primer chollo de Mercado y se ficha de verdad", async ({ page }) => {
+  await page.goto("/");
+  const day = page.locator(".dia");
+  const name = await day.locator(".dia-quien a").innerText();
+  await day.getByRole("button", { name: `Fichar a ${name}` }).click();
+  await expect(day.getByRole("button", { name: `Quitar a ${name} de tu equipo` })).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("efa-squad") ?? "{}").ids.length)).toBe(1);
+
+  await page.goto("/mercado");
+  await expect(page.getByRole("link", { name }).first()).toBeVisible();
+  const first = await page.evaluate(() => document.querySelector('main a[href^="/jugador/"]')?.textContent);
+  expect(first).toContain(name);
+});

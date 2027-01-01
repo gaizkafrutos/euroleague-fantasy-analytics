@@ -310,12 +310,12 @@ Entrégalo ordenado por impacto: «imprescindible antes de publicar», «recomen
 | 1 · Errores y base | No | Hecha | Un solo buscador (`components/search/SearchBox.tsx`, `lib/search.ts`): en el móvil, hoja a pantalla completa medida con `visualViewport`. INP de Mi equipo, de 600 a 40 ms. Iconos, canónicas y tarjetas por página. Falta probarlo con el teclado real de un iPhone. |
 | 2 · Proyecciones y gráficos | No | Hecha | Informe en `docs/auditoria/PROYECCIONES-2027-01.md` (incluye el inventario de gráficos para las tareas 6 a 10). La web ayuda sobre todo a elegir entrenador. El modelo se queda. Descontado quien nunca ha debutado; arreglada la falsa alarma de la fórmula; fuera «Los más regulares». El bloque «¿En qué decisiones ayuda?» y el descuento se ven con la primera captura tras publicar. |
 | 3 · Dirección de diseño | Sí | Hecha | Elegida la B, «La presentación»; deslizar jugadores se queda igual. La lista de abajo se cambia por una cuadrícula de cromos: la misma baraja vista de lejos (`/direcciones`, hasta que pase a Mercado en la tarea 6). Normas en `DESIGN.md`. Fotos recortadas nuevas del pipeline: `carteles/` y `cromos/`. |
-| 4 · Sistema y transiciones | Sí | Espera tu visto bueno | Toda la web en negro, acción en blanco, siete tamaños de letra más el de cartel. Lupa a la derecha. Transiciones en `components/motion/` y `styles/14-movimiento.css`. Con el botón atrás del navegador no hay animación, para recuperar al instante scroll y filtros. Falta probar el teclado en un iPhone real. |
-| 5 · Portada | Sí | Pendiente | |
+| 4 · Sistema y transiciones | Sí | Hecha | Toda la web en negro, acción en blanco, siete tamaños de letra más el de cartel. Lupa a la derecha. Transiciones en `components/motion/` y `styles/14-movimiento.css`. Con el botón atrás del navegador no hay animación, para recuperar al instante scroll y filtros. Falta probar el teclado en un iPhone real. El 1 de enero, Gaizka pidió rehacer el cambio de página (se superponían los textos): ahora la página nueva es una hoja opaca que tapa a la vieja. |
+| 5 · Portada | Sí | Espera tu visto bueno | Siguen el vídeo y el titular. Relato en tres frases con datos del día, movido por el scroll sin JavaScript. Final: el fichaje de la jornada a todo color, capitán y entrenador. El vídeo se pide cuando la página ya ha cargado. |
 | 6 · Mercado | Sí | Pendiente | |
 | 7 · Mi equipo | Sí | Pendiente | |
 | 8 · Comparar 1 contra 1 | Sí | Pendiente | |
 | 9 · Equipos | Sí | Pendiente | |
 | 10 · Ficha de jugador | Sí | Pendiente | |
-| 11 · Paletas | Sí | Pendiente | |
+| 11 · Paletas | Sí | Pendiente | **A Gaizka no le gusta el fondo negro: todo le queda muy apagado.** Las paletas tienen que ser luminosas; el plan pide además una oscura completa, que no debe ser la recomendada. |
 | 12 · Auditoría final | No | Pendiente | |

@@ -114,51 +114,87 @@ button:not(:disabled, .tok-pick),
   animation: none;
 }
 
+/* La página nueva es una hoja opaca que entra por un lado y tapa a la vieja,
+   que se aparta un poco y se oscurece. Nunca se ven los dos textos a la vez:
+   fundir dos páginas transparentes los superponía. */
 ::view-transition-old(.avanza),
-::view-transition-old(.atras) {
-  animation: pagina-sale 0.14s ease-in both;
-}
-
+::view-transition-old(.atras),
 ::view-transition-new(.avanza),
 ::view-transition-new(.atras) {
-  animation: pagina-entra var(--mueve) var(--sale) 0.06s both;
+  background: var(--bg);
+  animation: var(--pasa) var(--hoja) both;
+  mix-blend-mode: normal;
 }
 
 ::view-transition-old(.avanza) {
-  --va: -28px;
+  animation-name: hoja-cede-izquierda;
 }
 
 ::view-transition-new(.avanza) {
-  --viene: 72px;
+  animation-name: hoja-entra-derecha;
 }
 
 ::view-transition-old(.atras) {
-  --va: 28px;
+  animation-name: hoja-cede-derecha;
 }
 
 ::view-transition-new(.atras) {
-  --viene: -72px;
+  animation-name: hoja-entra-izquierda;
 }
 
-@keyframes pagina-sale {
-  to {
-    opacity: 0;
-    translate: var(--va);
+@keyframes hoja-entra-derecha {
+  from {
+    transform: translateX(100vw);
   }
 }
 
-@keyframes pagina-entra {
+@keyframes hoja-entra-izquierda {
+  from {
+    transform: translateX(-100vw);
+  }
+}
+
+@keyframes hoja-cede-izquierda {
+  to {
+    transform: translateX(-24vw);
+    opacity: 0.3;
+  }
+}
+
+@keyframes hoja-cede-derecha {
+  to {
+    transform: translateX(24vw);
+    opacity: 0.3;
+  }
+}
+
+/* Lo demás (y los navegadores que no entienden las clases de arriba): primero
+   se va lo viejo y después llega lo nuevo. */
+::view-transition-old(*) {
+  animation: desaparece 90ms linear both;
+}
+
+::view-transition-new(*) {
+  animation: aparece 160ms linear 90ms both;
+}
+
+@keyframes aparece {
   from {
     opacity: 0;
-    translate: var(--viene);
+  }
+}
+
+@keyframes desaparece {
+  to {
+    opacity: 0;
   }
 }
 
 /* El protagonista: la foto (o el escudo) cruza la pantalla por encima. */
 ::view-transition-group(foto-jugador),
 ::view-transition-group(escudo-club) {
-  animation-duration: var(--mueve);
-  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation-duration: var(--pasa);
+  animation-timing-function: var(--hoja);
   z-index: 5;
 }
 
@@ -170,7 +206,17 @@ button:not(:disabled, .tok-pick),
   width: 100%;
   object-fit: cover;
   object-position: top;
-  animation-duration: 0.18s;
+}
+
+/* La foto pequeña aguanta debajo hasta que la grande está encima. */
+::view-transition-old(foto-jugador),
+::view-transition-old(escudo-club) {
+  animation: desaparece 0.1s linear 0.1s both;
+}
+
+::view-transition-new(foto-jugador),
+::view-transition-new(escudo-club) {
+  animation: aparece 0.1s linear both;
 }
 
 @media (prefers-reduced-motion: reduce) {

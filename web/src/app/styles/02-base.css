@@ -197,6 +197,12 @@ table.data td.num,
   margin-top: var(--gap, 16px);
 }
 
+/* Una página corta llena igual la pantalla: si no, el pie asomaría por debajo
+   de la hoja que entra al cambiar de página. */
+.pagina {
+  min-height: calc(100svh - var(--header-height));
+}
+
 /* Las secciones se separan con aire, no con reglas ni cajas. */
 .section {
   padding-block: clamp(36px, 5vw, 56px);

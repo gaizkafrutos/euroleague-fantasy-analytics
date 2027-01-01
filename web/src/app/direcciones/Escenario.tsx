@@ -11,7 +11,7 @@ import { flushSync } from "react-dom";
 import { NavIcon, TAB_ITEMS } from "@/components/ui/nav-items";
 import { fold } from "@/lib/search";
 
-import type { Ficha } from "./datos";
+import type { Ficha } from "@/lib/deck";
 
 const n1 = (v: number | null) => (v === null ? "–" : v.toFixed(1).replace(".", ","));
 const sig = (v: number | null) => (v === null ? "–" : `${v >= 0 ? "+" : "−"}${n1(Math.abs(v))}`);

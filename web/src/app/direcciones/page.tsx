@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import Escenario from "./Escenario";
-import { entrenadores, jornada, jugadores } from "./datos";
+import { entrenadores, jornada, jugadores } from "@/lib/deck";
 
 import "./escenario.css";
 

@@ -1,5 +1,5 @@
-/** Datos del escenario de Mercado. Carpeta de trabajo: pasa a `/mercado` en la
- *  tarea 6 y esta desaparece. */
+/** La baraja: cada jugador con lo justo para enseñarlo en grande (escenario),
+ *  en cromo o en la portada. Ver «Cómo se enseña a un jugador» en DESIGN.md. */
 import { clubColor } from "@/lib/club-colors";
 import { meta, players, pricedPlayers } from "@/lib/data";
 import { displayName, prettyName } from "@/lib/format";
@@ -62,3 +62,16 @@ function ficha(p: Player): Ficha {
 export const jugadores: Ficha[] = pricedPlayers.map(ficha);
 export const entrenadores: Ficha[] = players.filter((p) => p.isCoach && (p.price ?? 0) > 0 && p.schedule.next).map(ficha);
 export const jornada = meta.currentRound;
+
+/** Los tres nombres del día. Mismo orden que las listas de Mercado: quien más
+ *  puntos saca por encima de lo normal a su precio, quien más proyecta y el
+ *  entrenador que más proyecta. */
+function primero(lista: Ficha[], valor: (f: Ficha) => number | null): Ficha | null {
+  return lista.filter((f) => f.ok && valor(f) !== null).sort((a, b) => (valor(b) ?? 0) - (valor(a) ?? 0))[0] ?? null;
+}
+
+export const delDia = {
+  fichaje: primero(jugadores, (f) => f.mas),
+  capitan: primero(jugadores, (f) => f.puntos),
+  entrenador: primero(entrenadores, (f) => f.puntos),
+};
