@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2027-01-01T07:15:15.445505+00:00",
+ "generatedAt": "2027-01-01T16:48:49.663367+00:00",
  "currentRound": 21,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 118,
  "lastPriceCapture": "2026-12-31T09:36:07.612958+00:00",
- "lastPriceCheck": "2027-01-01T07:14:43.880335+00:00",
+ "lastPriceCheck": "2027-01-01T16:48:26.129209+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.96
  },
  "modelBacktest": {
-  "generatedAt": "2027-01-01T07:14:48.033274+00:00",
+  "generatedAt": "2027-01-01T16:48:30.057244+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1430,7 +1430,7 @@
  },
  "formulaCheck": {
   "ok": false,
-  "checkedAt": "2027-01-01T07:15:11.717807+00:00",
+  "checkedAt": "2027-01-01T16:48:46.913408+00:00",
   "capturedAt": "2026-12-31T09:36:07.612958+00:00",
   "players": 303,
   "exact": 259,
@@ -1460,7 +1460,7 @@
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
   "updatedAt": "2026-12-31T07:52:00",
-  "fetchedAt": "2027-01-01T07:14:42.642144+00:00",
+  "fetchedAt": "2027-01-01T16:48:25.021412+00:00",
   "rows": 161,
   "matched": 105,
   "unmatched": [
@@ -1477,7 +1477,7 @@
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
     "updatedAt": "2026-12-31T07:52:00",
-    "fetchedAt": "2027-01-01T07:14:42.369957+00:00",
+    "fetchedAt": "2027-01-01T16:48:24.761139+00:00",
     "rows": 110,
     "matched": 104,
     "flagged": 100
@@ -1486,7 +1486,7 @@
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2027-01-01T07:14:42.642144+00:00",
+    "fetchedAt": "2027-01-01T16:48:25.021412+00:00",
     "rows": 51,
     "matched": 50,
     "flagged": 1
