@@ -809,6 +809,28 @@ table.data th.num {
   margin-bottom: 0;
 }
 
+.ac-decisions {
+  display: grid;
+  gap: 14px 40px;
+  margin: 14px 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+}
+
+.ac-decisions dt {
+  font-weight: 700;
+}
+
+.ac-decisions dd {
+  margin: 2px 0 0;
+  max-width: 60ch;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.ac-decisions dd strong {
+  color: var(--ink);
+}
+
 .ac-chart h2 {
   margin: 0;
 }

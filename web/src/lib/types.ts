@@ -145,11 +145,14 @@ export interface Player {
   projectedFp: number | null;
   /** Lo que haría si juega (modelo v2). Null en entrenadores. */
   projectedIfPlays?: number | null;
-  /** Probabilidad de jugar. Solo baja de 1 si está en el parte de lesiones. */
+  /** Probabilidad de jugar. Baja de 1 si está en el parte de lesiones o si lleva
+   *  tres o más partidos de su club sin debutar. */
   playProb?: number | null;
   /** Apariciones recientes, contadas desde que debutó: un aviso al lado de la
-   *  cifra, que no la toca. `missed` null = aún no ha debutado. */
-  playForm?: { last5: number | null; of5: number | null; missed: number | null } | null;
+   *  cifra, que no la toca. `missed` null = aún no ha debutado; `waiting`, los
+   *  partidos que ha jugado su club desde que está en el mercado sin debutar
+   *  (solo cuando eso le descuenta la proyección). */
+  playForm?: { last5: number | null; of5: number | null; missed: number | null; waiting?: number } | null;
   /** Minutos esperados si juega. */
   expectedMinutes?: number | null;
   /** Ajustes de contexto de la proyección: rival (1 = neutro) y campo. */
@@ -480,6 +483,8 @@ export interface FormulaCheck {
   players: number;
   exact: number;
   exactShare: number;
+  /** Parte de jugadores a 0,15 puntos o menos de la media del juego: la que decide `ok`. */
+  closeShare?: number;
   meanAbsoluteError: number;
   coaches: { coaches: number; maxAbsError: number } | null;
   /** Jugadores a los que el juego apuntó menos faltas que el acta oficial. */
@@ -551,6 +556,18 @@ export interface ErrorGap {
   high: number;
 }
 
+/** Puntos de los elegidos por la web y por la media, con el intervalo del 95 %
+ *  de la diferencia (remuestreo por jornada). */
+export interface DecisionGap {
+  rounds: number;
+  model: number;
+  baseline: number;
+  diff: number;
+  low: number;
+  high: number;
+  wins: number;
+}
+
 export interface PublishedBacktest {
   rounds: Array<{
     round: number;
@@ -589,6 +606,14 @@ export interface PublishedBacktest {
       mean?: { mae: ErrorGap; rmse: ErrorGap };
       meanPlay?: { mae: ErrorGap; rmse: ErrorGap };
     };
+    /** Lo que puntuaron los que elegiría la web, decisión a decisión. */
+    decisions?: {
+      rounds: number;
+      sign?: DecisionGap & { hit?: number };
+      captain?: DecisionGap;
+      coach?: DecisionGap;
+      sell?: { low?: { n: number; fell: number }; high?: { n: number; fell: number } };
+    } | null;
     lineupWins?: { rounds: number; model: number; modelAvg: number; baselineAvg: number } | null;
     playProb?: Record<string, { n: number; predicted: number | null; real: number }>;
   };

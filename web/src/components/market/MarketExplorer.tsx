@@ -831,7 +831,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
                         revalor. <Revalue player={player} />
                       </span>
                       <span>{num(player.valueProjected ?? player.valuePerCredit, 2)} pts/cr</span>
-                      <span>regular {reliable(player)}</span>
                       {/* Sin el índice: la lista ya va ordenada por él y, con
                           "revalor." escrito, la línea no cabía en 390 px. */}
                     </span>

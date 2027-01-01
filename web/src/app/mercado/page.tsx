@@ -1,7 +1,9 @@
 /** El mercado: la página que se abre para trabajar.
  *
- *  Seis listas cortas (chollos, capitanes, entrenadores, quién va a subir, rol
- *  y regularidad) y el explorador completo. Hasta diciembre de 2026 enseñaba el
+ *  Cinco listas cortas (chollos, capitanes, entrenadores, quién va a subir y
+ *  rol) y el explorador completo. Hubo una sexta, la de los regulares: medida
+ *  en J7–J20, los primeros no rinden más de lo normal a su precio (docs/auditoria).
+ *  Hasta diciembre de 2026 enseñaba el
  *  once óptimo con 100 créditos; a estas alturas nadie tiene 100, así que el
  *  mejor equipo se calcula en Mi equipo, con el presupuesto de cada uno.
  */
@@ -21,7 +23,7 @@ import { pageMeta } from "@/lib/page-meta";
 export const metadata = pageMeta(
   "Mercado",
   "Los precios del EuroLeague Fantasy Challenge cruzados con las estadísticas oficiales: " +
-    "chollos, rol al alza, los más regulares y el explorador completo.",
+    "chollos, capitanes, entrenadores, rol al alza y el explorador completo.",
 );
 
 export default function MercadoPage() {
@@ -48,14 +50,6 @@ export default function MercadoPage() {
   const roundsPlayed = Math.max(meta.currentRound - 1, 0);
   const early = roundsPlayed < 5;
   const minGames = Math.min(5, Math.max(1, roundsPlayed));
-  // Regularidad (lo ya jugado) y seguridad de la proyección (su margen de
-  // error) son dos cifras distintas; antes las dos se llamaban "fiabilidad" y
-  // la tarjeta enseñaba una y el explorador la otra. La tarjeta es la de la
-  // regularidad, la misma del explorador, y pide más partidos según avanza la
-  // temporada (de 3 a 10). Sin tres jornadas no hay regularidad: hasta
-  // entonces se enseña la seguridad de la proyección, con su nombre.
-  const byCertainty = roundsPlayed < 3;
-  const regularGames = Math.min(10, Math.max(3, roundsPlayed));
 
   // Ni bajas ni dudas: una lista de recomendados no puede empezar por alguien
   // que quizá no juegue. Las dudas siguen en el explorador, con su aviso.
@@ -85,27 +79,6 @@ export default function MercadoPage() {
             recommendable(player),
         )
         .sort((a, b) => (b.perf.minutesShareTrend ?? 0) - (a.perf.minutesShareTrend ?? 0))
-        .slice(0, 5);
-
-  // Primeras jornadas, sin regularidad propia todavía: quien tiene la horquilla
-  // más estrecha para lo que proyecta.
-  const spread = (player: Player) =>
-    player.outlook && (player.projectedFp ?? 0) > 0
-      ? (player.outlook.ceiling - player.outlook.floor) / (player.projectedFp as number)
-      : Number.POSITIVE_INFINITY;
-  const mostConsistent = byCertainty
-    ? [...universe]
-        .filter((player) => (player.projectedFp ?? 0) >= 10 && recommendable(player))
-        .sort((a, b) => spread(a) - spread(b))
-        .slice(0, 5)
-    : [...universe]
-        .filter(
-          (player) =>
-            (player.perf.gamesPlayed ?? 0) >= regularGames &&
-            (player.perf.fpAvg ?? 0) >= 10 &&
-            recommendable(player),
-        )
-        .sort((a, b) => (b.perf.consistency ?? 0) - (a.perf.consistency ?? 0))
         .slice(0, 5);
 
   const byProjection = (a: Player, b: Player) => (b.projectedFp ?? 0) - (a.projectedFp ?? 0);
@@ -245,35 +218,6 @@ export default function MercadoPage() {
                     early
                       ? undefined
                       : (player) => `${num((player.perf.minutesShareTrend ?? 0) * 100, 1)} % más del equipo`
-                  }
-                />
-              ),
-            },
-            {
-              key: "regulares",
-              tab: "Regulares",
-              content: (
-                <RankCard
-                  title={byCertainty ? "Proyección más segura" : "Los más regulares"}
-                  note={
-                    byCertainty
-                      ? "La horquilla más estrecha para lo que proyectan. Sin tres jornadas aún no hay regularidad propia."
-                      : "Los que menos se mueven de su media. La cifra es entre qué puntos cae la mitad de sus partidos."
-                  }
-                  players={mostConsistent}
-                  render={(player) =>
-                    byCertainty
-                      ? player.outlook
-                        ? `${num(player.outlook.floor, 0)}–${num(player.outlook.ceiling, 0)}`
-                        : "—"
-                      : player.perf.fpFloor !== null && player.perf.fpCeiling !== null
-                        ? `${num(player.perf.fpFloor, 0)}–${num(player.perf.fpCeiling, 0)}`
-                        : percent(player.perf.consistency)
-                  }
-                  detail={
-                    byCertainty
-                      ? undefined
-                      : (player) => `media ${num(player.perf.fpAvg)}`
                   }
                 />
               ),

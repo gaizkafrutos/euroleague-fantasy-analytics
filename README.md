@@ -163,7 +163,9 @@ Antes se multiplicaba por la probabilidad de jugar estimada con los partidos
 recientes, y eso castigaba a los fichajes nuevos y a quien volvía de una lesión.
 Ahora, sin parte, la proyección sale entera; quien lleva partidos sin jugar se
 avisa con un texto y no se recomienda. Las dudas sí cuentan según las veces que
-acabaron jugando casos como el suyo (`efa/playmodel.py`).
+acabaron jugando casos como el suyo (`efa/playmodel.py`). La excepción es quien
+lleva tres o más partidos de su club en el mercado sin debutar: juega uno de
+cada veinte, y con la cifra entera salía entre los mejores chollos.
 
 **Por qué el backtest desconfía de sí mismo.**
 Los parámetros se ajustaron mirando las primeras jornadas, así que el error
@@ -192,8 +194,8 @@ Las versiones de Python con las que se ha probado están en
 `efa verify` compara la media calculada aquí con la columna `fpt` del propio
 mercado de Fantaking, y también la media de cada una de las 11 acciones del
 baremo y la de los entrenadores. Cuenta cuántos jugadores cuadran al decimal
-(264 de 284 el 12-11-2026) y falla si el error medio o esa parte se salen de
-margen: es la señal de que el baremo ha cambiado, y conviene enterarse por ahí
+(264 de 284 el 12-11-2026) y falla si el error medio se sale de margen o si más
+de uno de cada diez se aparta más de 0,15 puntos: es la señal de que el baremo ha cambiado, y conviene enterarse por ahí
 y no por un fichaje. El resultado sale en la metodología de la web. A unos
 pocos jugadores el juego les apunta menos faltas que el acta oficial (no
 recoge técnicas ni antideportivas en algunos partidos): se cuentan aparte.

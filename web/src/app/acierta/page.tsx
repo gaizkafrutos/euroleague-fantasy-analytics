@@ -15,6 +15,9 @@ import { StatTile } from "@/components/ui/primitives";
 import { meta } from "@/lib/data";
 import { dateTime, num, percent, signed } from "@/lib/format";
 import { pageMeta } from "@/lib/page-meta";
+import type { DecisionGap, PublishedBacktest } from "@/lib/types";
+
+type PublishedTotal = PublishedBacktest["total"];
 
 export const metadata = pageMeta(
   "¿Acierta HoopIQ?",
@@ -29,6 +32,65 @@ const STATES: Array<[string, string]> = [
   ["out", "Baja"],
   ["nunca convocado", "Nunca convocado"],
 ];
+
+/** En qué decisiones ayuda, medido por lo que puntuaron los elegidos: es lo que
+ *  le importa a quien ficha, y no se ve en el error medio. */
+function Decisions({ decisions }: { decisions: NonNullable<PublishedTotal["decisions"]> }) {
+  const { coach, captain, sign, sell } = decisions;
+  const verdict = (g: DecisionGap) =>
+    g.low > 0
+      ? `Ventaja demostrada: ${signed(g.diff, 1)} (entre ${signed(g.low, 1)} y ${signed(g.high, 1)}).`
+      : `Ventaja sin demostrar: ${signed(g.diff, 1)} (entre ${signed(g.low, 1)} y ${signed(g.high, 1)}).`;
+  return (
+    <div className="card ac-fair">
+      <h2 className="card-title">¿En qué decisiones ayuda?</h2>
+      <p className="card-note">
+        Lo que puntuaron los que habría elegido la web frente a los que saldrían de mirar la media de
+        la temporada, jornada a jornada.
+      </p>
+      <dl className="ac-decisions">
+        {coach ? (
+          <div>
+            <dt>Entrenador</dt>
+            <dd>
+              <strong className="num">{num(coach.model, 1)} puntos</strong> los cinco que más proyectan;{" "}
+              {num(coach.baseline, 1)} los de mejor media. {verdict(coach)}
+            </dd>
+          </div>
+        ) : null}
+        {captain ? (
+          <div>
+            <dt>Capitán</dt>
+            <dd>
+              <strong className="num">{num(captain.model, 1)} puntos</strong> los cinco que más proyectan;{" "}
+              {num(captain.baseline, 1)} los de mejor media. {verdict(captain)}
+            </dd>
+          </div>
+        ) : null}
+        {sign ? (
+          <div>
+            <dt>Fichar</dt>
+            <dd>
+              Entre dos del mismo puesto y precio parecido, el que prefiere la web saca{" "}
+              <strong className="num">{num(sign.model, 1)} puntos</strong> al otro; el de mejor media,{" "}
+              {num(sign.baseline, 1)}.{sign.hit ? ` Acierta ${percent(sign.hit)} de las veces.` : ""} {verdict(sign)}
+            </dd>
+          </div>
+        ) : null}
+        {sell?.low && sell.high ? (
+          <div>
+            <dt>Vender</dt>
+            <dd>
+              De los que la web daba menos del 15 % de subir, bajó el{" "}
+              <strong className="num">{percent(sell.low.fell)}</strong>. De los que daba más del 35 %, bajó el{" "}
+              {percent(sell.high.fell)}: avisa bien de quién se cae, no tanto de quién sube.
+            </dd>
+          </div>
+        ) : null}
+      </dl>
+    </div>
+  );
+}
 
 const MODEL_COLOR = "var(--brand)";
 const BASE_COLOR = "var(--ink-3)";
@@ -76,10 +138,9 @@ export default function AccuracyPage() {
   const fair = total.meanPlay;
   const versus = total.versus;
   const hasFair = rounds.every((r) => r.meanPlay);
-  const wins = total.lineupWins;
+  const decisions = total.decisions;
   const gap = (g: { diff: number; low: number; high: number }) =>
     `${signed(g.diff, 2)} (entre ${signed(g.low, 2)} y ${signed(g.high, 2)})`;
-  const conclusive = (g: { low: number; high: number }) => g.low * g.high > 0;
 
   return (
     <section className="section shell">
@@ -120,27 +181,24 @@ export default function AccuracyPage() {
         ) : null}
       </div>
 
+      {decisions ? <Decisions decisions={decisions} /> : null}
+
       {fair && versus?.mean && versus.meanPlay ? (
         <div className="card ac-fair">
-          <h2 className="card-title">¿De dónde viene la ventaja?</h2>
+          <h2 className="card-title">¿Y el error medio?</h2>
           <p className="card-note">
-            Contra la media de cada jugador a secas, el modelo se equivoca menos: {gap(versus.mean.mae)}{" "}
-            puntos de error medio, con el intervalo del 95 %. Pero una parte de eso es saber quién
-            no va a jugar, que sale del parte de lesiones y no del modelo.
+            Frente a la media de cada jugador a secas, la web falla menos: {gap(versus.mean.mae)} puntos,
+            con el intervalo del 95 %. Pero si a esa media se le da la misma probabilidad de jugar, el
+            error queda en {num(fair.mae ?? null, 2)}, {" "}
+            {(fair.mae ?? 0) < (total.model.mae ?? 0) ? "algo menos que" : "casi como"} el de la web (
+            {num(total.model.mae ?? null, 2)}).
           </p>
           <p className="card-note">
-            La comparación justa es darle a la media <strong>la misma probabilidad de jugar</strong>.
-            Así su error medio es {num(fair.mae ?? null, 2)}, casi el del modelo (
-            {num(total.model.mae ?? null, 2)}): la diferencia es {gap(versus.meanPlay.mae)}
-            {conclusive(versus.meanPlay.mae) ? "." : ", y el intervalo cruza el cero: no es concluyente."}{" "}
-            Donde sí gana es en los errores grandes (error cuadrático: {gap(versus.meanPlay.rmse)})
-            {wins
-              ? ` y en lo que importa para fichar: el once que sale de HoopIQ hizo ${num(wins.modelAvg, 0)} puntos de media y el que saldría de esa media, ${num(wins.baselineAvg, 0)}. Ganó en ${wins.model} de ${wins.rounds} jornadas.`
-              : "."}
-          </p>
-          <p className="card-note">
-            Con {rounds.length} jornadas son pocas muestras del once para dar nada por demostrado. Los
-            intervalos salen de remuestrear por jugador ({num(versus.players ?? null, 0)} jugadores).
+            No es que esa cuenta elija mejor. Muchos jugadores acaban en 0 y unos pocos pasan de 30,
+            y con resultados así el error medio premia quedarse corto: la media proyecta{" "}
+            {num(Math.abs(fair.bias ?? 0), 2)} puntos de menos por jugador, y da un 0 exacto a quien
+            nunca ha jugado. En los fallos grandes, que son los que cuestan una jornada, la web se
+            equivoca menos (error cuadrático: {gap(versus.meanPlay.rmse)}).
           </p>
         </div>
       ) : null}
@@ -164,6 +222,7 @@ export default function AccuracyPage() {
                       key: "meanPlay",
                       label: "Media con la misma prob. de jugar",
                       color: FAIR_COLOR,
+                      dashed: true,
                       values: rounds.map((r) => r.meanPlay!.mae),
                     },
                   ]
@@ -215,8 +274,8 @@ export default function AccuracyPage() {
             {regulars ? (
               <p className="card-note ac-read">
                 Sin parte de lesiones jugó el {percent(regulars.real)}; la web decía el{" "}
-                {percent(regulars.predicted)}. Un fijo que lo ha jugado todo ya no sale al 100%: el
-                tope es del 95%, porque las bajas de última hora y los descansos existen.
+                {percent(regulars.predicted)}. Desde la jornada 19 se le da la proyección entera: es
+                lo que hará si juega, y uno de cada diez se cae a última hora sin salir en ningún parte.
               </p>
             ) : null}
           </div>

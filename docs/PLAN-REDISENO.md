@@ -308,7 +308,7 @@ Entrégalo ordenado por impacto: «imprescindible antes de publicar», «recomen
 |---|---|---|---|
 | 0 · Preparación | No | Hecha | Rama `rediseno` desde `main` (ef624bd). Línea base en `docs/auditoria/LINEA-BASE-2027-01.md`; se mide con `web/scripts/medir.mjs`. Analítica puesta; empieza a contar visitas de producción cuando se publique. |
 | 1 · Errores y base | No | Hecha | Un solo buscador (`components/search/SearchBox.tsx`, `lib/search.ts`): en el móvil, hoja a pantalla completa medida con `visualViewport`. INP de Mi equipo, de 600 a 40 ms. Iconos, canónicas y tarjetas por página. Falta probarlo con el teclado real de un iPhone. |
-| 2 · Proyecciones y gráficos | No | Pendiente | |
+| 2 · Proyecciones y gráficos | No | Hecha | Informe en `docs/auditoria/PROYECCIONES-2027-01.md` (incluye el inventario de gráficos para las tareas 6 a 10). La web ayuda sobre todo a elegir entrenador. El modelo se queda. Descontado quien nunca ha debutado; arreglada la falsa alarma de la fórmula; fuera «Los más regulares». El bloque «¿En qué decisiones ayuda?» y el descuento se ven con la primera captura tras publicar. |
 | 3 · Dirección de diseño | Sí | Pendiente | |
 | 4 · Sistema y transiciones | Sí | Pendiente | |
 | 5 · Portada | Sí | Pendiente | |

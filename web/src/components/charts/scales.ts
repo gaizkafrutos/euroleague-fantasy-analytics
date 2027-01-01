@@ -20,6 +20,13 @@ export function linearScale(domain: [number, number], range: [number, number]): 
   return scale;
 }
 
+/** ¿Se escribe la etiqueta de esta jornada? Con veinte jornadas no caben todas
+ *  en un móvil y se pisaban: se salta las que haga falta, contando desde la
+ *  última, que siempre se lee. `slot` es el hueco entre dos, en píxeles. */
+export function showsRound(index: number, count: number, slot: number, room = 30): boolean {
+  return (count - 1 - index) % Math.max(1, Math.ceil(room / Math.max(slot, 1))) === 0;
+}
+
 /** Extremos de una serie, con un margen para que las marcas no toquen el borde. */
 export function extent(values: number[], padRatio = 0.06): [number, number] {
   const finite = values.filter((value) => Number.isFinite(value));

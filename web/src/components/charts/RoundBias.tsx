@@ -10,7 +10,7 @@
 import { useState } from "react";
 
 import { signed } from "@/lib/format";
-import { barPath, linearScale, tickLabel, tickStep, ticks } from "./scales";
+import { barPath, linearScale, showsRound, tickLabel, tickStep, ticks } from "./scales";
 import { useChartWidth } from "./useChartWidth";
 
 interface Props {
@@ -89,9 +89,11 @@ export default function RoundBias({ rounds, values, height = 220 }: Props) {
                   {signed(v, 2)}
                 </text>
               ) : null}
-              <text x={centre(i)} y={height - MARGIN.bottom + 18} textAnchor="middle">
-                J{rounds[i]}
-              </text>
+              {showsRound(i, values.length, slot) ? (
+                <text x={centre(i)} y={height - MARGIN.bottom + 18} textAnchor="middle">
+                  J{rounds[i]}
+                </text>
+              ) : null}
             </g>
           );
         })}

@@ -283,7 +283,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             </dl>
           </div>
 
-          {absence ? <p className="ficha-note is-notice">{absence}. La proyección es para si juega.</p> : null}
+          {absence ? <p className="ficha-note is-notice">{absence}.{player.playForm?.waiting ? "" : " La proyección es para si juega."}</p> : null}
 
           {groupSize && hasGames ? (
             <p className="ficha-note">
@@ -626,7 +626,9 @@ function ProjectionBreakdown({ player }: { player: Player }) {
           <h2 className="card-title">Cómo sale su proyección</h2>
           <p className="card-note" style={{ margin: "4px 0 0" }}>
             Minutos esperados por puntos por minuto, ajustado por el rival y el campo. Solo baja
-            si está en el parte de lesiones.{" "}
+            {player.playForm?.waiting
+              ? "porque no ha debutado: de quien lleva tres o más partidos así juega uno de cada veinte."
+              : "si está en el parte de lesiones."}{" "}
             <Link href="/metodologia#proyeccion">Detalles</Link>
           </p>
           {smallAdjustments ? (
@@ -642,10 +644,10 @@ function ProjectionBreakdown({ player }: { player: Player }) {
         {calibration !== null ? (
           <Row label="Calibración (regresión a la media)" value={factor(calibration)} />
         ) : null}
-        {player.availability?.level ? (
+        {player.availability?.level || player.playForm?.waiting ? (
           <>
             <Row label="Si juega" value={ifPlays === null ? "—" : `${num(ifPlays)} pts`} />
-            <Row label="Que juegue, según el parte" value={percent(player.playProb ?? null)} />
+            <Row label={player.playForm?.waiting ? "Que juegue" : "Que juegue, según el parte"} value={percent(player.playProb ?? null)} />
           </>
         ) : null}
         <Row label="Proyección" value={`${num(player.projectedFp)} pts`} />

@@ -1,6 +1,6 @@
 /** Cómo se cuenta la proyección de un jugador en una línea.
  *
- *  Solo el parte de lesiones baja la cifra: a una duda se le multiplica por la
+ *  Solo el parte de lesiones (o no haber debutado nunca) baja la cifra: a una duda se le multiplica por la
  *  probabilidad de que juegue. Leída sola, una duda con 8 puntos parece un
  *  jugador flojo cuando es uno de 16 que juega la mitad de las veces. Estas
  *  funciones dan el desglose para los `title` y las notas.
@@ -72,7 +72,10 @@ export function playRisk(player: Pick<Player, "playProb" | "isCoach">): number |
 /** Sin parte de lesiones pero sin jugar: se avisa, no se descuenta. */
 export function absenceNote(player: Player, short = false): string | null {
   if (player.isCoach || player.availability || !player.playForm) return null;
-  const { missed } = player.playForm;
+  const { missed, waiting } = player.playForm;
+  if (missed === null && waiting) {
+    return short ? "sin debutar" : `No ha debutado en los ${waiting} partidos que lleva su club desde que está en el mercado`;
+  }
   if (missed === null) return short ? "sin debutar" : "Aún no ha debutado esta temporada";
   if (missed < 2) return null;
   return short ? `${missed} sin jugar` : `Lleva ${missed} partidos sin jugar y no sale en ningún parte de lesiones`;

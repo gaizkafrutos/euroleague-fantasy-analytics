@@ -45,6 +45,27 @@ def test_quien_no_ha_debutado_no_sale():
     assert "nadie" not in playmodel.play_state(_log([(1, "BAR", "otro", 20)]), {"nadie": "BAR"}).index
 
 
+def test_quien_lleva_partidos_en_el_mercado_sin_debutar_casi_no_cuenta():
+    log = _log([(g, "BAR", "fijo", 25) for g in range(1, 7)] + [(6, "ASV", "otro", 20)])
+    clubs = {"fijo": "BAR", "canterano": "BAR", "fichaje": "BAR", "sin_fecha": "BAR"}
+    seen = {"fijo": "2026-09-20", "canterano": "2026-09-20", "fichaje": "2026-10-04T20:00:00Z"}
+    waiting = playmodel.waiting_debut(log, clubs, seen)
+    # Solo cuentan los partidos de su club desde que está en el mercado.
+    assert waiting == {"canterano": 6, "fichaje": 2}
+
+    def record(code):
+        return {"personCode": code, "projectedIfPlays": 5.0, "projectedFp": 5.0, "playProb": 1.0,
+                "isCoach": False, "playForm": {"missed": None}, "availability": None}
+
+    canterano, fichaje = records = [record("canterano"), record("fichaje")]
+    _apply_play_probability(records, None, waiting)
+    assert canterano["projectedFp"] == pytest.approx(0.25)
+    assert canterano["projectedIfPlays"] == 5.0
+    assert canterano["playForm"]["waiting"] == 6
+    # El recién llegado sigue contando entero.
+    assert fichaje["projectedFp"] == 5.0 and fichaje["playProb"] == 1.0
+
+
 def test_sin_parte_la_valoracion_cuenta_entera():
     """El caso que lo motivó: fichajes de diciembre y vueltas de lesión salían
     con la proyección recortada sin estar en ninguna lista."""

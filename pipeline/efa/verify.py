@@ -35,10 +35,19 @@ log = logging.getLogger(__name__)
 #: acabó silenciado en el workflow.
 MIN_CORRELATION = 0.99
 MAX_MEAN_ABS_ERROR = 0.15
-#: Parte mínima de jugadores cuya media cuadra al decimal con la del juego.
-MIN_EXACT_SHARE = 0.85
+#: Parte mínima de jugadores cuya media queda a `CLOSE` puntos o menos de la del
+#: juego. Hasta enero de 2027 se pedía que el 85 % cuadrase al decimal, pero esa
+#: cifra solo puede bajar: cada falta técnica que el juego no recoge descuadra a
+#: un jugador para el resto de la temporada, y el margen por partido no crece
+#: igual. En la J20 quedaban en el 85,5 % con una diferencia media de 0,07. Con
+#: este umbral, cambiar medio punto el valor de cualquier acción deja la cifra
+#: entre el 0 y el 75 %: sigue saltando.
+CLOSE = 0.15
+MIN_CLOSE_SHARE = 0.90
 #: Los entrenadores puntúan con seis cifras enteras: tienen que cuadrar todos,
-#: con el margen de un redondeo de la media.
+#: con el margen de un redondeo de la media. Se compara con la media SIN
+#: redondear: `round` lleva 3,25 a 3,2 y el juego a 3,3, y con veinte partidos
+#: eso les pasaba a siete entrenadores a la vez y la comprobación fallaba.
 COACH_ROUNDING = 0.06
 #: Donde se guarda el resultado para que la web lo enseñe (ver `build`).
 REPORT_NAME = "formula_check.json"
@@ -151,7 +160,7 @@ def _coaches(market, crosswalk) -> dict[str, Any] | None:
     ]
     if merged.empty:
         return None
-    diff = (merged["fpt"] - merged["club_code"].map(means).round(1)).abs()
+    diff = (merged["fpt"] - merged["club_code"].map(means)).abs()
     return {
         "coaches": int(len(merged)),
         "maxAbsError": round(float(diff.max()), 3),
@@ -229,10 +238,11 @@ def run_verification() -> dict[str, Any]:
     # total con el margen de medio décimo por partido jugado.
     exact = comparable["error"].abs() * comparable["games_played"] <= _margin(comparable["games_played"])
     exact_share = float(exact.mean())
+    close_share = float((comparable["error"].abs() <= CLOSE + 1e-9).mean())
     ok = (
         correlation >= MIN_CORRELATION
         and mae <= MAX_MEAN_ABS_ERROR
-        and exact_share >= MIN_EXACT_SHARE
+        and close_share >= MIN_CLOSE_SHARE
         and (coaches is None or coaches["maxAbsError"] <= COACH_ROUNDING)
     )
     return {
@@ -248,13 +258,14 @@ def run_verification() -> dict[str, Any]:
         "players": int(len(comparable)),
         "exact": int(exact.sum()),
         "exactShare": round(exact_share, 3),
+        "closeShare": round(close_share, 3),
         "correlation": round(correlation, 4),
         "meanAbsoluteError": round(mae, 3),
         "bias": round(bias, 3),
         "thresholds": {
             "correlation": MIN_CORRELATION,
             "mae": MAX_MEAN_ABS_ERROR,
-            "exactShare": MIN_EXACT_SHARE,
+            "closeShare": MIN_CLOSE_SHARE,
         },
         "worstMatches": worst,
         "interpretation": (
@@ -275,7 +286,7 @@ def save_report(report: dict[str, Any]) -> None:
     if report.get("skipped"):
         return
     keep = (
-        "ok", "checkedAt", "capturedAt", "players", "exact", "exactShare",
+        "ok", "checkedAt", "capturedAt", "players", "exact", "exactShare", "closeShare",
         "meanAbsoluteError", "correlation", "coaches", "foulGap", "settlingClubs",
     )
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)

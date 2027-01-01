@@ -9,7 +9,7 @@
 import { useState } from "react";
 
 import { num } from "@/lib/format";
-import { barPath, linearScale, tickLabel, tickStep, ticks } from "./scales";
+import { barPath, linearScale, showsRound, tickLabel, tickStep, ticks } from "./scales";
 import { useChartWidth } from "./useChartWidth";
 
 export interface LineupRound {
@@ -109,9 +109,11 @@ export default function LineupRounds({ rows, height = 240 }: { rows: LineupRound
                     {num(row.real, 0)}
                   </text>
                 ) : null}
-                <text x={c} y={height - MARGIN.bottom + 18} textAnchor="middle">
-                  J{row.round}
-                </text>
+                {showsRound(i, rows.length, slot) ? (
+                  <text x={c} y={height - MARGIN.bottom + 18} textAnchor="middle">
+                    J{row.round}
+                  </text>
+                ) : null}
               </g>
             );
           })}

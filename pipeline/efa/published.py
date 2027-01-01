@@ -30,6 +30,7 @@ import numpy as np
 import pandas as pd
 
 from efa.config import PROCESSED_DIR, ROSTER_BUDGET
+from efa.decisions import round_decisions, summarize
 
 log = logging.getLogger(__name__)
 
@@ -236,6 +237,7 @@ def evaluate_round(
         # Las filas por jugador solo sirven para el remuestreo de todas las
         # jornadas juntas (`evaluate_published`): fuera de ahí no se devuelven.
         result.pop("_rows", None)
+        result.pop("_decisions", None)
     return result
 
 
@@ -255,7 +257,7 @@ def _evaluate_round(
         return None
     frame = pd.DataFrame(prediction["players"])
     # Una predicción antigua o recortada puede no traer todos los campos.
-    for column in ("price", "projectedIfPlays", "playProb", "availability", "neverDressed",
+    for column in ("price", "position", "projectedIfPlays", "playProb", "availability", "neverDressed",
                    "riseProb", "expectedChange", "floor", "ceiling", "p90"):
         if column not in frame.columns:
             frame[column] = np.nan
@@ -352,6 +354,14 @@ def _evaluate_round(
         if len(change):
             out["changeMae"] = round(float((change["expectedChange"] - change["change"]).abs().mean()), 3)
             out["changeMaeZero"] = round(float(change["change"].abs().mean()), 3)
+
+    # Lo que puntuaron los que la web habría elegido, decisión a decisión.
+    bench = pd.DataFrame(prediction["players"])
+    bench = bench[bench["isCoach"].astype(bool)].copy()
+    if coach_scores and len(bench):
+        bench["real"] = bench["club"].map(coach_scores)
+        bench["mean"] = bench["club"].map(coach_before or {})
+    out["_decisions"] = round_decisions(frame, bench if coach_scores else None)
     return out
 
 
@@ -375,6 +385,7 @@ def evaluate_published(
     if not rounds:
         return None
     rows = pd.concat([r.pop("_rows") for r in rounds], ignore_index=True)
+    decisions = summarize([r.pop("_decisions") for r in rounds])
 
     def pooled(key: str, metric: str) -> float | None:
         values = [(r[key].get(metric), r["n"]) for r in rounds if r.get(key) and r[key].get(metric) is not None]
@@ -409,6 +420,7 @@ def evaluate_published(
             "mean": {m: pooled("mean", m) for m in ("mae", "bias", "spearman")},
             "meanPlay": {m: pooled("meanPlay", m) for m in ("mae", "bias", "spearman")},
             "versus": _versus(rows),
+            "decisions": decisions,
             "lineupWins": {
                 "rounds": len(lineups),
                 "model": sum(1 for item in lineups if item["real"] > item["baseline"]),
