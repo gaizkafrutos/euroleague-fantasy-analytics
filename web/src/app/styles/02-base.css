@@ -236,7 +236,9 @@ table.data td.num,
 }
 
 /* El símbolo son dos máscaras: aro en tinta, barras en el color de marca.
-   Sigue a la paleta y al tema sin una imagen por combinación. */
+   Sigue a la paleta y al tema sin una imagen por combinación. Con ruta relativa,
+   para que el build les ponga nombre único y se guarden para siempre: desde
+   `public/` Safari las revalidaba en cada página y a veces no pintaba el logo. */
 .wordmark-mark {
   position: relative;
 }
@@ -244,17 +246,17 @@ table.data td.num,
 .wordmark-mark i {
   position: absolute;
   inset: 0;
-  -webkit-mask: var(--mask) center / contain no-repeat;
-  mask: var(--mask) center / contain no-repeat;
 }
 
 .wordmark-mark .mark-ring {
-  --mask: url("/brand/mark-ring.webp");
+  -webkit-mask: url("./mark-ring.webp") center / contain no-repeat;
+  mask: url("./mark-ring.webp") center / contain no-repeat;
   background: var(--ink);
 }
 
 .wordmark-mark .mark-bars {
-  --mask: url("/brand/mark-bars.webp");
+  -webkit-mask: url("./mark-bars.webp") center / contain no-repeat;
+  mask: url("./mark-bars.webp") center / contain no-repeat;
   background: var(--logo);
 }
 
