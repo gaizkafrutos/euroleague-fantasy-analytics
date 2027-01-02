@@ -36,7 +36,9 @@ test("cada página tiene título, descripción y tarjeta propios, y se señala a
       const color = (selector: string) => getComputedStyle(document.querySelector(selector)!).backgroundColor;
       return color(".masthead") === "rgba(0, 0, 0, 0)" ? color("body") : color(".masthead");
     });
-    await expect.poll(() => content('meta[name="theme-color"]'), `${path}: barra`).toBe(top);
+    // Un punto menos en cada canal: Header.tsx dice por qué.
+    const bar = top.replace(/\d+/g, (part) => String(Math.max(0, Number(part) - 1)));
+    await expect.poll(() => content('meta[name="theme-color"]'), `${path}: barra`).toBe(bar);
   }
   expect(titles.size, "títulos repetidos").toBe(PAGES.length);
 });
