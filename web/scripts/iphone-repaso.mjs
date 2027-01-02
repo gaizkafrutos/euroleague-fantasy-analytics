@@ -55,7 +55,7 @@ for (const [name, path, label] of SEARCHES) await attempt(`buscador-${name}`, as
   await open(path);
   await js(`document.querySelector('button[aria-label="${label}"]')?.scrollIntoView({ block: "center", behavior: "instant" })`);
   await wait(600);
-  await tap(label, "Button");
+  await tap(label);
   await wait(1500);
   await shot(`buscador-${name}-1-abierto`);
   await context(WEB); note("buscador", name, "abierto", await js(BOX));
@@ -79,6 +79,7 @@ const film = async (name, job) => {
 await attempt("fichar", async () => {
   await open("/mercado");
   await shot("fichar-0");
+  await context(WEB);
   const buttons = await js(`return [...document.querySelectorAll(".mk-sign button")].map((b) => b.getAttribute("aria-label") || b.innerText)`);
   note("botón de fichar", buttons);
   await film("video-fichar", async () => { await tap(buttons[0], "Button"); });
@@ -148,7 +149,7 @@ await attempt("icono", async () => {
   await call("POST", `${S}/execute/sync`, { script: "mobile: pressButton", args: [{ name: "home" }] });
   await wait(2000); await shot("icono-3-inicio");
   await call("POST", `${S}/appium/settings`, { settings: { defaultActiveApplication: "com.apple.springboard" } });
-  await tap("HoopIQ", "Icon"); await wait(6000);
+  try { await tap("HoopIQ", "Icon"); } catch { await finger([[size.w * 0.85, size.h * 0.6], [size.w * 0.15, size.h * 0.6, 150]]); await wait(1800); await shot("icono-3b"); await tap("HoopIQ", "Icon"); } await wait(6000);
   await shot("icono-4-abierta");
   const swipe = (x, y, ms) => finger([[size.w * x, size.h * 0.38], [size.w * y, size.h * 0.38, ms]]);
   for (const [k, move] of [[0.75, 0.25, 90], [0.7, 0.4, 300], [0.7, 0.45, 60], [0.25, 0.75, 120]].entries()) { await swipe(...move); await wait(1800); await shot(`icono-5-pase-${k}`); }

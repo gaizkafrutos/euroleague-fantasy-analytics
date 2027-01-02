@@ -1,0 +1,23 @@
+/** Experimento: de qué se fía Safari para el color de la franja de la hora, y qué recoloca el vídeo al girar. */
+import { S, WEB, call, context, end, js, open, shot, wait } from "./iphone-safari.mjs";
+const step = async (name, code, ms = 1500) => { await context(WEB); console.log(name, JSON.stringify(await js(code))); await wait(ms); await shot(name); };
+await open("/mercado");
+await shot("a0");
+await step("a1-meta", `document.querySelector('meta[name="theme-color"]').content = "#00aa00"; return 1`);
+await step("a2-meta-nueva", `document.querySelector('meta[name="theme-color"]').remove(); const m = document.createElement("meta"); m.name = "theme-color"; m.content = "#aa00aa"; document.head.append(m); return 1`);
+await step("a3-body", `document.body.style.background = "#00aaaa"; return 1`);
+await step("a4-html", `document.documentElement.style.background = "#ff8800"; return 1`);
+await step("a5-sin-meta", `document.querySelector('meta[name="theme-color"]').remove(); return 1`);
+await open("/mercado");
+await step("b1-carril", `const r = document.querySelector(".mk-rail"); r.scrollTo({ left: r.scrollWidth * 5 / 345, behavior: "smooth" }); return document.querySelector('meta[name="theme-color"]').content`, 2500);
+await open("/mercado?vista=cromos"); await shot("c0-cromos");
+await open("/"); await shot("d0-portada");
+await step("d1-body-noche", `document.body.style.background = "#0a1938"; return 1`);
+const turn = async (orientation) => { await context("NATIVE_APP"); await call("POST", `${S}/orientation`, { orientation }); };
+await open("/"); await turn("LANDSCAPE"); await wait(2500); await shot("e0-tumbado"); await turn("PORTRAIT"); await wait(1500); await shot("e1-vuelta");
+await wait(5000); await shot("e2-vuelta-6s");
+await step("e3-medidas", `const v = document.querySelector("video"), b = v.getBoundingClientRect(); return [b.width, b.height, innerWidth, innerHeight]`);
+await step("e4-ancho", `const v = document.querySelector("video"); v.style.width = "calc(100% + 1px)"; return 1`);
+await step("e5-display", `const v = document.querySelector("video"); v.style.width = ""; v.style.display = "none"; v.offsetWidth; v.style.display = ""; return v.paused`);
+await step("e6-transform", `const v = document.querySelector("video"); v.style.transform = "translateZ(0)"; return v.paused`);
+await end();
