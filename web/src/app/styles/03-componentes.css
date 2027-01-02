@@ -75,26 +75,6 @@
   color: var(--ink-muted);
 }
 
-/* --------------------------------------------------------------------------
-   Badges y deltas
-   -------------------------------------------------------------------------- */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--t2);
-  font-weight: 500;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-
-/* La posición no lleva color: se dice con la letra y se filtra. */
-.pos-G,
-.pos-F,
-.pos-C {
-  --pos-color: var(--line-strong);
-}
-
 .delta {
   display: inline-flex;
   align-items: center;
@@ -842,14 +822,6 @@ table.data th.num {
   font-size: var(--t2);
   line-height: 1.5;
   color: var(--ink-2);
-}
-
-.notice-icon {
-  flex: none;
-  width: 15px;
-  height: 15px;
-  margin-top: 3px;
-  color: var(--warning);
 }
 
 /* --------------------------------------------------------------------------

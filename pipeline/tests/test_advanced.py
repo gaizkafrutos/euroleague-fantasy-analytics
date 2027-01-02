@@ -14,7 +14,6 @@ from efa.advanced import (
     fit_price_model,
     player_court_stats,
     prob_above,
-    quarter_splits,
     zone_of,
 )
 
@@ -120,20 +119,6 @@ def test_lo_que_concede_se_encoge_hacia_el_ano_pasado():
     out = blend_allowed(current, prior)["clubs"]["AAA"]
     # 1 partido con 40 frente a una previa de 20 con peso 5: (40 + 5·20) / 6.
     assert out["G"] == pytest.approx((40 + 5 * 20) / 6, abs=0.01)
-
-
-# ------------------------------------------------------------- cuartos
-def test_parciales_por_cuarto():
-    games = [
-        {
-            "played": True,
-            "local": {"club": {"code": "AAA"}, "partials": {"partials1": 20, "partials2": 15, "partials3": 25, "partials4": 20}},
-            "road": {"club": {"code": "BBB"}, "partials": {"partials1": 18, "partials2": 22, "partials3": 20, "partials4": 21}},
-        }
-    ]
-    splits = quarter_splits(games)
-    assert splits["AAA"]["for"] == [20, 15, 25, 20]
-    assert splits["BBB"]["against"] == [20, 15, 25, 20]
 
 
 # --------------------------------------------------------------- precio

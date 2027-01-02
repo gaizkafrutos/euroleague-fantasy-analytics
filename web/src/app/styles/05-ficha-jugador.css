@@ -144,6 +144,24 @@
   outline-offset: 8px;
 }
 
+/* Safari con sus barras deja unos 660 px: un apellido corto sale enorme y las
+   burbujas no cabían encima de la frase del aro. */
+@media (max-height: 800px) {
+  .ficha h1 {
+    font-size: min(var(--cabe), 8.25rem, 14svh);
+  }
+
+  .orbit ul,
+  .orbit ul.is-right {
+    top: 14px;
+    bottom: 58px;
+  }
+
+  .bubble {
+    width: clamp(60px, min(21cqw, 24cqh), 112px);
+  }
+}
+
 /* Cada burbuja deriva a su ritmo y hacia su lado: nunca van todas a una. */
 .bubble-float {
   --dx: 3px;
@@ -494,6 +512,10 @@
 
   .orbit ul.is-right {
     inset: 60px calc(50% - min(38cqw, 440px)) 64px auto;
+  }
+
+  .orbit .bubble {
+    width: clamp(60px, calc((100cqh - 136px) / 3), 112px);
   }
 
   /* La del medio, más lejos: es donde la figura es más ancha. */

@@ -33,7 +33,7 @@ ids.forEach(function(id,i){var r=who[id],h=halves[i];if(!r||!h)return;var c=C[r[
 h.style.setProperty("--a",c[0]);h.style.setProperty("--tinta",c[1]);h.style.setProperty("--ancho",w.toFixed(2));
 var b=document.createElement("b");b.className="corner-name";b.textContent=r[1];h.appendChild(b);
 if(r[3]==="1"){var m=new Image();m.alt="";m.fetchPriority="high";m.src="/carteles/"+id+".webp";h.appendChild(m)}});
-document.documentElement.classList.add("duelo-pintado")})()`;
+document.documentElement.classList.add("duelo-pintado")})()`.replace(/<\//g, "<\\/");
 
 export default function ComparePage() {
   return (
@@ -42,6 +42,7 @@ export default function ComparePage() {
       <Suspense
         fallback={
           <div className="duel-wait" suppressHydrationWarning>
+            <h1 className="sr-only">Comparar jugadores</h1>
             <span className="corner is-a" suppressHydrationWarning />
             <span className="corner is-b" suppressHydrationWarning />
           </div>
@@ -50,6 +51,9 @@ export default function ComparePage() {
         <Comparator index={index} duels={roundDuels()} />
       </Suspense>
       <script dangerouslySetInnerHTML={{ __html: EARLY }} />
+      <noscript>
+        <p className="duel-noscript">Para comparar jugadores hace falta JavaScript, y este navegador lo tiene apagado.</p>
+      </noscript>
     </>
   );
 }

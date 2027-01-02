@@ -8,12 +8,10 @@ Todo aquí es cálculo puro sobre datos ya descargados; no toca la red.
                           puntos a favor/en contra y posesiones con cada
                           jugador y cada quinteto en pista.
   player_court_stats()    on/off y reparto de minutos por temporada.
-  team_lineups()          quintetos más usados de cada club.
   zone_of() / shot_zones  tiros por zona frente a la media de la liga.
   fantasy_mix()           de qué acciones salen los puntos fantasy.
   allowed_by_position()   puntos fantasy que concede cada club a bases,
                           aleros y pívots rivales.
-  quarter_splits()        parciales por cuarto de cada club.
   fit_price_model()       de qué depende la variación de precio del juego.
 """
 from __future__ import annotations
@@ -336,38 +334,6 @@ def player_court_stats(analysed: dict[int, dict[str, Any]]) -> dict[str, dict[st
     return out
 
 
-def team_lineups(analysed: dict[int, dict[str, Any]], *, top: int = 6, min_seconds: float = 120) -> dict[str, list[dict[str, Any]]]:
-    """Los quintetos con más minutos de cada club."""
-    acc: dict[tuple[str, tuple[str, ...]], list[float]] = defaultdict(lambda: [0.0, 0.0, 0.0, 0.0, 0.0, 0])
-    for game in analysed.values():
-        for lineup in game["lineups"]:
-            key = (lineup["team"], tuple(sorted(lineup["players"])))
-            row = acc[key]
-            row[0] += lineup["sec"]
-            row[1] += lineup["pf"]
-            row[2] += lineup["pa"]
-            row[3] += lineup["po"]
-            row[4] += lineup["pd"]
-            row[5] += 1
-    out: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for (team, codes), (sec, pf, pa, poss_off, poss_def, games) in acc.items():
-        if sec < min_seconds:
-            continue
-        poss = (poss_off + poss_def) / 2
-        out[team].append(
-            {
-                "players": list(codes),
-                "minutes": round(sec / 60, 1),
-                "games": int(games),
-                "pointsFor": int(pf),
-                "pointsAgainst": int(pa),
-                "possessions": round(poss, 1),
-                "net": _per100(pf - pa, poss),
-            }
-        )
-    return {team: sorted(rows, key=lambda r: -r["minutes"])[:top] for team, rows in out.items()}
-
-
 # ---------------------------------------------------------------------------
 # De dónde salen los puntos fantasy
 # ---------------------------------------------------------------------------
@@ -477,37 +443,6 @@ def blend_allowed(current: pd.DataFrame, prior: pd.DataFrame, *, weight_games: f
 # ---------------------------------------------------------------------------
 # Parciales por cuarto
 # ---------------------------------------------------------------------------
-def quarter_splits(games: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Media de puntos a favor y en contra en cada cuarto, por club."""
-    acc: dict[str, dict[str, Any]] = {}
-    for game in games:
-        if not game.get("played"):
-            continue
-        for side, other in (("local", "road"), ("road", "local")):
-            club = str(((game.get(side) or {}).get("club") or {}).get("code") or "")
-            if not club:
-                continue
-            own = (game.get(side) or {}).get("partials") or {}
-            opp = (game.get(other) or {}).get("partials") or {}
-            row = acc.setdefault(club, {"games": 0, "for": [0.0] * 4, "against": [0.0] * 4, "overtimes": 0})
-            row["games"] += 1
-            for q in range(4):
-                row["for"][q] += float(own.get(f"partials{q + 1}") or 0)
-                row["against"][q] += float(opp.get(f"partials{q + 1}") or 0)
-            if own.get("extraPeriods"):
-                row["overtimes"] += 1
-    return {
-        club: {
-            "games": row["games"],
-            "for": [round(v / row["games"], 1) for v in row["for"]],
-            "against": [round(v / row["games"], 1) for v in row["against"]],
-            "overtimes": row["overtimes"],
-        }
-        for club, row in acc.items()
-        if row["games"]
-    }
-
-
 # ---------------------------------------------------------------------------
 # Precio
 # ---------------------------------------------------------------------------

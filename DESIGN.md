@@ -108,7 +108,8 @@ Viven en `web/src/app/styles/01-tokens.css`. Cambiar de paleta es tocar ese bloq
 El color de la pantalla lo ponen los clubes. El fondo está **por elegir** entre
 cinco paletas (`20-paletas.css`, botón «Pruebas» de la vista previa). Por eso
 ningún componente da por hecho que el fondo es oscuro: usa variables, también en
-los gráficos (`--mark` para lo que acompaña, `--brand` para el protagonista).
+los gráficos (`--mark` para lo que acompaña, `--brand` para el protagonista). Todo texto
+cumple AA; lo comprueba `npm test`.
 
 ## Espacio, formas y sombra
 

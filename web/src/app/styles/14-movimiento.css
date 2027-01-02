@@ -58,15 +58,21 @@
   animation: ficha-aro 0.5s var(--sale) both;
 }
 
+/* Un botón de lado a lado no puede crecer tanto: se salía de la pantalla. */
+:is(.ficha-call, .mk-sign, .duel-go, .coach-go) .add-squad {
+  --salto: 1.03;
+  --aro: 1.04, 1.4;
+}
+
 @keyframes ficha-salto {
   35% {
-    transform: scale(1.1);
+    transform: scale(var(--salto, 1.1));
   }
 }
 
 @keyframes ficha-aro {
   to {
-    transform: scale(1.35, 1.7);
+    transform: scale(var(--aro, 1.35, 1.7));
     opacity: 0;
   }
 }

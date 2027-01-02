@@ -55,3 +55,18 @@ test("se ficha arriba y el rival sugerido abre el duelo entre los dos", async ({
   await expect(page).toHaveURL(new RegExp(`/comparar\\?ids=${id},\\d+$`));
   await expect(page.locator(".duel-rounds li").first()).toBeVisible();
 });
+
+test("con las barras de Safari puestas, las burbujas no tapan la frase y fichar no ensancha la página", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  // Apellido corto: es el que sale más grande y deja menos sitio.
+  await page.goto("/jugador/3805");
+  const gap = await page.evaluate(() => {
+    const lowest = Math.max(...[...document.querySelectorAll(".bubble")].map((bubble) => bubble.getBoundingClientRect().bottom));
+    return document.querySelector(".orbit-foot")!.getBoundingClientRect().top - lowest;
+  });
+  expect(gap).toBeGreaterThanOrEqual(0);
+
+  await page.locator(".ficha-call .add-squad").click();
+  await expect(page.locator(".ficha-call .add-squad.is-in")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+});

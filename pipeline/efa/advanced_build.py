@@ -11,8 +11,6 @@ Añade, sin tocar lo que ya había:
                  `official` avanzadas oficiales con su percentil.
   teams.json     `allowed`  puntos fantasy que concede, por puesto.
                  `upcoming` las próximas cinco jornadas.
-                 `quarters` parciales por cuarto.
-                 `lineups`  quintetos más usados.
   meta.json      `priceModel`, `league` (medias de referencia).
 
 Regla de temporadas, en todas las piezas: en las primeras jornadas se completa
@@ -41,8 +39,6 @@ from efa.advanced import (
     fit_price_model,
     player_court_stats,
     prob_above,
-    quarter_splits,
-    team_lineups,
     zone_table,
 )
 from efa.config import PRIOR_SEASON_CODE, PRIOR_WEIGHT_GAMES, SEASON_CODE, use_prior_season
@@ -553,8 +549,6 @@ def apply_advanced(
     games_now = {str(k): int(v) for k, v in (log_now[log_now["played"]].groupby("person_code").size().items() if not log_now.empty else [])}
     club_prior = _last_club(log_prior)
     club_now = _last_club(log_now)
-    by_code = {str(r["personCode"]): r for r in records if r.get("personCode")}
-    id_by_code = {code: int(r["id"]) for code, r in by_code.items()}
 
     # Minutos del año pasado: con pocas jornadas, "rol al alza" se mide contra
     # su temporada anterior, no contra unas últimas jornadas que no existen.
@@ -759,30 +753,12 @@ def apply_advanced(
         ((r.get("personCode"), r.get("position")) for r in records if r.get("position") in ("G", "F", "C")),
     )
     allowed = blend_allowed(allowed_by_position(log_now, positions), allowed_by_position(log_prior, positions))
-    q_now = quarter_splits(reference.get("games", []))
-    q_prior = quarter_splits(prior_reference.get("games", [])) if use_prior else {}
-    lineups = team_lineups(analyse_season(load_pbp(SEASON_CODE), box_now))
-    names = _short_names(reference)
     upcoming = _upcoming(reference.get("games", []), round_now, horizon=5)
 
     for team in teams:
         code = team["code"]
         team["allowed"] = allowed["clubs"].get(code)
         team["upcoming"] = upcoming.get(code, [])
-        team["quarters"] = {
-            "current": q_now.get(code),
-            "prior": q_prior.get(code),
-            "currentSeason": SEASON_CODE,
-            "priorSeason": PRIOR_SEASON_CODE,
-        }
-        team["lineups"] = [
-            {
-                **lineup,
-                "names": [names.get(p, p) for p in lineup["players"]],
-                "ids": [id_by_code.get(p) for p in lineup["players"]],
-            }
-            for lineup in lineups.get(code, [])
-        ]
 
     meta["league"] = {
         "zones": league_zones,
@@ -877,17 +853,6 @@ def _official_table(stats: dict[str, list[dict[str, Any]]], reference: dict[str,
             "poolSize": int(len(pool[pool["pos"] == row.pos])) if row.pos else int(len(pool)),
             "metrics": metrics,
         }
-    return out
-
-
-def _short_names(reference: dict[str, Any]) -> dict[str, str]:
-    """person_code -> apellido capitalizado ("VEZENKOV, SASHA" -> "Vezenkov")."""
-    out = {}
-    for entry in reference.get("players", []):
-        person = entry.get("person") or {}
-        name = str(person.get("name") or "")
-        surname = name.split(",")[0].strip() if "," in name else name.split(" ")[-1]
-        out[str(person.get("code"))] = " ".join(w.capitalize() for w in surname.split())
     return out
 
 
