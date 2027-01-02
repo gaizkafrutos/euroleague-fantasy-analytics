@@ -93,6 +93,7 @@ export async function open(path, ms = 4500) {
   }
   await wait(ms);
   await clear();
+  await context(WEB);
 }
 /** El globo de bienvenida de Safari 26 se queda con los toques. */
 let cleared = false;
