@@ -117,6 +117,7 @@ await attempt("menu", async () => {
     for (const label of ["Mi equipo", "Equipos", "Comparar"]) { await tap(label, "Link"); await wait(1300); }
   });
   await shot("menu-fin");
+  for (const label of ["Mercado", "Acierto", "Mi equipo", "Equipos"]) { await tap(label, "Link"); await wait(2600); await shot(`menu-${label.replace(" ", "-")}`); }
 });
 await attempt("mejor-equipo", async () => {
   await open("/mi-equipo");

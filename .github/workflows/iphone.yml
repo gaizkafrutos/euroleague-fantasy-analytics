@@ -15,8 +15,7 @@ jobs:
         include:
           - { name: pase-se, os: macos-15, model: "iPhone SE (3rd generation)", ios: "18", script: iphone.mjs, rama: "si" }
           - { name: uso-se, os: macos-15, model: "iPhone SE (3rd generation)", ios: "18", script: iphone-repaso.mjs, rama: "si" }
-          - { name: uso-17, os: macos-26, model: "iPhone 17", ios: "26", script: iphone-repaso.mjs, rama: "si" }
-          - { name: uso-pro-max, os: macos-26, model: "iPhone 17 Pro Max", ios: "26", script: iphone-repaso.mjs, rama: "si" }
+          - { name: pase-17, os: macos-26, model: "iPhone 17", ios: "26", script: iphone.mjs, rama: "si" }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     env:

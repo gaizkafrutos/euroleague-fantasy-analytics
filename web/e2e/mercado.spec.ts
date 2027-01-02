@@ -172,23 +172,25 @@ test("un enlace a otra vista no enseña antes la baraja ni su color", async ({ p
 test("la franja de la hora lleva el color de la cabecera en cada página", async ({ page }) => {
   const bar = () => page.evaluate(() => document.querySelector('meta[name="theme-color"]')?.getAttribute("content"));
   const head = () => page.locator(".masthead").evaluate((node) => getComputedStyle(node).backgroundColor);
+  // Un punto menos en cada canal: Header.tsx dice por qué.
+  const less = (color: string) => color.replace(/\d+/g, (part) => String(Math.max(0, Number(part) - 1)));
   const same = async () => {
-    await expect.poll(async () => (await bar()) === (await head())).toBe(true);
+    await expect.poll(async () => (await bar()) === less(await head())).toBe(true);
     return (await bar())!;
   };
   await page.goto("/mercado");
   const first = await same();
-  expect(first).not.toBe("rgb(255, 255, 255)");
+  expect(first).not.toBe("rgb(254, 254, 254)");
   const other = page.locator(".mk-strip button").nth(1);
   await other.click();
-  await expect.poll(head).not.toBe(first);
+  await expect.poll(async () => less(await head())).not.toBe(first);
   await page.waitForTimeout(600);
   await same();
   await page.getByRole("button", { name: /^Todos/ }).click();
-  await expect.poll(bar).toBe("rgb(255, 255, 255)");
+  await expect.poll(bar).toBe("rgb(254, 254, 254)");
   await page.goto("/mercado");
   await page.locator(".tabbar").getByRole("link", { name: "Comparar" }).click();
-  await expect.poll(bar).toBe("rgb(255, 255, 255)");
+  await expect.poll(bar).toBe("rgb(254, 254, 254)");
   await page.locator(".tabbar").getByRole("link", { name: "Mercado" }).click();
   await expect.poll(bar).toBe(first);
   await page.locator(".mk-who a").click();
@@ -197,5 +199,5 @@ test("la franja de la hora lleva el color de la cabecera en cada página", async
   expect(await same()).toBe(first);
   await page.locator(".wordmark").click();
   // La portada en el móvil es oscura, por el vídeo.
-  await expect.poll(bar).toBe("rgb(10, 25, 56)");
+  await expect.poll(bar).toBe("rgb(9, 24, 55)");
 });

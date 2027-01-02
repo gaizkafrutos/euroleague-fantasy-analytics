@@ -34,13 +34,15 @@ export default function Header({ round, totalRounds, searchIndex }: Props) {
   function paintBar() {
     if (!bar.current) return;
     const own = getComputedStyle(bar.current).backgroundColor;
-    const see = own === "rgba(0, 0, 0, 0)" ? getComputedStyle(document.body).backgroundColor : own;
+    const color = own === "rgba(0, 0, 0, 0)" ? getComputedStyle(document.body).backgroundColor : own;
+    // Un punto menos, que no se ve: Safari (iOS 18) no hace caso si se vuelve al
+    // color exacto con el que llegó la página, y la franja seguía del anterior.
+    const see = color.replace(/\d+/g, (part) => String(Math.max(0, Number(part) - 1)));
     const tag = document.querySelector('meta[name="theme-color"]');
     if (tag && tag.getAttribute("content") !== see) tag.setAttribute("content", see);
   }
   useEffect(() => {
-    // Con un respiro: si se pintan dos colores casi a la vez (Mercado pasa del
-    // club a blanco al abrirse en la tabla), Safari se queda con el primero.
+    // Con un respiro: al montar, Mercado aún puede estar cambiando de vista.
     let timer = 0;
     const soon = () => {
       clearTimeout(timer);
