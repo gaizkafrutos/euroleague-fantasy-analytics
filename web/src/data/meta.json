@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2027-01-01T23:51:49.056043+00:00",
+ "generatedAt": "2027-01-02T06:46:30.133722+00:00",
  "currentRound": 21,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 118,
  "lastPriceCapture": "2026-12-31T09:36:07.612958+00:00",
- "lastPriceCheck": "2027-01-01T23:51:23.593579+00:00",
+ "lastPriceCheck": "2027-01-02T06:45:58.612206+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.96
  },
  "modelBacktest": {
-  "generatedAt": "2027-01-01T23:51:27.547558+00:00",
+  "generatedAt": "2027-01-02T06:46:02.586593+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1430,7 +1430,7 @@
  },
  "formulaCheck": {
   "ok": false,
-  "checkedAt": "2027-01-01T23:51:45.970788+00:00",
+  "checkedAt": "2027-01-02T06:46:26.234422+00:00",
   "capturedAt": "2026-12-31T09:36:07.612958+00:00",
   "players": 303,
   "exact": 259,
@@ -1460,9 +1460,9 @@
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
   "updatedAt": "2026-12-31T07:52:00",
-  "fetchedAt": "2027-01-01T23:51:22.538640+00:00",
-  "rows": 161,
-  "matched": 105,
+  "fetchedAt": "2027-01-02T06:45:57.559426+00:00",
+  "rows": 157,
+  "matched": 101,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
    "Vojin Medarevic (Crvena zvezda Meridianbet)",
@@ -1477,16 +1477,16 @@
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
     "updatedAt": "2026-12-31T07:52:00",
-    "fetchedAt": "2027-01-01T23:51:22.270142+00:00",
-    "rows": 110,
-    "matched": 104,
+    "fetchedAt": "2027-01-02T06:45:57.375396+00:00",
+    "rows": 106,
+    "matched": 100,
     "flagged": 100
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2027-01-01T23:51:22.538640+00:00",
+    "fetchedAt": "2027-01-02T06:45:57.559426+00:00",
     "rows": 51,
     "matched": 50,
     "flagged": 1
@@ -1495,8 +1495,8 @@
   "nextRound": 21,
   "unregistered": 8,
   "flagged": {
-   "out": 28,
-   "doubt": 72,
+   "out": 33,
+   "doubt": 67,
    "probable": 9
   }
  },
