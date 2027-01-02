@@ -73,35 +73,12 @@ export default function PriceHistory({ points, height = 220 }: Props) {
   const path = linePath(points.map((point, index): [number, number] => [x(index), y(point.q)]));
   const open = values[0];
   const current = values[values.length - 1];
-  const high = Math.max(...values);
-  const low = Math.min(...values);
   // En estrecho, puntos más pequeños: 30 capturas en 300 px se tocaban.
   const dot = width < 480 ? 3 : 4;
   const showDots = points.length <= 16;
 
   return (
     <div className="chart-frame" ref={frame}>
-      {/* Las cuatro lecturas que se buscan en la curva, ya escritas. */}
-      <dl className="price-figs">
-        <div>
-          <dt>Ahora</dt>
-          <dd className="num">{credits(current)}</dd>
-        </div>
-        <div>
-          <dt>Máximo</dt>
-          <dd className="num">{credits(high)}</dd>
-        </div>
-        <div>
-          <dt>Mínimo</dt>
-          <dd className="num">{credits(low)}</dd>
-        </div>
-        <div>
-          <dt>Desde la salida</dt>
-          <dd className={`num ${current - open > 0.05 ? "delta-up" : current - open < -0.05 ? "delta-down" : ""}`}>
-            {signed(current - open)} cr
-          </dd>
-        </div>
-      </dl>
       <svg
         className={`chart${measured ? " is-fit" : ""}`}
         viewBox={`0 0 ${width} ${height}`}
@@ -227,8 +204,8 @@ export default function PriceHistory({ points, height = 220 }: Props) {
         </div>
       ) : null}
 
-      <p className="card-note" style={{ marginTop: 8, marginBottom: 0 }}>
-        La línea discontinua es el precio de salida ({credits(open)}).
+      <p className="ficha-small price-since">
+        <i aria-hidden /> Salió a {credits(open)}: {Math.abs(current - open) < 0.05 ? "sigue igual" : `${signed(current - open)} desde entonces`}
       </p>
     </div>
   );

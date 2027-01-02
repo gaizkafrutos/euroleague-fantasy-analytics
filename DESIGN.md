@@ -8,7 +8,7 @@ presentación» (B).
 
 Cada jugador sale a la pista como en la presentación de un partido: solo, a
 pantalla completa, con el color de su club y su apellido enorme detrás. Los datos
-van debajo, en negro, y son tres.
+van debajo, sobre el fondo, y son tres.
 
 **Por lo que se recuerda HoopIQ:** la pantalla entera cambia al color del club
 según pasas de jugador.
@@ -100,16 +100,25 @@ Viven en `web/src/app/styles/01-tokens.css`. Cambiar de paleta es tocar ese bloq
 |---|---|
 | Fondo | `--bg`, `--bg-raised`, `--bg-sunken`, `--line`, `--line-strong` |
 | Texto | `--ink`, `--ink-2`, `--ink-3` |
-| Acción y dato destacado | `--brand`, `--on-brand` (blanco con texto negro) |
+| Acción y dato destacado | `--brand`, `--on-brand` (en Día, negro con texto blanco) |
 | Sube / baja | `--pos`, `--neg`, siempre con signo o palabra |
 | Club | `--club`, `--sobre`, de `web/src/lib/club-colors.ts` |
-| Logotipo | `--logo`; el naranja no se usa para nada más |
+| Logotipo | `--logo`, el color de la acción. El naranja no se usa en ningún sitio |
 
 El color de la pantalla lo ponen los clubes. El fondo está **por elegir** entre
-cinco paletas (`20-paletas.css`, botón «Pruebas» de la vista previa). Por eso
+ocho paletas claras: Día, que es la base, y siete en `20-paletas.css` (botón «Pruebas» de la vista previa). Por eso
 ningún componente da por hecho que el fondo es oscuro: usa variables, también en
 los gráficos (`--mark` para lo que acompaña, `--brand` para el protagonista). Todo texto
 cumple AA; lo comprueba `npm test`.
+
+## Antes un dibujo que una frase
+
+- Una razón es una cifra con dos o tres palabras debajo (`.cifras`) y, si es buena
+  o mala, una flecha con su color (`ui/Arrow.tsx`).
+- Un puesto entre los 20 es una barra que se llena, con el escudo en la punta.
+- Una parte de un total es una barra o un aro; lo normal de la liga, una raya.
+- Una cuenta es una cascada: cada paso empieza donde acabó el anterior.
+- Las explicaciones largas van plegadas o en Metodología. Ninguna se pierde.
 
 ## Espacio, formas y sombra
 

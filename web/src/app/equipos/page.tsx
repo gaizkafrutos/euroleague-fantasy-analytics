@@ -35,7 +35,7 @@ export default function TeamsPage() {
     <section className="eq-round">
       <div className="shell">
         <h1>¿Quién gana la jornada {meta.currentRound}?</h1>
-        <p>Tu entrenador puntúa solo por el resultado. La grieta marca quién tiene más opciones.</p>
+        <p>De esto depende lo que puntúa tu entrenador.</p>
       </div>
       <RoundMatches />
     </section>
@@ -45,7 +45,7 @@ export default function TeamsPage() {
         <p className="lede">
           {isBaseline
             ? "Ordenados por diferencial de eficiencia de la 2025-26, hasta que se juegue la jornada 1. Debajo de cada uno, su próximo rival y lo que tiene de ganar."
-            : "Por diferencia de puntos cada 100 posesiones, que dice mejor que las victorias quién es bueno."}
+            : "Por diferencia de puntos cada 100 posesiones."}
         </p>
       </header>
 
@@ -139,8 +139,7 @@ export default function TeamsPage() {
         <div className="eq-section-head">
           <h2>Calendario fantasy</h2>
           <p>
-            Las próximas cinco jornadas de cada club, pintadas por lo que concede cada rival. Arriba,
-            los calendarios más amables para fichar a sus jugadores.
+            Arriba, los clubes con los rivales más fáciles.
           </p>
         </div>
         {/* Solo lo que usa: los clubes enteros pesaban cinco veces más. */}

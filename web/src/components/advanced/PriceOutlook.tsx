@@ -10,6 +10,7 @@
  */
 import type { CSSProperties } from "react";
 
+import Arrow from "@/components/ui/Arrow";
 import { credits, num, percent, signed } from "@/lib/format";
 import type { Outlook } from "@/lib/types";
 
@@ -30,14 +31,6 @@ export default function PriceOutlook({ outlook, projection, price, out = false }
   const falls = expectedChange <= -0.05;
   const change = Math.round(expectedChange * 10) / 10;
 
-  const headline = out
-    ? "De baja: esta jornada no va a puntuar y su precio lo acusará."
-    : rises
-      ? `Si rinde lo esperado, sube ${credits(Math.abs(change))}.`
-      : falls
-        ? `Si rinde lo esperado, baja ${credits(Math.abs(change))}.`
-        : "Si rinde lo esperado, su precio se queda donde está.";
-
   const summary =
     `Proyecta ${num(projection)} puntos (rango probable ${num(floor)}–${num(ceiling)}); ` +
     `necesita ${num(breakEven)} para mantener sus ${credits(price)}. ` +
@@ -45,7 +38,22 @@ export default function PriceOutlook({ outlook, projection, price, out = false }
 
   return (
     <div className={`outlook${rises && !out ? " is-up" : falls || out ? " is-down" : ""}`}>
-      <p className="outlook-headline">{headline}</p>
+      {out ? (
+        <p className="outlook-headline">De baja: no puntúa y su precio lo notará.</p>
+      ) : (
+        <dl className="cifras">
+          <div>
+            <dt>créditos, si cumple</dt>
+            <dd>
+              {rises || falls ? <Arrow up={rises} /> : null} {change ? signed(change) : "0"}
+            </dd>
+          </div>
+          <div>
+            <dt>de subir</dt>
+            <dd>{percent(riseProb)}</dd>
+          </div>
+        </dl>
+      )}
 
       <figure className="outlook-figure" aria-label={summary}>
         <div className="outlook-track" aria-hidden>
@@ -57,7 +65,7 @@ export default function PriceOutlook({ outlook, projection, price, out = false }
           />
           <span className="outlook-threshold" style={{ left: at(breakEven) }}>
             <b className="num">{num(breakEven)}</b>
-            <i>para mantener</i>
+            <i>para no bajar</i>
           </span>
           <span
             className={`outlook-dot${out ? " is-out" : ""}`}
@@ -68,25 +76,11 @@ export default function PriceOutlook({ outlook, projection, price, out = false }
           </span>
         </div>
         <div className="outlook-scale" aria-hidden>
-          <span>← pierde valor</span>
-          <span>se revaloriza →</span>
+          <span>← baja</span>
+          <span>sube →</span>
         </div>
       </figure>
 
-      <dl className="outlook-facts">
-        <div>
-          <dt>Variación</dt>
-          <dd className="num">{out ? "—" : `${signed(change)} cr`}</dd>
-        </div>
-        <div>
-          <dt>Prob. de subir</dt>
-          <dd className="num">{out ? "—" : percent(riseProb)}</dd>
-        </div>
-        <div>
-          <dt>Puntos por crédito para mantener</dt>
-          <dd className="num">{num(breakEven / price, 2)}</dd>
-        </div>
-      </dl>
     </div>
   );
 }

@@ -1,52 +1,47 @@
 /* ==========================================================================
    Sistema de diseño — HoopIQ
 
-   Manda DESIGN.md. Fondo negro, acción en blanco y el color de cada club.
+   Manda DESIGN.md. Fondo claro, acción en negro y el color de cada club.
    Los colores viven aquí, en tokens; los componentes no llevan colores sueltos.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Color por función. Negro de pabellón y blanco; el color lo ponen los clubes
+   Color por función. Día: blanco de camiseta y tinta negra; el color lo ponen los clubes
    (`--club` y `--sobre`, de lib/club-colors.ts). Para cambiar de paleta se toca
    solo este bloque. Contraste comprobado en scripts/lib.test.cjs.
    -------------------------------------------------------------------------- */
 :root {
-  color-scheme: dark;
-  /* Fondo */
-  --bg: #0a0a0b;
-  --bg-raised: #141518;
-  --bg-sunken: #1f2126;
-  --line: #26282e;
-  --line-strong: #3f434b;
-  /* Texto */
-  --ink: #ffffff;
-  --ink-2: #d3d5da;
-  --ink-3: #a3a7af;
-  /* Acción y dato destacado: blanco */
-  --brand: #ffffff;
-  --brand-ink: #ffffff;
-  --on-brand: #0a0a0b;
-  --brand-soft: #2a2d33;
-  --on-brand-mark: #0a0a0b;
-  /* El naranja del logotipo, solo en el logotipo */
-  --logo: #f47a2e;
-  /* Sube, baja y el resto de la liga */
-  --pos: #37d67a;
-  --neg: #ff7066;
-  --slate: #7d8490;
-  --on-slate: #000000;
-  /* Rampa de intensidad (mapas de tiro y de calor) */
-  --seq-1: #1c1e22;
-  --seq-2: #34373e;
-  --seq-3: #565b65;
-  --seq-4: #9298a3;
-  --seq-5: #dfe2e7;
-  --seq-ink-1: #ffffff;
-  --seq-ink-2: #ffffff;
-  --seq-ink-3: #ffffff;
-  --seq-ink-4: #0a0a0b;
-  --seq-ink-5: #0a0a0b;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a3a7af' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-raised: #f3f4f6;
+  --bg-sunken: #e6e8ed;
+  --line: #dadde4;
+  --line-strong: #868d9a;
+  --ink: #0c0d10;
+  --ink-2: #383c45;
+  --ink-3: #545a66;
+  --brand: #0c0d10;
+  --brand-ink: #0c0d10;
+  --on-brand: #ffffff;
+  --brand-soft: #e2e5ea;
+  --on-brand-mark: #ffffff;
+  --logo: #0c0d10;
+  --pos: #07703a;
+  --neg: #bd2217;
+  --slate: #666d7a;
+  --on-slate: #ffffff;
+  --seq-1: #eceef2;
+  --seq-2: #cbd0d9;
+  --seq-3: #98a0ae;
+  --seq-4: #565e6d;
+  --seq-5: #14161b;
+  --seq-ink-1: #0c0d10;
+  --seq-ink-2: #0c0d10;
+  --seq-ink-3: #0c0d10;
+  --seq-ink-4: #ffffff;
+  --seq-ink-5: #ffffff;
+  --noche: #0a0a0b;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23545a66' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* --------------------------------------------------------------------------
@@ -59,17 +54,16 @@
   --focus: var(--brand-ink);
 
   /* Divergente "frente a la liga": pizarra = peor, gris = en la media,
-     naranja = mejor. La pizarra lee casi gris a propósito (sin azul); se
-     distingue por luminosidad y siempre va con la cifra escrita al lado. */
+     verde = mejor. Siempre va con la cifra escrita al lado. */
   /* Lo que acompaña en un gráfico: barras y puntos que no son el protagonista. */
-  --mark: var(--ink-3);
+  --mark: var(--line-strong);
   --div-m2: var(--slate);
-  --div-m1: color-mix(in srgb, var(--slate) 55%, var(--line-strong));
-  --div-0: var(--line-strong);
-  --div-p1: color-mix(in srgb, var(--brand) 55%, var(--line-strong));
-  --div-p2: var(--brand);
+  --div-m1: color-mix(in srgb, var(--slate) 32%, var(--bg-raised));
+  --div-0: var(--bg-sunken);
+  --div-p1: color-mix(in srgb, var(--pos) 28%, var(--bg-raised));
+  --div-p2: var(--pos);
   --div-ink-m2: var(--on-slate);
-  --div-ink-p1: var(--on-brand-mark);
+  --div-ink-p1: var(--ink);
   --div-ink-p2: var(--on-brand-mark);
 
   /* Sombras: solo para lo que flota (menús, tooltips). */

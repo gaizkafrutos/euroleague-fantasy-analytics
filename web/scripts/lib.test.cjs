@@ -294,9 +294,9 @@ test("los textos de la paleta cumplen AA sobre los tres fondos", () => {
   const read = (file) => fs.readFileSync(path.join(root, "src/app/styles", file), "utf8");
   // La paleta puesta y las que están a prueba (20-paletas.css).
   const sets = [read("01-tokens.css"), ...read("20-paletas.css").split(/(?=:root\[data-color="\w+"\] \{)/).slice(1)];
-  assert.equal(sets.length, 5);
+  assert.equal(sets.length, 8);
   for (const css of sets) {
-    const which = css.match(/data-color="(\w+)"/)?.[1] ?? "noche";
+    const which = css.match(/data-color="(\w+)"/)?.[1] ?? "dia";
     const token = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1];
     const check = (ink, bg) => assert.ok(contrast(token(ink), token(bg)) >= 4.5, `${which}: ${ink} sobre ${bg}`);
     for (const ink of ["ink", "ink-2", "ink-3", "brand-ink", "pos", "neg"]) {
@@ -307,7 +307,7 @@ test("los textos de la paleta cumplen AA sobre los tres fondos", () => {
     check("on-brand-mark", "pos");
     check("on-slate", "slate");
     // Barras, puntos y bordes: 3:1 sobre el fondo de la página.
-    assert.ok(contrast(token(css.includes("data-color") ? "line-strong" : "ink-3"), token("bg")) >= 3, `${which}: marcas de los gráficos`);
+    assert.ok(contrast(token("line-strong"), token("bg")) >= 3, `${which}: marcas de los gráficos`);
   }
 });
 
@@ -371,8 +371,8 @@ test("perfil: el puesto cuenta al revés donde menos es mejor", () => {
   const all = profile.standings(league[0], league);
   assert.equal(all.find((item) => item.key === "pace").rank, 20);
   assert.equal(all.find((item) => item.key === "tovRate").rank, 1);
-  assert.equal(all.find((item) => item.key === "tovRate").trait, "Cuida el balón");
-  assert.equal(all.find((item) => item.key === "efg").trait, "Falla mucho");
+  assert.equal(all.find((item) => item.key === "tovRate").trait.name, "Cuida el balón");
+  assert.equal(all.find((item) => item.key === "efg").trait.name, "Falla mucho");
 });
 
 test("perfil: solo destaca lo que se sale de la mitad de la tabla", () => {

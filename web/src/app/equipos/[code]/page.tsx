@@ -44,8 +44,6 @@ export default async function TeamPage({ params }: { params: Promise<{ code: str
   // Los mismos partidos que pide Mercado para recomendar a alguien.
   const minGames = Math.min(5, Math.max(1, meta.currentRound - 1));
   const box = team.box;
-  const winProb = match ? Math.round(match.next.winProb * 100) : null;
-  const loses = winProb === null ? null : Math.min(winProb, 100 - winProb);
 
   return (
     <div className="club">
@@ -55,8 +53,7 @@ export default async function TeamPage({ params }: { params: Promise<{ code: str
           <div className="club-expect">
             <p>{expectation(team, match.next)}</p>
             <p>
-              Es una estimación, no un pronóstico seguro: {loses !== null && loses >= 45 ? "aquí puede pasar cualquier cosa" : `de cada 100 partidos así, el favorito pierde ${num(loses, 0)}`}.
-              {box ? ` ${team.short ?? team.name} va ${num(box.wins, 0)}-${num(box.losses, 0)} esta temporada.` : ""}
+              {box ? `${num(box.wins, 0)}-${num(box.losses, 0)} esta temporada · ` : ""}es una estimación
             </p>
           </div>
         ) : (

@@ -86,7 +86,7 @@ export default function Roster({ club, roster, minGames }: { club: string; roste
             </ul>
           </div>
         ) : null}
-        <p className="crew-note">Puntos que proyectan para la próxima jornada. Chollo: entre el 5 % que más da por lo que cuesta.</p>
+        <p className="crew-note">Puntos previstos para la próxima jornada. Chollo: del 5 % que más da por su precio.</p>
       </div>
     </section>
   );

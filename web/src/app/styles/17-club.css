@@ -256,11 +256,9 @@
   font-size: var(--t4);
 }
 
-.coach p {
-  margin: 0 0 12px;
-  font-size: var(--t2);
-  line-height: 1.5;
-  color: var(--ink-2);
+.coach .cifras {
+  margin-bottom: 12px;
+  gap: 8px 18px;
 }
 
 .coach-go {
@@ -547,60 +545,100 @@
   line-height: 1.55;
 }
 
-.profile-lead {
-  color: var(--ink-2);
+/* Cifras grandes con su nombre debajo: la misma pieza en la ficha y aquí. */
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
 }
 
-.profile-marks {
-  list-style: none;
-  display: grid;
-  gap: 24px;
-  margin: 20px 0 8px;
-  padding: 0;
+.cifras > div {
+  display: flex;
+  flex-direction: column-reverse;
 }
 
-.profile-marks li {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  gap: 2px 12px;
-}
-
-.profile-marks b {
-  font: 600 var(--t4) / 1.25 var(--font-title);
-}
-
-.profile-rank {
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.profile-marks p {
-  grid-column: 1 / -1;
-  margin: 4px 0 0;
+.cifras dt {
   font-size: var(--t2);
   color: var(--ink-2);
 }
 
-/* Los veinte clubes, del primero al último, y este marcado. */
-.ladder {
+.cifras dd {
+  margin: 0;
+  font: 400 var(--t6) / 1.1 var(--font-cartel);
+}
+
+.arrow {
+  flex: none;
+  color: var(--pos);
+}
+
+.arrow.is-down {
+  color: var(--neg);
+}
+
+.places {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+  margin: 16px 0 8px;
+  padding: 0;
+}
+
+.places li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.places b {
+  font: 600 var(--t3) / 1.25 var(--font-title);
+}
+
+.place-rank {
+  font: 400 var(--t5) / 1 var(--font-cartel);
+}
+
+/* Veinte puestos: cada corte es un club. */
+.place {
+  --fin: calc(18px + var(--v) * (100% - 36px));
+  grid-column: 1 / -1;
+  position: relative;
+  height: 14px;
+  margin-block: 11px;
+  border-radius: 99px;
+  background: var(--bg-sunken);
+}
+
+.place i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fin);
+  border-radius: 99px;
+  background: var(--a);
+}
+
+.place img {
+  position: absolute;
+  top: 50%;
+  left: var(--fin);
+  box-sizing: content-box;
+  padding: 5px;
+  border: 2px solid var(--a);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.places small {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 3px;
-  height: 24px;
-}
-
-.ladder i {
-  flex: 1;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--line-strong);
-}
-
-.ladder .is-me {
-  height: 24px;
-  background: var(--ink);
+  gap: 6px;
+  font-size: var(--t2);
+  color: var(--ink-2);
 }
 
 .profile-all summary {
@@ -655,9 +693,124 @@
   font-size: var(--t4);
 }
 
-.profile-answer p {
+.made .cifras {
+  flex-wrap: nowrap;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.made {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  max-width: 560px;
+  margin: 8px 0 18px;
+}
+
+.made-star {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.made-star b,
+.made-star small {
+  display: block;
+  white-space: nowrap;
+  font-size: var(--t2);
+  line-height: 1.3;
+}
+
+/* El aro se llena con la parte de los puntos que pone. */
+.made-face {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  padding: 5px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ink) calc(var(--lleno) * 1turn), var(--bg-sunken) 0);
+}
+
+.made-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--a);
+  object-fit: cover;
+  object-position: top;
+}
+
+.shares {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
   margin: 0;
-  color: var(--ink-2);
+  padding: 0;
+}
+
+.shares li {
+  display: grid;
+  grid-template-columns: 64px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+/* La barra entera es el 60 %: ningún puesto pasa de ahí. */
+.shares i {
+  position: relative;
+  height: 20px;
+  background: linear-gradient(var(--a), var(--a)) 0 / min(calc(var(--v) / 0.6 * 100%), 100%) 100% no-repeat, var(--bg-sunken);
+}
+
+.shares i::after,
+.shares-key i {
+  content: "";
+  display: block;
+  width: 3px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--bg);
+}
+
+.shares i::after {
+  position: absolute;
+  inset-block: -4px;
+  left: calc(var(--normal) / 0.6 * 100%);
+}
+
+.shares b {
+  text-align: right;
+}
+
+.profile .shares-key,
+.gives-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+  margin: 10px 0 0;
+  font-size: var(--t2);
+  color: var(--ink-3);
+}
+
+.shares-key i {
+  height: 14px;
+}
+
+.gives-key {
+  justify-content: space-between;
+  padding: 0 66px 0 74px;
+}
+
+.gives-key span {
+  white-space: nowrap;
 }
 
 /* De la mitad a la derecha, regala; a la izquierda, aprieta. */
@@ -681,13 +834,9 @@
   font-weight: 600;
 }
 
-.profile-gives span::first-letter {
-  text-transform: uppercase;
-}
-
 .profile-gives i {
   position: relative;
-  height: 16px;
+  height: 20px;
   background: linear-gradient(var(--ink-3), var(--ink-3)) 50% / 2px 100% no-repeat, var(--bg-sunken);
 }
 
@@ -709,12 +858,6 @@
 
 .profile-gives b {
   text-align: right;
-}
-
-.profile-gives small {
-  grid-column: 2 / -1;
-  font-size: var(--t1);
-  color: var(--ink-3);
 }
 
 /* ------------------------------------------------------------ calendario */
@@ -844,13 +987,9 @@
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
 
-  .profile-marks {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-  }
-
-  .profile-marks li {
-    align-content: start;
+  .places {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 64px;
   }
 
   .profile.is-answers {

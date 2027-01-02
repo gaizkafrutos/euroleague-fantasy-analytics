@@ -4,8 +4,8 @@
  *
  *  El aro de cada burbuja se llena según a cuántos de su puesto supera, y la bola
  *  lo recorre hasta ahí: el movimiento repite el dato. Al tocar una, se lee con
- *  palabras. Cómo se mueven lo decide `data-mov` en <html> (`18-ficha.css`); aquí
- *  solo se para: con el botón, y al salir de la pantalla. */
+ *  palabras. Aquí solo se para el movimiento: con el
+ *  botón, y al salir de la pantalla. */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 export interface Bubble {

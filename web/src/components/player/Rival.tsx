@@ -40,7 +40,7 @@ export default function Rival({ player }: { player: Player }) {
   return (
     <section className="ficha-part">
       <h2>¿{own.surname} o {rival.surname}?</h2>
-      <p>{player.isCoach ? "El que más proyecta de los demás entrenadores." : "Mismo puesto y precio parecido."}</p>
+      <p>{player.isCoach ? "El mejor de los demás." : "Mismo puesto, precio parecido."}</p>
       <Link className="versus" href={`/comparar?ids=${own.id},${rival.id}`}>
         <Side one={own} />
         <Side one={rival} />

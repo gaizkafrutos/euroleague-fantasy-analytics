@@ -533,8 +533,7 @@ export default function SquadConsole({
             <>
               <h1 className="once-start">Monta tu equipo</h1>
               <p>
-                Diez jugadores, un entrenador y {credits(budget)}. Toca un hueco para fichar o empieza con el mejor
-                equipo y cámbialo a tu gusto.
+                Toca un hueco para fichar.
               </p>
               <button type="button" className="once-go" onClick={autofill} aria-busy={building}>
                 {building ? "Montando el equipo…" : `Montar el mejor equipo con ${credits(budget)}`}

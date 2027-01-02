@@ -8,12 +8,12 @@ import { useEffect, useState } from "react";
 import { LAB_STORE as STORE } from "@/lib/lab";
 
 const CHOICES: Array<{ key: string; title: string; options: Array<[value: string, name: string]> }> = [
-  { key: "color", title: "Colores", options: [["", "Noche"], ["dia", "Día"], ["hielo", "Hielo"], ["prensa", "Prensa"], ["voltio", "Voltio"]] },
-  { key: "mov", title: "Burbujas de la ficha", options: [["", "Las dos cosas"], ["burbujas", "Solo flotan"], ["aro", "Solo el aro"]] },
+  { key: "color", title: "Colores", options: [["", "Día"], ["azul", "Día azul"], ["cesped", "Césped"], ["hielo", "Hielo"], ["lila", "Lila"], ["menta", "Menta"], ["rosa", "Rosa claro"], ["prensa", "Prensa"]] },
 ];
 
 /** La barra del navegador del móvil va a juego con la paleta. */
 function paintBar() {
+  if (location.pathname === "/") return; // la portada va siempre en oscuro
   const color = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
 }

@@ -70,3 +70,14 @@ test("con las barras de Safari puestas, las burbujas no tapan la frase y fichar 
   await expect(page.locator(".ficha-call .add-squad.is-in")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
+
+test("la cascada de la proyección acaba en la cifra de arriba", async ({ page }) => {
+  await open(page);
+  const shown = await page.locator(".ficha-call dd").first().innerText();
+  await page.getByText("Cómo sale su proyección").tap();
+  await expect(page.locator(".cascade li").last().locator("b")).toHaveText(shown);
+  const parts = (await page.locator(".cascade li b").allInnerTexts()).map((text) => Number(text.replace("−", "-").replace(",", ".")));
+  const total = parts.pop() ?? 0;
+  // Cada paso va redondeado a la décima.
+  expect(Math.abs(parts.reduce((sum, part) => sum + part, 0) - total)).toBeLessThan(0.3);
+});

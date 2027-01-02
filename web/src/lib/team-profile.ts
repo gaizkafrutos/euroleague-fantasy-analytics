@@ -13,6 +13,15 @@ export function rankOf(value: number, pool: number[], lowFirst = false): number 
 
 type BoxKey = "pace" | "efg" | "tovRate" | "orbRate" | "ftRate" | "threeRate" | "astPerGame" | "offRating" | "defRating" | "ppg" | "papg";
 
+export interface Trait {
+  name: string;
+  effect: string;
+  /** Si les viene bien (1) o mal (-1) a los suyos; 0, ni una cosa ni otra. */
+  good: -1 | 0 | 1;
+}
+
+const trait = (name: string, effect: string, good: Trait["good"]): Trait => ({ name, effect, good });
+
 interface Stat {
   key: BoxKey;
   /** Nombre para la lista completa. */
@@ -21,11 +30,10 @@ interface Stat {
   unit?: string;
   /** El 1.º es el que menos. */
   lowFirst?: boolean;
-  /** Cómo se dice si está entre los primeros o entre los últimos, y por qué
-   *  importa en el Fantasy. Sin esto, solo sale en la lista completa. */
-  high?: string;
-  low?: string;
-  why?: string;
+  /** Cómo se dice si está entre los primeros o entre los últimos, y qué le hace a
+   *  los puntos Fantasy de los suyos. Sin esto, solo sale en la lista completa. */
+  high?: Trait;
+  low?: Trait;
 }
 
 /** El orden es el de la lista completa. */
@@ -33,32 +41,32 @@ export const STATS: Stat[] = [
   { key: "offRating", label: "Ataque", note: "puntos por 100 posesiones" },
   { key: "defRating", label: "Defensa", note: "puntos recibidos por 100 posesiones", lowFirst: true },
   {
-    key: "pace", label: "Ritmo", note: "posesiones por partido", high: "Juega rápido", low: "Juega lento",
-    why: "Cuantas más posesiones, más ocasiones de puntuar para los suyos y para el rival.",
+    key: "pace", label: "Ritmo", note: "posesiones por partido",
+    high: trait("Juega rápido", "Más ocasiones de puntuar", 1), low: trait("Juega lento", "Menos ocasiones de puntuar", -1),
   },
   {
-    key: "efg", label: "Acierto en el tiro", note: "contando que el triple vale más", unit: "%", high: "Tira muy bien", low: "Falla mucho",
-    why: "En el Fantasy cada tiro fallado resta.",
+    key: "efg", label: "Acierto en el tiro", note: "contando que el triple vale más", unit: "%",
+    high: trait("Tira muy bien", "Menos fallos que restan", 1), low: trait("Falla mucho", "Más fallos que restan", -1),
   },
   {
-    key: "tovRate", label: "Balones perdidos", note: "de cada 100 posesiones", unit: "%", lowFirst: true, high: "Cuida el balón", low: "Pierde muchos balones",
-    why: "Cada pérdida le resta al jugador que la hace.",
+    key: "tovRate", label: "Balones perdidos", note: "de cada 100 posesiones", unit: "%", lowFirst: true,
+    high: trait("Cuida el balón", "Menos pérdidas que restan", 1), low: trait("Pierde muchos balones", "Más pérdidas que restan", -1),
   },
   {
-    key: "orbRate", label: "Rebote de ataque", note: "de los rebotes posibles", unit: "%", high: "Va al rebote de ataque", low: "Renuncia al rebote de ataque",
-    why: "Cada rebote suma, y da otra ocasión de anotar.",
+    key: "orbRate", label: "Rebote de ataque", note: "de los rebotes posibles", unit: "%",
+    high: trait("Va al rebote de ataque", "Más rebotes que suman", 1), low: trait("No va al rebote de ataque", "Menos rebotes que suman", -1),
   },
   {
-    key: "ftRate", label: "Tiros libres", note: "por cada 100 tiros de campo", high: "Saca muchas faltas", low: "Saca pocas faltas",
-    why: "Cada falta recibida suma, y el tiro libre que entra también.",
+    key: "ftRate", label: "Tiros libres", note: "por cada 100 tiros de campo",
+    high: trait("Saca muchas faltas", "Más faltas que suman", 1), low: trait("Saca pocas faltas", "Menos faltas que suman", -1),
   },
   {
-    key: "astPerGame", label: "Asistencias", note: "por partido", high: "Reparte juego", low: "Da pocas asistencias",
-    why: "Cada asistencia suma, sobre todo para quien lleva el balón.",
+    key: "astPerGame", label: "Asistencias", note: "por partido",
+    high: trait("Reparte juego", "Más asistencias que suman", 1), low: trait("Da pocas asistencias", "Menos asistencias que suman", -1),
   },
   {
-    key: "threeRate", label: "Triples", note: "de sus tiros", unit: "%", high: "Vive del triple", low: "Tira poco de tres",
-    why: "El triple suma más y se falla más.",
+    key: "threeRate", label: "Triples", note: "de sus tiros", unit: "%",
+    high: trait("Vive del triple", "Suma más, pero falla más", 0), low: trait("Tira poco de tres", "Falla menos, pero suma menos", 0),
   },
   { key: "ppg", label: "Puntos a favor", note: "por partido" },
   { key: "papg", label: "Puntos en contra", note: "por partido", lowFirst: true },
@@ -71,9 +79,8 @@ export interface Standing {
   value: string;
   rank: number;
   of: number;
-  /** La frase del rasgo, si destaca. */
-  trait?: string;
-  why?: string;
+  /** El rasgo del lado de la tabla en que está. */
+  trait?: Trait;
 }
 
 /** Todas las estadísticas del equipo con su puesto. */
@@ -92,7 +99,6 @@ export function standings(box: TeamBox, boxes: TeamBox[]): Standing[] {
         rank,
         of: pool.length,
         trait: rank <= pool.length / 2 ? stat.high : stat.low,
-        why: stat.why,
       },
     ];
   });
@@ -106,14 +112,6 @@ export function traits(all: Standing[], limit = 3): Standing[] {
     .filter((item) => item.trait && edge(item) < item.of / 4)
     .sort((a, b) => edge(a) - edge(b))
     .slice(0, limit);
-}
-
-/** «Ataca como el 8.º y defiende como el 5.º de 20». */
-export function summary(all: Standing[]): string | null {
-  const attack = all.find((item) => item.key === "offRating");
-  const defence = all.find((item) => item.key === "defRating");
-  if (!attack || !defence) return null;
-  return `Tiene el ${attack.rank}.º mejor ataque y la ${defence.rank}.ª mejor defensa de los ${attack.of}.`;
 }
 
 export interface Output {

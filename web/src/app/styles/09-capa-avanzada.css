@@ -158,26 +158,6 @@ h2.card-title {
   color: var(--ink-muted);
 }
 
-.outlook-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-}
-
-.outlook-facts dt {
-  font-size: var(--t1);
-  color: var(--ink-muted);
-}
-
-.outlook-facts dd {
-  margin: 3px 0 0;
-  font-size: var(--t3);
-  font-weight: 600;
-}
-
 /* --------------------------------------------------------------------------
    De dónde salen sus puntos — barras divergentes
    -------------------------------------------------------------------------- */
@@ -938,10 +918,6 @@ h2.card-title {
   .pstrip-scale {
     grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) 2.9rem;
     gap: 8px;
-  }
-
-  .outlook-facts dd {
-    font-size: var(--t3);
   }
 }
 

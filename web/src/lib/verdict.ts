@@ -7,15 +7,22 @@
  *  No inventa nada. Cada señal sale de un dato que ya está en la ficha, y si no
  *  hay partidos suficientes lo dice en vez de rellenar.
  */
-import { num, percent, signed } from "./format";
+import { num, signed } from "./format";
 import { percentileOf } from "./percentiles";
 import { clubName } from "./clubs";
-import type { Player, Team } from "./types";
+import type { Player } from "./types";
+
+/** Una razón en cifra: «+3,1 min», últimos 5 partidos. */
+export interface Fact {
+  value: string;
+  label: string;
+  /** A favor, en contra, o solo informa. */
+  up: boolean | null;
+}
 
 export interface Verdict {
-  tone: "good" | "warn" | "neutral";
   headline: string;
-  reasons: string[];
+  facts: Fact[];
 }
 
 interface Signal {
@@ -25,8 +32,10 @@ interface Signal {
   weight: number;
   /** Trozo de frase, en minúscula y sin punto. */
   clause: string;
-  /** Apoyo numérico, para las etiquetas de debajo. */
-  reason: string;
+  /** La cifra que la sostiene; el signo lo pone `direction`. La baja y la duda
+   *  no llevan: ya están arriba, junto a la proyección. */
+  value?: string;
+  label?: string;
 }
 
 export function verdictFor(player: Player): Verdict {
@@ -34,9 +43,8 @@ export function verdictFor(player: Player): Verdict {
 
   if (games === 0) {
     return {
-      tone: "neutral",
-      headline: "Sin partidos en la referencia, así que aquí no hay nada que juzgar todavía.",
-      reasons: ["El precio es lo único conocido", "La proyección aparecerá cuando juegue"],
+      headline: "Aún no ha jugado.",
+      facts: [],
     };
   }
 
@@ -55,15 +63,13 @@ export function verdictFor(player: Player): Verdict {
     signals.push({
       direction: -1,
       weight: 1.5,
-      clause: "está de baja para la próxima jornada",
-      reason: player.availability?.label ?? "De baja",
+      clause: "no juega esta jornada",
     });
   } else if (level === "doubt") {
     signals.push({
       direction: -1,
       weight: 0.7,
-      clause: "está en duda para la próxima jornada",
-      reason: `${player.availability?.label ?? "En duda"}: quien está así juega ${percent(player.playProb ?? null)} de las veces`,
+      clause: "en duda esta jornada",
     });
   }
 
@@ -76,14 +82,16 @@ export function verdictFor(player: Player): Verdict {
         direction: 1,
         weight: 0.6 + (valuePct - 0.72) * 1.4,
         clause: "rinde más de lo que cuesta",
-        reason: `Top ${Math.max(1, Math.round((1 - valuePct) * 100))}% en puntos por crédito de su puesto`,
+        value: `Top ${Math.max(1, Math.round((1 - valuePct) * 100))} %`,
+        label: "en puntos por crédito",
       });
     } else if (valuePct <= 0.3) {
       signals.push({
         direction: -1,
         weight: 0.6 + (0.3 - valuePct) * 1.4,
         clause: "cuesta más de lo que rinde",
-        reason: `Solo ${num(player.valueProjected ?? player.valuePerCredit, 2)} puntos por crédito`,
+        value: num(player.valueProjected ?? player.valuePerCredit, 2),
+        label: "puntos por crédito",
       });
     }
   }
@@ -94,15 +102,17 @@ export function verdictFor(player: Player): Verdict {
       signals.push({
         direction: 1,
         weight: 0.55,
-        clause: "está entre los que más puntúan de su posición",
-        reason: `Proyección de ${num(player.projectedFp)} puntos`,
+        clause: "puntúa como los mejores de su puesto",
+        value: `Top ${Math.max(1, Math.round((1 - projPct) * 100))} %`,
+        label: "en puntos de su puesto",
       });
     } else if (projPct <= 0.2) {
       signals.push({
         direction: -1,
         weight: 0.35,
-        clause: "puntúa poco para lo que se le pide a su puesto",
-        reason: `Proyección de ${num(player.projectedFp)} puntos`,
+        clause: "puntúa poco para su puesto",
+        value: num(player.projectedFp),
+        label: "puntos, de los que menos",
       });
     }
   }
@@ -113,11 +123,10 @@ export function verdictFor(player: Player): Verdict {
     signals.push({
       direction: up ? 1 : -1,
       weight: 0.5 + Math.min(Math.abs(minutesTrend) * 12, 0.45),
-      clause: up ? "está ganando sitio en la rotación" : "está perdiendo sitio en la rotación",
-      reason:
-        typeof player.perf.minutesTrend === "number"
-          ? `${num(Math.abs(player.perf.minutesTrend))} minutos ${up ? "más" : "menos"} en sus últimos cinco partidos`
-          : `${signed(minutesTrend * 100, 1)} % de los minutos de su equipo`,
+      clause: up ? "cada vez juega más" : "cada vez juega menos",
+      ...(typeof player.perf.minutesTrend === "number"
+        ? { value: `${signed(player.perf.minutesTrend)} min`, label: "en los últimos 5" }
+        : { value: `${signed(minutesTrend * 100, 1)} %`, label: "de los minutos del equipo" }),
     });
   }
 
@@ -128,15 +137,17 @@ export function verdictFor(player: Player): Verdict {
       signals.push({
         direction: 1,
         weight: 0.34,
-        clause: "es de los que no te dan sustos",
-        reason: `De un partido a otro varía unos ${num(player.perf.fpStd)} puntos`,
+        clause: "es regular",
+        value: `±${num(player.perf.fpStd, 0)}`,
+        label: "puntos entre partidos",
       });
     } else if (consistency <= 0.45) {
       signals.push({
         direction: -1,
         weight: 0.32,
-        clause: "es una lotería de una jornada a otra",
-        reason: `De un partido a otro varía unos ${num(player.perf.fpStd)} puntos`,
+        clause: "es irregular",
+        value: `±${num(player.perf.fpStd, 0)}`,
+        label: "puntos entre partidos",
       });
     }
   }
@@ -148,17 +159,17 @@ export function verdictFor(player: Player): Verdict {
       direction: up ? 1 : -1,
       weight: 0.3,
       clause: up ? "llega en racha" : "llega frío",
-      reason: `${signed(formDelta)} puntos en los últimos cinco respecto a su media`,
+      value: signed(formDelta),
+      label: "puntos en los últimos 5",
     });
   }
 
   if (!signals.length) {
     return {
-      tone: "neutral",
-      headline: "Ni destaca ni preocupa: hace lo que se espera de su precio.",
-      reasons: [
-        `Media de ${num(player.perf.fpAvg)} puntos en ${games} partidos`,
-        `${num(player.valueProjected ?? player.valuePerCredit, 2)} puntos por crédito`,
+      headline: "Rinde lo que cuesta.",
+      facts: [
+        { value: num(player.perf.fpAvg), label: "puntos de media", up: null },
+        { value: num(player.valueProjected ?? player.valuePerCredit, 2), label: "puntos por crédito", up: null },
       ],
     };
   }
@@ -175,41 +186,20 @@ export function verdictFor(player: Player): Verdict {
   headline = `${headline.charAt(0).toUpperCase()}${headline.slice(1)}.`;
 
   return {
-    tone: first.direction === 1 ? "good" : "warn",
     headline,
-    reasons: signals.slice(0, 3).map((signal) => signal.reason),
+    facts: signals
+      .flatMap(({ value, label, direction }) => (value && label ? [{ value, label, up: direction === 1 }] : []))
+      .slice(0, 3),
   };
 }
 
-/** Veredicto del entrenador. Solo puntúa por el marcador, así que no tiene
- *  partidos propios: se juzga por su equipo y por el próximo rival. Antes caía
- *  en "sin partidos, nada que juzgar" mientras la ficha enseñaba proyección y
- *  previsión de precio. */
-export function coachVerdict(player: Player, team: Team | null | undefined): Verdict {
+/** Veredicto del entrenador: solo puntúa por el marcador, así que se juzga por el
+ *  próximo partido. El balance y las opciones ya están en sus burbujas. */
+export function coachVerdict(player: Player): Verdict {
   const next = player.schedule.next ?? null;
-  const box = team?.box ?? null;
-  const name = team?.short ?? team?.name ?? player.clubShort ?? "Su equipo";
-  const record =
-    box && typeof box.wins === "number" && typeof box.losses === "number"
-      ? `${box.wins}-${box.losses}`
-      : null;
-
-  if (!next) {
-    return {
-      tone: "neutral",
-      headline: record ? `${name} va ${record}. Sin partido a la vista para proyectar.` : `Sin partido a la vista para proyectar.`,
-      reasons: [],
-    };
-  }
-
+  if (!next) return { headline: "Sin partido a la vista.", facts: [] };
   const rival = clubName(next.opponent);
-  const favourite = next.winProb >= 0.6;
-  const underdog = next.winProb < 0.4;
-  const headline = favourite
-    ? `${name}${record ? `, ${record},` : ""} es favorito ${next.home ? "en casa" : "fuera"} ante ${rival}: buena jornada para su entrenador.`
-    : underdog
-      ? `${name}${record ? `, ${record},` : ""} sale por detrás ante ${rival}: el entrenador puede restar.`
-      : `${name}${record ? `, ${record},` : ""} ante ${rival}, un partido abierto: el entrenador puede sumar o restar.`;
-
-  return { tone: favourite ? "good" : underdog ? "warn" : "neutral", headline, reasons: [] };
+  if (next.winProb >= 0.6) return { headline: `Favorito ${next.home ? "en casa" : "fuera"} ante ${rival}: buena jornada.`, facts: [] };
+  if (next.winProb < 0.4) return { headline: `Por detrás ante ${rival}: puede restar.`, facts: [] };
+  return { headline: `Partido abierto ante ${rival}: puede sumar o restar.`, facts: [] };
 }

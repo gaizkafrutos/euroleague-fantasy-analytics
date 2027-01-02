@@ -7,7 +7,7 @@ import AddToSquad from "@/components/team/AddToSquad";
 import { clubColor } from "@/lib/club-colors";
 import { players } from "@/lib/data";
 import { surnameOf } from "@/lib/ficha";
-import { credits, displayName, num } from "@/lib/format";
+import { displayName, num } from "@/lib/format";
 import { photo } from "@/lib/photos";
 import type { Player } from "@/lib/types";
 
@@ -18,7 +18,7 @@ const bench = players
 export default function CoachCall({ coach }: { coach: Player }) {
   const { bg, ink } = clubColor(coach.club);
   const rank = bench.findIndex((other) => other.id === coach.id) + 1;
-  const ahead = bench.slice(0, Math.max(rank - 1, 0)).slice(0, 2);
+  const best = bench.find((other) => other.id !== coach.id);
   const image = photo(coach.thumb, "cromos");
   return (
     <section className="coach" style={{ "--a": bg, "--tinta": ink } as CSSProperties}>
@@ -27,28 +27,24 @@ export default function CoachCall({ coach }: { coach: Player }) {
         <img src={image ?? coach.clubCrestThumb ?? ""} alt="" className={image ? undefined : "is-crest"} />
       </Link>
       <div>
-        <h2>
-          {rank <= 3 ? "Buen entrenador para esta jornada" : rank <= 8 ? "Su entrenador es una opción" : "Su entrenador no, esta jornada"}
-        </h2>
-        <p>
-          {surnameOf(coach)} es el {rank}.º de {bench.length}: {num(coach.projectedFp)} puntos esperados por {credits(coach.price)}.
-          {ahead.length ? (
-            <>
-              {" "}
-              Por delante {ahead.length > 1 || rank > 2 ? "están" : "está"}{" "}
-              {ahead.map((other, index) => (
-                <span key={other.id}>
-                  {index ? " y " : ""}
-                  <Link href={`/jugador/${other.id}`}>{surnameOf(other)}</Link> ({num(other.projectedFp)})
-                </span>
-              ))}
-              {rank > 3 ? ", entre otros" : ""}.
-            </>
-          ) : null}
-        </p>
+        <h2>{rank <= 3 ? `Ficha a ${surnameOf(coach)}` : rank <= 8 ? `${surnameOf(coach)}, una opción` : `${surnameOf(coach)}, mejor no`}</h2>
+        <dl className="cifras">
+          <div>
+            <dt>puntos</dt>
+            <dd>{num(coach.projectedFp)}</dd>
+          </div>
+          <div>
+            <dt>de {bench.length}</dt>
+            <dd>{rank}.º</dd>
+          </div>
+          <div>
+            <dt>créditos</dt>
+            <dd>{num(coach.price)}</dd>
+          </div>
+        </dl>
         <div className="coach-go">
           <AddToSquad id={coach.id} isCoach name={displayName(coach)} />
-          {ahead[0] ? <Link href={`/comparar?ids=${coach.id},${ahead[0].id}`}>Comparar con {surnameOf(ahead[0])}</Link> : null}
+          {best && rank > 1 ? <Link href={`/comparar?ids=${coach.id},${best.id}`}>Comparar con {surnameOf(best)}</Link> : null}
         </div>
       </div>
     </section>

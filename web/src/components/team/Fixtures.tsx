@@ -16,7 +16,7 @@ function favours(rival: Team | undefined): string {
   const index = rival?.allowed?.index;
   if (!index) return "";
   const [pos, value] = (["G", "F", "C"] as Position[]).map((key) => [key, index[key] ?? 1] as const).sort((a, b) => b[1] - a[1])[0];
-  return value >= 1.05 ? `Regala a ${PLURAL[pos]}: +${num((value - 1) * 100, 0)} %` : "No regala a ningún puesto";
+  return value >= 1.05 ? `+${num((value - 1) * 100, 0)} % para ${PLURAL[pos]}` : "Sin ventaja";
 }
 
 /** «+7 % para aleros». */

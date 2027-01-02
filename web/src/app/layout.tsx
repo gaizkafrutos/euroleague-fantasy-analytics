@@ -39,8 +39,8 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "HoopIQ",
-    // Hora y batería en blanco sobre el fondo de la página: toda la web es oscura.
-    statusBarStyle: "black-translucent",
+    // Hora y batería en negro: la web es clara.
+    statusBarStyle: "default",
   },
   // Lo que enseña LinkedIn al compartir el enlace: "HoopIQ" a secas no decía
   // de qué va la web.
@@ -67,7 +67,7 @@ export const viewport: Viewport = {
   // barra de gestos se compensan luego con env(safe-area-inset-*).
   viewportFit: "cover",
   // `--bg` de 01-tokens.css.
-  themeColor: "#0a0a0b",
+  themeColor: "#ffffff",
 };
 
 /** El selector de pruebas sale en la vista previa de Vercel (y en local con

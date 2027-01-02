@@ -1,43 +1,8 @@
 /* --------------------------------------------------------------------------
    Paletas a prueba (tarea 11). Se eligen con el botón «Pruebas» de la vista
-   previa; sin elegir manda la negra de 01-tokens.css. Cuando Gaizka decida, la
-   suya pasa a 01-tokens.css y este fichero se borra.
+   previa; sin elegir manda Día, en 01-tokens.css. Cuando Gaizka decida, la suya
+   pasa allí y de este fichero solo queda lo de la portada.
    -------------------------------------------------------------------------- */
-
-/* Día: blanco de camiseta y tinta negra. Los clubes ponen todo el color. */
-:root[data-color="dia"] {
-  color-scheme: light;
-  --bg: #ffffff;
-  --bg-raised: #f3f4f6;
-  --bg-sunken: #e6e8ed;
-  --line: #dadde4;
-  --line-strong: #868d9a;
-  --ink: #0c0d10;
-  --ink-2: #383c45;
-  --ink-3: #545a66;
-  --brand: #0c0d10;
-  --brand-ink: #0c0d10;
-  --on-brand: #ffffff;
-  --brand-soft: #e2e5ea;
-  --on-brand-mark: #ffffff;
-  --logo: #b84300;
-  --pos: #07703a;
-  --neg: #bd2217;
-  --slate: #666d7a;
-  --on-slate: #ffffff;
-  --seq-1: #eceef2;
-  --seq-2: #cbd0d9;
-  --seq-3: #98a0ae;
-  --seq-4: #565e6d;
-  --seq-5: #14161b;
-  --seq-ink-1: #0c0d10;
-  --seq-ink-2: #0c0d10;
-  --seq-ink-3: #0c0d10;
-  --seq-ink-4: #ffffff;
-  --seq-ink-5: #ffffff;
-  --noche: #0a0a0b;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23545a66' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
 
 /* Hielo: azul muy claro y acción en cobalto. Frío, limpio, de retransmisión. */
 :root[data-color="hielo"] {
@@ -55,7 +20,7 @@
   --on-brand: #ffffff;
   --brand-soft: #bcd1ee;
   --on-brand-mark: #ffffff;
-  --logo: #a33700;
+  --logo: #0a37cc;
   --pos: #045a31;
   --neg: #a8150f;
   --slate: #4b6280;
@@ -90,7 +55,7 @@
   --on-brand: #ffe6e6;
   --brand-soft: #f0b0b8;
   --on-brand-mark: #ffffff;
-  --logo: #962d00;
+  --logo: #7a0a2c;
   --pos: #04522d;
   --neg: #9c0f1a;
   --slate: #7c4450;
@@ -109,56 +74,186 @@
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23622735' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-/* Voltio: lima eléctrico y negro. La más atrevida: no se parece a ninguna. */
-:root[data-color="voltio"] {
+/* Día azul: el blanco de Día con tinta marina y botones azules. */
+:root[data-color="azul"] {
   color-scheme: light;
-  --bg: #d8f340;
-  --bg-raised: #e8fb86;
-  --bg-sunken: #c0dc24;
-  --line: #afca16;
-  --line-strong: #6f8208;
-  --ink: #10130a;
-  --ink-2: #272d11;
-  --ink-3: #3a4217;
-  --brand: #10130a;
-  --brand-ink: #10130a;
-  --on-brand: #d8f340;
-  --brand-soft: #bcd826;
+  --bg: #ffffff;
+  --bg-raised: #f0f4fb;
+  --bg-sunken: #dfe7f4;
+  --line: #d2dbea;
+  --line-strong: #7587a6;
+  --ink: #0a1938;
+  --ink-2: #2b3a5b;
+  --ink-3: #495876;
+  --brand: #1543d6;
+  --brand-ink: #1543d6;
+  --on-brand: #ffffff;
+  --brand-soft: #dbe5fb;
   --on-brand-mark: #ffffff;
-  --logo: #8c2900;
-  --pos: #05491f;
-  --neg: #960d0d;
-  --slate: #525c20;
+  --logo: #1543d6;
+  --pos: #07703a;
+  --neg: #bd2217;
+  --slate: #5d6c88;
   --on-slate: #ffffff;
-  --seq-1: #eefca6;
-  --seq-2: #bcd62a;
-  --seq-3: #8ba31a;
-  --seq-4: #4b5a12;
-  --seq-5: #10130a;
-  --seq-ink-1: #10130a;
-  --seq-ink-2: #10130a;
-  --seq-ink-3: #10130a;
+  --seq-1: #e9effa;
+  --seq-2: #c0d0f0;
+  --seq-3: #86a2e4;
+  --seq-4: #2c57d6;
+  --seq-5: #0a1f66;
+  --seq-ink-1: #0a1938;
+  --seq-ink-2: #0a1938;
+  --seq-ink-3: #0a1938;
   --seq-ink-4: #ffffff;
   --seq-ink-5: #ffffff;
-  --noche: #10130a;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233a4217' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --noche: #0a1938;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23495876'' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
-/* En claro, el verde de lo bueno separa mejor lo fácil de lo difícil. */
-:root[data-color] {
-  --mark: var(--line-strong);
-  --div-m1: color-mix(in srgb, var(--slate) 32%, var(--bg-raised));
-  --div-0: var(--bg-sunken);
-  --div-p1: color-mix(in srgb, var(--pos) 28%, var(--bg-raised));
-  --div-p2: var(--pos);
-  --div-ink-p1: var(--ink);
+/* Césped: blanco, verde de pista de hierba en los botones y violeta en los enlaces. */
+:root[data-color="cesped"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-raised: #f2f6f3;
+  --bg-sunken: #e1e9e3;
+  --line: #d3ddd6;
+  --line-strong: #78897e;
+  --ink: #0c1a12;
+  --ink-2: #2f4036;
+  --ink-3: #4d5e54;
+  --brand: #0b5135;
+  --brand-ink: #5b2a91;
+  --on-brand: #ffffff;
+  --brand-soft: #dce9e1;
+  --on-brand-mark: #ffffff;
+  --logo: #5b2a91;
+  --pos: #07703a;
+  --neg: #bd2217;
+  --slate: #61705f;
+  --on-slate: #ffffff;
+  --seq-1: #ebf2ed;
+  --seq-2: #bcd4c5;
+  --seq-3: #7fab91;
+  --seq-4: #276b4b;
+  --seq-5: #06301f;
+  --seq-ink-1: #0c1a12;
+  --seq-ink-2: #0c1a12;
+  --seq-ink-3: #0c1a12;
+  --seq-ink-4: #ffffff;
+  --seq-ink-5: #ffffff;
+  --noche: #08271a;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234d5e54'' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Lila: lavanda muy claro y botones violeta. */
+:root[data-color="lila"] {
+  color-scheme: light;
+  --bg: #ebe6fb;
+  --bg-raised: #f6f3fe;
+  --bg-sunken: #d9d0f5;
+  --line: #cbc0ec;
+  --line-strong: #7f6db2;
+  --ink: #1a0b3d;
+  --ink-2: #37255f;
+  --ink-3: #4d3a78;
+  --brand: #4b1fc4;
+  --brand-ink: #4b1fc4;
+  --on-brand: #ffffff;
+  --brand-soft: #d0c3f5;
+  --on-brand-mark: #ffffff;
+  --logo: #4b1fc4;
+  --pos: #045a31;
+  --neg: #a8150f;
+  --slate: #64568a;
+  --on-slate: #ffffff;
+  --seq-1: #f2eefd;
+  --seq-2: #c9bbf2;
+  --seq-3: #9c84e2;
+  --seq-4: #5c35c9;
+  --seq-5: #260a72;
+  --seq-ink-1: #1a0b3d;
+  --seq-ink-2: #1a0b3d;
+  --seq-ink-3: #1a0b3d;
+  --seq-ink-4: #ffffff;
+  --seq-ink-5: #ffffff;
+  --noche: #1a0b3d;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234d3a78'' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Menta: verde agua muy claro y botones verde petróleo. */
+:root[data-color="menta"] {
+  color-scheme: light;
+  --bg: #dcf1ea;
+  --bg-raised: #eefaf6;
+  --bg-sunken: #c5e4da;
+  --line: #b2d7ca;
+  --line-strong: #55857a;
+  --ink: #04231f;
+  --ink-2: #1b423b;
+  --ink-3: #2f574f;
+  --brand: #00564f;
+  --brand-ink: #00564f;
+  --on-brand: #ffffff;
+  --brand-soft: #b5dcd0;
+  --on-brand-mark: #ffffff;
+  --logo: #00564f;
+  --pos: #045a31;
+  --neg: #a8150f;
+  --slate: #4a6b63;
+  --on-slate: #ffffff;
+  --seq-1: #e9f8f3;
+  --seq-2: #b0dacd;
+  --seq-3: #6fae9f;
+  --seq-4: #1d6f66;
+  --seq-5: #03332e;
+  --seq-ink-1: #04231f;
+  --seq-ink-2: #04231f;
+  --seq-ink-3: #04231f;
+  --seq-ink-4: #ffffff;
+  --seq-ink-5: #ffffff;
+  --noche: #04231f;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232f574f'' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Rosa claro: Prensa con el volumen bajado, casi blanco, y botones vino. */
+:root[data-color="rosa"] {
+  color-scheme: light;
+  --bg: #fdf0f1;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f6dcdf;
+  --line: #efcdd2;
+  --line-strong: #a8707b;
+  --ink: #2a0a14;
+  --ink-2: #4f2130;
+  --ink-3: #693443;
+  --brand: #7d0f35;
+  --brand-ink: #7d0f35;
+  --on-brand: #ffffff;
+  --brand-soft: #f3cbd3;
+  --on-brand-mark: #ffffff;
+  --logo: #7d0f35;
+  --pos: #04602f;
+  --neg: #b0150f;
+  --slate: #7c5560;
+  --on-slate: #ffffff;
+  --seq-1: #fff7f7;
+  --seq-2: #f3c9cf;
+  --seq-3: #dc8f9d;
+  --seq-4: #a02f4f;
+  --seq-5: #44071c;
+  --seq-ink-1: #2a0a14;
+  --seq-ink-2: #2a0a14;
+  --seq-ink-3: #2a0a14;
+  --seq-ink-4: #ffffff;
+  --seq-ink-5: #ffffff;
+  --noche: #2a0a14;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23693443'' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* La portada, en el móvil, va escrita sobre el vídeo: ahí el fondo es siempre
    oscuro, con el tono de cada paleta. */
 @media (max-width: 899px) {
-  :root[data-color] .portada,
-  :root[data-color]:has(.pagina:not(.se-va) .portada) .masthead:not(.is-scrolled) {
+  :root:root .portada,
+  :root:root:has(.pagina:not(.se-va) .portada) .masthead:not(.is-scrolled) {
     --bg: var(--noche);
     --ink: #ffffff;
     --ink-2: #ffffff;
@@ -173,7 +268,7 @@
   }
 
   /* Si el vídeo no llega, el texto se sigue leyendo. */
-  :root[data-color] .portada {
+  :root:root .portada {
     background: var(--noche);
   }
 }

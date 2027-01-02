@@ -11,10 +11,12 @@ import GameLogTable from "@/components/advanced/GameLogTable";
 import GameLogBars from "@/components/charts/GameLogBars";
 import PriceHistory from "@/components/charts/PriceHistory";
 import Bubbles, { type Bubble } from "@/components/player/Bubbles";
+import Breakdown from "@/components/player/Breakdown";
 import Rival from "@/components/player/Rival";
 import AddToSquad from "@/components/team/AddToSquad";
-import Fixtures from "@/components/team/Fixtures";
+import Fixtures, { gift } from "@/components/team/Fixtures";
 import { Match, gameOf } from "@/components/team/RoundMatches";
+import Arrow from "@/components/ui/Arrow";
 import { clubColor } from "@/lib/club-colors";
 import { seasonLabel } from "@/lib/advanced";
 import { getDetail, getPlayer, getTeam, meta, players, teams } from "@/lib/data";
@@ -23,7 +25,7 @@ import { POSITION_PLURAL, credits, displayName, num, percent, positionLabel, pre
 import { percentileOf, type PercentileKey } from "@/lib/percentiles";
 import { absenceNote, fixtureName, playRisk } from "@/lib/projection";
 import { METHOD_LABEL } from "@/lib/matching";
-import { coachVerdict, verdictFor } from "@/lib/verdict";
+import { coachVerdict, verdictFor, type Fact } from "@/lib/verdict";
 import { photo } from "@/lib/photos";
 import { posterWidth } from "@/lib/poster";
 import { rankOf } from "@/lib/team-profile";
@@ -119,7 +121,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
 
   const detail = await getDetail(player.id);
   const team = getTeam(player.club);
-  const verdict = player.isCoach ? coachVerdict(player, team) : verdictFor(player);
+  const verdict = player.isCoach ? coachVerdict(player) : verdictFor(player);
   const perf = player.perf;
   const { given, surname } = splitName(player);
   const { bg, ink } = clubColor(player.club);
@@ -146,13 +148,24 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
     player.birthDate ? `${age(player.birthDate)} años` : null,
   ].filter(Boolean);
 
+  const reasons: Fact[] = [...verdict.facts];
+  if (games >= MIN_GAMES_FOR_SPREAD && perf.fpFloor !== null && perf.fpCeiling !== null) {
+    reasons.push({ value: `${num(perf.fpFloor, 0)}–${num(perf.fpCeiling, 0)}`, label: "puntos suele hacer", up: null });
+  }
+  // Lo que suelen sacar los de su puesto contra ese rival.
+  const index = player.isCoach || !player.position ? null : rival?.allowed?.index?.[player.position];
+  const edge =
+    typeof index === "number" && player.position
+      ? { text: gift(rival, player.position), up: Math.round((index - 1) * 100) ? index > 1 : null }
+      : null;
+
   // Lo que va plegado al final: el perfil de juego del jugador.
   const profileParts = [
     detail.mix ? "de dónde salen sus puntos" : null,
     detail.court ? "minutos en pista" : null,
     detail.shots && meta.league ? "mapa de tiro" : null,
     detail.official ? "eficiencia" : null,
-    player.isCoach ? null : "rol",
+    games ? "rol" : null,
   ].filter((part): part is string => Boolean(part));
 
   return (
@@ -212,17 +225,21 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
       <div className="ficha-talk shell">
       <section className="ficha-part is-verdict">
         <h2>{verdict.headline}</h2>
-        <ul className="ficha-why">
-          {absence ? <li>{absence}{player.playForm?.waiting ? "" : ". La proyección es para si juega"}</li> : null}
-          {verdict.reasons.map((reason) => (
-            <li key={reason}>{reason}</li>
-          ))}
-          {games >= MIN_GAMES_FOR_SPREAD && perf.fpFloor !== null && perf.fpCeiling !== null ? (
-            <li>
-              Suele hacer entre {num(perf.fpFloor, 0)} y {num(perf.fpCeiling, 0)} puntos
-            </li>
-          ) : null}
-        </ul>
+        {absence || player.availability ? (
+          <p>{player.availability?.label ?? absence}</p>
+        ) : null}
+        {reasons.length ? (
+          <dl className="cifras ficha-facts">
+            {reasons.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>
+                  {fact.up === null ? null : <Arrow up={fact.up} />} {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
       </section>
 
       <Rival player={player} />
@@ -232,9 +249,11 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
         <section className="ficha-match">
           <div className="shell">
             <h2>Próximo partido</h2>
-            {player.isCoach || !player.position ? null : (
-              <p>{rivalNote(rival, player.position)}</p>
-            )}
+            {edge ? (
+              <p className="ficha-edge">
+                {edge.up === null ? null : <Arrow up={edge.up} />} {edge.text}
+              </p>
+            ) : null}
           </div>
           <ol className="matches is-one">
             <Match game={gameOf(player.club, next)} />
@@ -257,10 +276,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             ) : null}
             <PriceHistory points={detail.priceHistory} />
           </div>
-          <p className="ficha-small">
-            La previsión es orientativa: con los puntos ya sabidos explica el{" "}
-            {percent(meta.priceModel?.r2 ?? null)} de cada cambio, y los puntos nadie los sabe antes.
-          </p>
+          <p className="ficha-small">Orientativo: depende de los puntos que haga.</p>
         </section>
       ) : null}
 
@@ -270,7 +286,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
           <GameLogBars games={detail.recent} average={perf.fpAvg} floor={perf.fpFloor} />
           <details className="profile-fold is-table">
             <summary>
-              <span>Rival, minutos, puntos, rebotes y asistencias</span>
+              <span>Ver en tabla</span>
             </summary>
             <GameLogTable games={detail.recent} />
           </details>
@@ -283,7 +299,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
             <h2 className="profile-fold-title">Cómo sale su proyección</h2>
           </summary>
           <div className="profile-fold-body">
-            <ProjectionBreakdown player={player} />
+            <Breakdown player={player} />
           </div>
         </details>
         {profileParts.length ? (
@@ -301,7 +317,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                         <div>
                           <h2 className="card-title">De dónde salen sus puntos</h2>
                           <p className="card-note" style={{ margin: "4px 0 0" }}>
-                            Media por partido de cada acción del baremo · {seasonLabel(detail.mix.season)},{" "}
+                            Por partido · {seasonLabel(detail.mix.season)},{" "}
                             {detail.mix.games} {detail.mix.games === 1 ? "partido" : "partidos"}.
                           </p>
                         </div>
@@ -314,9 +330,6 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                       <div className="card-head">
                         <div>
                           <h2 className="card-title">En pista</h2>
-                          <p className="card-note" style={{ margin: "4px 0 0" }}>
-                            Reconstruido cambio a cambio desde el jugada a jugada oficial.
-                          </p>
                         </div>
                       </div>
                       <CourtRole court={detail.court} />
@@ -331,8 +344,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                     <div>
                       <h2 className="card-title">Mapa de tiro</h2>
                       <p className="card-note" style={{ margin: "4px 0 0" }}>
-                        Cada tiro fallado le resta un punto fantasy: dónde tira importa tanto como
-                        cuánto.
+                        Cada fallo resta un punto.
                       </p>
                     </div>
                   </div>
@@ -353,7 +365,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                       <div>
                         <h2 className="card-title">Eficiencia</h2>
                         <p className="card-note" style={{ margin: "4px 0 0" }}>
-                          Avanzadas oficiales de la Euroliga, en percentil frente a su puesto.
+                          Frente a los de su puesto, de 0 a 100.
                         </p>
                       </div>
                     </div>
@@ -361,41 +373,25 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
                   </div>
                 ) : null}
 
-                {player.isCoach ? null : (
+                {games === 0 ? null : (
                 <div className="card">
                   <div className="card-head">
                     <h2 className="card-title">Rol y recorrido</h2>
                   </div>
-                  <dl className="fact-list">
-                    <Row
-                      label="Minutos últimos 5"
-                      value={
-                        typeof perf.minutesTrend === "number" && Math.abs(perf.minutesTrend) >= 0.05
-                          ? `${num(perf.minutesRecent)} (${signed(perf.minutesTrend)})`
-                          : num(perf.minutesRecent)
-                      }
-                    />
-                    <Row
-                      label="Cuota de minutos del equipo"
-                      value={percent(perf.minutesShareRecent, 1)}
-                    />
-                    <Row label="Titularidades" value={percent(perf.startedRate)} />
-                    <Row label="Partidos sin jugar" value={percent(perf.dnpRate)} />
-                    <Row label="Puntos fantasy por minuto" value={num(perf.fpPerMin, 2)} />
-                    {/* Con uno o dos partidos, el suelo es el techo y la dispersión es
-                        0: no es un jugador fiable, es que no hay muestra. */}
-                    <Row
-                      label="Suelo / techo"
-                      value={
-                        (perf.gamesPlayed ?? 0) >= MIN_GAMES_FOR_SPREAD
-                          ? `${num(perf.fpFloor)} — ${num(perf.fpCeiling)}`
-                          : "— (pocos partidos)"
-                      }
-                    />
-                    <Row
-                      label="Desviación típica"
-                      value={(perf.gamesPlayed ?? 0) >= MIN_GAMES_FOR_SPREAD ? `${num(perf.fpStd)} pts` : "—"}
-                    />
+                  <dl className="cifras">
+                    <div>
+                      <dt>minutos, últimos 5</dt>
+                      <dd>{num(perf.minutesRecent)}</dd>
+                    </div>
+                    <div>
+                      <dt>puntos por minuto</dt>
+                      <dd>{num(perf.fpPerMin, 2)}</dd>
+                    </div>
+                  </dl>
+                  <dl className="parts">
+                    <Part label="Minutos del equipo" value={perf.minutesShareRecent} />
+                    <Part label="De titular" value={perf.startedRate} />
+                    <Part label="Sin jugar" value={perf.dnpRate} />
                   </dl>
                 </div>
                 )}
@@ -404,11 +400,8 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
           </details>
         ) : null}
         <p className="provenance">
-          Identificado con el censo oficial de la Euroliga
-          {player.match.method
-            ? ` (${(METHOD_LABEL[player.match.method] ?? player.match.method).toLowerCase()})`
-            : ""}
-          {player.personCode ? ` · ficha oficial ${player.personCode}` : ""}.{" "}
+          {player.personCode ? `Ficha oficial ${player.personCode}` : "Sin ficha oficial"}
+          {player.match.method ? ` · ${(METHOD_LABEL[player.match.method] ?? player.match.method).toLowerCase()}` : ""} ·{" "}
           <Link href="/metodologia">Cómo se cruzan los nombres</Link>
         </p>
       </div>
@@ -416,122 +409,11 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
   );
 }
 
-/** Lo que suelen sacar los de su puesto contra ese rival. */
-function rivalNote(rival: Team | undefined, position: Position): string | null {
-  const index = rival?.allowed?.index?.[position];
-  if (!rival || typeof index !== "number") return null;
-  const change = Math.round((index - 1) * 100);
-  const group = POSITION_PLURAL[position].toLowerCase();
-  if (!change) return `Contra ${rival.short}, los ${group} sacan lo normal.`;
-  return `Contra ${rival.short}, los ${group} sacan un ${Math.abs(change)} % ${change > 0 ? "más" : "menos"} de lo normal.`;
-}
-
 function Figure({ value, label }: { value: string; label: string }) {
   return (
     <div>
       <dt>{label}</dt>
       <dd>{value}</dd>
-    </div>
-  );
-}
-
-/** De dónde sale la cifra de la proyección, paso a paso: minutos por ritmo,
- *  ajustado por rival y campo. Con parte de lesiones, por lo que juegan los que
- *  están como él.
- *  La tarjeta de medias del propio Fantasy que había aquí repetía los mismos
- *  números de caja que ya están en los globos. */
-function ProjectionBreakdown({ player }: { player: Player }) {
-  const next = player.schedule.next ?? null;
-  const outlook = player.outlook ?? null;
-  if (player.isCoach) {
-    return (
-      <div className="card">
-        <div className="card-head">
-          <div>
-            <h2 className="card-title">Cómo sale su proyección</h2>
-            <p className="card-note" style={{ margin: "4px 0 0" }}>
-              El entrenador solo puntúa por el marcador: +10/+20/+25 al ganar por 1-10, 11-20 o
-              más, −5/−10/−20 al perder. Se proyecta con el margen esperado del partido.
-            </p>
-          </div>
-        </div>
-        <dl className="fact-list">
-          <Row label="Próximo partido" value={next ? fixtureName(next) : "—"} />
-          <Row label="Probabilidad de ganar" value={next ? percent(next.winProb) : "—"} />
-          <Row label="Margen esperado" value={next ? `${signed(next.expectedMargin)} pts` : "—"} />
-          <Row label="Puntos esperados" value={num(player.projectedFp)} />
-        </dl>
-      </div>
-    );
-  }
-  const ifPlays = player.projectedIfPlays ?? null;
-  const minutes = player.expectedMinutes ?? null;
-  const opp = player.matchup?.opponentFactor ?? null;
-  const home = player.matchup?.homeFactor ?? null;
-  // La calibración encoge la cifra hacia la media (ver metodología): va como
-  // un paso más, no escondida dentro de los puntos por minuto.
-  const calibration = player.matchup?.calibration ?? null;
-  const rate =
-    ifPlays !== null && minutes && opp && home
-      ? ifPlays / (minutes * opp * home * (calibration ?? 1))
-      : null;
-  const factor = (value: number | null) =>
-    value === null ? "—" : Math.round((value - 1) * 100) === 0 ? "neutro" : `${signed((value - 1) * 100, 0)} %`;
-  // Rival y campo se enseñan porque entran en la cifra, pero hay que decir lo
-  // que pesan: esta temporada, quitarlos apenas cambia el acierto.
-  const current = meta.modelBacktest?.current;
-  const smallAdjustments =
-    current?.ablation?.plain !== undefined && current.v2
-      ? `El rival y el campo son ajustes pequeños: en lo que va de temporada el error medio es ${num(current.v2.mae, 2)} con ellos y ${num(current.ablation.plain, 2)} sin ellos.`
-      : null;
-  const conditional = Boolean(outlook?.bandIfPlays);
-  return (
-    <div className="card">
-      <div className="card-head">
-        <div>
-          <h2 className="card-title">Cómo sale su proyección</h2>
-          <p className="card-note" style={{ margin: "4px 0 0" }}>
-            Minutos esperados por puntos por minuto, ajustado por el rival y el campo. Solo baja
-            {player.playForm?.waiting
-              ? "porque no ha debutado: de quien lleva tres o más partidos así juega uno de cada veinte."
-              : "si está en el parte de lesiones."}{" "}
-            <Link href="/metodologia#proyeccion">Detalles</Link>
-          </p>
-          {smallAdjustments ? (
-            <p className="card-note" style={{ margin: "4px 0 0" }}>{smallAdjustments}</p>
-          ) : null}
-        </div>
-      </div>
-      <dl className="fact-list">
-        <Row label="Minutos esperados" value={minutes === null ? "—" : `${num(minutes)} min`} />
-        <Row label="Puntos por minuto" value={num(rate, 2)} />
-        <Row label={`Rival${next ? ` (${fixtureName(next)})` : ""}`} value={factor(opp)} />
-        <Row label={next ? (next.home ? "En casa" : "Fuera") : "Campo"} value={factor(home)} />
-        {calibration !== null ? (
-          <Row label="Calibración (regresión a la media)" value={factor(calibration)} />
-        ) : null}
-        {player.availability?.level || player.playForm?.waiting ? (
-          <>
-            <Row label="Si juega" value={ifPlays === null ? "—" : `${num(ifPlays)} pts`} />
-            <Row label={player.playForm?.waiting ? "Que juegue" : "Que juegue, según el parte"} value={percent(player.playProb ?? null)} />
-          </>
-        ) : null}
-        <Row label="Proyección" value={`${num(player.projectedFp)} pts`} />
-        {outlook ? (
-          <Row
-            label={
-              conditional
-                ? "Si juega, la mitad de las veces"
-                : "La mitad de las veces"
-            }
-            value={`${num(outlook.floor)}–${num(outlook.ceiling)}`}
-          />
-        ) : null}
-        {typeof outlook?.p90 === "number" ? (
-          <Row label="Techo (1 de cada 10)" value={`${num(outlook.p90)} pts`} />
-        ) : null}
-        <Row label="Último partido" value={`${num(player.perf.lastFp)} pts`} />
-      </dl>
     </div>
   );
 }
@@ -553,11 +435,13 @@ function splitName(player: Player): { given: string; surname: string } {
   return { given: parts[0] ?? "", surname: parts.slice(1).join(" ") };
 }
 
-function Row({ label, value }: { label: string; value: string }) {
+/** Una parte del total, en barra. */
+function Part({ label, value }: { label: string; value: number | null | undefined }) {
+  if (typeof value !== "number") return null;
   return (
-    <div>
-      <dt className="muted">{label}</dt>
-      <dd className="num">{value}</dd>
+    <div style={{ "--v": value } as CSSProperties}>
+      <dt>{label}</dt>
+      <dd>{percent(value)}</dd>
     </div>
   );
 }
