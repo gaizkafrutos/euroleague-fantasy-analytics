@@ -116,3 +116,30 @@ test("volver atrás conserva el filtro y el sitio", async ({ page }) => {
   await page.waitForURL(/pos=C/);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1400);
 });
+
+test("el logo se guarda para siempre y se pinta también en la segunda página", async ({ page }) => {
+  const logos: string[] = [];
+  page.on("response", (response) => {
+    if (/mark-(ring|bars)/.test(response.url())) logos.push(response.headers()["cache-control"] ?? "");
+  });
+  // Desde `public/` Safari lo revalidaba en cada página y dejaba el hueco vacío.
+  await page.goto("/mi-equipo");
+  await expect.poll(() => logos.length).toBeGreaterThanOrEqual(2);
+  for (const cache of logos) expect(cache).toContain("immutable");
+
+  await page.goto("/mercado");
+  const mark = page.locator(".masthead .wordmark-mark");
+  const colors = async () => {
+    const shot = (await mark.screenshot()).toString("base64");
+    return page.evaluate(async (data) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = Object.assign(document.createElement("canvas"), { width: image.width, height: image.height });
+      const context = canvas.getContext("2d")!;
+      context.drawImage(image, 0, 0);
+      return new Set(new Uint32Array(context.getImageData(0, 0, image.width, image.height).data.buffer)).size;
+    }, shot);
+  };
+  await expect.poll(colors).toBeGreaterThan(5);
+});
