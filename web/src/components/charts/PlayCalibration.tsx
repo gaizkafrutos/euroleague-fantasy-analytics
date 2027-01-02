@@ -36,7 +36,7 @@ export default function PlayCalibration({ rows }: { rows: CalibrationRow[] }) {
       <div className="chart-legend" style={{ marginBottom: 8 }}>
         <span>
           <svg width="12" height="12" aria-hidden>
-            <circle cx="6" cy="6" r="4.5" fill="var(--surface)" stroke="var(--ink-3)" strokeWidth="2" />
+            <circle cx="6" cy="6" r="4.5" fill="var(--surface)" stroke="var(--mark)" strokeWidth="2" />
           </svg>
           Lo que dijo la web
         </span>
@@ -91,7 +91,7 @@ export default function PlayCalibration({ rows }: { rows: CalibrationRow[] }) {
                   <line x1={x(said)} x2={x(row.real)} y1={cy} y2={cy} stroke="var(--axis)" strokeWidth={2} strokeLinecap="round" />
                 ) : null}
                 {said !== null ? (
-                  <circle cx={x(said)} cy={cy} r={5} fill="var(--surface)" stroke="var(--ink-3)" strokeWidth={2} />
+                  <circle cx={x(said)} cy={cy} r={5} fill="var(--surface)" stroke="var(--mark)" strokeWidth={2} />
                 ) : null}
                 <circle cx={x(row.real)} cy={cy} r={5.5} fill="var(--brand)" stroke="var(--surface)" strokeWidth={2} />
               </g>

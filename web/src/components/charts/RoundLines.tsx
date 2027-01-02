@@ -3,7 +3,7 @@
 /** Una métrica jornada a jornada para dos o tres series (HoopIQ frente a la
  *  media simple, por ejemplo), con crosshair y tooltip.
  *
- *  La serie protagonista va en el naranja de la marca y las de contraste en
+ *  La serie protagonista va en el azul de la marca y las de contraste en
  *  gris: el gráfico cuenta una cosa, no compara marcas. Leyenda siempre (hay
  *  más de una serie) y la última cifra de cada línea escrita al final, salvo
  *  que choquen: entonces solo la protagonista.
@@ -11,7 +11,7 @@
 import { useState, type KeyboardEvent } from "react";
 
 import { num } from "@/lib/format";
-import { extent, linePath, linearScale, tickLabel, tickStep, ticks } from "./scales";
+import { extent, linePath, linearScale, showsRound, tickLabel, tickStep, ticks } from "./scales";
 import { useChartWidth } from "./useChartWidth";
 
 export interface RoundSeries {
@@ -19,6 +19,8 @@ export interface RoundSeries {
   label: string;
   color: string;
   values: Array<number | null>;
+  /** Línea discontinua: para distinguir dos series de contraste sin otro color. */
+  dashed?: boolean;
 }
 
 interface Props {
@@ -68,7 +70,15 @@ export default function RoundLines({ rounds, series, ariaLabel, digits = 2, heig
       <div className="chart-legend" style={{ marginBottom: 8 }}>
         {series.map((s) => (
           <span key={s.key}>
-            <i className="legend-key" style={{ background: s.color }} aria-hidden />
+            <i
+              className="legend-key"
+              style={
+                s.dashed
+                  ? { background: `repeating-linear-gradient(90deg, ${s.color} 0 4px, transparent 4px 7px)` }
+                  : { background: s.color }
+              }
+              aria-hidden
+            />
             {s.label}
           </span>
         ))}
@@ -100,11 +110,13 @@ export default function RoundLines({ rounds, series, ariaLabel, digits = 2, heig
             </g>
           ))}
 
-          {rounds.map((round, index) => (
-            <text key={round} x={x(index)} y={height - MARGIN.bottom + 18} textAnchor="middle">
-              J{round}
-            </text>
-          ))}
+          {rounds.map((round, index) =>
+            showsRound(index, rounds.length, x(1) - x(0)) ? (
+              <text key={round} x={x(index)} y={height - MARGIN.bottom + 18} textAnchor="middle">
+                J{round}
+              </text>
+            ) : null,
+          )}
 
           {active !== null ? (
             <line
@@ -124,7 +136,7 @@ export default function RoundLines({ rounds, series, ariaLabel, digits = 2, heig
               .filter((p): p is [number, number] => p !== null);
             return (
               <g key={s.key}>
-                <path className="series-line" d={linePath(points)} stroke={s.color} />
+                <path className="series-line" d={linePath(points)} stroke={s.color} strokeDasharray={s.dashed ? "4 4" : undefined} />
                 {s.values.map((v, i) =>
                   v === null ? null : (
                     <circle

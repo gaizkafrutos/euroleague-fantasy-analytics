@@ -1,197 +1,96 @@
-"use client";
+/** Un jugador en su sitio, y el hueco libre. Los dos son un botón entero: tocar
+ *  a un jugador abre sus opciones; tocar un hueco, a quién fichar ahí. */
+import type { CSSProperties } from "react";
 
-/** Las fichas de la cancha: un jugador (o el entrenador) en su sitio, y el
- *  hueco libre. Salieron de SquadConsole.tsx tal cual. */
-import Image from "next/image";
-import Link from "next/link";
-import { useState } from "react";
-
-import { AvailabilityTag } from "@/components/ui/primitives";
-import { credits, displayName, num, percent, positionLabel } from "@/lib/format";
-import { fixtureLabel, fixtureName, playRisk, turnLabel } from "@/lib/projection";
+import { clubColor } from "@/lib/club-colors";
+import { surnameOf } from "@/lib/ficha";
+import { displayName, num } from "@/lib/format";
+import { photo } from "@/lib/photos";
+import { absenceNote, fixtureName, turnLabel } from "@/lib/projection";
 import { effectiveProjection } from "@/lib/squad";
 import type { Player } from "@/lib/types";
 
 export type TokenRole = "captain" | "starter" | "sixth" | "bench" | "coach";
+export type SlotPosition = "G" | "F" | "C" | "E";
 
-export interface TokenEdit {
-  picked: boolean;
-  onPick: (id: number) => void;
-  onCaptain?: (id: number) => void;
-}
+/** Cuánto cuenta cada sitio. */
+export const WEIGHT: Record<TokenRole, number> = { captain: 2, starter: 1, sixth: 1, bench: 0.5, coach: 1 };
+
+const SLOT: Record<SlotPosition, string> = { G: "Base", F: "Alero", C: "Pívot", E: "Entrenador" };
 
 export function Token({
   player,
   role,
-  onRemove,
-  className = "",
-  edit = null,
+  picked,
+  target,
+  onPick,
 }: {
   player: Player;
   role: TokenRole;
-  onRemove: (id: number) => void;
-  className?: string;
-  edit?: TokenEdit | null;
+  picked: boolean;
+  /** Se está moviendo a otro: tocar este los intercambia. */
+  target: boolean;
+  onPick: (id: number) => void;
 }) {
-  const next = player.schedule?.next ?? null;
-  const turn = turnLabel(next);
-  const risk = playRisk(player);
+  const { bg, ink } = clubColor(player.club);
   const name = displayName(player);
-  const surname = name.includes(" ") ? name.slice(name.indexOf(" ") + 1) : name;
-  // Si la foto no carga, el escudo; si tampoco, el hueco limpio. Antes se veía
-  // el icono de imagen rota del navegador en mitad de la cancha.
-  const [photoBroken, setPhotoBroken] = useState(false);
-  const [crestBroken, setCrestBroken] = useState(false);
-  const projection = player.projectedFp === null ? null : effectiveProjection(player);
-  const shown =
-    projection === null
-      ? null
-      : role === "captain"
-        ? projection * 2
-        : role === "bench"
-          ? projection / 2
-          : projection;
-  const isCoach = role === "coach";
+  const image = photo(player.thumb, "cromos");
+  const crest = player.clubCrestThumb ?? "";
+  const points = player.projectedFp === null ? null : effectiveProjection(player) * WEIGHT[role];
+  const turn = turnLabel(player.schedule?.next);
+  const absent = absenceNote(player, true);
+  const level = player.availability?.level;
+  const status =
+    level === "out" ? "Baja" : level === "doubt" ? "Duda" : player.registered === false ? "Sin inscribir" : absent;
 
   return (
-    <div
-      className={`tok pos-${isCoach ? "E" : (player.position ?? "X")}${
-        role === "bench" ? " is-bench" : ""
-      }${isCoach ? " is-coach" : ""}${player.availability?.level === "out" ? " is-out" : ""}${
-        edit ? " is-editing" : ""
-      }${edit?.picked ? " is-picked" : ""}${className}`}
+    <button
+      type="button"
+      data-id={player.id}
+      className={`tok is-${role}${picked ? " is-picked" : ""}${target ? " is-target" : ""}${level === "out" ? " is-out" : ""}`}
+      style={{ "--club": bg, "--sobre": ink } as CSSProperties}
+      aria-pressed={picked}
+      aria-label={[
+        target ? `Cambiar el sitio con ${name}` : name,
+        role === "captain" ? "capitán" : null,
+        `${num(points)} puntos`,
+        `${num(player.price)} créditos`,
+        player.schedule?.next ? fixtureName(player.schedule.next) : null,
+        status,
+      ]
+        .filter(Boolean)
+        .join(", ")}
+      onClick={() => onPick(player.id)}
     >
-      {role === "captain" ? (
-        <span className="cap-badge">
-          <span className="cap-long">Capitán </span>
-          <span className="cap-short" aria-hidden>
-            C{" "}
-          </span>
-          ×2
+      <span className="tok-shot">
+        {role === "captain" ? <span className="tok-cap">Capitán ×2</span> : turn ? <span className="tok-turn">{turn}</span> : null}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={image ?? crest} className={image ? undefined : "is-crest"} alt="" decoding="async" />
+        {status ? <span className="tok-status">{status}</span> : null}
+      </span>
+      <span className="tok-plate">
+        <b>{surnameOf(player)}</b>
+        <span className="tok-figs">
+          <span className="tok-proj">{num(points)}</span>
+          <small>{num(player.price)} cr</small>
         </span>
-      ) : null}
-      {edit ? (
-        <>
-          {/* Toda la ficha es el botón: en el móvil, apuntar a algo pequeño
-              para mover a un jugador es una lotería. */}
-          <button
-            type="button"
-            className="tok-pick"
-            aria-pressed={edit.picked}
-            aria-label={edit.picked ? `${name} elegido: toca a otro para intercambiarlos` : `Mover a ${name}`}
-            onClick={() => edit.onPick(player.id)}
-          />
-          {edit.onCaptain && role === "starter" ? (
-            <button
-              type="button"
-              className="tok-cap"
-              aria-label={`Hacer capitán a ${name}`}
-              title="Hacer capitán"
-              onClick={() => edit.onCaptain?.(player.id)}
-            >
-              C
-            </button>
-          ) : null}
-        </>
-      ) : (
-        <button
-          type="button"
-          className="tok-remove"
-          onClick={() => onRemove(player.id)}
-          aria-label={`Quitar a ${name}`}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-            <path d="M7 7l10 10M17 7 7 17" strokeLinecap="round" />
-          </svg>
-        </button>
-      )}
-
-      <div className="tok-shot">
-        {player.image && !photoBroken ? (
-          <Image
-            src={player.image}
-            alt=""
-            width={750}
-            height={1000}
-            sizes="100px"
-            onError={() => setPhotoBroken(true)}
-          />
-        ) : player.clubCrest && !crestBroken ? (
-          <Image
-            className="tok-shot-crest"
-            src={player.clubCrest}
-            alt=""
-            width={42}
-            height={42}
-            onError={() => setCrestBroken(true)}
-          />
-        ) : null}
-      </div>
-
-      <div className="tok-plate">
-        <div className="tok-name">
-          {player.clubCrest ? (
-            <Image className="tok-crest" src={player.clubCrest} alt="" width={15} height={15} />
-          ) : null}
-          <Link href={`/jugador/${player.id}`} title={name}>
-            {surname}
-          </Link>
-        </div>
-        {/* Puesto y rival en piezas separadas: en la pista del móvil el puesto
-            sobra (ya lo dice el sitio) y el separador no se queda colgando. */}
-        <div className="tok-sub">
-          <span className="tok-pos">{isCoach ? "Entrenador" : positionLabel(player.position)}</span>
-          {next ? (
-            <span className="tok-fixture" title={fixtureName(next)}>
-              {fixtureLabel(next)}
-            </span>
-          ) : null}
-          {turn ? (
-            <span className="turn-tag" title={`Juega en el turno ${next?.turn} de ${next?.turns}`}>
-              {turn}
-            </span>
-          ) : null}
-        </div>
-        {player.availability ? (
-          <div className="tok-avail">
-            <AvailabilityTag player={player} />
-          </div>
-        ) : null}
-        <div className="tok-figs">
-          <span
-            className="tok-proj num"
-            title={
-              risk !== null && typeof player.projectedIfPlays === "number"
-                ? `Si juega, ${num(player.projectedIfPlays)}; ${percent(risk)} de que juegue`
-                : undefined
-            }
-          >
-            {num(shown)}
-            {risk !== null ? <small className="play-risk">{percent(risk)}</small> : null}
-          </span>
-          <span className="tok-price num">{credits(player.price)}</span>
-        </div>
-        {projection !== null && role === "captain" ? (
-          <span className="tok-half num">{num(projection)} × 2</span>
-        ) : null}
-        {projection !== null && role === "bench" ? (
-          <span className="tok-half num">{num(projection)} × 0,5</span>
-        ) : null}
-      </div>
-    </div>
+      </span>
+    </button>
   );
 }
 
-export function EmptySlot({ label, className = "" }: { label: string; className?: string }) {
+export function EmptySlot({ position, role, onOpen }: { position: SlotPosition | null; role: TokenRole; onOpen: (position: SlotPosition | null) => void }) {
+  const label = position ? SLOT[position] : "Jugador";
   return (
-    <div className={`tok is-empty${className}`}>
-      <div className="tok-shot" aria-hidden />
-      <div className="tok-plate">
-        <div className="tok-name">
-          <span>Hueco libre</span>
-        </div>
-        <div className="tok-sub">{label}</div>
-      </div>
-    </div>
+    <button type="button" className={`tok is-${role} is-empty`} aria-label={`Fichar ${label.toLowerCase()}`} onClick={() => onOpen(position)}>
+      <span className="tok-shot" aria-hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </span>
+      <span className="tok-plate">
+        <b>{label}</b>
+      </span>
+    </button>
   );
 }

@@ -42,6 +42,7 @@ from efa.config import (
 from efa.context import player_positions, season_boxscores, season_gamelog, season_label
 from efa.demo import has_demo_data
 from efa.gamelogs import build_coach_gamelog, build_gamelog, team_minutes_share
+from efa.ingest.coach_photos import load_coach_photos
 from efa.ingest.official import load_archive_people, load_reference
 from efa.ingest.prices import last_check, latest_snapshot, load_snapshots
 from efa.ingest.roster import current_round
@@ -216,6 +217,11 @@ def headshot_index(*seasons: str) -> dict[str, str]:
                     url = _pick_image(player.get("images"), person.get("images"))
                     if code and url:
                         index.setdefault(code, url)
+
+    # Los entrenadores: la API no trae su foto (ver ingest/coach_photos.py).
+    for season in seasons:
+        for code, url in load_coach_photos(season).items():
+            index.setdefault(code, url)
 
     return index
 
@@ -622,7 +628,22 @@ def build(*, budget: float = ROSTER_BUDGET) -> dict[str, Any]:
 
     # Apariciones recientes: un aviso, y lo que distingue a unas dudas de otras.
     clubs_now = pre.dropna(subset=["person_code", "club_code"]).drop_duplicates("person_code")
-    play = playmodel.play_state(gamelog, dict(zip(clubs_now["person_code"].astype(str), clubs_now["club_code"].astype(str), strict=True)))
+    club_of = dict(zip(clubs_now["person_code"].astype(str), clubs_now["club_code"].astype(str), strict=True))
+    play = playmodel.play_state(gamelog, club_of)
+    # Desde cuándo está cada uno en el mercado: distingue al recién fichado del
+    # canterano que lleva media temporada inscrito sin debutar.
+    first_seen = (
+        {
+            str(person): points[0]["t"]
+            for person, points in clubs_now[["person_code", "fantaking_id"]]
+            .merge(prices[["fantaking_id", "price_points"]], on="fantaking_id")[["person_code", "price_points"]]
+            .itertuples(index=False)
+            if points
+        }
+        if not prices.empty and not baseline
+        else {}
+    )
+    waiting = playmodel.waiting_debut(gamelog, club_of, first_seen)
 
     table = build_player_table(
         market,
@@ -656,7 +677,7 @@ def build(*, budget: float = ROSTER_BUDGET) -> dict[str, Any]:
     injuries_meta = _apply_availability(
         records, market, reference, next_round=round_now, games=games
     )
-    _apply_play_probability(records, _load_doubt_table())
+    _apply_play_probability(records, _load_doubt_table(), waiting)
     match = matchmodel.fit(games, prior_games, club_values=matchmodel.roster_values(pre))
     schedule_meta = _apply_schedule(records, games, round_now, match)
 
@@ -742,6 +763,11 @@ def build(*, budget: float = ROSTER_BUDGET) -> dict[str, Any]:
 
     # Avatares de 30-36 px: miniaturas propias en vez de los PNG de 750 KB.
     apply_thumbs(records)
+    # El original de un entrenador es de un servidor que la web no autoriza
+    # (CSP): se publica la copia propia o nada.
+    for record in records:
+        if record.get("isCoach"):
+            record["image"] = None
 
     write_json("players.json", records)
     write_json("details.json", details)
@@ -873,15 +899,24 @@ def _apply_availability(
     return summary
 
 
-def _apply_play_probability(records: list[dict[str, Any]], doubt: dict[Any, float] | None = None) -> None:
+def _apply_play_probability(
+    records: list[dict[str, Any]],
+    doubt: dict[Any, float] | None = None,
+    waiting: dict[str, int] | None = None,
+) -> None:
     """Proyección = lo que rinde si juega × la probabilidad de que juegue.
 
-    Solo baja quien está en el parte (baja, duda o probable) o sin inscribir; al
-    resto se le deja la cifra entera (`efa.playmodel`).
+    Baja quien está en el parte (baja, duda o probable) o sin inscribir, y quien
+    lleva tres o más partidos de su club sin debutar (`waiting`); al resto se le
+    deja la cifra entera (`efa.playmodel`).
     """
     for record in records:
+        if record.get("isCoach"):
+            continue
         status = (record.get("availability") or {}).get("level")
-        if status not in PLAY_PROB_REPORT or record.get("isCoach"):
+        waited = (waiting or {}).get(str(record.get("personCode")), 0)
+        undebuted = not status and waited >= playmodel.UNDEBUTED_GAMES
+        if status not in PLAY_PROB_REPORT and not undebuted:
             continue
         cond = _usable_number(record.get("projectedIfPlays"))
         if cond is None:
@@ -890,7 +925,12 @@ def _apply_play_probability(records: list[dict[str, Any]], doubt: dict[Any, floa
             if cond is None:
                 continue
             record["projectedIfPlays"] = cond
-        prob = playmodel.report_probability(status, (record.get("playForm") or {}).get("missed"), doubt)
+        if undebuted:
+            prob = playmodel.UNDEBUTED_PROB
+            # La web lo dice al lado de la cifra: es el motivo del descuento.
+            record["playForm"] = {**(record.get("playForm") or {}), "waiting": waited}
+        else:
+            prob = playmodel.report_probability(status, (record.get("playForm") or {}).get("missed"), doubt)
         record["playProb"] = prob
         record["projectedFp"] = round(cond * prob, 2)
 

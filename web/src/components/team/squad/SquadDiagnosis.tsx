@@ -1,10 +1,12 @@
 /** Lo que menos renta de la plantilla y los fichajes que caben. Solo pinta:
  *  las dos listas las calcula la consola. */
 import Explain from "@/components/ui/Explain";
-import { AvailabilityTag, Delta, PlayerCell } from "@/components/ui/primitives";
-import { credits, displayName, num, positionLabel, signed } from "@/lib/format";
+import { PlayerCell } from "@/components/ui/primitives";
+import { credits, num } from "@/lib/format";
 import { rentInRole, roleMultiplier, type Roles, type Swap } from "@/lib/squad";
 import type { Player } from "@/lib/types";
+
+import SwapCard from "./SwapCard";
 
 export default function SquadDiagnosis({
   weakest,
@@ -78,38 +80,9 @@ export default function SquadDiagnosis({
           </div>
         </div>
         {swaps.length ? (
-          <ul className="swap-list">
+          <ul className="cambios">
             {swaps.map((swap) => (
-              <li key={`${swap.out.id}-${swap.in.id}`}>
-                <div className="swap-move">
-                  <span className="swap-out">
-                    <span className="muted">Sale</span> {displayName(swap.out)}
-                    {swap.out.availability?.level === "out" ? (
-                      <AvailabilityTag player={swap.out} />
-                    ) : null}
-                  </span>
-                  <span className="swap-arrow" aria-hidden>
-                    →
-                  </span>
-                  <span className="swap-in">
-                    <span className="muted">Entra</span> {displayName(swap.in)}
-                    <i className="muted num">
-                      {swap.in.clubShort} · {swap.in.isCoach ? "Entrenador" : positionLabel(swap.in.position)} ·{" "}
-                      {credits(swap.in.price)}
-                    </i>
-                    {swap.risky ? <AvailabilityTag player={swap.in} full /> : null}
-                  </span>
-                </div>
-                {/* La ganancia es la razón por la que se lee esta tarjeta:
-                    va en grande, y el coste debajo en pequeño. */}
-                <div className="swap-gain">
-                  <b className="delta-up num">{signed(swap.gain)}</b>
-                  <i className="muted">pts</i>
-                  <span className="num">
-                    <Delta value={swap.costDelta} digits={1} suffix=" cr" />
-                  </span>
-                </div>
-              </li>
+              <SwapCard key={`${swap.out.id}-${swap.in.id}`} trades={[swap]} gain={swap.gain} />
             ))}
           </ul>
         ) : (

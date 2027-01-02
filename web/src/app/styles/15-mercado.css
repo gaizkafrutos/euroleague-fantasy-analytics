@@ -1,0 +1,712 @@
+/* --------------------------------------------------------------------------
+   Mercado: la misma baraja de cerca (escenario) y de lejos (cromos).
+   El color lo pone el club: `--pista` en el escenario, `--club` en cada cromo.
+   -------------------------------------------------------------------------- */
+.mk,
+.once {
+  --cab: calc(63px + env(safe-area-inset-top, 0px));
+  --barra: calc(55px + env(safe-area-inset-bottom, 0px));
+}
+
+.mk button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* La cabecera de la web forma parte de la pista. El fundido, solo entre pistas:
+   al salir, el texto cambia de golpe y sobre el color viejo no se leía. */
+:root:has(.pagina:not(.se-va) .is-pista) .masthead {
+  --ink: var(--pista-tinta);
+  --ink-2: var(--pista-tinta);
+  --ink-3: var(--pista-tinta);
+  --ink-muted: var(--pista-tinta);
+  --logo: var(--pista-tinta);
+  --focus: var(--pista-tinta);
+  --accent: var(--pista-tinta);
+  --brand-ink: var(--pista-tinta);
+  background: var(--pista);
+  transition: background-color 0.35s ease;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  color: var(--pista-tinta);
+}
+
+/* ------------------------------------------------------------- decisiones */
+.mk-tabs {
+  display: flex;
+  flex: none;
+  overflow-x: auto;
+  padding: 0 8px;
+  scrollbar-width: none;
+}
+
+.mk-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.mk-tabs button {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t3);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mk-tabs button::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  z-index: -1;
+  border-radius: 99px;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.15s, transform 0.28s var(--bota);
+}
+
+.mk-tabs button[aria-pressed="true"]::before {
+  background: var(--sobre-ficha, var(--ink));
+  opacity: 1;
+  transform: none;
+}
+
+.mk-tabs button[aria-pressed="true"] {
+  color: var(--ficha, var(--bg));
+}
+
+/* La proporción de los recortes del pipeline: con ella la foto ocupa su sitio
+   antes de cargar, y el vuelo entre vistas sabe dónde aterriza. */
+:is(.mk-player, .mk-card) img {
+  aspect-ratio: 220 / 319;
+  object-fit: cover;
+  object-position: top;
+}
+
+:is(.mk-player, .mk-card) .is-crest {
+  aspect-ratio: 1;
+}
+
+/* ------------------------------------------------------------- escenario */
+.mk-stage {
+  --ficha: var(--pista);
+  --sobre-ficha: var(--pista-tinta);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--cab) - var(--barra));
+  min-height: 420px;
+  background: var(--pista);
+  color: var(--pista-tinta);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow: clip;
+}
+
+:root:has(.price-notice) .mk-stage {
+  height: calc(100svh - var(--cab) - var(--barra) - 45px);
+}
+
+.mk-need {
+  flex: none;
+  justify-self: center;
+  align-self: center;
+  margin-top: 2px;
+  min-height: 44px;
+  max-width: calc(100% - 32px);
+  padding: 0 16px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mk-rail {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0 15%;
+  scroll-padding: 0 15%;
+}
+
+.mk-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.mk-rail:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -4px;
+}
+
+.mk-player {
+  position: relative;
+  flex: 0 0 100%;
+  container-type: size;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  scroll-snap-align: center;
+}
+
+.mk-surname {
+  position: absolute;
+  top: 2cqh;
+  left: 50%;
+  margin: 0;
+  font-family: var(--font-cartel);
+  font-size: min(calc(222cqw / var(--letras)), 46cqh);
+  line-height: 1.12;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%) scaleY(1.2);
+  transform-origin: top;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.mk-player.is-on .mk-surname {
+  opacity: 1;
+}
+
+.mk-player a {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.mk-player img {
+  height: 84cqh;
+  width: auto;
+  max-width: none;
+  transform: scale(0.72);
+  transform-origin: bottom;
+  opacity: 0.5;
+  transition: transform 0.45s var(--sale), opacity 0.3s;
+  user-select: none;
+}
+
+.mk-player.is-on img {
+  transform: none;
+  opacity: 1;
+}
+
+.mk-player .is-crest {
+  width: 46cqh;
+  height: 46cqh;
+  margin-bottom: 8cqh;
+  padding: 7cqh;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* ------------------------------------------------------- nombre y cifras */
+.mk-band {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 16px 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.mk-who a {
+  display: block;
+  padding-block: 11px;
+  margin: -10px 0 -8px;
+  font-size: var(--t4);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.mk-who span {
+  display: block;
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.mk-band dl {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.mk-band dl div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.mk-band dt {
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.mk-band dd {
+  margin: 0;
+  font: 400 var(--t7) / 1 var(--font-cartel);
+}
+
+.mk-sign .add-squad {
+  width: 100%;
+  height: auto;
+  min-height: 48px;
+  justify-content: center;
+  border: 0;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: var(--t3);
+  font-weight: 700;
+}
+
+.mk-sign .add-squad.is-in {
+  background: var(--pos);
+  color: var(--on-brand-mark);
+}
+
+.mk-squad {
+  min-height: 20px;
+  margin: -12px 0 -12px;
+  text-align: center;
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.mk-squad a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.mk-squad.is-bad {
+  color: var(--neg);
+}
+
+.mk-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(92px, 1.6fr);
+  gap: 6px;
+}
+
+.mk-strip button {
+  display: flex;
+  justify-content: center;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--club);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mk-strip img {
+  flex: none;
+  width: 62px;
+  height: 90px;
+  margin-top: 4px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.mk-strip .is-crest {
+  width: 34px;
+  height: 34px;
+  margin: 8px 0;
+  object-fit: contain;
+}
+
+.mk-strip .mk-all {
+  grid-column: 6;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-sunken);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t3);
+}
+
+.mk-all span {
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.mk-arrows {
+  display: none;
+}
+
+/* Safari con sus barras a la vista: todo un poco más junto, y el botón sube
+   al lado del nombre para que la foto siga mandando. */
+@media (max-width: 899px) and (max-height: 760px) {
+  .mk-band {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+
+  .mk-band > :is(dl, .mk-squad, .mk-strip) {
+    grid-column: 1 / -1;
+  }
+
+  .mk-band dl {
+    grid-row: 2;
+  }
+
+  .mk-band dd {
+    font-size: var(--t6);
+  }
+
+  .mk-sign {
+    align-self: center;
+  }
+
+  .mk-sign .add-squad {
+    min-height: 44px;
+    padding: 0 20px;
+  }
+
+  .mk-sign .add-extra {
+    display: none;
+  }
+
+  .mk-strip button {
+    height: 46px;
+  }
+}
+
+/* ------------------------------------------------------------ de lejos */
+.mk-views {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 8px 16px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--bg-sunken);
+}
+
+.mk-views button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--t2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mk-views button[aria-pressed="true"] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.mk-sticky {
+  position: sticky;
+  top: var(--cab);
+  z-index: 5;
+  background: var(--bg);
+}
+
+.mk-filter {
+  display: flex;
+  gap: 8px;
+  padding: 4px 16px 10px;
+}
+
+.mk-filter :is(input, select) {
+  appearance: none;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 99px;
+  background-color: var(--bg-sunken);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t3);
+}
+
+.mk-filter input {
+  flex: 1;
+}
+
+.mk-filter input::placeholder {
+  color: var(--ink-3);
+}
+
+.mk-filter select {
+  flex: none;
+  width: 104px;
+  padding-right: 28px;
+  background-image: var(--chevron);
+  background-repeat: no-repeat;
+  background-position: calc(100% - 12px) 50%;
+  background-size: 11px 8px;
+  cursor: pointer;
+}
+
+.mk-filter select.is-set {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+
+.mk-note {
+  margin: 0;
+  padding: 2px 16px 10px;
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.mk-clear {
+  margin: 8px 16px 40px;
+}
+
+.mk-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-more {
+  grid-column: 1 / -1;
+  height: 1px;
+}
+
+.mk-card button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 176px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--club);
+  color: var(--sobre);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mk-figure {
+  position: absolute;
+  z-index: 1;
+  left: 8px;
+  top: 6px;
+  font: 400 var(--t5) / 1.1 var(--font-cartel);
+}
+
+.mk-card img {
+  position: absolute;
+  left: calc(50% - 58px);
+  top: 26px;
+  width: 116px;
+  max-width: none;
+}
+
+.mk-card .is-crest {
+  left: calc(50% - 32px);
+  top: 46px;
+  width: 64px;
+  height: 64px;
+  padding: 10px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.mk-name {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  padding: 6px 8px 7px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.mk-name b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--t2);
+  line-height: 1.25;
+}
+
+.mk-name small {
+  font-size: var(--t1);
+  color: var(--ink-2);
+}
+
+/* --------------------------------------------------------- tabla y nube */
+.mk-data .mk-views {
+  margin: 8px 0 20px;
+}
+
+.mk-rest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 28px;
+}
+
+.mk-rest h2 {
+  width: 100%;
+}
+
+.mk-source {
+  padding-block: 20px 40px;
+}
+
+.mk-source p {
+  margin: 0 0 4px;
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .mk-data .chart-legend .segmented {
+    height: auto;
+  }
+
+  .mk-data .chart-legend .segmented button {
+    min-height: 44px;
+  }
+}
+
+/* ----------------------------------------------------------- escritorio */
+@media (min-width: 761px) {
+  .mk,
+  .once {
+    --cab: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 1px);
+    --barra: 0px;
+  }
+
+  .mk-views {
+    width: min(460px, calc(100% - 32px));
+    margin-inline: auto;
+  }
+
+  .mk-tabs {
+    justify-content: center;
+  }
+
+  .mk-filter {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .mk-note {
+    text-align: center;
+  }
+
+  .mk-cards {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .mk-card button {
+    height: 224px;
+  }
+
+  .mk-card img:not(.is-crest) {
+    left: calc(50% - 77px);
+    width: 154px;
+  }
+}
+
+@media (min-width: 900px) {
+  .mk-stage {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) / minmax(0, 1.55fr) minmax(360px, 1fr);
+  }
+
+  .mk-stage .mk-tabs {
+    grid-column: 1;
+    padding-top: 8px;
+  }
+
+  .mk-need {
+    grid-area: 2 / 1;
+  }
+
+  .mk-rail {
+    grid-area: 3 / 1;
+    padding: 0 22%;
+    scroll-padding: 0 22%;
+  }
+
+  .mk-band {
+    grid-area: 1 / 2 / 4 / 3;
+    align-content: center;
+    gap: 20px;
+    padding: 32px clamp(24px, 4vw, 64px);
+  }
+
+  .mk-who a {
+    font-size: var(--t6);
+  }
+
+  .mk-who span {
+    font-size: var(--t3);
+  }
+
+  .mk-band dd {
+    font-size: 4.5rem;
+  }
+
+  .mk-squad {
+    margin: -14px 0 0;
+  }
+
+  .mk-strip button {
+    height: 64px;
+  }
+
+  .mk-arrows {
+    display: flex;
+    gap: 8px;
+  }
+
+  .mk-arrows button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .mk-arrows button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk *,
+  .mk *::before,
+  .mk-stage,
+  .masthead {
+    transition: none !important;
+  }
+}

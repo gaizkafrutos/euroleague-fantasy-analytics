@@ -7,19 +7,22 @@
  *  lista, y bajar por ella; y con la plantilla llena el selector se apagaba.
  *  Aquí se escribe el nombre (o el club) y sale todo el mercado.
  *
- *  Sin escribir nada, la lista enseña sugerencias para los huecos que quedan,
- *  que es lo único útil que hacía el selector antiguo.
+ *  Sin escribir nada, la lista enseña sugerencias para los huecos que quedan.
+ *  En el móvil, solo si se ha elegido un puesto: hasta entonces no sale nada.
  *
  *  Cada fila dice si se puede fichar y, si no, por qué (cupo del puesto lleno,
  *  seis del mismo club, ya en la plantilla). Lo que no bloquea pero conviene
  *  saber —pasarse del presupuesto, estar de baja— se deja fichar y se avisa:
  *  la consola es para probar plantillas, no para impedirlas.
  */
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { flushSync } from "react-dom";
 
+import SearchBox from "@/components/search/SearchBox";
 import Avatar from "@/components/ui/Avatar";
 import { AvailabilityTag } from "@/components/ui/primitives";
-import { credits, displayName, initials, normalize, num, positionLabel } from "@/lib/format";
+import { credits, displayName, initials, num, positionLabel } from "@/lib/format";
+import { isSearching, search, searchKey, type SearchKey } from "@/lib/search";
 import {
   MAX_PER_CLUB,
   QUOTA,
@@ -31,7 +34,7 @@ import {
 } from "@/lib/squad";
 import type { Player } from "@/lib/types";
 
-type Filter = "all" | "G" | "F" | "C" | "E";
+export type Filter = "all" | "G" | "F" | "C" | "E";
 
 const FILTERS: Array<{ key: Filter; label: string }> = [
   { key: "all", label: "Todos" },
@@ -50,35 +53,9 @@ interface Props {
   coach: Player | null;
   check: SquadCheck;
   onAdd: (id: number) => void;
-}
-
-interface Entry {
-  player: Player;
-  /** Nombre del censo y del mercado ("Sasha Vezenkov S. Vezenkov"). */
-  name: string;
-  /** Club: nombre corto, código y nombre oficial sin las palabras de relleno. */
-  club: string;
-}
-
-/** "Basketball", "Basket", "BC"… aparecen en media liga: si cuentan, «bask»
- *  devuelve Dubai Basketball antes que Baskonia. */
-const CLUB_FILLER = /\b(basketball|basket|bc|fc|kk|bk|sad|club)\b/g;
-
-/** 0 = empieza palabra del nombre · 1 = del club · 2 = dentro del nombre ·
- *  3 = dentro del club · null = no coincide. */
-function rank(entry: Entry, needle: string): number | null {
-  const at = (hay: string) => {
-    const index = hay.indexOf(needle);
-    if (index === -1) return null;
-    return index === 0 || hay[index - 1] === " " ? "start" : "inside";
-  };
-  const name = at(entry.name);
-  const club = at(entry.club);
-  if (name === "start") return 0;
-  if (club === "start") return 1;
-  if (name === "inside") return 2;
-  if (club === "inside") return 3;
-  return null;
+  /** Abre el buscador en un puesto, desde un hueco de la cancha: se elige a uno
+   *  y se vuelve a ella. */
+  opener?: RefObject<((filter: Filter) => void) | null>;
 }
 
 interface Verdict {
@@ -90,24 +67,38 @@ interface Verdict {
   warn: boolean;
 }
 
-export default function SquadSearch({ market, coaches, ids, coach, check, onAdd }: Props) {
-  const listId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
+export default function SquadSearch({ market, coaches, ids, coach, check, onAdd, opener }: Props) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
-  const [active, setActive] = useState(0);
   const [announce, setAnnounce] = useState("");
+  const openBox = useRef<(() => void) | null>(null);
+  /** Abierto desde un hueco: con uno basta. */
+  const once = useRef(false);
+  useEffect(() => {
+    if (!opener) return;
+    opener.current = (wanted) => {
+      flushSync(() => setFilter(wanted));
+      once.current = true;
+      openBox.current?.();
+    };
+    return () => {
+      opener.current = null;
+    };
+  }, [opener]);
 
-  const index = useMemo<Entry[]>(
+  // Ya ordenado por proyección: buscar "Real" es para fichar, no para leer, y
+  // entre los que casan igual de bien manda el que más proyecta.
+  const index = useMemo<Array<{ player: Player; key: SearchKey }>>(
     () =>
-      [...market, ...coaches].map((player) => ({
-        player,
-        name: normalize(`${displayName(player)} ${player.marketName ?? ""}`),
-        club: normalize(`${player.clubShort ?? ""} ${player.club ?? ""} ${player.clubName ?? ""}`)
-          .replace(CLUB_FILLER, " ")
-          .replace(/\s+/g, " ")
-          .trim(),
-      })),
+      [...market, ...coaches]
+        .sort((a, b) => (b.projectedFp ?? 0) - (a.projectedFp ?? 0))
+        .map((player) => ({
+          player,
+          key: searchKey(
+            [displayName(player), player.marketName],
+            [player.clubShort, player.club, player.clubName],
+          ),
+        })),
     [market, coaches],
   );
 
@@ -153,7 +144,7 @@ export default function SquadSearch({ market, coaches, ids, coach, check, onAdd 
     return { ok: true, note: null, warn: false };
   }
 
-  const searching = normalize(query).length >= 2;
+  const searching = isSearching(query);
 
   const results = useMemo<Player[]>(() => {
     const inFilter = (player: Player) =>
@@ -164,22 +155,12 @@ export default function SquadSearch({ market, coaches, ids, coach, check, onAdd 
           : !player.isCoach && player.position === filter;
 
     if (searching) {
-      const needle = normalize(query);
-      const hits: Array<{ player: Player; score: number }> = [];
-      for (const entry of index) {
-        if (!inFilter(entry.player)) continue;
-        const score = rank(entry, needle);
-        if (score !== null) hits.push({ player: entry.player, score });
-      }
-      // Primero cómo coincide (apellido antes que club), y dentro de cada
-      // grupo, el que más proyecta: buscar "Real" es para fichar, no para leer.
-      return hits
-        .sort(
-          (a, b) =>
-            a.score - b.score || (b.player.projectedFp ?? 0) - (a.player.projectedFp ?? 0),
-        )
-        .slice(0, LIMIT)
-        .map((hit) => hit.player);
+      return search(
+        index.filter((entry) => inFilter(entry.player)),
+        query,
+        (entry) => entry.key,
+        LIMIT,
+      ).map((entry) => entry.player);
     }
 
     // Sin texto: sugerencias. Entrenadores por proyección; jugadores fichables
@@ -200,43 +181,28 @@ export default function SquadSearch({ market, coaches, ids, coach, check, onAdd 
     // `verdict` no va en las dependencias: lee exactamente lo que ya está en ellas.
   }, [searching, query, filter, index, market, coaches, owned, full, coach, check]);
 
-  const activeIndex = Math.min(active, Math.max(results.length - 1, 0));
-
-  function pick(player: Player | undefined) {
-    if (!player) return;
+  function pick(player: Player) {
     const outcome = verdict(player);
     if (!outcome.ok) {
       setAnnounce(`${displayName(player)}: ${outcome.note ?? "no se puede fichar"}.`);
-      return;
+      return "stay" as const;
     }
+    const left = SQUAD_SIZE - ids.length - 1;
+    const free = check.free - (player.price ?? 0) + (player.isCoach ? (coach?.price ?? 0) : 0);
     onAdd(player.id);
     setAnnounce(
-      player.isCoach
-        ? `${displayName(player)}, nuevo entrenador.`
-        : `${displayName(player)} fichado. Quedan ${SQUAD_SIZE - ids.length - 1} plazas.`,
+      // Corto: tiene que caber en una línea de la hoja del móvil.
+      `${displayName(player)} ${player.isCoach ? "es tu entrenador" : "fichado"} · ` +
+        (player.isCoach ? "" : `${left} ${left === 1 ? "plaza" : "plazas"} y `) +
+        (free >= 0 ? `${credits(free)} libres` : `${credits(-free)} de más`),
     );
     setQuery("");
-    setActive(0);
-    inputRef.current?.focus();
-  }
-
-  function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Escape") {
-      if (query) setQuery("");
-      else inputRef.current?.blur();
+    if (once.current) {
+      once.current = false;
+      setFilter("all");
       return;
     }
-    if (!results.length) return;
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setActive((current) => (current + 1) % results.length);
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setActive((current) => (current - 1 + results.length) % results.length);
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      pick(results[activeIndex]);
-    }
+    return "stay" as const;
   }
 
   const caption = searching
@@ -248,167 +214,128 @@ export default function SquadSearch({ market, coaches, ids, coach, check, onAdd 
       : full
         ? null
         : filter === "all"
-          ? `Mejores chollos para tus huecos: ${missing
-              .map((slot) => `${slot.left} ${slot.left === 1 ? positionLabel(slot.position).toLowerCase() : positionWord(slot.position)}`)
-              .join(" · ")}`
+          ? "Mejores chollos para tus huecos"
           : `Mejor relación precio-proyección · ${positionWord(filter)}`;
+
+  const filters = (
+    <div className="fichar-filters" role="group" aria-label="Filtrar por puesto">
+      {FILTERS.map((option) => (
+        <button
+          key={option.key}
+          type="button"
+          className="chip"
+          aria-pressed={filter === option.key}
+          // El teclado se queda abierto al cambiar de puesto.
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => setFilter(option.key)}
+        >
+          {option.label}
+          {option.key !== "all" && option.key !== "E" ? (
+            <span className="fichar-quota num">
+              {check.counts[option.key] ?? 0}/{QUOTA[option.key]}
+            </span>
+          ) : option.key === "E" ? (
+            <span className="fichar-quota num">{coach ? 1 : 0}/1</span>
+          ) : null}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <section className="fichar" aria-label="Fichar jugadores">
       <div className="fichar-head">
-        <label className="control-label" htmlFor={`${listId}-input`}>
-          Fichar
-        </label>
+        <span className="control-label">Fichar</span>
         <span className="fichar-free num">
           {check.free >= 0 ? `${credits(check.free)} libres` : `${credits(-check.free)} de más`}
         </span>
       </div>
 
-      <div className="fichar-box">
-        <svg className="fichar-icon" viewBox="0 0 20 20" fill="none" aria-hidden>
-          <circle cx="9" cy="9" r="5.6" stroke="currentColor" strokeWidth="1.7" />
-          <path d="M13.2 13.2 17 17" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-        </svg>
-        <input
-          ref={inputRef}
-          id={`${listId}-input`}
-          className="fichar-input"
-          type="search"
-          role="combobox"
-          aria-expanded={results.length > 0}
-          aria-controls={`${listId}-list`}
-          aria-autocomplete="list"
-          aria-activedescendant={results.length ? `${listId}-opt-${activeIndex}` : undefined}
-          autoComplete="off"
-          autoCorrect="off"
-          spellCheck={false}
-          enterKeyHint="done"
-          placeholder="Nombre o club"
-          value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            setActive(0);
-          }}
-          onKeyDown={onKeyDown}
-        />
-      </div>
-
-      <div className="fichar-filters" role="group" aria-label="Filtrar por puesto">
-        {FILTERS.map((option) => (
-          <button
-            key={option.key}
-            type="button"
-            className="chip"
-            aria-pressed={filter === option.key}
-            onClick={() => {
-              setFilter(option.key);
-              setActive(0);
-            }}
-          >
-            {option.label}
-            {option.key !== "all" && option.key !== "E" ? (
-              <span className="fichar-quota num">
-                {check.counts[option.key] ?? 0}/{QUOTA[option.key]}
-              </span>
-            ) : option.key === "E" ? (
-              <span className="fichar-quota num">{coach ? 1 : 0}/1</span>
-            ) : null}
-          </button>
-        ))}
-      </div>
-
-      {caption ? <p className="fichar-caption">{caption}</p> : null}
-
-      {results.length ? (
-        <ul className="fichar-list" id={`${listId}-list`} role="listbox" aria-label="Resultados">
-          {results.map((player, position) => {
-            const outcome = verdict(player);
-            const isActive = position === activeIndex;
-            const projection = effectiveProjection(player);
-            return (
-              <li
-                key={player.id}
-                id={`${listId}-opt-${position}`}
-                role="option"
-                aria-selected={isActive}
-                aria-disabled={!outcome.ok}
-                className={`fichar-opt pos-${player.isCoach ? "E" : (player.position ?? "X")}${
-                  isActive ? " is-active" : ""
-                }${outcome.ok ? "" : " is-blocked"}`}
-                // mousedown y no click: así el input no pierde el foco y en el
-                // móvil el teclado no se cierra entre fichaje y fichaje.
-                onMouseDown={(event) => {
-                  event.preventDefault();
-                  pick(player);
-                }}
-                onMouseEnter={() => setActive(position)}
-              >
-                {player.image ? (
-                  <Avatar src={player.thumb ?? player.image} name={player.name ?? player.marketName ?? "?"} />
-                ) : player.clubCrest ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    className="avatar avatar-crest"
-                    src={player.clubCrestThumb ?? player.clubCrest}
-                    alt=""
-                    loading="lazy"
-                  />
-                ) : (
-                  <span className="avatar avatar-initials" aria-hidden>
-                    {initials(player.name ?? player.marketName)}
-                  </span>
-                )}
-
-                <span className="fichar-who">
-                  <span className="fichar-name">{displayName(player)}</span>
-                  <span className="fichar-meta">
-                    {/* "Club · puesto", como en el mercado; sin el punto gris,
-                        que era un resto del color por puesto. */}
-                    {player.clubShort ?? player.club ?? "—"} ·{" "}
-                    {player.isCoach ? "Entrenador" : positionLabel(player.position)}
-                    {player.availability ? <AvailabilityTag player={player} /> : null}
-                  </span>
-                  {outcome.note ? (
-                    <span className={`fichar-note${outcome.warn ? " is-warn" : ""}`}>
-                      {outcome.note}
-                    </span>
-                  ) : null}
-                </span>
-
-                <span className="fichar-figs">
-                  <span className="fichar-proj num">
-                    {player.projectedFp === null ? "—" : num(projection)}
-                    <small>pts</small>
-                  </span>
-                  <span className="fichar-price num">{credits(player.price)}</span>
-                </span>
-
-                <span className="fichar-add" aria-hidden>
-                  {outcome.ok ? (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                      <path d="M12 6v12M6 12h12" strokeLinecap="round" />
-                    </svg>
-                  ) : null}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      ) : searching ? (
-        <p className="fichar-empty">
-          Nadie en el mercado con «{query.trim()}»
-          {filter !== "all" ? ` entre los ${FILTERS.find((f) => f.key === filter)?.label.toLowerCase()}` : ""}.
-        </p>
-      ) : full && coach ? (
-        <p className="fichar-empty">
-          Plantilla completa. Quita a alguien en la cancha para hacerle hueco, o busca por nombre
-          para comparar.
-        </p>
-      ) : null}
-
-      <p className="sr-only" aria-live="polite">
-        {announce}
-      </p>
+      <SearchBox
+        label="Buscar a quién fichar"
+        placeholder="Nombre o club"
+        query={query}
+        onQuery={setQuery}
+        opener={openBox}
+        onClosed={() => {
+          once.current = false;
+          setFilter("all");
+        }}
+        results={results}
+        keyOf={(player) => player.id}
+        isBlocked={(player) => !verdict(player).ok}
+        onPick={pick}
+        desktop="inline"
+        asked={filter !== "all"}
+        filters={filters}
+        caption={caption}
+        status={announce}
+        closeLabel="Listo"
+        empty={
+          searching
+            ? `Nadie en el mercado con «${query.trim()}»${
+                filter !== "all"
+                  ? ` entre los ${FILTERS.find((option) => option.key === filter)?.label.toLowerCase()}`
+                  : ""
+              }.`
+            : full && coach
+              ? "Plantilla completa. Quita a alguien en la cancha para hacerle hueco, o busca por nombre para comparar."
+              : null
+        }
+        renderItem={(player) => <Option player={player} outcome={verdict(player)} />}
+      />
     </section>
+  );
+}
+
+function Option({ player, outcome }: { player: Player; outcome: Verdict }) {
+  return (
+    <span className="fichar-opt" data-fichar={player.id}>
+      {(player.thumb ?? player.image) ? (
+        <Avatar src={player.thumb ?? player.image} name={player.name ?? player.marketName ?? "?"} />
+      ) : player.clubCrestThumb ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className="avatar avatar-crest"
+          src={player.clubCrestThumb}
+          alt=""
+          loading="lazy"
+        />
+      ) : (
+        <span className="avatar avatar-initials" aria-hidden>
+          {initials(player.name ?? player.marketName)}
+        </span>
+      )}
+
+      <span className="fichar-who">
+        <span className="fichar-name">{displayName(player)}</span>
+        <span className="fichar-meta">
+          {/* "Club · puesto", como en el mercado; sin el punto gris, que era un
+              resto del color por puesto. */}
+          {player.clubShort ?? player.club ?? "—"} ·{" "}
+          {player.isCoach ? "Entrenador" : positionLabel(player.position)}
+          {player.availability ? <AvailabilityTag player={player} /> : null}
+        </span>
+        {outcome.note ? (
+          <span className={`fichar-note${outcome.warn ? " is-warn" : ""}`}>{outcome.note}</span>
+        ) : null}
+      </span>
+
+      <span className="fichar-figs">
+        <span className="fichar-proj num">
+          {player.projectedFp === null ? "—" : num(effectiveProjection(player))}
+          <small>pts</small>
+        </span>
+        <span className="fichar-price num">{credits(player.price)}</span>
+      </span>
+
+      <span className="fichar-add" aria-hidden>
+        {outcome.ok ? (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <path d="M12 6v12M6 12h12" strokeLinecap="round" />
+          </svg>
+        ) : null}
+      </span>
+    </span>
   );
 }

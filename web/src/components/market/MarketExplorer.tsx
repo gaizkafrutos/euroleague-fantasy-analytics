@@ -1,6 +1,6 @@
 "use client";
 
-/** Explorador de mercado.
+/** La tabla y la nube de Mercado, con todos los datos: la vista secundaria.
  *
  *  Tres decisiones de diseño que no son obvias:
  *
@@ -12,16 +12,21 @@
  *  3. Los filtros viven en la URL. Si filtras pívots por debajo de 12 créditos
  *     y pasas el enlace, al otro lado se ve lo mismo que estás viendo tú.
  */
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
+import { markTraveler } from "@/components/motion/page-move";
+import SearchBox from "@/components/search/SearchBox";
 import Sparkline from "@/components/charts/Sparkline";
 import AddToSquad from "@/components/team/AddToSquad";
 import ValueScatter from "@/components/charts/ValueScatter";
 import { BarCell, Delta, PlayerCell } from "@/components/ui/primitives";
 import { credits, displayName, num, percent } from "@/lib/format";
 import { absenceNote, fixtureLabel, fixtureName, playRisk, projectionNote, turnLabel } from "@/lib/projection";
+import { isSearching, matchRank, search, searchKey, type SearchKey } from "@/lib/search";
 import type { Player, Team } from "@/lib/types";
+import { patchUrl } from "@/lib/url-state";
 
 type SortKey =
   | "bargainScore"
@@ -140,9 +145,10 @@ interface Props {
   /** Puntos de los últimos partidos jugados de cada uno, por id. */
   details: Record<string, number[]>;
   hasPrices: boolean;
+  view: "tabla" | "grafico";
 }
 
-export default function MarketExplorer({ players, teams, details, hasPrices }: Props) {
+export default function MarketExplorer({ players, teams, details, hasPrices, view }: Props) {
   const router = useRouter();
 
   const [query, setQuery] = useState("");
@@ -157,7 +163,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
     key: hasPrices ? "bargainScore" : "fpAvg",
     desc: true,
   });
-  const [view, setView] = useState<"tabla" | "grafico">("tabla");
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [extraColumns, setExtraColumns] = useState<Set<SortKey>>(new Set());
@@ -186,7 +191,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
     const floor = Number(params.get("desde"));
     if (floor > 0) setMinPrice(floor);
     if (params.get("sinbajas") === "1") setHideOut(true);
-    if (params.get("vista") === "grafico") setView("grafico");
     const cols = params.get("cols");
     if (cols) {
       setExtraColumns(
@@ -208,25 +212,20 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
   useEffect(() => {
     // Antes de leer la URL no se escribe: si no, el primer render la borraría.
     if (!hydrated.current) return;
-    const params = new URLSearchParams();
-    if (query.trim()) params.set("q", query.trim());
-    if (positions.size) params.set("pos", [...positions].join(","));
-    if (team) params.set("club", team);
-    if (maxPrice !== null && maxPrice < priceCeiling) params.set("max", String(maxPrice));
-    if (minGames) params.set("min", String(minGames));
-    if (risingOnly) params.set("alza", "1");
-    if (minPrice) params.set("desde", String(minPrice));
-    if (hideOut) params.set("sinbajas", "1");
-    if (view === "grafico") params.set("vista", "grafico");
-    if (extraColumns.size) params.set("cols", [...extraColumns].join(","));
-    const isDefaultSort = sort.key === (hasPrices ? "bargainScore" : "fpAvg") && sort.desc;
-    if (!isDefaultSort) {
-      params.set("orden", sort.key);
-      if (!sort.desc) params.set("dir", "asc");
-    }
-    const search = params.toString();
-    const url = `${window.location.pathname}${search ? `?${search}` : ""}`;
-    window.history.replaceState(null, "", url);
+    const defaultSort = sort.key === (hasPrices ? "bargainScore" : "fpAvg") && sort.desc;
+    patchUrl({
+      q: query.trim() || null,
+      pos: [...positions].join(",") || null,
+      club: team || null,
+      max: maxPrice !== null && maxPrice < priceCeiling ? String(maxPrice) : null,
+      min: minGames ? String(minGames) : null,
+      alza: risingOnly ? "1" : null,
+      desde: minPrice ? String(minPrice) : null,
+      sinbajas: hideOut ? "1" : null,
+      cols: [...extraColumns].join(",") || null,
+      orden: defaultSort ? null : sort.key,
+      dir: defaultSort || sort.desc ? null : "asc",
+    });
   }, [
     query,
     positions,
@@ -236,20 +235,30 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
     hideOut,
     minGames,
     risingOnly,
-    view,
     sort,
     priceCeiling,
     hasPrices,
     extraColumns,
   ]);
 
+  // Se busca también por el nombre del mercado: los que no cruzan con el censo
+  // no tienen `name`, y sin esto eran inencontrables.
+  const keys = useMemo(
+    () =>
+      new Map<number, SearchKey>(
+        players.map((player) => [
+          player.id,
+          searchKey([displayName(player), player.marketName], [player.clubShort, player.club, player.clubName]),
+        ]),
+      ),
+    [players],
+  );
+
   const filtered = useMemo(() => {
-    const needle = deferredQuery.trim().toLowerCase();
+    const searching = isSearching(deferredQuery);
     return players.filter((player) => {
-      // Se busca también por el nombre del mercado: los que no cruzan con el
-      // censo no tienen `name`, y sin esto eran inencontrables.
-      const haystack = `${player.name ?? ""} ${player.marketName ?? ""} ${player.clubName ?? ""}`;
-      if (needle && !haystack.toLowerCase().includes(needle)) return false;
+      const key = keys.get(player.id);
+      if (searching && (!key || matchRank(key, deferredQuery) === null)) return false;
       if (positions.size && (!player.position || !positions.has(player.position))) return false;
       if (team && player.club !== team) return false;
       if (maxPrice !== null && (player.price ?? 0) > maxPrice) return false;
@@ -259,7 +268,7 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
       if (hideOut && (player.availability?.level === "out" || player.registered === false)) return false;
       return true;
     });
-  }, [players, deferredQuery, positions, team, maxPrice, minPrice, hideOut, minGames, risingOnly]);
+  }, [players, keys, deferredQuery, positions, team, maxPrice, minPrice, hideOut, minGames, risingOnly]);
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
@@ -294,6 +303,12 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
     if (typeof value !== "number" || !Number.isFinite(value)) return null;
     return Math.max(0, Math.min(1, value / maxima[key]));
   }
+
+  /** Los de la hoja de búsqueda del móvil: primero el apellido que casa. */
+  const matches = useMemo(
+    () => search(sorted, deferredQuery, (player) => keys.get(player.id) ?? { name: "", club: "" }, 30),
+    [sorted, deferredQuery, keys],
+  );
 
   const shownColumns = COLUMNS.filter((column) => !column.optional || extraColumns.has(column.key));
 
@@ -349,6 +364,7 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
   function openPlayer(event: React.MouseEvent<HTMLTableRowElement>, id: number) {
     const target = event.target as HTMLElement;
     if (target.closest("a, button")) return;
+    markTraveler(target);
     router.push(`/jugador/${id}`);
   }
 
@@ -456,16 +472,38 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
     <div className="stack" style={{ "--gap": "18px" } as React.CSSProperties}>
       {/* ---------------------------------------------------------- filtros */}
       <div className="filter-bar">
-        <label className="control filter-search">
-          <span className="sr-only">Buscar en la tabla</span>
-          <input
-            className="input"
-            type="search"
+        {/* Aquí buscar es filtrar: la tabla cambia mientras se escribe. En el
+            móvil la hoja enseña los mismos jugadores; tocar uno abre su ficha y
+            «Ver en la lista» se queda con el filtro puesto. */}
+        <div className="filter-search">
+          <SearchBox
+            label="Filtrar por jugador o equipo"
             placeholder="Filtrar por jugador o equipo"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            query={query}
+            onQuery={setQuery}
+            results={matches}
+            keyOf={(player) => player.id}
+            desktop="field"
+            empty={isSearching(query) ? `Nadie con «${query.trim()}» entre estos filtros.` : null}
+            renderItem={(player) => (
+              <span className="sb-row">
+                <PlayerCell player={player} linked={false} />
+                <span className="sb-figs num">
+                  <b>{num(player.projectedFp)}</b>
+                  <span>{credits(player.price)}</span>
+                </span>
+              </span>
+            )}
+            onPick={(player) => router.push(`/jugador/${player.id}`)}
+            footer={(close) =>
+              isSearching(query) && sorted.length ? (
+                <button type="button" className="button-primary" onClick={close}>
+                  Ver {sorted.length === 1 ? "el resultado" : `los ${sorted.length}`} en la lista
+                </button>
+              ) : null
+            }
           />
-        </label>
+        </div>
 
         <button
           type="button"
@@ -489,15 +527,6 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
             {extraColumns.size ? <span className="chip-count">{extraColumns.size}</span> : null}
           </button>
         ) : null}
-
-        <div className="segmented filter-view">
-          <button type="button" aria-pressed={view === "tabla"} onClick={() => setView("tabla")}>
-            Tabla
-          </button>
-          <button type="button" aria-pressed={view === "grafico"} onClick={() => setView("grafico")}>
-            Nube
-          </button>
-        </div>
       </div>
 
       {/* El puesto es el filtro que se usa siempre: a la vista, no plegado. */}
@@ -775,7 +804,7 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
               const risk = playRisk(player);
               return (
                 <li key={player.id}>
-                  <a className="market-row" href={`/jugador/${player.id}`}>
+                  <Link className="market-row" href={`/jugador/${player.id}`} prefetch={false}>
                     <PlayerCell player={player} linked={false} />
                     <span className="market-row-proj">
                       <b className="num">{num(player.projectedFp)}</b>
@@ -789,11 +818,10 @@ export default function MarketExplorer({ players, teams, details, hasPrices }: P
                         revalor. <Revalue player={player} />
                       </span>
                       <span>{num(player.valueProjected ?? player.valuePerCredit, 2)} pts/cr</span>
-                      <span>regular {reliable(player)}</span>
                       {/* Sin el índice: la lista ya va ordenada por él y, con
                           "revalor." escrito, la línea no cabía en 390 px. */}
                     </span>
-                  </a>
+                  </Link>
                   {/* Fuera del enlace: un botón dentro de un <a> es HTML inválido. */}
                   <div className="market-row-add">
                     <AddToSquad id={player.id} name={displayName(player)} compact />

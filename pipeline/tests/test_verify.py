@@ -77,3 +77,60 @@ def test_los_clubes_que_acaban_de_jugar_se_dejan_para_la_siguiente_captura():
     assert verify.clubs_settling(games, "2026-11-10T09:00:00Z") == set()
     assert verify.clubs_settling([], "2026-11-12T21:57:54Z") == set()
     assert verify.clubs_settling(games, None) == set()
+
+
+def test_la_media_de_un_entrenador_que_acaba_en_cinco_cuadra(monkeypatch):
+    """3,25 de media: el juego enseña 3,3 y `round` de Python daba 3,2. En la J20
+    eran siete entrenadores a la vez y la web decía que había cambiado el baremo."""
+    log = pd.DataFrame({"club_code": ["X"] * 4, "person_code": ["E"] * 4, "fantasy_points": [10, 10, -5, -2]})
+    monkeypatch.setattr(verify, "load_reference", lambda code: {"games": []})
+    monkeypatch.setattr(verify, "season_boxscores", lambda code: {})
+    monkeypatch.setattr(verify, "build_coach_gamelog", lambda boxes, games: log)
+    crosswalk = pd.DataFrame([{"fantaking_id": 1, "person_code": "E", "club_code": "X"}])
+
+    def error(fpt):
+        return verify._coaches(pd.DataFrame([{"fantaking_id": 1, "fpt": fpt}]), crosswalk)["maxAbsError"]
+
+    assert error(3.3) <= verify.COACH_ROUNDING
+    assert error(3.2) <= verify.COACH_ROUNDING
+    # Una décima de verdad sí es un descuadre.
+    assert error(3.4) > verify.COACH_ROUNDING
+
+
+def _verification(monkeypatch, offsets):
+    """`run_verification` con 40 jugadores cuya media se aparta `offsets` de la del juego."""
+    n = len(offsets)
+    fpt = [5.0 + i % 20 for i in range(n)]
+    ids = list(range(n))
+    market = pd.DataFrame({
+        "fantaking_id": ids, "name": "x", "team": "X", "fpt": fpt,
+        "captured_at": pd.Timestamp("2027-01-01", tz="UTC"),
+    })
+    performance = pd.DataFrame({
+        "person_code": [str(i) for i in ids], "fp_avg": [a + b for a, b in zip(fpt, offsets, strict=True)],
+        "games_played": 20,
+    })
+    crosswalk = pd.DataFrame({"fantaking_id": ids, "person_code": [str(i) for i in ids], "club_code": "X"})
+    log = pd.DataFrame({"person_code": ["0"], "played": [True]})
+    monkeypatch.setattr(verify, "load_reference", lambda code: {"games": []})
+    monkeypatch.setattr(verify, "latest_snapshot", lambda: market)
+    monkeypatch.setattr(verify, "resolve_gamelog", lambda ref: (log, {}))
+    monkeypatch.setattr(verify, "player_performance", lambda g: performance)
+    monkeypatch.setattr(verify, "build_crosswalk", lambda m, r: crosswalk)
+    monkeypatch.setattr(verify, "_coaches", lambda m, c: None)
+    return verify.run_verification()
+
+
+def test_faltas_sueltas_no_son_un_cambio_de_baremo(monkeypatch):
+    # Uno de cada cuatro, con una décima de media de diferencia: no cuadran al
+    # decimal, pero nadie diría que el baremo es otro.
+    result = _verification(monkeypatch, [0.1 if i % 4 == 0 else 0.0 for i in range(40)])
+    assert result["exactShare"] == 0.75 and result["closeShare"] == 1.0
+    assert result["ok"]
+
+
+def test_un_cambio_de_baremo_salta(monkeypatch):
+    # Un punto más por tapón: a tres de cada diez les sube la media dos décimas.
+    result = _verification(monkeypatch, [0.2 if i % 10 < 3 else 0.0 for i in range(40)])
+    assert result["meanAbsoluteError"] <= verify.MAX_MEAN_ABS_ERROR
+    assert not result["ok"]

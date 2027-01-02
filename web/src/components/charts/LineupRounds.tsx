@@ -2,14 +2,14 @@
 
 /** El once óptimo de cada jornada: lo que proyectaba la web y lo que puntuó.
  *
- *  Dos columnas por jornada (proyectado en gris, real en naranja) y una raya
+ *  Dos columnas por jornada (proyectado en gris, real en azul) y una raya
  *  con el mejor once posible sabiendo ya los resultados, que da la escala: la
- *  distancia entre la columna naranja y la raya es lo que nadie podía saber.
+ *  distancia entre la columna azul y la raya es lo que nadie podía saber.
  */
 import { useState } from "react";
 
 import { num } from "@/lib/format";
-import { barPath, linearScale, tickLabel, tickStep, ticks } from "./scales";
+import { barPath, linearScale, showsRound, tickLabel, tickStep, ticks } from "./scales";
 import { useChartWidth } from "./useChartWidth";
 
 export interface LineupRound {
@@ -40,7 +40,7 @@ export default function LineupRounds({ rows, height = 240 }: { rows: LineupRound
     <div>
       <div className="chart-legend" style={{ marginBottom: 8 }}>
         <span>
-          <i className="legend-swatch" style={{ background: "var(--ink-3)" }} aria-hidden />
+          <i className="legend-swatch" style={{ background: "var(--mark)" }} aria-hidden />
           Proyectado
         </span>
         <span>
@@ -89,7 +89,7 @@ export default function LineupRounds({ rows, height = 240 }: { rows: LineupRound
                 <rect x={c - slot / 2} y={MARGIN.top} width={slot} height={height - MARGIN.top - MARGIN.bottom} fill="transparent" />
                 <path
                   d={barPath(c - GAP / 2 - bar, bar, zero, y(row.projected))}
-                  fill="var(--ink-3)"
+                  fill="var(--mark)"
                   opacity={isActive ? 1 : 0.8}
                 />
                 <path d={barPath(c + GAP / 2, bar, zero, y(row.real))} fill={isActive ? "var(--brand-ink)" : "var(--brand)"} />
@@ -109,9 +109,11 @@ export default function LineupRounds({ rows, height = 240 }: { rows: LineupRound
                     {num(row.real, 0)}
                   </text>
                 ) : null}
-                <text x={c} y={height - MARGIN.bottom + 18} textAnchor="middle">
-                  J{row.round}
-                </text>
+                {showsRound(i, rows.length, slot) ? (
+                  <text x={c} y={height - MARGIN.bottom + 18} textAnchor="middle">
+                    J{row.round}
+                  </text>
+                ) : null}
               </g>
             );
           })}
@@ -131,7 +133,7 @@ export default function LineupRounds({ rows, height = 240 }: { rows: LineupRound
               Jornada {rows[active].round}
             </div>
             <div className="tooltip-row">
-              <i className="legend-key" style={{ background: "var(--ink-3)" }} aria-hidden />
+              <i className="legend-key" style={{ background: "var(--mark)" }} aria-hidden />
               <strong className="num">{num(rows[active].projected)}</strong>
               <span className="muted">proyectado</span>
             </div>

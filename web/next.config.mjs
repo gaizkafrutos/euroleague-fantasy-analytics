@@ -37,7 +37,16 @@ const SECURITY_HEADERS = [
 const nextConfig = {
   reactStrictMode: true,
   async headers() {
-    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
+    return [
+      { source: "/:path*", headers: SECURITY_HEADERS },
+      // El vídeo de la portada no cambia sin cambiar de nombre: que la segunda
+      // visita no lo vuelva a pedir.
+      { source: "/portada/:file(mate-\\d+\\..*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
+  },
+  // Los navegadores piden /favicon.ico sin que nadie se lo diga.
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/iconos/favicon.ico" }];
   },
   images: {
     // Los escudos y fotos vienen de los CDN oficiales de la EuroLeague.

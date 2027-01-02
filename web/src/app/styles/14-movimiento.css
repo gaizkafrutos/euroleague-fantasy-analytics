@@ -1,0 +1,132 @@
+/* Movimiento de toda la web: qué pasa al pulsar y al cambiar de página.
+   Duraciones y curvas, en 01-tokens.css. */
+
+/* ---------------------------------------------------------------- pulsar
+   Todo lo que se toca cede un poco en el mismo instante. `scale` y no
+   `transform`, para no pisar a quien ya usa `transform` para colocarse. */
+:where(button, summary, [role="tab"], .chip, .button-primary, .button-ghost, .tabbar-item, .market-row, .eq-row, .wordmark, .player-cell, .text-button) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.chip,
+.button-primary,
+.button-ghost,
+.tabbar-item,
+.market-row,
+.eq-row,
+.wordmark {
+  transition: scale var(--pulsa) ease-out, background-color 0.15s, color 0.15s, border-color 0.15s, filter 0.15s;
+}
+
+/* Lo ancho, menos: un 5 % de una fila entera marea. */
+:is(.market-row, .eq-row, .sb-trigger):active {
+  scale: 0.985;
+}
+
+.tabbar-item svg {
+  transition: translate var(--cambia) var(--bota);
+}
+
+.tabbar-item[aria-current="page"] svg {
+  translate: 0 -2px;
+}
+
+/* Fichar pesa más que un filtro: el botón se llena de verde, da un salto y
+   suelta un aro. */
+.add-squad {
+  position: relative;
+}
+
+.add-squad.is-in {
+  background: var(--pos);
+  border-color: var(--pos);
+  color: var(--on-brand-mark);
+}
+
+.add-squad.is-fresh {
+  animation: ficha-salto 0.36s var(--bota);
+}
+
+.add-squad.is-fresh::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--pos);
+  border-radius: inherit;
+  pointer-events: none;
+  animation: ficha-aro 0.5s var(--sale) both;
+}
+
+/* Un botón de lado a lado no puede crecer tanto: se salía de la pantalla. */
+:is(.ficha-call, .mk-sign, .duel-go, .coach-go) .add-squad {
+  --salto: 1.03;
+  --aro: 1.04, 1.4;
+}
+
+@keyframes ficha-salto {
+  35% {
+    transform: scale(var(--salto, 1.1));
+  }
+}
+
+@keyframes ficha-aro {
+  to {
+    transform: scale(var(--aro, 1.35, 1.7));
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------ cambio de página
+   Lo mueve components/motion/page-move.ts; aquí, quién queda encima de quién:
+   la vieja, la hoja nueva (opaca), la foto que viaja y, arriba, la cabecera. */
+.se-mueve {
+  overflow-x: clip;
+}
+
+.pagina-vieja {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Al volver a colgarla, sus animaciones de entrada empezarían de nuevo. */
+.se-va,
+.se-va * {
+  animation: none !important;
+}
+
+.pagina.entra {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+  will-change: transform;
+}
+
+.foto-vuela {
+  position: fixed;
+  z-index: 2;
+  margin: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add-squad.is-fresh,
+  .add-squad.is-fresh::after {
+    animation: none;
+  }
+
+  .add-squad.is-fresh::after {
+    display: none;
+  }
+
+  button,
+  .tabbar-item svg {
+    transition: none !important;
+  }
+}

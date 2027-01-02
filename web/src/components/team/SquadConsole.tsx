@@ -1,34 +1,32 @@
 "use client";
 
-/** Consola de equipo, sobre la cancha.
+/** Mi equipo: la cancha pintada con el color del club de tu capitán.
  *
- *  Dos modos, uno solo de código:
- *   - conectado: si el despliegue tiene token, precarga el roster real.
- *   - manual: cualquiera puede armar los once y recibir el mismo análisis.
+ *  Primero la respuesta (a cuánto apunta el equipo), luego qué puedes mejorar y
+ *  cuánto ganas, y debajo los once. Cada cifra que se enseña es la que de verdad
+ *  puntúa en su sitio: el capitán doble y el banquillo la mitad.
  *
- *  Esto último no es un adorno: una página que solo funciona para el dueño del
- *  token es inútil para quien abre el enlace desde fuera.
- *
- *  Antes la plantilla era una tabla de diez filas iguales. Pero en el juego no
- *  son iguales: cinco al quinteto, uno de sexto hombre, cuatro al banquillo a
- *  la mitad y un entrenador. La cancha dibuja eso, y cada cifra que se enseña
- *  es la que de verdad puntúa en su sitio.
- *
- *  Los colores de las placas codifican PUESTO, no club: con once clubes en
- *  pantalla, los colores de club colapsan (siete comparten casi el mismo rojo).
- */
-import { useCallback, useEffect, useMemo, useState } from "react";
+ *  Dos modos, uno solo de código: si el despliegue tiene token, se puede
+ *  precargar el equipo real; si no, cualquiera arma los once y recibe el mismo
+ *  análisis. Una página que solo sirve al dueño del token no sirve a nadie más. */
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import ScoreRange from "@/components/advanced/ScoreRange";
-import SquadSearch from "@/components/team/SquadSearch";
+import SquadSearch, { type Filter } from "@/components/team/SquadSearch";
 import Contribution from "@/components/team/squad/Contribution";
+import Court, { holes, type Spot } from "@/components/team/squad/Court";
+import PlayerPanel from "@/components/team/squad/PlayerPanel";
+import Score from "@/components/team/squad/Score";
 import SquadDiagnosis from "@/components/team/squad/SquadDiagnosis";
-import { EmptySlot, Token } from "@/components/team/squad/Token";
+import { EmptySlot, Token, type SlotPosition, type TokenRole } from "@/components/team/squad/Token";
 import TradePlanPanel from "@/components/team/squad/TradePlanPanel";
+import { useCourtMotion } from "@/components/team/squad/useCourtMotion";
+import { useSolver } from "@/components/team/squad/useSolver";
 import { sdOf, squadRange } from "@/lib/advanced";
 import { AvailabilityTag } from "@/components/ui/primitives";
+import { clubColor } from "@/lib/club-colors";
 import { clubName } from "@/lib/clubs";
-import { credits, displayName, num, signed } from "@/lib/format";
+import { credits, displayName, num } from "@/lib/format";
 import {
   DEFAULT_BUDGET,
   MAX_PER_CLUB,
@@ -36,30 +34,24 @@ import {
   SQUAD_SIZE,
   STARTERS,
   TRADES_PER_ROUND,
-  buildSquad,
   checkSquad,
   effectiveProjection,
   extractRosterIds,
   formationOf,
   manualRoles,
-  planTrades,
-  positionWord,
   rentInRole,
   scoredProjection,
-  suggestSwaps,
   swapInLineup,
   toManual,
   tradeWindow,
-  type BuiltSquad,
+  type Swap,
   type ManualLineup,
   type TradePlan,
 } from "@/lib/squad";
-import { readSquad, writeSquad } from "@/lib/squad-storage";
+import type { Jobs } from "@/lib/squad-math";
+import { BUDGET_KEY, readSquad, writeSquad } from "@/lib/squad-storage";
 import type { Player } from "@/lib/types";
 
-/** Aparte de la plantilla: el botón "Fichar" la reescribe con solo
- *  `{ ids, coach }` y se llevaría el presupuesto por delante. */
-const BUDGET_KEY = "efa-budget";
 /** La alineación elegida a mano, si la hay. Sin ella, la consola coloca sola. */
 const LINEUP_KEY = "efa-lineup";
 
@@ -73,6 +65,8 @@ interface Props {
   /** Si el despliegue tiene token y equipo configurados. Sin ellos el botón de
    *  cargar equipo solo servía para enseñar un aviso técnico a cada visitante. */
   rosterConfigured?: boolean;
+  /** Cómo se calcula, al pie. */
+  children?: ReactNode;
 }
 
 type RosterState =
@@ -85,7 +79,7 @@ type RosterState =
 /** En el móvil la plantilla completa se reparte en tres vistas: seguidas eran
  *  siete pantallas. En escritorio se ven todas. */
 const PANES = [
-  { key: "equipo", label: "Alineación" },
+  { key: "equipo", label: "Equipo" },
   { key: "cambios", label: "Cambios" },
   { key: "analisis", label: "Análisis" },
 ] as const;
@@ -97,7 +91,10 @@ export default function SquadConsole({
   round,
   regularRounds,
   rosterConfigured = false,
+  children,
 }: Props) {
+  const root = useRef<HTMLDivElement>(null);
+  const solve = useSolver(market, coaches);
   const [ids, setIds] = useState<number[]>([]);
   const [coachId, setCoachId] = useState<number | null>(null);
   const [budget, setBudget] = useState(DEFAULT_BUDGET);
@@ -128,16 +125,22 @@ export default function SquadConsole({
   // cada uno alinea como quiere (y en el juego se cambia entre turnos). Con
   // una alineación a mano, TODAS las cifras de la cancha son las de esa.
   const [manual, setManual] = useState<ManualLineup | null>(null);
-  const [editing, setEditing] = useState(false);
+  /** El jugador tocado muestra sus opciones; `moving`, se está recolocando. */
+  const [moving, setMoving] = useState(false);
   const [picked, setPicked] = useState<number | null>(null);
   const [lineupError, setLineupError] = useState<string | null>(null);
   const custom = useMemo(() => manualRoles(squad, manual), [squad, manual]);
   const roles = custom ?? check.roles;
   const scored = custom ? Number(scoredProjection(custom, coach).toFixed(2)) : check.scored;
-  const swaps = useMemo(
-    () => (squad.length ? suggestSwaps(squad, market, budget, coach, 5, coaches) : []),
-    [squad, market, budget, coach, coaches],
-  );
+  const [swaps, setSwaps] = useState<Swap[]>([]);
+  useEffect(() => {
+    if (!ids.length) return setSwaps([]);
+    let live = true;
+    void solve("swaps", { ids, coach: coachId, budget }).then((found) => live && setSwaps(found));
+    return () => {
+      live = false;
+    };
+  }, [solve, ids, coachId, budget]);
 
   // Lo que aporta cada crédito en el sitio que ocupa: el capitán cuenta doble y
   // el banquillo la mitad. Un jugador de baja rinde 0 y va el primero.
@@ -159,24 +162,29 @@ export default function SquadConsole({
   const full = squad.length >= SQUAD_SIZE && coach !== null;
   const limit = tradeWin.unlimited ? Infinity : tradeLimit;
   useEffect(() => {
-    // El plan cuesta de 50 a 600 ms: se calcula después de pintar, y solo con
-    // la plantilla completa y dentro del presupuesto.
+    // Solo con la plantilla completa y dentro del presupuesto.
     if (!full || check.free < -1e-6) {
       setPlan(null);
+      setPlanning(false);
       return;
     }
+    let live = true;
     setPlanning(true);
-    const timer = setTimeout(() => {
-      setPlan(planTrades({ players: squad, coach }, market, coaches, budget, limit));
+    void solve("plan", { ids, coach: coachId, budget, limit }).then((found) => {
+      if (!live) return;
+      setPlan(found);
       setPlanning(false);
-    }, 30);
-    return () => clearTimeout(timer);
-  }, [full, squad, coach, market, coaches, budget, limit, check.free]);
+    });
+    return () => {
+      live = false;
+    };
+  }, [solve, full, ids, coachId, budget, limit, check.free]);
 
   function applyPlan() {
     if (!plan) return;
     keepForUndo("Plan aplicado");
     setPane("equipo");
+    toTop();
     setIds(plan.players.map((player) => player.id));
     setCoachId(plan.coach?.id ?? null);
   }
@@ -205,7 +213,8 @@ export default function SquadConsole({
   }, [check.clubCounts]);
 
   /* ------------------------------------------------------------ persistencia */
-  useEffect(() => {
+  // Antes de pintar: si no, se vería un instante la cancha vacía.
+  useLayoutEffect(() => {
     const saved = readSquad();
     setIds(saved.ids);
     setCoachId(saved.coach);
@@ -240,30 +249,42 @@ export default function SquadConsole({
     if (restored && manual && squad.length === SQUAD_SIZE && !custom) setManual(null);
   }, [restored, manual, squad.length, custom]);
 
+  function closePanel() {
+    const id = picked;
+    setPicked(null);
+    setMoving(false);
+    setLineupError(null);
+    if (id !== null) root.current?.querySelector<HTMLElement>(`.tok[data-id="${id}"]`)?.focus({ preventScroll: true });
+  }
+
   function pick(id: number) {
     setLineupError(null);
-    if (picked === null) {
-      setPicked(id);
+    if (!moving || picked === null) {
+      if (picked === id) closePanel();
+      else setPicked(id);
       return;
     }
     if (picked === id) {
-      setPicked(null);
+      setMoving(false);
       return;
     }
     const result = swapInLineup(squad, manual ?? toManual(check.roles), picked, id);
-    if ("error" in result) setLineupError(result.error);
-    else {
-      // Cada cambio suelto también se puede deshacer, no solo vaciar y rellenar.
-      keepForUndo("Cambio hecho");
-      setManual(result.lineup);
+    if ("error" in result) {
+      setLineupError(result.error);
+      return;
     }
+    // Cada cambio suelto también se puede deshacer, no solo vaciar y rellenar.
+    keepForUndo("Cambio hecho");
+    setManual(result.lineup);
     setPicked(null);
+    setMoving(false);
   }
 
   function makeCaptain(id: number) {
     const player = byId.get(id);
     keepForUndo(player ? `Capitán: ${displayName(player)}` : "Capitán cambiado");
     setManual({ ...(manual ?? toManual(roles)), captain: id });
+    setPicked(null);
   }
 
   /* ---------------------------------------------------------------- acciones */
@@ -303,33 +324,56 @@ export default function SquadConsole({
   function add(id: number) {
     const player = byId.get(id);
     if (!player) return;
+    remember(id);
     if (player.isCoach) {
       setCoachId(id);
     } else {
       if (ids.includes(id) || ids.length >= SQUAD_SIZE) return;
       setIds((previous) => [...previous, id]);
     }
+    // Con el último fichaje el buscador deja su sitio a la cancha. Se dice y se
+    // lleva hasta ella: antes la página saltaba arriba del todo sin explicarlo.
+    const players = ids.length + (player.isCoach ? 0 : 1);
+    if (!full && players === SQUAD_SIZE && (player.isCoach || coachId !== null)) {
+      keepForUndo("Equipo completo");
+      showCourt();
+    }
+  }
+
+  /** Lleva a la cancha cuando ya está pintada. */
+  function showCourt() {
+    afterPaint(() =>
+      document.getElementById("quinteto")?.scrollIntoView({ behavior: "instant", block: "start" }),
+    );
   }
 
   function remove(id: number) {
     const player = byId.get(id);
     keepForUndo(player ? `${displayName(player)}, fuera` : "Jugador quitado");
+    setPicked(null);
+    setMoving(false);
     if (id === coachId) setCoachId(null);
     else setIds((previous) => previous.filter((value) => value !== id));
   }
 
+  const [building, setBuilding] = useState(false);
+
   function autofill() {
-    keepForUndo(ids.length || coachId !== null ? "Plantilla sustituida" : "Equipo montado", true);
-    setPane("equipo");
-    if (window.innerWidth < 760) {
-      window.requestAnimationFrame(() =>
-        document.getElementById("quinteto")?.scrollIntoView({ behavior: "smooth", block: "start" }),
-      );
-    }
-    const built = best?.budget === budget ? best : buildSquad(market, budget, coaches);
-    setIds(built.players.map((player) => player.id));
-    setCoachId(built.coach?.id ?? null);
-    setManual(null);
+    if (building) return;
+    setBuilding(true);
+    const ready = best?.budget === budget ? Promise.resolve(best) : solve("build", { budget });
+    void ready.then((built) => {
+      keepForUndo(ids.length || coachId !== null ? "Plantilla sustituida" : "Equipo montado", true);
+      setPane("equipo");
+      setIds(built.players.map((player) => player.id));
+      setCoachId(built.coach?.id ?? null);
+      setManual(null);
+      setPicked(null);
+      // Es el mejor para este presupuesto: así no se vuelve a calcular.
+      if (built.players.length === SQUAD_SIZE) setBest(built);
+      setBuilding(false);
+      toTop();
+    });
   }
 
   // Vaciar o rellenar machaca la plantilla de un toque: se guarda la anterior
@@ -350,11 +394,13 @@ export default function SquadConsole({
   }, [undo, undoPaused]);
 
   function keepForUndo(message: string, always = false) {
+    remember();
     if (always || ids.length || coachId !== null) setUndo({ message, ids, coachId, manual });
   }
 
   function restoreUndo() {
     if (!undo) return;
+    remember();
     setIds(undo.ids);
     setCoachId(undo.coachId);
     setManual(undo.manual);
@@ -363,44 +409,89 @@ export default function SquadConsole({
 
   function clear() {
     keepForUndo("Plantilla vaciada");
+    setPicked(null);
+    setMoving(false);
+    toTop();
     setIds([]);
     setCoachId(null);
   }
 
   // El mejor equipo con TU presupuesto (voraz + búsqueda local, a menos de medio
-  // punto del óptimo exacto). Se calcula después de pintar: al mover el
-  // deslizador, hacerlo en cada décima lo dejaba a tirones.
-  const [best, setBest] = useState<(BuiltSquad & { budget: number; scored: number }) | null>(null);
+  // punto del óptimo exacto). Espera a que se suelte el deslizador.
+  const [best, setBest] = useState<Jobs["build"]["get"] | null>(null);
   useEffect(() => {
-    if (!full) return;
+    if (!full || best?.budget === budget) return;
+    let live = true;
     const timer = setTimeout(() => {
-      const built = buildSquad(market, budget, coaches);
-      setBest(
-        built.players.length === SQUAD_SIZE
-          ? { ...built, budget, scored: checkSquad(built.players, budget, built.coach).scored }
-          : null,
-      );
+      void solve("build", { budget }).then((built) => live && setBest(built.players.length === SQUAD_SIZE ? built : null));
     }, 120);
-    return () => clearTimeout(timer);
-  }, [full, budget, market, coaches]);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [solve, full, budget, best?.budget]);
   const optimalScored = best?.budget === budget ? best.scored : null;
-
-  // La jornada se juega en varios días: las fichas llevan T1/T2/T3.
-  const multiTurn = squad.some((player) => (player.schedule?.next?.turns ?? 1) > 1);
 
   const atOptimum =
     full && typeof optimalScored === "number" && Math.abs(scored - optimalScored) < 0.05;
 
-  // El quinteto se coloca por puesto, no por proyección: los pívots junto al
-  // aro, luego aleros, los bases al perímetro. El del medio ocupa las dos
-  // columnas. El capitán lleva su marca esté donde esté.
-  const courtOrder = { C: 0, F: 1, G: 2 } as Record<string, number>;
-  const starters = [...roles.starters].sort(
-    (a, b) => (courtOrder[a.position ?? ""] ?? 3) - (courtOrder[b.position ?? ""] ?? 3),
-  );
+  const lineup = useMemo(() => ({ roles, coachId }), [roles, coachId]);
+  const remember = useCourtMotion(root, lineup);
+
+  /** Un cambio grande se ve desde arriba: la cifra y la cancha. */
+  function toTop() {
+    if (window.scrollY > 200) window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  /* ------------------------------------------------------------ la cancha */
+  const openSearch = useRef<((filter: Filter) => void) | null>(null);
+  const openSlot = (position: SlotPosition | null) => openSearch.current?.(position ?? "all");
+  const gaps = holes(squad, roles.starters);
+  const spots: Spot[] = [
+    ...roles.starters.map((player) => ({ player, position: player.position as SlotPosition | null })),
+    ...gaps.court.map((position) => ({ player: null, position })),
+  ];
+  // El sexto, si falta, es el primer hueco que queda fuera de la pista.
+  const benchGaps = roles.sixth ? gaps.rest : gaps.rest.slice(1);
+  const chosen = picked !== null ? (byId.get(picked) ?? null) : null;
+
+  function roleOf(player: Player): TokenRole {
+    if (player.isCoach) return "coach";
+    if (player.id === roles.captain?.id) return "captain";
+    if (player.id === roles.sixth?.id) return "sixth";
+    return roles.bench.some((other) => other.id === player.id) ? "bench" : "starter";
+  }
+
+  const spot = ({ player, position }: Spot, key: string | number, role: TokenRole) =>
+    player ? (
+      <Token
+        key={player.id}
+        player={player}
+        role={roleOf(player)}
+        picked={picked === player.id}
+        target={moving && picked !== player.id && !player.isCoach}
+        onPick={pick}
+      />
+    ) : (
+      <EmptySlot key={`hueco-${key}`} position={position} role={role} onOpen={openSlot} />
+    );
+
+  // El servidor no sabe qué hay guardado: manda la invitación a empezar. A quien
+  // ya tiene equipo no se le enseña (`equipo-guardado`, en la página).
+  const empty = !squad.length && !coach;
+  const paint = roles.captain ?? coach;
+  const { bg, ink } = paint ? clubColor(paint.club) : { bg: "var(--brand)", ink: "var(--on-brand)" };
+  const missing = [
+    squad.length < SQUAD_SIZE
+      ? `${SQUAD_SIZE - squad.length} ${SQUAD_SIZE - squad.length === 1 ? "jugador" : "jugadores"}`
+      : null,
+    coach ? null : "el entrenador",
+  ].filter(Boolean);
+  // Desde la alineación que se está viendo, que puede ser la puesta a mano.
+  const gain = plan ? plan.after - scored : 0;
 
   /** Hasta completar la plantilla no hay pestañas: se ve todo seguido. */
-  const paneClass = (key: Pane) => `squad-pane${!full || pane === key ? " is-active" : ""}`;
+  const paneClass = (key: Pane) => `once-pane${!full || pane === key ? " is-active" : ""}`;
 
   const search = (
     <SquadSearch
@@ -410,417 +501,250 @@ export default function SquadConsole({
       coach={coach}
       check={check}
       onAdd={add}
+      opener={openSearch}
     />
   );
 
   return (
-    <div className="cancha">
-      {/* ------------------------------------------------------- controles */}
-      <div className="squad-controls">
-        {/* Deslizador para tantear y campo para la cifra exacta: tras la J1 el
-            presupuesto de cada uno tiene decimales (100,7, por ejemplo), y
-            una décima puede decidir si un jugador cabe. */}
-        <div className="control squad-budget">
-          <span className="control-label" id="budget-label">
-            Tu presupuesto
-          </span>
-          <span className="budget-row">
-            <input
-              className="slider only-wide"
-              type="range"
-              min={90}
-              max={160}
-              step={0.1}
-              value={budget}
-              aria-labelledby="budget-label"
-              onChange={(event) => setBudget(roundBudget(Number(event.target.value)))}
-            />
-            <input
-              className="input num budget-input"
-              type="number"
-              inputMode="decimal"
-              min={50}
-              max={200}
-              step={0.1}
-              value={budgetText}
-              aria-label="Presupuesto en créditos"
-              onChange={(event) => {
-                setBudgetText(event.target.value);
-                const value = Number(event.target.value.replace(",", "."));
-                if (Number.isFinite(value) && value >= 50 && value <= 200) setBudget(roundBudget(value));
-              }}
-              onBlur={() => setBudgetText(String(budget))}
-            />
-          </span>
-        </div>
-        {/* Pasada la J1 el presupuesto de cada uno ya no es 100: es lo que vale
-            su plantilla hoy más lo que tiene en caja. El juego enseña la caja;
-            con ella, la cuenta sale sola. */}
-        {squad.length ? (
-          <label className="control squad-cash">
-            <span className="control-label">En caja</span>
-            <input
-              className="input num"
-              type="number"
-              inputMode="decimal"
-              step={0.1}
-              min={0}
-              value={Number(Math.max(check.free, 0).toFixed(1))}
-              onChange={(event) => {
-                const cash = Number(event.target.value);
-                if (Number.isFinite(cash) && cash >= 0) setBudget(roundBudget(check.spent + cash));
-              }}
-              title="Los créditos que te quedan en el juego. Tu presupuesto es lo que vale tu plantilla hoy más esto."
-            />
-          </label>
-        ) : null}
-        {/* Sin plantilla, montarla es la acción de la página: el único botón
-            sólido. Con ella completa ese mismo botón la borra, así que pasa a
-            secundario. Vaciar va aparte, discreto, y todo se puede deshacer. */}
-        <div className="squad-actions">
-          <button
-            type="button"
-            className={full ? "button-ghost" : "button-primary"}
-            onClick={autofill}
-            disabled={atOptimum}
-          >
-            {atOptimum ? "Ya es el mejor equipo" : `Montar el mejor equipo con ${credits(budget)}`}
-          </button>
-          {rosterConfigured ? (
-            // Es el equipo de la cuenta configurada en el despliegue (la del autor),
-            // no el de quien visita: el texto no puede prometer otra cosa.
-            <button type="button" className="button-ghost" onClick={loadRoster}>
-              {roster.status === "loading" ? "Cargando…" : "Cargar el equipo del autor"}
-            </button>
-          ) : null}
-          {squad.length || coach ? (
-            <button type="button" className="text-button squad-clear" onClick={clear}>
-              Vaciar
-            </button>
-          ) : null}
-        </div>
-      </div>
-
-      {roster.status === "unconfigured" || roster.status === "error" ? (
-        <div className="notice">
-          <svg className="notice-icon" viewBox="0 0 16 16" aria-hidden>
-            <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.6" fill="none" />
-            <path d="M8 4.5v4.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-            <circle cx="8" cy="11.4" r="0.9" fill="currentColor" />
-          </svg>
-          <div>
-            {roster.message}
-            <br />
-            <span className="muted">
-              Mientras tanto, arma la plantilla a mano: el análisis es exactamente el mismo.
-            </span>
-          </div>
-        </div>
-      ) : null}
-
-      {/* ---------------------------------------------------------- cifras */}
-      <dl className="cancha-figures">
-        <div className="is-lead">
-          <dt>Proyección real</dt>
-          <dd className="num">{num(scored)}</dd>
-          <dd className="dl-note">
-            {custom && Math.abs(scored - check.scored) > 0.005
-              ? `tu alineación · la mejor da ${num(check.scored)}`
-              : range && full
-                ? `8 de cada 10 jornadas, entre ${num(range.p10, 0)} y ${num(range.p90, 0)}`
-                : "con capitán ×2 y banquillo ×0,5"}
-          </dd>
-        </div>
-        <div className="is-credit">
-          <dt>Gastado</dt>
-          <dd className="num">
-            {num(check.spent)}
-            <em>/{num(budget, Number.isInteger(budget) ? 0 : 1)}</em>
-          </dd>
-          <dd className="num dl-note">
-            {check.free >= 0 ? `${credits(check.free)} libres` : `${credits(-check.free)} de más`}
-          </dd>
-        </div>
-        <div>
-          {full && typeof optimalScored === "number" ? (
-            <>
-              <dt>Frente al mejor</dt>
-              {/* A la par del óptimo no es una subida: sin color. */}
-              <dd
-                className={`num ${
-                  Math.abs(scored - optimalScored) < 0.05
-                    ? ""
-                    : scored > optimalScored
-                      ? "delta-up"
-                      : "delta-down"
-                }`}
+    <div className={`cancha once${restored ? " is-ready" : ""}`} ref={root}>
+      <style>{`:root{--pista:${bg};--pista-tinta:${ink}}`}</style>
+      <div className="once-top">
+      <section className={`once-stage is-pista${full && pane !== "equipo" ? " is-short" : ""}`} aria-label="Tu equipo">
+        {full ? (
+          <div className="mk-tabs only-narrow" role="group" aria-label="Qué ver de tu equipo">
+            {PANES.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                aria-pressed={pane === item.key}
+                onClick={() => {
+                  setPicked(null);
+                  setPane(item.key);
+                }}
               >
-                {signed(scored - optimalScored)}
-              </dd>
-              <dd className="num dl-note">el mejor con {credits(budget)} hace {num(optimalScored)}</dd>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
+        <header className="once-head">
+          {empty ? (
+            <>
+              <h1 className="once-start">Monta tu equipo</h1>
+              <p>
+                Toca un hueco para fichar.
+              </p>
+              <button type="button" className="once-go" onClick={autofill} aria-busy={building}>
+                {building ? "Montando el equipo…" : `Montar el mejor equipo con ${credits(budget)}`}
+              </button>
             </>
           ) : (
             <>
-              <dt>Plantilla</dt>
-              <dd className="num">
-                {squad.length + (coach ? 1 : 0)}
-                <em>/11</em>
-              </dd>
-              <dd className="dl-note">
-                {(Object.keys(QUOTA) as Array<keyof typeof QUOTA>)
-                  .map(
-                    (position) =>
-                      `${check.counts[position] ?? 0}/${QUOTA[position]} ${positionWord(position)}`,
-                  )
-                  .join(" · ")}
-                {coach ? "" : " · sin entrenador"}
-              </dd>
-            </>
-          )}
-        </div>
-        <div>
-          <dt>Del mismo club</dt>
-          <dd className="num">
-            {topClub ? topClub[1] : 0}
-            <em>máx. {MAX_PER_CLUB}</em>
-          </dd>
-          <dd className="dl-note">{topClub ? clubName(topClub[0]) : "—"}</dd>
-        </div>
-      </dl>
-
-      {check.problems.length ? (
-        <ul className="notice cancha-problems">
-          {check.problems.map((problem) => (
-            <li key={problem}>{problem}</li>
-          ))}
-        </ul>
-      ) : null}
-
-      {check.alerts.length ? (
-        <ul className="notice cancha-alerts" aria-label="Avisos de disponibilidad">
-          {check.alerts.map((player) => (
-            <li key={player.id}>
-              <AvailabilityTag player={player} />
-              <b>{displayName(player)}</b>
-              <span>
-                {player.availability?.label}
-                {player.availability?.level === "out" ? ": esta jornada cuenta como 0." : "."}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      {full ? (
-        <div className="segmented squad-tabs only-narrow" role="group" aria-label="Qué ver de tu equipo">
-          {PANES.map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              aria-pressed={pane === item.key}
-              onClick={() => setPane(item.key)}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
-
-      {/* ------------------------------------------------------- horquilla
-          Lo primero tras los controles: es la lectura que manda. Las cuatro
-          cifras de debajo la matizan. */}
-      {range && squad.length >= 5 ? (
-        <section className={`cancha-range ${paneClass("analisis")}`} aria-labelledby="horquilla">
-          <div className="cancha-section-head">
-            <h2 id="horquilla">Horquilla de la jornada</h2>
-            <p>
-              La proyección es una media; la jornada, una tirada. Cada jugador con su dispersión
-              y su multiplicador.
-            </p>
-          </div>
-          <ScoreRange
-            range={range}
-            optimal={full ? optimalScored : null}
-          />
-        </section>
-      ) : null}
-
-      {/* ---------------------------------------------------------- fichar
-          Mientras faltan huecos, fichar es lo primero. Con la plantilla
-          completa manda el equipo y el buscador baja (sirve para comparar). */}
-      {full ? null : search}
-
-      {squad.length || coach ? (
-        <div className={paneClass("equipo")}>
-          {/* ----------------------------------------------------- la pista */}
-          <div className="bench-head court-head">
-            <h2 id="quinteto">Quinteto</h2>
-            {roles.starters.length === STARTERS ? (
-              <span className="bench-tag num">{formationOf(roles.starters)}</span>
-            ) : null}
-            <p>
-              Al menos uno de cada puesto: 2-2-1, 1-2-2, 2-1-2, 1-3-1 o 3-1-1.
-              {multiTurn ? " T1, T2 y T3: el día de la jornada en que juega cada uno." : null}
-            </p>
-            {squad.length === SQUAD_SIZE ? (
-              <div className="lineup-tools">
+              <h1>
+                Tu equipo apunta a <Score value={scored} unit="puntos" />
+              </h1>
+              <p>
+                {full && range
+                  ? `Jornada ${round}. 8 de cada 10 veces, entre ${num(range.p10, 0)} y ${num(range.p90, 0)}.`
+                  : `Jornada ${round}, con los que llevas.`}
+              </p>
+              {check.free < -1e-6 ? null : !full ? (
+                <button type="button" className="once-better" onClick={() => openSearch.current?.(squad.length < SQUAD_SIZE ? "all" : "E")}>
+                  Te {SQUAD_SIZE - squad.length > 1 ? "faltan" : "falta"} {missing.join(" y ")}
+                </button>
+              ) : planning || plan?.steps.length ? (
                 <button
                   type="button"
-                  className="chip"
+                  className="once-better"
+                  disabled={planning}
                   onClick={() => {
-                    setEditing((value) => !value);
-                    setPicked(null);
-                    setLineupError(null);
+                    setPane("cambios");
+                    afterPaint(() => {
+                      if (window.innerWidth > 760) document.getElementById("plan-cambios")?.scrollIntoView({ block: "start" });
+                    });
                   }}
                 >
-                  {editing ? "Listo" : "Colocar a mano"}
+                  {planning || !plan
+                    ? "Buscando mejoras…"
+                    : `Gana ${num(gain)} puntos con ${plan.used} ${plan.used === 1 ? "cambio" : "cambios"}`}
                 </button>
-                {custom ? (
-                  <button
-                    type="button"
-                    className="chip"
-                    onClick={() => {
-                      keepForUndo("Alineación automática");
-                      setManual(null);
-                      setPicked(null);
-                      setLineupError(null);
-                    }}
-                  >
-                    Volver a la automática
-                  </button>
-                ) : null}
-              </div>
+              ) : (
+                <span className="once-best">
+                  {atOptimum ? `Es el mejor equipo con ${credits(budget)}` : "Ningún cambio merece la pena"}
+                </span>
+              )}
+            </>
+          )}
+        </header>
+
+        <div className={paneClass("equipo")}>
+          <h2 id="quinteto">
+            Quinteto
+            {roles.starters.length === STARTERS ? <span> {formationOf(roles.starters)}</span> : null}
+          </h2>
+          <Court spots={spots}>{(item, index) => spot(item, index, "starter")}</Court>
+        </div>
+      </section>
+
+      <div className={`once-band ${paneClass("equipo")}`}>
+        {check.problems.length ? (
+          <ul className="notice cancha-problems">
+            {check.problems.map((problem) => (
+              <li key={problem}>{problem}</li>
+            ))}
+          </ul>
+        ) : null}
+
+        {check.alerts.length ? (
+          <ul className="notice cancha-alerts" aria-label="Avisos de disponibilidad">
+            {check.alerts.map((player) => (
+              <li key={player.id}>
+                <AvailabilityTag player={player} />
+                <b>{displayName(player)}</b>
+                <span>
+                  {player.availability?.label}
+                  {player.availability?.level === "out" ? ": esta jornada cuenta como 0." : "."}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        {full ? null : search}
+
+        <section className="once-row is-full">
+          <h2>
+            Sexto hombre y entrenador <b>100 %</b>
+          </h2>
+          <p>Suman todos sus puntos.</p>
+          <div>
+            {spot({ player: roles.sixth, position: gaps.rest[0] ?? null }, "sexto", "sixth")}
+            {spot({ player: coach, position: "E" }, "entrenador", "coach")}
+          </div>
+        </section>
+
+        <section className="once-row is-half">
+          <h2>
+            Banquillo <b>50 %</b>
+          </h2>
+          <p>Suman la mitad: aquí, los más baratos.</p>
+          <div>
+            {roles.bench.map((player) => spot({ player, position: null }, player.id, "bench"))}
+            {benchGaps.map((position, index) => spot({ player: null, position }, `banco-${index}`, "bench"))}
+          </div>
+        </section>
+
+        {custom ? (
+          <p className="once-manual">
+            Alineación puesta a mano
+            {check.scored - scored > 0.05 ? `: la automática da ${num(check.scored)}` : ""}.{" "}
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                keepForUndo("Alineación automática");
+                setManual(null);
+                closePanel();
+              }}
+            >
+              Volver a la automática
+            </button>
+          </p>
+        ) : null}
+
+        <section className="once-money" aria-labelledby="creditos">
+          <h2 id="creditos">Créditos</h2>
+          {empty ? null : <dl className="cancha-figures">
+            <div>
+              <dt>Gastado</dt>
+              <dd>
+                {num(check.spent)}
+                <em>/{num(budget, Number.isInteger(budget) ? 0 : 1)}</em>
+              </dd>
+            </div>
+            <div className={check.free < -1e-6 ? "is-bad" : undefined}>
+              <dt>{check.free < -1e-6 ? "Te pasas" : "Te quedan"}</dt>
+              <dd>{num(Math.abs(check.free))}</dd>
+            </div>
+            <div>
+              <dt>Del mismo club</dt>
+              <dd title={topClub ? clubName(topClub[0]) : undefined}>
+                {topClub ? topClub[1] : 0}
+                <em>/{MAX_PER_CLUB}</em>
+              </dd>
+            </div>
+          </dl>}
+          {/* Deslizador para tantear y campo para la cifra exacta: tras la J1 el
+              presupuesto de cada uno tiene decimales (100,7, por ejemplo), y
+              una décima puede decidir si un jugador cabe. */}
+          <div className="once-budget">
+            <label className="control">
+              <span className="control-label">Tu presupuesto</span>
+              <input
+                className="input num budget-input"
+                type="number"
+                inputMode="decimal"
+                min={50}
+                max={200}
+                step={0.1}
+                value={budgetText}
+                aria-label="Presupuesto en créditos"
+                onChange={(event) => {
+                  setBudgetText(event.target.value);
+                  const value = Number(event.target.value.replace(",", "."));
+                  if (Number.isFinite(value) && value >= 50 && value <= 200) setBudget(roundBudget(value));
+                }}
+                onBlur={() => setBudgetText(String(budget))}
+              />
+            </label>
+            {/* Pasada la J1 el presupuesto de cada uno es lo que vale su plantilla
+                hoy más lo que tiene en caja. El juego enseña la caja; con ella,
+                la cuenta sale sola. */}
+            {squad.length ? (
+              <label className="control">
+                <span className="control-label">O tu caja</span>
+                <input
+                  className="input num"
+                  type="number"
+                  inputMode="decimal"
+                  step={0.1}
+                  min={0}
+                  value={Number(Math.max(check.free, 0).toFixed(1))}
+                  onChange={(event) => {
+                    const cash = Number(event.target.value);
+                    if (Number.isFinite(cash) && cash >= 0) setBudget(roundBudget(check.spent + cash));
+                  }}
+                />
+              </label>
             ) : null}
           </div>
-          {editing ? (
-            <p className="lineup-help" role="status">
-              {picked !== null
-                ? "Ahora toca a quien ocupa el sitio al que quieres llevarlo."
-                : "Toca un jugador y luego otro para intercambiar sus sitios (quinteto, sexto o banquillo). La «C» de un titular lo hace capitán."}
-              {custom && Math.abs(scored - check.scored) > 0.005
-                ? ` Tu alineación da ${num(scored)}; la mejor, ${num(check.scored)} (${signed(scored - check.scored)}).`
-                : ""}
-            </p>
-          ) : null}
-          {lineupError ? (
-            <p className="lineup-error" role="alert">
-              {lineupError}
-            </p>
-          ) : null}
-          <section className="court" aria-label="Quinteto">
-            <svg
-              className="court-lines"
-              viewBox="0 0 400 300"
-              preserveAspectRatio="none"
-              aria-hidden
-            >
-              <rect x="0.5" y="0.5" width="399" height="299" rx="6" />
-              <rect x="150" y="0" width="100" height="86" />
-              <circle cx="200" cy="86" r="30" />
-              <path d="M40 0 L40 44 A170 170 0 0 0 360 44 L360 0" />
-              <line x1="178" y1="10" x2="222" y2="10" />
-            </svg>
-            <div className="court-grid">
-              {Array.from({ length: STARTERS }, (_, index) => {
-                const player = starters[index];
-                const mid = index === 2 ? " slot-mid" : "";
-                return player ? (
-                  <Token
-                    key={player.id}
-                    player={player}
-                    role={player.id === roles.captain?.id ? "captain" : "starter"}
-                    onRemove={remove}
-                    className={mid}
-                    edit={editing ? { picked: picked === player.id, onPick: pick, onCaptain: makeCaptain } : null}
-                  />
-                ) : (
-                  <EmptySlot key={`vacio-${index}`} label="Quinteto" className={mid} />
-                );
-              })}
-            </div>
-          </section>
+          <div className="once-actions">
+            {empty || atOptimum ? null : (
+              <button type="button" className="button-ghost" onClick={autofill} aria-busy={building}>
+                {building ? "Montando el equipo…" : `Montar el mejor equipo con ${credits(budget)}`}
+              </button>
+            )}
+            {rosterConfigured ? (
+              // Es el equipo de la cuenta configurada en el despliegue (la del autor),
+              // no el de quien visita: el texto no puede prometer otra cosa.
+              <button type="button" className="button-ghost" onClick={loadRoster}>
+                {roster.status === "loading" ? "Cargando…" : "Cargar el equipo del autor"}
+              </button>
+            ) : null}
+            {squad.length || coach ? (
+              <button type="button" className="text-button" onClick={clear}>
+                Vaciar
+              </button>
+            ) : null}
+          </div>
+          {roster.status === "unconfigured" || roster.status === "error" ? <p className="notice">{roster.message}</p> : null}
+        </section>
+      </div>
+      </div>
 
-          <section className="bench-row">
-            <div className="bench-head">
-              <h2>Sexto hombre</h2>
-              <span className="bench-tag">100 % de sus puntos</span>
-              <p>Puntúa igual que un titular; solo el capitán tiene que salir del quinteto.</p>
-            </div>
-            <div className="bench-grid is-single">
-              {roles.sixth ? (
-                <Token
-                  player={roles.sixth}
-                  role="sixth"
-                  onRemove={remove}
-                  edit={editing ? { picked: picked === roles.sixth.id, onPick: pick } : null}
-                />
-              ) : (
-                <EmptySlot label="Sexto hombre" />
-              )}
-            </div>
-          </section>
-
-          <section className="bench-row">
-            <div className="bench-head">
-              <h2>Banquillo</h2>
-              <span className="bench-tag is-half">50 % de sus puntos</span>
-              <p>Aquí no se gasta: cada crédito rinde la mitad.</p>
-            </div>
-            <div className="bench-grid">
-              {Array.from({ length: SQUAD_SIZE - STARTERS - 1 }, (_, index) => {
-                const player = roles.bench[index];
-                return player ? (
-                  <Token
-                    key={player.id}
-                    player={player}
-                    role="bench"
-                    onRemove={remove}
-                    edit={editing ? { picked: picked === player.id, onPick: pick } : null}
-                  />
-                ) : (
-                  <EmptySlot key={`banco-${index}`} label="Banquillo" />
-                );
-              })}
-            </div>
-          </section>
-
-          <section className="bench-row">
-            <div className="bench-head">
-              <h2>Entrenador</h2>
-              <span className="bench-tag">100 % de sus puntos</span>
-              <p>Obligatorio. Puntúa por el resultado de su equipo, y puede restar.</p>
-            </div>
-            <div className="bench-grid is-single">
-              {coach ? (
-                <Token
-                  player={coach}
-                  role="coach"
-                  onRemove={remove}
-                />
-              ) : (
-                <EmptySlot label="Entrenador" />
-              )}
-            </div>
-          </section>
-
-        </div>
-      ) : (
-        <p className="muted cancha-empty">
-          {rosterConfigured
-            ? "Busca y ficha jugadores arriba, carga el equipo del autor o deja que HoopIQ monte el mejor equipo."
-            : "Busca y ficha jugadores arriba o deja que HoopIQ monte el mejor equipo."}
-        </p>
-      )}
-
-      {full ? (
-        <div className={paneClass("analisis")}>
-          <Contribution roles={roles} scored={scored} coach={coach} />
-        </div>
-      ) : null}
-
-      {/* -------------------------------------------------- plan de cambios */}
       {squad.length ? (
-        <div className={paneClass("cambios")}>
+        <div className={`once-more shell ${paneClass("cambios")}`}>
           {full ? (
             <TradePlanPanel
               round={round}
@@ -830,6 +754,7 @@ export default function SquadConsole({
               overBudget={check.free < -1e-6}
               planning={planning}
               plan={plan}
+              now={scored}
               budget={budget}
               onApply={applyPlan}
             />
@@ -839,8 +764,36 @@ export default function SquadConsole({
         </div>
       ) : null}
 
-      <div className="toast-region" aria-live="polite">
-        {undo ? (
+      {full ? (
+        <div className={`once-more shell ${paneClass("analisis")}`}>
+          {range ? (
+            <section className="cancha-range" aria-labelledby="horquilla">
+              <div className="cancha-section-head">
+                <h2 id="horquilla">Horquilla de la jornada</h2>
+                <p>La proyección es una media; la jornada, una tirada. Cada jugador con su dispersión y su multiplicador.</p>
+              </div>
+              <ScoreRange range={range} optimal={optimalScored} />
+            </section>
+          ) : null}
+          <Contribution roles={roles} scored={scored} coach={coach} />
+        </div>
+      ) : null}
+
+      {children}
+
+      <div className="toast-region" aria-live={chosen ? undefined : "polite"}>
+        {chosen ? (
+          <PlayerPanel
+            player={chosen}
+            role={roleOf(chosen)}
+            moving={moving}
+            error={lineupError}
+            onMove={squad.length === SQUAD_SIZE && !chosen.isCoach ? () => setMoving(true) : null}
+            onCaptain={squad.length === SQUAD_SIZE && roleOf(chosen) === "starter" ? () => makeCaptain(chosen.id) : null}
+            onRemove={() => remove(chosen.id)}
+            onClose={closePanel}
+          />
+        ) : undo ? (
           <div
             className="toast"
             onPointerEnter={() => setUndoPaused(true)}
@@ -857,6 +810,11 @@ export default function SquadConsole({
       </div>
     </div>
   );
+}
+
+/** Después del próximo pintado: lo que acaba de cambiar ya se ve. */
+function afterPaint(run: () => void): void {
+  window.requestAnimationFrame(() => window.setTimeout(run, 0));
 }
 
 /** Los créditos del juego van en décimas: 100,70000000001 es 100,7. */

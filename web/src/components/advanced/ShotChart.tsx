@@ -2,7 +2,7 @@
  *
  *  Media pista FIBA a escala (1 unidad = 1 cm, aro en el origen) con diez
  *  zonas. Cada zona se pinta según su acierto frente a la media de la liga en
- *  esa misma zona: pizarra si tira peor, gris si está en la media, naranja si
+ *  esa misma zona: pizarra si tira peor, gris si está en la media, verde si
  *  mejor. Encima, los tiros de esta temporada: relleno anotado, hueco fallado.
  *
  *  Las zonas se recortan con máscaras sobre la geometría real de la pista

@@ -1,0 +1,1154 @@
+/* --------------------------------------------------------------------------
+   Ficha de club. La escena del próximo partido usa la misma grieta que el duelo
+   (10-comparar.css): en el móvil corta en horizontal y en escritorio en vertical.
+   -------------------------------------------------------------------------- */
+.scene {
+  --sesgo: 14px;
+  container-type: size;
+  position: relative;
+  height: clamp(430px, 70svh, 620px);
+  overflow: clip;
+  background: var(--bg);
+}
+
+.scene-a,
+.scene-b {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-a {
+  background: var(--a);
+  clip-path: polygon(0 0, 100% 0, 100% calc(var(--corte) - var(--sesgo) - 2px), 0 calc(var(--corte) + var(--sesgo) - 2px));
+}
+
+/* Solo ocupa su lado; lo que sobresale por fuera es para la entrada. */
+.scene-b {
+  inset: calc(var(--corte) - var(--sesgo) + 2px) 0 -20%;
+  background: var(--b);
+  clip-path: polygon(0 calc(var(--sesgo) * 2), 100% 0, 100% 100%, 0 100%);
+}
+
+.scene-side {
+  position: absolute;
+  inset: 0 0 calc(100% - var(--corte));
+  container-type: size;
+  color: inherit;
+  text-decoration: none;
+}
+
+.scene-side.is-rival {
+  inset: var(--corte) 0 0;
+}
+
+.scene-half {
+  display: grid;
+  grid-template: 1fr auto / 1fr auto;
+  align-items: center;
+  height: 100%;
+  padding: 12px 16px calc(var(--sesgo) + 20px);
+  color: var(--tinta);
+}
+
+.is-rival .scene-half {
+  grid-template-rows: auto 1fr;
+  padding: calc(var(--sesgo) + 22px) 16px 12px;
+}
+
+.scene-half img {
+  grid-area: 1 / 1;
+  width: auto;
+  height: min(40cqh, 26cqw, 128px);
+  aspect-ratio: 1;
+  padding: min(6cqh, 18px);
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.is-rival .scene-half img {
+  grid-area: 2 / 1;
+}
+
+.scene-prob {
+  grid-area: 1 / 2;
+  font: 400 min(48cqh, 30cqw, 10rem) / 0.9 var(--font-cartel);
+  letter-spacing: -0.02em;
+}
+
+.is-rival .scene-prob {
+  grid-area: 2 / 2;
+}
+
+.scene-name {
+  grid-area: 2 / 1 / auto / span 2;
+  font: 400 min(calc(100cqw / var(--ancho) - 34px / var(--ancho)), 34cqh, 6rem) / 1.06 var(--font-cartel);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.is-rival .scene-name {
+  grid-area: 1 / 1 / auto / span 2;
+}
+
+.scene-when {
+  position: absolute;
+  top: var(--corte);
+  left: 50%;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--t2);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+/* El partido se abre: la grieta sale del medio y llega a su sitio. */
+@keyframes escena-a {
+  from { clip-path: polygon(0 0, 100% 0, 100% calc(50% - var(--sesgo) - 2px), 0 calc(50% + var(--sesgo) - 2px)); }
+}
+
+@keyframes escena-b {
+  from { transform: translateY(calc((50 - var(--n)) * 1cqh)); }
+}
+
+.scene-a {
+  animation: escena-a 0.6s var(--sale) 0.15s backwards;
+}
+
+.scene-b {
+  animation: escena-b 0.6s var(--sale) 0.15s backwards;
+}
+
+.scene.is-alone {
+  height: 260px;
+}
+
+.scene.is-alone .scene-a {
+  clip-path: none;
+  animation: none;
+}
+
+@media (min-width: 760px) {
+  .scene {
+    --sesgo: 36px;
+    height: clamp(380px, 52svh, 520px);
+  }
+
+  .scene-a {
+    clip-path: polygon(0 0, calc(var(--corte) + var(--sesgo) - 2px) 0, calc(var(--corte) - var(--sesgo) - 2px) 100%, 0 100%);
+  }
+
+  .scene-b {
+    inset: 0 -20% 0 calc(var(--corte) - var(--sesgo) + 2px);
+    clip-path: polygon(calc(var(--sesgo) * 2) 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .scene-side {
+    inset: 0 calc(100% - var(--corte)) 0 0;
+  }
+
+  .scene-side.is-rival {
+    inset: 0 0 0 var(--corte);
+  }
+
+  .scene-half,
+  .is-rival .scene-half {
+    grid-template: 1fr auto auto 1fr / 1fr;
+    justify-items: center;
+    padding: 20px calc(var(--sesgo) + 20px);
+  }
+
+  .scene-half img,
+  .is-rival .scene-half img {
+    grid-area: 1 / 1;
+    align-self: end;
+    height: min(28cqh, 130px);
+  }
+
+  .scene-prob,
+  .is-rival .scene-prob {
+    grid-area: 2 / 1;
+    font-size: min(44cqh, 34cqw);
+  }
+
+  .scene-name,
+  .is-rival .scene-name {
+    grid-area: 3 / 1;
+    font-size: min(calc((100cqw - 2 * var(--sesgo) - 40px) / var(--ancho)), 16cqh);
+  }
+
+  .scene-when {
+    top: auto;
+    bottom: 20px;
+    left: var(--corte);
+    transform: translateX(-50%);
+  }
+
+  @keyframes escena-a {
+    from { clip-path: polygon(0 0, calc(50% + var(--sesgo) - 2px) 0, calc(50% - var(--sesgo) - 2px) 100%, 0 100%); }
+  }
+
+  @keyframes escena-b {
+    from { transform: translateX(calc((50 - var(--n)) * 1cqw)); }
+  }
+}
+
+/* -------------------------------------------------- lo esperado y entrenador */
+.club-call {
+  display: grid;
+  gap: 24px;
+  padding-block: 24px 40px;
+}
+
+.club-expect p {
+  margin: 0;
+  font-size: var(--t2);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.club-expect p:first-child {
+  margin-bottom: 4px;
+  font: 600 var(--t5) / 1.2 var(--font-title);
+  color: var(--ink);
+}
+
+.coach {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 16px;
+  align-items: end;
+}
+
+.coach-photo {
+  position: relative;
+  height: 164px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--a);
+}
+
+.coach-photo img {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 128px;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.coach-photo .is-crest {
+  top: 42px;
+  width: 80px;
+  height: 80px;
+  padding: 12px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.coach h2 {
+  margin: 0 0 6px;
+  font-size: var(--t4);
+}
+
+.coach .cifras {
+  margin-bottom: 12px;
+  gap: 8px 18px;
+}
+
+.coach-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.coach-go a:not(.chip) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--t2);
+}
+
+.coach-go .add-squad {
+  min-height: 44px;
+  padding-inline: 20px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-size: var(--t2);
+}
+
+.coach-go .add-squad.is-in {
+  background: var(--pos);
+}
+
+/* --------------------------------------------------------------- plantilla */
+.crew {
+  padding-bottom: 8px;
+}
+
+.crew-front {
+  --placa: 132px;
+  background: linear-gradient(to top, var(--bg) var(--placa), var(--a) var(--placa));
+  color: var(--tinta);
+  padding-top: 20px;
+  overflow: clip;
+}
+
+.crew-front h2 {
+  margin: 0;
+  padding-inline: 16px;
+  text-align: center;
+}
+
+/* El que más puntúa, en medio y delante. Los dos de los extremos solo caben en
+   pantallas anchas; en el móvil bajan con los demás. */
+.crew-front ol {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0;
+}
+
+.crew-front li {
+  flex: 0 0 33.4%;
+  min-width: 0;
+}
+
+.crew-front li:nth-child(1) { order: 3; z-index: 3; }
+.crew-front li:nth-child(2) { order: 2; z-index: 2; }
+.crew-front li:nth-child(3) { order: 4; z-index: 2; }
+.crew-front li:nth-child(4) { order: 1; }
+.crew-front li:nth-child(5) { order: 5; }
+
+.crew-front a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.crew-front img {
+  width: 146%;
+  max-width: none;
+  aspect-ratio: 220 / 260;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.3s var(--sale);
+}
+
+.crew-front li:nth-child(1) img {
+  width: 184%;
+}
+
+.crew-front .is-crest {
+  width: 80px !important;
+  aspect-ratio: 1;
+  margin-bottom: 40px;
+  padding: 12px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.crew-plate {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  height: var(--placa);
+  padding: 8px 4px 0;
+  color: var(--ink);
+  font-size: var(--t2);
+}
+
+.crew-plate b {
+  font: 400 min(calc((100cqw - 8px) / var(--ancho)), 1.7rem) / 36px var(--font-cartel);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.crew-plate i {
+  font: 400 var(--t6) / 1.1 var(--font-cartel);
+}
+
+.crew-plate span {
+  color: var(--ink-2);
+}
+
+.crew em {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--pos);
+  color: var(--on-brand-mark);
+  font-size: var(--t1);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.crew-plate em {
+  margin-top: 4px;
+}
+
+.crew em.is-warn {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.crew-rest {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 8px;
+  margin: 20px 0 0;
+  padding: 0;
+}
+
+.crew-rest a {
+  display: grid;
+  color: var(--ink);
+  font-size: var(--t2);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: transform var(--pulsa) var(--sale);
+}
+
+.crew-rest a:active {
+  transform: scale(0.97);
+}
+
+.crew-rest a > span:not(.crew-face) {
+  color: var(--ink-2);
+}
+
+.crew-rest strong {
+  color: var(--ink);
+}
+
+.crew-rest b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crew-face {
+  position: relative;
+  display: block;
+  height: 118px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--a);
+}
+
+.crew-face img {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 104px;
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+.crew-face .is-crest {
+  top: 26px;
+  width: 64px;
+  height: 64px;
+  padding: 10px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.crew-face em {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+}
+
+.crew-away {
+  margin-top: 32px;
+}
+
+.crew-away ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.crew-away a {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 6px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.crew-away img {
+  grid-row: span 2;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  background: var(--bg-sunken);
+  filter: grayscale(1);
+}
+
+.crew-away b {
+  align-self: end;
+  line-height: 1.2;
+}
+
+.crew-away span {
+  align-self: start;
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.crew-note {
+  margin: 20px 0 0;
+  font-size: var(--t2);
+  color: var(--ink-3);
+}
+
+/* ------------------------------------------------------------------ perfil */
+.profile {
+  padding-top: 40px;
+}
+
+.profile h2,
+.ahead h2 {
+  margin: 0 0 8px;
+  font: 400 clamp(2rem, 1.5rem + 2.2vw, 3rem) / 1.06 var(--font-cartel);
+  text-transform: uppercase;
+}
+
+.profile p {
+  max-width: 62ch;
+  line-height: 1.55;
+}
+
+/* Cifras grandes con su nombre debajo: la misma pieza en la ficha y aquí. */
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+}
+
+.cifras > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.cifras dt {
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.cifras dd {
+  margin: 0;
+  font: 400 var(--t6) / 1.1 var(--font-cartel);
+}
+
+.arrow {
+  flex: none;
+  color: var(--pos);
+}
+
+.arrow.is-down {
+  color: var(--neg);
+}
+
+.places {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+  margin: 16px 0 8px;
+  padding: 0;
+}
+
+.places li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.places b {
+  font: 600 var(--t3) / 1.25 var(--font-title);
+}
+
+.place-rank {
+  font: 400 var(--t5) / 1 var(--font-cartel);
+}
+
+/* Veinte puestos: cada corte es un club. */
+.place {
+  --fin: calc(18px + var(--v) * (100% - 36px));
+  grid-column: 1 / -1;
+  position: relative;
+  height: 14px;
+  margin-block: 11px;
+  border-radius: 99px;
+  background: var(--bg-sunken);
+}
+
+.place i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fin);
+  border-radius: 99px;
+  background: var(--a);
+}
+
+.place img {
+  position: absolute;
+  top: 50%;
+  left: var(--fin);
+  box-sizing: content-box;
+  padding: 5px;
+  border: 2px solid var(--a);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.places small {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.profile-all summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.profile-all dl {
+  margin: 4px 0 12px;
+}
+
+.profile-all dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.profile-all dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.profile-all small {
+  font-size: var(--t2);
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.profile-all dt small {
+  display: block;
+}
+
+.profile-all p {
+  font-size: var(--t2);
+  color: var(--ink-2);
+}
+
+.profile-answer {
+  margin-top: 20px;
+}
+
+.profile-answer h3 {
+  margin: 0 0 4px;
+  font-size: var(--t4);
+}
+
+.made .cifras {
+  flex-wrap: nowrap;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.made {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  max-width: 560px;
+  margin: 8px 0 18px;
+}
+
+.made-star {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.made-star b,
+.made-star small {
+  display: block;
+  white-space: nowrap;
+  font-size: var(--t2);
+  line-height: 1.3;
+}
+
+/* El aro se llena con la parte de los puntos que pone. */
+.made-face {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  padding: 5px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ink) calc(var(--lleno) * 1turn), var(--bg-sunken) 0);
+}
+
+.made-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--a);
+  object-fit: cover;
+  object-position: top;
+}
+
+.shares {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0;
+  padding: 0;
+}
+
+.shares li {
+  display: grid;
+  grid-template-columns: 64px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+/* La barra entera es el 60 %: ningún puesto pasa de ahí. */
+.shares i {
+  position: relative;
+  height: 20px;
+  background: linear-gradient(var(--a), var(--a)) 0 / min(calc(var(--v) / 0.6 * 100%), 100%) 100% no-repeat, var(--bg-sunken);
+}
+
+.shares i::after,
+.shares-key i {
+  content: "";
+  display: block;
+  width: 3px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--bg);
+}
+
+.shares i::after {
+  position: absolute;
+  inset-block: -4px;
+  left: calc(var(--normal) / 0.6 * 100%);
+}
+
+.shares b {
+  text-align: right;
+}
+
+.profile .shares-key,
+.gives-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+  margin: 10px 0 0;
+  font-size: var(--t2);
+  color: var(--ink-3);
+}
+
+.shares-key i {
+  height: 14px;
+}
+
+.gives-key {
+  justify-content: space-between;
+  padding: 0 66px 0 74px;
+}
+
+.gives-key span {
+  white-space: nowrap;
+}
+
+/* De la mitad a la derecha, regala; a la izquierda, aprieta. */
+.profile-gives {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.profile-gives li {
+  display: grid;
+  grid-template-columns: 64px 1fr 56px;
+  align-items: center;
+  gap: 2px 10px;
+}
+
+.profile-gives li > span {
+  font-weight: 600;
+}
+
+.profile-gives i {
+  position: relative;
+  height: 20px;
+  background: linear-gradient(var(--ink-3), var(--ink-3)) 50% / 2px 100% no-repeat, var(--bg-sunken);
+}
+
+.profile-gives i::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: calc(var(--v) * 50%);
+  background: var(--pos);
+}
+
+.profile-gives .is-down::after {
+  left: auto;
+  right: 50%;
+  width: calc(var(--v) * -50%);
+  background: var(--neg);
+}
+
+.profile-gives b {
+  text-align: right;
+}
+
+/* ------------------------------------------------------------ calendario */
+.ahead {
+  padding-top: 40px;
+}
+
+.ahead ol {
+  list-style: none;
+  display: grid;
+  gap: 3px;
+  margin: 12px -16px 0;
+  padding: 0;
+}
+
+.ahead a {
+  display: grid;
+  grid-template: auto auto / 48px 1fr auto;
+  align-items: center;
+  gap: 0 12px;
+  min-height: 72px;
+  padding: 10px 16px;
+  background: var(--a);
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.ahead-crest {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.ahead-crest img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.ahead b {
+  align-self: end;
+  font: 400 1.5rem / 1.1 var(--font-cartel);
+  text-transform: uppercase;
+}
+
+.ahead small,
+.ahead-rank,
+.ahead-gift {
+  font-size: var(--t2);
+}
+
+.ahead small {
+  align-self: end;
+  text-align: right;
+}
+
+.ahead-gift {
+  align-self: start;
+}
+
+.ahead-rank {
+  align-self: start;
+  text-align: right;
+}
+
+.club-foot {
+  display: flex;
+  gap: 24px;
+  padding-block: 32px 48px;
+}
+
+.club-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (min-width: 760px) {
+  .club-call {
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    gap: 48px;
+    padding-block: 40px 48px;
+  }
+
+  .coach {
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .crew-front ol {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .crew-front li {
+    flex-basis: 20%;
+  }
+
+  .crew-front img {
+    width: 120%;
+  }
+
+  .crew-front li:nth-child(1) img {
+    width: 146%;
+  }
+
+  .crew-rest {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .crew-face {
+    height: 150px;
+  }
+
+  .crew-face img:not(.is-crest) {
+    width: 138px;
+  }
+
+  .crew-away ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .places {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 64px;
+  }
+
+  .profile.is-answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 64px;
+  }
+
+  .profile.is-answers h2 {
+    grid-column: 1 / -1;
+  }
+
+  .ahead ol {
+    grid-template-columns: repeat(5, 1fr);
+    margin-inline: 0;
+  }
+
+  .ahead a {
+    grid-template: auto auto auto auto 1fr / 1fr;
+    justify-items: start;
+    gap: 4px;
+    height: 100%;
+    padding: 16px;
+  }
+
+  .ahead-crest {
+    grid-row: auto;
+    margin-bottom: 8px;
+  }
+
+  .ahead small,
+  .ahead-rank {
+    text-align: left;
+  }
+}
+
+/* En el móvil caben tres delante; el cuarto y el quinto van con el resto. */
+@media (max-width: 759px) {
+  .crew-front li:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (min-width: 760px) {
+  .crew-rest .only-phone {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------- partidos de la jornada */
+.eq-round {
+  padding-top: 20px;
+}
+
+.eq-round h1 {
+  margin: 0;
+}
+
+.eq-round p {
+  max-width: 56ch;
+  margin: 6px 0 16px;
+  color: var(--ink-2);
+}
+
+.matches {
+  list-style: none;
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+}
+
+.matches li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  height: 84px;
+}
+
+.match-a,
+.match-b {
+  position: absolute;
+  inset: 0;
+}
+
+.match-b {
+  left: calc(var(--corte) - 5px);
+}
+
+.match-a {
+  background: var(--a);
+  clip-path: polygon(0 0, calc(var(--corte) + 8px) 0, calc(var(--corte) - 8px) 100%, 0 100%);
+}
+
+.match-b {
+  background: var(--b);
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.matches a {
+  position: relative;
+  flex: 0 0 calc(var(--corte) - 4px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 16px;
+  color: var(--a-tinta);
+  text-decoration: none;
+}
+
+.matches a ~ a {
+  flex: 1;
+  align-items: flex-end;
+  color: var(--b-tinta);
+}
+
+.matches b {
+  font-size: var(--t2);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.matches a > span {
+  font: 400 var(--t7) / 1 var(--font-cartel);
+}
+
+/* En el centro y no en la grieta: con un 72-28 tapaba la cifra del que pierde. */
+.matches time {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--t1);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .matches:not(.is-one) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .matches {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-inline: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-a,
+  .scene-b {
+    animation: none;
+  }
+}

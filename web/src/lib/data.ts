@@ -10,13 +10,21 @@ import metaJson from "@/data/meta.json";
 import playersJson from "@/data/players.json";
 import teamsJson from "@/data/teams.json";
 
+import coachThumbs from "./coach-thumbs.json";
 import type { DetailsIndex, Lineup, MatchRow, Meta, Player, PlayerDetail, Team } from "./types";
+
+/** La foto de los entrenadores mientras el bot no regenere `players.json` con el
+ *  pipeline que ya las trae (`ingest/coach_photos.py`). Después sobra, con su JSON. */
+function withPhoto(player: Player): Player {
+  const thumb = player.isCoach && !player.thumb ? (coachThumbs as Record<string, string>)[player.id] : null;
+  return thumb ? { ...player, thumb } : player;
+}
 
 /** Con precios desfasados (el juego aún no ha aplicado la revalorización de la
  *  jornada), `price` pasa a ser el precio pendiente: es el que se va a pagar, y
  *  así el presupuesto, el óptimo y los puntos por crédito cuadran en toda la
  *  web. El del juego se conserva en `priceGame`. */
-export const players = (playersJson as unknown as Player[]).map((player) =>
+export const players = (playersJson as unknown as Player[]).map(withPhoto).map((player) =>
   typeof player.pricePending === "number" && player.pricePending !== player.price
     ? {
         ...player,

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import type { SearchEntry } from "@/lib/search";
 
 import PlayerSearch from "./PlayerSearch";
-import { NAV_ITEMS, isCurrent } from "./nav-items";
+import { NAV_ITEMS, isCurrent, sectionMove } from "./nav-items";
 
 interface Props {
   round: number;
@@ -31,7 +31,7 @@ export default function Header({ round, totalRounds, searchIndex }: Props) {
   return (
     <header className={`masthead${scrolled ? " is-scrolled" : ""}`}>
       <div className="shell masthead-inner">
-        <Link href="/" className="wordmark" aria-label="HoopIQ, inicio">
+        <Link href="/" className="wordmark" data-mueve="atras" aria-label="HoopIQ, inicio">
           {/* El símbolo del logotipo original, partido en dos máscaras (aro y
               barras) que el CSS pinta con tokens: sigue a la paleta y al tema. */}
           <span className="wordmark-mark" aria-hidden>
@@ -53,14 +53,13 @@ export default function Header({ round, totalRounds, searchIndex }: Props) {
             <Link
               key={item.href}
               href={item.href}
+              data-mueve={sectionMove(item.href, pathname)}
               aria-current={isCurrent(item.href, pathname) ? "page" : undefined}
             >
               {item.label}
             </Link>
           ))}
         </nav>
-
-        <PlayerSearch index={searchIndex} />
 
         <div className="masthead-tools">
           <span
@@ -76,6 +75,8 @@ export default function Header({ round, totalRounds, searchIndex }: Props) {
             <span className="muted">/ {totalRounds}</span>
           </span>
         </div>
+
+        <PlayerSearch index={searchIndex} />
       </div>
     </header>
   );

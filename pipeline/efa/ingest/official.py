@@ -390,6 +390,7 @@ def ingest_all(
     with_boxscores: bool = True,
 ) -> dict[str, Any]:
     """Ingesta completa: temporada actual y, opcionalmente, la anterior."""
+    from efa.ingest.coach_photos import ingest_coach_photos
     from efa.ingest.playbyplay import ingest_playbyplay
 
     summary: dict[str, Any] = {season_code: ingest_reference(season_code)}
@@ -423,6 +424,11 @@ def ingest_all(
                     summary[prior_season_code]["playerStats"] = ingest_player_stats(prior_season_code)
                 except Exception as exc:  # noqa: BLE001
                     log.warning("Avanzadas oficiales de %s no disponibles: %s", prior_season_code, exc)
+
+    try:
+        summary[season_code]["coachPhotos"] = ingest_coach_photos(load_reference(season_code)["coaches"], season_code)
+    except Exception as exc:  # noqa: BLE001
+        log.warning("Fotos de entrenadores no disponibles: %s", exc)
 
     try:
         seasons = tuple(code for code in (season_code, prior_season_code) if code)

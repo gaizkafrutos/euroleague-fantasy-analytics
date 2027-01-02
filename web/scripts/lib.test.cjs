@@ -44,6 +44,7 @@ const advanced = load("@/lib/advanced");
 const squad = load("@/lib/squad");
 const matchday = load("@/lib/matchday");
 const data = load("@/lib/data");
+const finder = load("@/lib/search");
 
 /* ------------------------------------------------------------------ nombres */
 
@@ -230,4 +231,165 @@ test("el umbral de revalorización sale del modelo de precio publicado", () => {
   assert.ok(Math.abs(advanced.breakEvenAt(10) - expected) < 1e-9);
   // Más caro, más puntos para mantener el precio.
   assert.ok(advanced.breakEvenAt(18) > advanced.breakEvenAt(6));
+});
+
+/* ---------------------------------------------------------------- búsqueda */
+
+const people = [
+  ["Sasha Vezenkov", "S. Vezenkov", "Olympiacos"],
+  ["Facundo Campazzo", "F. Campazzo", "Real Madrid Baloncesto"],
+  ["Codi Miller-McIntyre", "C. Miller-McIntyre", "Crvena Zvezda"],
+  ["A.J. Lawson", "A. Lawson", "Dubai Basketball"],
+  ["Nikola Đurišić", "N. Djurisic", "Crvena Zvezda"],
+  ["Devon Hall", "D. Hall", "Baskonia"],
+  ["Mario Realini", "M. Realini", "Dubai Basketball"],
+].map(([name, market, club]) => ({ name, key: finder.searchKey([name, market], [club]) }));
+const find = (query) => finder.search(people, query, (row) => row.key).map((row) => row.name);
+
+test("se busca sin tildes, por apellido, con guiones y con iniciales", () => {
+  assert.deepEqual(find("vez"), ["Sasha Vezenkov"]);
+  assert.deepEqual(find("VEZENKOV sasha"), ["Sasha Vezenkov"]);
+  assert.deepEqual(find("durisic"), ["Nikola Đurišić"]);
+  assert.deepEqual(find("Đuri"), ["Nikola Đurišić"]);
+  assert.deepEqual(find("mcint"), ["Codi Miller-McIntyre"]);
+  assert.deepEqual(find("aj law"), ["A.J. Lawson"]);
+  assert.deepEqual(find("a.j."), ["A.J. Lawson"]);
+});
+
+test("el nombre va antes que el club, y se pueden juntar", () => {
+  assert.deepEqual(find("real"), ["Mario Realini", "Facundo Campazzo"]);
+  assert.deepEqual(find("campazzo real"), ["Facundo Campazzo"]);
+  assert.deepEqual(find("campazzo zvezda"), []);
+});
+
+test("«basket» no llena la lista de media liga", () => {
+  assert.deepEqual(find("bask"), ["Devon Hall"]);
+  assert.deepEqual(find("dubai basketball"), ["A.J. Lawson", "Mario Realini"]);
+});
+
+test("con una letra no se busca todavía", () => {
+  assert.deepEqual(find("v"), []);
+  assert.deepEqual(find("  "), []);
+});
+
+/* Contraste WCAG de dos colores #rrggbb. */
+function contrast(a, b) {
+  const light = (hex) => {
+    const [r, g, bl] = [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [light(a), light(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+test("el texto se lee sobre el color de los 20 clubes", () => {
+  const { CLUB_COLORS } = load("@/lib/club-colors");
+  assert.equal(Object.keys(CLUB_COLORS).length, 20);
+  for (const [club, { bg, ink }] of Object.entries(CLUB_COLORS)) {
+    assert.ok(contrast(bg, ink) >= 4.5, `${club}: ${contrast(bg, ink).toFixed(2)}`);
+  }
+});
+
+test("los textos de la paleta cumplen AA sobre los tres fondos", () => {
+  const read = (file) => fs.readFileSync(path.join(root, "src/app/styles", file), "utf8");
+  const css = read("01-tokens.css");
+  const token = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1];
+  const check = (ink, bg) => assert.ok(contrast(token(ink), token(bg)) >= 4.5, `${ink} sobre ${bg}`);
+  for (const ink of ["ink", "ink-2", "ink-3", "brand-ink", "pos", "neg"]) {
+    for (const bg of ["bg", "bg-raised", "bg-sunken"]) check(ink, bg);
+  }
+  for (const step of [1, 2, 3, 4, 5]) check(`seq-ink-${step}`, `seq-${step}`);
+  check("on-brand", "brand");
+  check("on-brand-mark", "pos");
+  check("on-slate", "slate");
+  // Barras, puntos y bordes: 3:1 sobre el fondo de la página.
+  assert.ok(contrast(token("line-strong"), token("bg")) >= 3, "marcas de los gráficos");
+
+  // Iconos, tarjeta y barra del navegador no leen el CSS: que no se separen de él.
+  const { BRAND_RASTER, BAR } = load("@/lib/brand");
+  assert.equal(BRAND_RASTER.bg, token("brand"));
+  assert.equal(BAR.page, token("bg"));
+  assert.equal(BAR.home, token("noche"));
+  for (const ink of ["ink", "ink2", "ink3", "brand"]) assert.ok(contrast(BRAND_RASTER[ink], BRAND_RASTER.bg) >= 4.5, `tarjeta: ${ink}`);
+});
+
+/* ------------------------------------------------------------------ duelo */
+const duel = load("@/lib/duel");
+const fighter = (over) => ({
+  id: 1, name: "Ana Uno", surname: "Uno", club: "X", position: "G", isCoach: false, price: 10, projectedFp: 12, valueProjected: 1.2,
+  expectedMinutes: 25, difficulty: 50, riseProb: 0.4, extra: 0, availability: null, out: false, fit: true, next: null, ...over,
+});
+
+test("duelo: el que proyecta más y cuesta menos gana", () => {
+  const result = duel.verdict(fighter({}), fighter({ surname: "Dos", projectedFp: 9, price: 11 }));
+  assert.equal(result.pick, 0);
+  assert.equal(result.title, "Ficha a Uno");
+  assert.match(result.lines.join(" "), /3,0 puntos más y encima cuesta 1,0 crédito menos/);
+  assert.match(result.lines.join(" "), /59 de cada 100/);
+});
+
+test("duelo: con menos de un punto están igualados y decide el precio", () => {
+  const result = duel.verdict(fighter({}), fighter({ surname: "Dos", projectedFp: 11.4, price: 8 }));
+  assert.equal(result.pick, 1);
+  assert.match(result.title, /Igualados: ficha a Dos/);
+  const same = duel.verdict(fighter({}), fighter({ surname: "Dos", projectedFp: 11.6 }));
+  assert.equal(same.pick, null);
+  assert.equal(same.title, "Igualados");
+});
+
+test("duelo: el caro que puntúa más no se vende como ganador absoluto", () => {
+  const result = duel.verdict(fighter({ price: 16, projectedFp: 17, extra: -1 }), fighter({ surname: "Dos", extra: 2 }));
+  assert.equal(result.title, "Uno si buscas puntos, Dos si te faltan créditos");
+  assert.equal(result.pick, 1);
+});
+
+test("duelo: bajas y entrenadores", () => {
+  const out = fighter({ out: true, projectedFp: 0, availability: "Baja indefinida" });
+  assert.equal(duel.verdict(out, fighter({ surname: "Dos" })).pick, 1);
+  assert.equal(duel.verdict(out, out).pick, null);
+  assert.equal(duel.verdict(fighter({ isCoach: true }), fighter({})).pick, null);
+  assert.ok(!duel.rounds(out, fighter({})).some((round) => round.key === "minutos"), "un lesionado no gana por minutos");
+});
+
+test("duelo: la franja se corre hacia el que pierde, también cuando gana el menor", () => {
+  const list = duel.rounds(fighter({ difficulty: 20 }), fighter({ difficulty: 80 }));
+  const calendar = list.find((round) => round.key === "calendario");
+  assert.equal(calendar.winner, 0);
+  assert.ok(calendar.share > 0.5);
+  assert.equal(list.find((round) => round.key === "puntos").winner, null);
+});
+
+test("duelo: los rivales son del mismo puesto y nunca él mismo", () => {
+  const all = [fighter({}), fighter({ id: 2, price: 10.5 }), fighter({ id: 3, position: "C" }), fighter({ id: 4, fit: false }), fighter({ id: 5, price: 20 })];
+  assert.deepEqual(duel.rivals(all[0], all, 1).map((row) => row.id), [2]);
+});
+
+/* ------------------------------------------------------- perfil de equipo */
+const profile = load("@/lib/team-profile");
+const box = (over) => ({ games: 10, offRating: 110, defRating: 110, pace: 75, efg: 55, tovRate: 15, orbRate: 30, ftRate: 30, astPerGame: 19, threeRate: 40, ppg: 85, papg: 85, ...over });
+const league = Array.from({ length: 20 }, (_, i) => box({ pace: 70 + i, tovRate: 10 + i, efg: 50 + i }));
+
+test("perfil: el puesto cuenta al revés donde menos es mejor", () => {
+  const all = profile.standings(league[0], league);
+  assert.equal(all.find((item) => item.key === "pace").rank, 20);
+  assert.equal(all.find((item) => item.key === "tovRate").rank, 1);
+  assert.equal(all.find((item) => item.key === "tovRate").trait.name, "Cuida el balón");
+  assert.equal(all.find((item) => item.key === "efg").trait.name, "Falla mucho");
+});
+
+test("perfil: solo destaca lo que se sale de la mitad de la tabla", () => {
+  const middle = profile.standings(league[10], league).filter((item) => ["pace", "tovRate", "efg"].includes(item.key));
+  assert.deepEqual(profile.traits(middle), []);
+  const edge = profile.standings(league[19], league).filter((item) => ["pace", "tovRate", "efg"].includes(item.key));
+  assert.equal(profile.traits(edge).length, 3);
+});
+
+test("perfil: quién se lleva los puntos del equipo", () => {
+  const person = (club, position, fpAvg) => ({ club, position, isCoach: false, perf: { fpAvg, gamesPlayed: 10 } });
+  const teams = ["A", "B"].map((code) => ({ code, box: box({}) }));
+  const made = profile.output(teams[0], teams, [person("A", "G", 30), person("A", "C", 10), person("B", "G", 10), person("B", "C", 10)]);
+  assert.equal(made.total, 40);
+  assert.equal(made.rank, 1);
+  assert.equal(made.best, "G");
+  assert.equal(made.star.share, 0.75);
 });

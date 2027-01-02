@@ -1,4 +1,4 @@
-"""Probabilidad de jugar: solo resta quien está en el parte de lesiones.
+"""Probabilidad de jugar: resta el parte de lesiones, y no haber debutado nunca.
 
 Hasta diciembre de 2026 la proyección de todo el mundo se multiplicaba por
 (jugados + 2) / (partidos del club + 2). Eso trataba como medio lesionado a
@@ -20,6 +20,13 @@ J6–J18 de la 2026-27, lo publicado frente a esta regla (3.935 casos): el error
 cuadrático medio baja de 6,91 a 6,86 y el orden queda igual (0,569 y 0,571). El
 sesgo pasa de −0,53 a +0,41: ahora sobra un poco, por quien se cae a última hora
 sin salir en ningún parte.
+
+La excepción es de enero de 2027: quien lleva tres o más partidos de su club en
+el mercado y no ha debutado. Son canteranos inscritos para hacer bulto, no
+fichajes: de 169 casos (J5–J20) jugaron nueve. Con la cifra entera proyectaban 5
+puntos a 4 créditos y salían entre los mejores chollos del mercado. Hacia delante
+(J7–J20), descontarlos baja el error cuadrático medio de 6,46 a 6,43 y sube el
+orden de 0,601 a 0,608. Un fichaje recién llegado sigue contando entero.
 """
 from __future__ import annotations
 
@@ -35,6 +42,12 @@ from efa.config import PLAY_PROB_REPORT
 DOUBT_BY_MISSED = {0: 0.50, 1: 0.45, 2: 0.30, 3: 0.20}
 #: Colchón de cada tramo hacia ese punto de partida, en casos.
 DOUBT_PRIOR = 10.0
+
+#: Partidos de su club, ya en el mercado, a partir de los cuales no haber
+#: debutado deja de ser "acaba de llegar".
+UNDEBUTED_GAMES = 3
+#: Parte de ellos que juega su siguiente partido: 9 de 169 en J5–J20.
+UNDEBUTED_PROB = 0.05
 
 STATE_COLUMNS = ["missed", "last5", "of5", "appearances", "games_since_debut"]
 
@@ -83,6 +96,25 @@ def play_state(history: pd.DataFrame, clubs: Mapping[str, str]) -> pd.DataFrame:
         return empty
     out = pd.DataFrame.from_dict(rows, orient="index")[STATE_COLUMNS]
     out.index.name = "person_code"
+    return out
+
+
+def waiting_debut(
+    history: pd.DataFrame, clubs: Mapping[str, str], first_seen: Mapping[str, Any]
+) -> dict[str, int]:
+    """Partidos que ha jugado su club desde que cada uno está en el mercado, solo
+    para quien no ha debutado (`first_seen`: person_code -> primera captura)."""
+    if history is None or history.empty:
+        return {}
+    debuted = set(history.loc[history["played"], "person_code"].astype(str))
+    games = history.drop_duplicates(["club_code", "game_code"])
+    dates = pd.to_datetime(games["utc_date"], utc=True)
+    out: dict[str, int] = {}
+    for person, club in clubs.items():
+        since = pd.to_datetime(first_seen.get(person), utc=True, errors="coerce")
+        if person in debuted or pd.isna(since):
+            continue
+        out[person] = int(((games["club_code"] == club) & (dates > since)).sum())
     return out
 
 

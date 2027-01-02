@@ -8,21 +8,20 @@
  *  de la temporada anterior. Un club sin histórico va al final y lo dice, en vez
  *  de pintar un cero que parecería un equipo malísimo.
  */
-import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import FixtureMatrix from "@/components/advanced/FixtureMatrix";
+import RoundMatches from "@/components/team/RoundMatches";
 import { getTeam, meta, teams } from "@/lib/data";
 import { clubMatch } from "@/lib/matchday";
 import { num, percent, signed } from "@/lib/format";
 import type { Team } from "@/lib/types";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "Equipos",
-  description:
-    "Clasificación de los 20 clubes de la Euroliga: balance, diferencial, próximo rival y probabilidad de ganar.",
-};
+export const metadata = pageMeta(
+  "Equipos",
+  "Quién gana cada partido de la próxima jornada de la Euroliga, la clasificación de los 20 clubes y el calendario para fichar.",
+);
 
 export default function TeamsPage() {
   const ranked = [...teams].sort(byNetRating);
@@ -32,13 +31,21 @@ export default function TeamsPage() {
   const isBaseline = meta.performanceSource.isBaseline;
 
   return (
+    <>
+    <section className="eq-round">
+      <div className="shell">
+        <h1>¿Quién gana la jornada {meta.currentRound}?</h1>
+        <p>De esto depende lo que puntúa tu entrenador.</p>
+      </div>
+      <RoundMatches />
+    </section>
     <section className="section shell">
       <header className="eq-head">
-        <h1>Quién gana, quién anota y a quién le toca.</h1>
+        <h2>Clasificación</h2>
         <p className="lede">
           {isBaseline
             ? "Ordenados por diferencial de eficiencia de la 2025-26, hasta que se juegue la jornada 1. Debajo de cada uno, su próximo rival y lo que tiene de ganar."
-            : "Ordenados por puntos a favor menos puntos en contra por cada 100 posesiones. Con cada uno, su próximo rival y la probabilidad de que gane."}
+            : "Por diferencia de puntos cada 100 posesiones."}
         </p>
       </header>
 
@@ -69,7 +76,7 @@ export default function TeamsPage() {
                 <Link href={`/equipos/${team.code}`} className="eq-row">
                   <span className="eq-pos num">{index + 1}</span>
                   <span className="eq-club-cell">
-                    <Crest team={team} size={24} />
+                    <Crest team={team} size={34} />
                     <span className="eq-club-text">
                       <span className="eq-name">{team.short ?? team.name ?? team.code}</span>
                       {/* En móvil no hay columna "Próximo": el rival baja bajo el nombre. */}
@@ -108,7 +115,7 @@ export default function TeamsPage() {
                   <span className="eq-wide">
                     {next ? (
                       <span className="eq-next">
-                        {rival ? <Crest team={rival} size={17} /> : null}
+                        {rival ? <Crest team={rival} size={24} /> : null}
                         <b>{rival?.short ?? next.opponent}</b>
                         <i>{next.home ? "casa" : "fuera"}</i>
                         {win ? <strong className="num" title="Probabilidad de ganar">{win}</strong> : null}
@@ -132,13 +139,14 @@ export default function TeamsPage() {
         <div className="eq-section-head">
           <h2>Calendario fantasy</h2>
           <p>
-            Las próximas cinco jornadas de cada club, pintadas por lo que concede cada rival. Arriba,
-            los calendarios más amables para fichar a sus jugadores.
+            Arriba, los clubes con los rivales más fáciles.
           </p>
         </div>
-        <FixtureMatrix teams={teams} league={meta.league?.allowed ?? null} />
+        {/* Solo lo que usa: los clubes enteros pesaban cinco veces más. */}
+        <FixtureMatrix teams={teams.map(({ code, short, name, upcoming, allowed }) => ({ code, short, name, upcoming, allowed }))} league={meta.league?.allowed ?? null} />
       </section>
     </section>
+    </>
   );
 }
 
@@ -154,9 +162,10 @@ function NetBar({ value, max }: { value: number | null | undefined; max: number 
   );
 }
 
+/** La copia propia del escudo (72 px), sobre blanco: los oscuros no se veían. */
 function Crest({ team, size }: { team: Team; size: number }) {
-  if (!team.crest) return <span className="eq-crest-empty" style={{ width: size, height: size }} />;
-  return <Image className="eq-crest" src={team.crest} alt="" width={size} height={size} />;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="eq-crest" src={`/escudos/${team.code}.webp`} alt="" width={size} height={size} loading="lazy" />;
 }
 
 /** Con histórico primero, por diferencial; sin histórico, al final. */

@@ -2,11 +2,11 @@
    Capa avanzada — escalas de color
 
    · Divergente "frente a la liga" (--div-*): pizarra = peor, gris = en la
-     media, naranja = mejor. Tiro, percentiles, cuartos y quintetos.
+     media, verde = mejor. Tiro, percentiles, cuartos y quintetos.
    · Secuencial de marca (--seq-1…5): más intenso = el rival concede más.
-     Rampa suave a propósito: llena celdas enteras, y un naranja saturado en
-     bloques grandes grita. Tinta legible (≥ 4,5:1) en los cinco pasos y las
-     cuatro paletas; el paso más claro no llega a 2:1 contra el fondo, así que
+     Rampa suave a propósito: llena celdas enteras, y un azul saturado en
+     bloques grandes grita. Tinta legible (≥ 4,5:1) en los cinco
+     pasos; el paso más claro no llega a 2:1 contra el fondo, así que
      las celdas llevan un filo fino y siempre su etiqueta.
 
    El color nunca va solo: posición, dirección o una cifra dicen lo mismo.
@@ -26,12 +26,12 @@
 
 /* La misma pieza con escala divergente, para medidas con signo ("concede un
    12 % más que la media" o "un 25 % menos"): pizarra = por debajo, gris = en
-   la media, naranja = por encima. Con la rampa de un solo tono, un −25 % y un
-   0 % solo se distinguían por lo claro del naranja. */
+   la media, verde = por encima. Con la rampa de un solo tono, un −25 % y un
+   0 % solo se distinguían por lo claro del tono. */
 .dv-1 { --seq: var(--div-m2); --seq-ink: var(--div-ink-m2); }
 .dv-2 { --seq: var(--div-m1); --seq-ink: var(--ink); }
 .dv-3 { --seq: var(--div-0); --seq-ink: var(--ink); }
-.dv-4 { --seq: var(--div-p1); --seq-ink: var(--ink); }
+.dv-4 { --seq: var(--div-p1); --seq-ink: var(--div-ink-p1); }
 .dv-5 { --seq: var(--div-p2); --seq-ink: var(--div-ink-p2); }
 
 /* Encabezado de tarjeta como h2 real (antes eran div): mismo aspecto. */
@@ -51,7 +51,7 @@ h2.card-title {
   margin: 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 100, "wght" 600;
-  font-size: clamp(1.15rem, 3.6vw, 1.5rem);
+  font-size: var(--t4);
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -111,13 +111,13 @@ h2.card-title {
 
 .outlook-threshold b {
   top: calc(100% + 6px);
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
 .outlook-threshold i {
   top: calc(100% + 24px);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -146,7 +146,7 @@ h2.card-title {
   translate: -50% 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 700;
-  font-size: 1.0625rem;
+  font-size: var(--t3);
   white-space: nowrap;
 }
 
@@ -154,28 +154,8 @@ h2.card-title {
   display: flex;
   justify-content: space-between;
   margin-top: 44px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
-}
-
-.outlook-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--hairline);
-}
-
-.outlook-facts dt {
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-}
-
-.outlook-facts dd {
-  margin: 3px 0 0;
-  font-size: 1.0625rem;
-  font-weight: 600;
 }
 
 /* --------------------------------------------------------------------------
@@ -186,10 +166,9 @@ h2.card-title {
   gap: 14px;
 }
 
-.mix-read,
-.qm-read {
+.mix-read {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--t2);
   color: var(--ink-2);
   text-wrap: pretty;
 }
@@ -211,7 +190,7 @@ h2.card-title {
 }
 
 .mix-label {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   line-height: 1.2;
   color: var(--ink-2);
 }
@@ -240,7 +219,7 @@ h2.card-title {
 
 .is-plus .mix-bar {
   left: calc(50% + 1px);
-  /* Suma y resta se distinguen por el lado del eje: no hace falta el naranja. */
+  /* Suma y resta se distinguen por el lado del eje: no hace falta otro color. */
   background: var(--ink-2);
   border-radius: 0 4px 4px 0;
 }
@@ -253,7 +232,7 @@ h2.card-title {
 
 .mix-value {
   text-align: right;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
@@ -272,21 +251,21 @@ h2.card-title {
 
 .mix-total dt,
 .court-facts dt {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
 .mix-total dd,
 .court-facts dd {
   margin: 3px 0 0;
-  font-size: 1rem;
+  font-size: var(--t3);
   font-weight: 600;
 }
 
 .mix-total .is-total {
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 700;
-  font-size: 1.25rem;
+  font-size: var(--t4);
 }
 
 /* --------------------------------------------------------------------------
@@ -311,7 +290,7 @@ h2.card-title {
 }
 
 .court-q-value {
-  font-size: 0.875rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
@@ -333,9 +312,8 @@ h2.card-title {
   background: var(--ink-2);
 }
 
-.court-q-label,
-.qm-label {
-  font-size: 0.75rem;
+.court-q-label {
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -345,7 +323,7 @@ h2.card-title {
 .shots-source,
 .fxm-note {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   line-height: 1.5;
   color: var(--ink-muted);
 }
@@ -360,13 +338,13 @@ h2.card-title {
 }
 
 .court-facts small {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 500;
   color: var(--ink-muted);
 }
 
 .court-facts span {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -380,12 +358,12 @@ h2.card-title {
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-2);
 }
 
 .onoff-head b {
-  font-size: 0.875rem;
+  font-size: var(--t2);
 }
 
 /* Una recta: "con él" encima, "sin él" debajo, así no se pisan aunque
@@ -398,14 +376,14 @@ h2.card-title {
 }
 
 .onoff-figures dt {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-3);
 }
 
 .onoff-figures dd {
   margin: 2px 0 0;
   font-family: var(--font-num);
-  font-size: 1.5rem;
+  font-size: var(--t5);
   font-variant-numeric: tabular-nums;
   font-variation-settings: "wdth" 90, "wght" 700;
 }
@@ -422,7 +400,7 @@ h2.card-title {
   display: grid;
   grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr) 3.2rem;
   gap: 10px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -458,14 +436,14 @@ h2.card-title {
 }
 
 .pstrip-label {
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   color: var(--ink-2);
   line-height: 1.25;
 }
 
 .pstrip-label small {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -504,7 +482,7 @@ h2.card-title {
   border-radius: 50%;
   background: var(--zone);
   box-shadow: 0 0 0 2px var(--surface);
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
@@ -514,12 +492,12 @@ h2.card-title {
 .pstrip-dot.div--2 { --zone: var(--div-m2); color: var(--div-ink-m2); }
 .pstrip-dot.div--1 { --zone: var(--div-m1); }
 .pstrip-dot.div-0 { --zone: var(--div-0); }
-.pstrip-dot.div-1 { --zone: var(--div-p1); }
+.pstrip-dot.div-1 { --zone: var(--div-p1); color: var(--div-ink-p1); }
 .pstrip-dot.div-2 { --zone: var(--div-p2); color: var(--div-ink-p2); }
 
 .pstrip-value {
   text-align: right;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
   font-weight: 600;
 }
 
@@ -551,7 +529,7 @@ h2.card-title {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
 
@@ -654,7 +632,7 @@ h2.card-title {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -711,7 +689,7 @@ h2.card-title {
 }
 
 .shots-profile dt {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -719,14 +697,14 @@ h2.card-title {
   margin: 2px 0 0;
   font-family: var(--font-title);
   font-variation-settings: "wdth" 90, "wght" 700;
-  font-size: 1.25rem;
+  font-size: var(--t4);
 }
 
 .shots-table,
 .lineups {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.8125rem;
+  font-size: var(--t2);
 }
 
 .shots-table th,
@@ -742,7 +720,7 @@ h2.card-title {
 .shots-table thead th,
 .lineups thead th {
   border-top: 0;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -760,7 +738,7 @@ h2.card-title {
 }
 
 .shots-table small {
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
 }
 
@@ -772,28 +750,6 @@ h2.card-title {
   border-radius: 2px;
   background: var(--zone);
   vertical-align: 0;
-}
-
-/* --------------------------------------------------------------------------
-   Próximos partidos con lo que concede el rival
-   -------------------------------------------------------------------------- */
-.fixture-side {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.fixture-allowed {
-  min-width: 3.4rem;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: var(--seq);
-  color: var(--seq-ink);
-  font-size: 0.75rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  font-family: var(--font-num);
 }
 
 /* --------------------------------------------------------------------------
@@ -820,7 +776,7 @@ h2.card-title {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   color: var(--ink-muted);
 }
 
@@ -851,12 +807,12 @@ h2.card-title {
   min-width: 330px;
   border-collapse: separate;
   border-spacing: 4px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
 }
 
 .fxm-table thead th {
   padding: 2px 0 6px;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--ink-muted);
@@ -870,7 +826,7 @@ h2.card-title {
 .fxm-team {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 36px;
   gap: 6px;
   font-weight: 600;
   color: var(--ink);
@@ -878,9 +834,12 @@ h2.card-title {
 }
 
 .fxm-team img {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
+  padding: 2px;
   object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
 }
 
 .fxm-table tbody th {
@@ -894,7 +853,7 @@ h2.card-title {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 8%, transparent);
   height: 36px;
   padding: 0 2px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--seq);
   color: var(--seq-ink);
   text-align: center;
@@ -903,7 +862,7 @@ h2.card-title {
 
 .fxm-table td b {
   display: block;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
@@ -911,7 +870,7 @@ h2.card-title {
 .fxm-table td i {
   display: block;
   font-style: normal;
-  font-size: 0.75rem;
+  font-size: var(--t1);
   font-weight: 500;
 }
 
@@ -931,103 +890,8 @@ h2.card-title {
   padding-left: 6px;
 }
 
-/* --------------------------------------------------------------------------
-   Ficha de club — cuartos, quintetos, lo que concede
-   -------------------------------------------------------------------------- */
-.qm {
-  display: grid;
-  gap: 12px;
-}
-
-.qm-plot {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 520px;
-}
-
-.qm-col {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-}
-
-.qm-area {
-  position: relative;
-  width: min(34px, 70%);
-  height: 120px;
-  margin-bottom: -4px;
-}
-
-.qm-zero {
-  position: absolute;
-  left: -8px;
-  right: -8px;
-  top: 50%;
-  height: 1px;
-  background: var(--axis);
-}
-
-.qm-bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  background: var(--zone);
-}
-
-.qm-bar.is-up {
-  bottom: 50%;
-  border-radius: 4px 4px 0 0;
-}
-
-.qm-bar.is-down {
-  top: 50%;
-  border-radius: 0 0 4px 4px;
-}
-
-.qm-ref {
-  position: absolute;
-  left: -5px;
-  right: -5px;
-  height: 2px;
-  margin-block: -1px;
-  background: var(--ink);
-  border-radius: 2px;
-}
-
-.qm-ref-key {
-  display: inline-block;
-  width: 12px;
-  height: 2px;
-  background: var(--ink);
-  border-radius: 2px;
-}
-
-.qm-value {
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
 .lineups th[scope="row"] {
   padding-right: 10px;
-}
-
-.lineup-names {
-  display: block;
-  line-height: 1.55;
-  color: var(--ink-3);
-}
-
-.lineup-names a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .lineup-names a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
 }
 
 .lineups td {
@@ -1039,114 +903,9 @@ h2.card-title {
   padding-left: 12px;
 }
 
-.lineup-net {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.lineup-net-track {
-  position: relative;
-  width: 64px;
-  height: 8px;
-}
-
-.lineup-net-track::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -3px;
-  bottom: -3px;
-  width: 1px;
-  background: var(--axis);
-}
-
-.lineup-net-track span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: var(--zone);
-  border-radius: 3px;
-}
-
-.lineup-net b {
-  min-width: 3rem;
-  font-weight: 600;
-}
-
-/* Poca muestra: la cifra baja de tono (sin opacidad, que rompe el contraste). */
-.lineup-net.is-few b {
-  color: var(--ink-3);
-}
-
-.lineup-net.is-few .lineup-net-track {
-  opacity: 0.5;
-}
-
-/* El número no se apaga con opacidad (3,5:1): se pasa a tinta secundaria. */
-.lineup-net.is-few b {
-  color: var(--ink-muted);
-}
-
 .lineups td small {
   display: block;
-  font-size: 0.75rem;
-}
-
-.allowed {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 10px;
-  max-width: 560px;
-}
-
-.allowed li {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) 5.6rem;
-  align-items: center;
-  gap: 12px;
-}
-
-.allowed-label {
-  font-size: 0.8125rem;
-  color: var(--ink-2);
-}
-
-.allowed-track {
-  position: relative;
-  height: 14px;
-  border-radius: 4px;
-  background: var(--surface-2);
-}
-
-.allowed-track span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  border-radius: 4px;
-  background: var(--seq);
-}
-
-.allowed-league {
-  position: absolute;
-  top: -4px;
-  bottom: -4px;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--ink);
-  border-radius: 2px;
-}
-
-.allowed-value {
-  text-align: right;
-  font-weight: 600;
-}
-
-.allowed-value small {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--ink-muted);
+  font-size: var(--t1);
 }
 
 @media (max-width: 420px) {
@@ -1160,8 +919,20 @@ h2.card-title {
     grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) 2.9rem;
     gap: 8px;
   }
+}
 
-  .outlook-facts dd {
-    font-size: 0.9375rem;
+/* Con el dedo, 44 px: los botones de puesto y el nombre de cada club. */
+@media (pointer: coarse) {
+  .fxm .segmented {
+    height: auto;
+  }
+
+  .fxm .segmented button,
+  .fxm-team {
+    min-height: 44px;
+  }
+
+  .fxm-table td {
+    height: 44px;
   }
 }

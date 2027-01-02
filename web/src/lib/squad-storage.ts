@@ -1,7 +1,12 @@
 /** La plantilla guardada en el navegador: la escriben la consola de Mi equipo y
  *  el botón "Fichar" del mercado y de las fichas. */
 
+import { DEFAULT_BUDGET } from "./squad";
+
 const SQUAD_KEY = "efa-squad";
+/** Aparte de la plantilla: el botón "Fichar" la reescribe con solo
+ *  `{ ids, coach }` y se llevaría el presupuesto por delante. */
+export const BUDGET_KEY = "efa-budget";
 const CHANGE_EVENT = "efa-squad-change";
 
 export interface StoredSquad {
@@ -29,6 +34,16 @@ export function writeSquad(value: StoredSquad): void {
     window.dispatchEvent(new Event(CHANGE_EVENT));
   } catch {
     /* almacenamiento bloqueado: no se guarda */
+  }
+}
+
+/** El presupuesto de Mi equipo, o el de partida si no se ha tocado. */
+export function readBudget(): number {
+  try {
+    const stored = Number(window.localStorage.getItem(BUDGET_KEY));
+    return stored >= 50 && stored <= 200 ? stored : DEFAULT_BUDGET;
+  } catch {
+    return DEFAULT_BUDGET;
   }
 }
 
