@@ -23,7 +23,7 @@ await context(WEB);
 await open("/mercado");
 // De puntos de la página a puntos de la pantalla: por una pestaña que se ve en los dos sitios.
 const web = await js(`const b = document.querySelector('.mk-tabs button').getBoundingClientRect(), r = document.querySelector(".mk-rail").getBoundingClientRect(); return { tab: b.top, rail: [r.top, r.height], w: innerWidth }`);
-const tabRect = await call("GET", `${S}/element/${await native("Fichar", "Button")}/rect`);
+const tabRect = await call("GET", `${S}/element/${await native("Fichar")}/rect`);
 const Y = Math.round(tabRect.y - web.tab + web.rail[0] + web.rail[1] * 0.55), W = web.w;
 console.log("altura del dedo", Y, JSON.stringify(web), JSON.stringify(tabRect));
 

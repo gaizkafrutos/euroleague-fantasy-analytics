@@ -36,7 +36,7 @@ for (let k = 0; k < 60; k++) {
   if (await fetch(A + "/status").then((r) => r.ok, () => false)) break;
   await wait(1000);
 }
-const session = await call("POST", "/session", {
+const ask = {
   capabilities: {
     alwaysMatch: {
       platformName: "iOS",
@@ -54,7 +54,15 @@ const session = await call("POST", "/session", {
     },
     firstMatch: [{}],
   },
+};
+// La primera vez el simulador va lento y el depurador de Safari no siempre contesta.
+const start = async (left) => call("POST", "/session", ask).catch(async (error) => {
+  console.log("sin sesión:", String(error.message).slice(0, 160));
+  if (!left) throw error;
+  await wait(20000);
+  return start(left - 1);
 });
+const session = await start(3);
 export const S = `/session/${session.sessionId}`;
 export const js = (script, args = []) => call("POST", `${S}/execute/sync`, { script, args });
 export const context = (name) => call("POST", `${S}/context`, { name });
