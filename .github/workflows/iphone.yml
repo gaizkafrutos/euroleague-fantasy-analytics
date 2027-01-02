@@ -1,0 +1,39 @@
+name: iPhone simulado
+# Safari de verdad en el simulador de iPhone de Apple: el pase de jugadores con
+# el dedo y su inercia no los reproduce ningún otro motor.
+on:
+  push:
+    branches: [prueba-iphone]
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Web de la rama
+        if: hashFiles('web/scripts/iphone-local') != ''
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          (npx next start -p 3100 > "$RUNNER_TEMP/web.log" 2>&1 &)
+          echo "BASE=http://localhost:3100" >> "$GITHUB_ENV"
+      - name: Appium
+        run: |
+          npm install -g appium@3
+          appium driver install xcuitest
+          (appium --log "$RUNNER_TEMP/appium.log" --log-level info > /dev/null 2>&1 &)
+      - name: Pasar jugadores
+        run: node web/scripts/iphone.mjs "$RUNNER_TEMP/iphone"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone
+          path: |
+            ${{ runner.temp }}/iphone
+            ${{ runner.temp }}/appium.log
