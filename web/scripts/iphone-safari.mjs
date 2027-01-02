@@ -79,6 +79,10 @@ export async function shot(name) {
 export async function open(path, ms = 4500) {
   await context(WEB);
   await call("POST", `${S}/url`, { url: BASE + path });
+  for (let k = 0; k < 30; k++) {
+    if (await js(`return document.readyState === "complete" && location.href.startsWith("${BASE}") && Boolean(document.querySelector("main h1, main .mk, main section"))`).catch(() => false)) break;
+    await wait(1000);
+  }
   await wait(ms);
 }
 /** Busca por su nombre accesible, como VoiceOver, y devuelve el elemento nativo. */
