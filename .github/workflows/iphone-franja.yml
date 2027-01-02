@@ -1,0 +1,51 @@
+name: iPhone franja
+# Safari de verdad en el simulador de iPhone de Apple: el dedo con su inercia,
+# el teclado y las barras no los reproduce ningún otro motor.
+on:
+  push:
+    branches: [prueba-iphone]
+    paths: [".github/workflows/iphone-franja.yml", "web/scripts/iphone-franja.mjs"]
+permissions:
+  contents: read
+jobs:
+  iphone:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: franja-18, os: macos-15, model: "iPhone SE (3rd generation)", ios: "18", script: iphone-franja.mjs, rama: "si" }
+          - { name: franja-26, os: macos-26, model: "iPhone 17", ios: "26", script: iphone-franja.mjs, rama: "si" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    env:
+      MODEL: ${{ matrix.model }}
+      IOS: ${{ matrix.ios }}
+      QUICK: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Web de la rama
+        if: matrix.rama == 'si'
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          (npx next start -p 3100 > "$RUNNER_TEMP/web.log" 2>&1 &)
+          echo "BASE=http://localhost:3100" >> "$GITHUB_ENV"
+      - name: Appium
+        run: |
+          which ffmpeg || brew install --quiet ffmpeg
+          npm install -g appium@3
+          appium driver install xcuitest
+          (appium --keep-alive-timeout 3600 --log "$RUNNER_TEMP/appium.log" --log-level info > /dev/null 2>&1 &)
+      - name: Recorrido
+        run: node "web/scripts/${{ matrix.script }}" "$RUNNER_TEMP/iphone"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-${{ matrix.name }}
+          path: |
+            ${{ runner.temp }}/iphone
+            ${{ runner.temp }}/appium.log
