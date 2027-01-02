@@ -2,6 +2,7 @@ name: Android emulado
 on:
   push:
     branches: [prueba-iphone]
+    paths: [".github/workflows/android.yml", "web/scripts/android.mjs"]
 permissions:
   contents: read
 jobs:

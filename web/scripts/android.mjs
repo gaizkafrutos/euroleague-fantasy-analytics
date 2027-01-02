@@ -31,12 +31,23 @@ const open = async (path, ms = 2500) => { await page.goto(BASE + path, { waitUnt
 const [PW, PH] = sh("wm size").split("\n").at(-1).match(/(\d+)x(\d+)/).slice(1).map(Number);
 let map;
 async function calibrate() {
-  await page.evaluate(() => { window.__p = null; addEventListener("pointerdown", (e) => { __p = [e.clientX, e.clientY]; }, { capture: true, once: true }); addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); }, { capture: true, once: true }); });
-  const x = Math.round(PW / 2), y = Math.round(PH / 2);
-  sh(`input tap ${x} ${y}`); await wait(900);
-  const [got, w, h] = await page.evaluate(() => [window.__p, innerWidth, innerHeight]);
-  const k = PW / w; map = { k, top: y - got[1] * k, w, h };
-  note("medida", map, { x: got[0] });
+  for (let k = 0; k < 6; k++) {
+    await page.bringToFront().catch(() => {});
+    await page.evaluate(() => { window.__p = null; const stop = (e) => { e.preventDefault(); e.stopPropagation(); }; addEventListener("pointerdown", (e) => { __p = [e.clientX, e.clientY]; }, { capture: true, once: true }); addEventListener("click", stop, { capture: true, once: true }); });
+    const x = Math.round(PW / 2), y = Math.round(PH / 2);
+    shot(`medida-${k}`);
+    sh(`input tap ${x} ${y}`); await wait(1500);
+    const [got, w, h, path] = await page.evaluate(() => [window.__p, innerWidth, innerHeight, location.href]);
+    note("medida", String(k), { got, w, h, path });
+    if (got) { const s = PW / w; map = { k: s, top: y - got[1] * s, w, h }; note("medida", map); return; }
+    note("encima", sh("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'"));
+    sh("uiautomator dump /sdcard/u.xml > /dev/null 2>&1; true");
+    const xml = adb("exec-out", "cat", "/sdcard/u.xml").toString(); writeFileSync(`${OUT}/medida-${k}.xml`, xml);
+    // Avisos del sistema o de Chrome: se cierran por su botón.
+    const hit = xml.match(/text="(Wait|Got it|No thanks|Not now|Use without an account|Close|No, thanks|Dismiss)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i);
+    if (hit) { note("cierro", hit[1]); sh(`input tap ${(+hit[2] + +hit[4]) / 2} ${(+hit[3] + +hit[5]) / 2}`); await wait(1500); }
+  }
+  throw new Error("no se puede medir");
 }
 const X = (x) => Math.round(x * map.k), Y = (y) => Math.round(map.top + y * map.k);
 const tapAt = (x, y) => sh(`input tap ${X(x)} ${Y(y)}`);
