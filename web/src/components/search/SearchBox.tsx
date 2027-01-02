@@ -34,22 +34,36 @@ export function movePage(run: () => void) {
 }
 
 /** Al escribir, Safari mueve la página de detrás, y otra vez mientras se guarda el
- *  teclado. Durante ese rato se la devuelve a su sitio, salvo que se toque la
- *  pantalla o se haya cambiado de página. */
+ *  teclado. Se la devuelve a su sitio hasta que lleva un rato quieta, salvo que se
+ *  toque la pantalla o se haya cambiado de página. */
 function holdPage() {
   const path = window.location.pathname;
   const moves = ["touchstart", "wheel", "keydown"] as const;
-  const timer = window.setTimeout(done, 700);
+  const viewport = window.visualViewport;
+  const limit = performance.now() + 3000;
+  let timer = window.setTimeout(end, 900);
   function fix() {
-    if (window.location.pathname !== path) done();
-    else if (Math.abs(window.scrollY - pageTop) > 1) window.scrollTo({ top: pageTop, behavior: "instant" });
+    if (window.location.pathname !== path) return done();
+    if (Math.abs(window.scrollY - pageTop) > 1) window.scrollTo({ top: pageTop, behavior: "instant" });
+  }
+  // El teclado avisa en cada paso mientras baja: se cuenta desde el último.
+  function onKeyboard() {
+    fix();
+    window.clearTimeout(timer);
+    timer = window.setTimeout(end, Math.min(900, Math.max(0, limit - performance.now())));
+  }
+  function end() {
+    fix();
+    done();
   }
   function done() {
     window.clearTimeout(timer);
     window.removeEventListener("scroll", fix);
+    viewport?.removeEventListener("resize", onKeyboard);
     for (const name of moves) window.removeEventListener(name, done);
   }
   window.addEventListener("scroll", fix, { passive: true });
+  viewport?.addEventListener("resize", onKeyboard);
   for (const name of moves) window.addEventListener(name, done, { passive: true });
   fix();
 }
