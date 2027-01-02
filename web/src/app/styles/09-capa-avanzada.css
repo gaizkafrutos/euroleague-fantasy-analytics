@@ -31,7 +31,7 @@
 .dv-1 { --seq: var(--div-m2); --seq-ink: var(--div-ink-m2); }
 .dv-2 { --seq: var(--div-m1); --seq-ink: var(--ink); }
 .dv-3 { --seq: var(--div-0); --seq-ink: var(--ink); }
-.dv-4 { --seq: var(--div-p1); --seq-ink: var(--on-brand-mark); }
+.dv-4 { --seq: var(--div-p1); --seq-ink: var(--div-ink-p1); }
 .dv-5 { --seq: var(--div-p2); --seq-ink: var(--div-ink-p2); }
 
 /* Encabezado de tarjeta como h2 real (antes eran div): mismo aspecto. */
@@ -512,7 +512,7 @@ h2.card-title {
 .pstrip-dot.div--2 { --zone: var(--div-m2); color: var(--div-ink-m2); }
 .pstrip-dot.div--1 { --zone: var(--div-m1); }
 .pstrip-dot.div-0 { --zone: var(--div-0); }
-.pstrip-dot.div-1 { --zone: var(--div-p1); color: var(--div-ink-p2); }
+.pstrip-dot.div-1 { --zone: var(--div-p1); color: var(--div-ink-p1); }
 .pstrip-dot.div-2 { --zone: var(--div-p2); color: var(--div-ink-p2); }
 
 .pstrip-value {

@@ -22,6 +22,8 @@
   --ink-muted: var(--pista-tinta);
   --logo: var(--pista-tinta);
   --focus: var(--pista-tinta);
+  --accent: var(--pista-tinta);
+  --brand-ink: var(--pista-tinta);
   background: var(--pista);
   transition: background-color 0.35s ease;
   backdrop-filter: none;

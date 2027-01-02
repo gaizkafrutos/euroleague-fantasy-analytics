@@ -27,21 +27,6 @@ export type PercentileKey =
   | "pirAvg"
   | "plusMinusAvg";
 
-/** Lo que se compara, y el nombre con el que se enseña. */
-export const PERCENTILE_LABEL: Record<PercentileKey, string> = {
-  projectedFp: "Proyección",
-  fpAvg: "Media",
-  valueProjected: "Puntos por crédito",
-  consistency: "Regularidad",
-  minutesAvg: "Minutos",
-  bargainScore: "Índice de chollo",
-  ptsAvg: "Puntos",
-  rebAvg: "Rebotes",
-  astAvg: "Asistencias",
-  pirAvg: "Valoración",
-  plusMinusAvg: "Más / menos",
-};
-
 function metric(player: Player, key: PercentileKey): number | null {
   const raw = (() => {
     switch (key) {
@@ -138,22 +123,4 @@ export function percentileOf(player: Player, key: PercentileKey): number | null 
   const value = metric(player, key);
   if (!pool || value === null) return null;
   return rank(pool.sorted[key], value);
-}
-
-/** Cuántos jugadores forman el grupo de comparación. */
-export function poolSize(position: Position | null): number {
-  return position ? (pools.get(position)?.size ?? 0) : 0;
-}
-
-/** Percentiles listos para pintar en la ficha. */
-export interface PercentileRow {
-  key: PercentileKey;
-  label: string;
-  percentile: number;
-}
-
-export function percentileRows(player: Player, keys: PercentileKey[]): PercentileRow[] {
-  return keys
-    .map((key) => ({ key, label: PERCENTILE_LABEL[key], percentile: percentileOf(player, key) }))
-    .filter((row): row is PercentileRow => row.percentile !== null);
 }

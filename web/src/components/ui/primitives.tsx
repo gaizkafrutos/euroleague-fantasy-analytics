@@ -10,15 +10,6 @@ import type { Player } from "@/lib/types";
    pinta nada. Se reexportan aquí porque media app los importa por este camino. */
 export { initials, prettyName };
 
-export function PositionBadge({ position }: { position: string | null }) {
-  if (!position) return <span className="muted">—</span>;
-  return (
-    <span className={`badge pos-${position}`}>
-      {positionLabel(position)}
-    </span>
-  );
-}
-
 export function Delta({
   value,
   digits = 1,
@@ -156,50 +147,6 @@ export function BarCell({
   );
 }
 
-/** Dónde cae un jugador dentro de los de su posición. */
-export function PercentileBar({
-  label,
-  percentile,
-  detail,
-}: {
-  label: string;
-  percentile: number;
-  detail?: string;
-}) {
-  const top = Math.max(1, Math.round((1 - percentile) * 100));
-  const strong = percentile >= 0.75;
-  const weak = percentile <= 0.25;
-  // "Top 49%" en la mediana es ruido con pinta de elogio. En la franja central
-  // se dice lo que es: está en la media.
-  const caption =
-    percentile >= 0.56
-      ? `Top ${top}%`
-      : percentile <= 0.44
-        ? `Percentil ${Math.round(percentile * 100)}`
-        : "En la media";
-  return (
-    <div className="pctl">
-      <div className="pctl-head">
-        <span className="pctl-label">{label}</span>
-        <span className={`pctl-value${strong ? " is-strong" : weak ? " is-weak" : ""}`}>
-          {caption}
-        </span>
-      </div>
-      <div
-        className="pctl-track"
-        role="img"
-        aria-label={`${label}: percentil ${Math.round(percentile * 100)} de su posición`}
-      >
-        <span
-          className={`pctl-fill${strong ? " is-strong" : weak ? " is-weak" : ""}`}
-          style={{ width: `${Math.max(2, percentile * 100)}%` }}
-        />
-      </div>
-      {detail ? <div className="pctl-detail num">{detail}</div> : null}
-    </div>
-  );
-}
-
 export function StatTile({
   label,
   value,
@@ -218,21 +165,3 @@ export function StatTile({
   );
 }
 
-export function Notice({
-  children,
-  tone = "warning",
-}: {
-  children: React.ReactNode;
-  tone?: "warning" | "serious";
-}) {
-  return (
-    <div className={`notice${tone === "serious" ? " notice-serious" : ""}`}>
-      <svg className="notice-icon" viewBox="0 0 16 16" fill="none" aria-hidden>
-        <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M8 4.5v4.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        <circle cx="8" cy="11.4" r="0.9" fill="currentColor" />
-      </svg>
-      <div>{children}</div>
-    </div>
-  );
-}

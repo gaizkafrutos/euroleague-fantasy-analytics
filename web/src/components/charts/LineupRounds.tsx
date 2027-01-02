@@ -40,7 +40,7 @@ export default function LineupRounds({ rows, height = 240 }: { rows: LineupRound
     <div>
       <div className="chart-legend" style={{ marginBottom: 8 }}>
         <span>
-          <i className="legend-swatch" style={{ background: "var(--ink-3)" }} aria-hidden />
+          <i className="legend-swatch" style={{ background: "var(--mark)" }} aria-hidden />
           Proyectado
         </span>
         <span>
@@ -89,7 +89,7 @@ export default function LineupRounds({ rows, height = 240 }: { rows: LineupRound
                 <rect x={c - slot / 2} y={MARGIN.top} width={slot} height={height - MARGIN.top - MARGIN.bottom} fill="transparent" />
                 <path
                   d={barPath(c - GAP / 2 - bar, bar, zero, y(row.projected))}
-                  fill="var(--ink-3)"
+                  fill="var(--mark)"
                   opacity={isActive ? 1 : 0.8}
                 />
                 <path d={barPath(c + GAP / 2, bar, zero, y(row.real))} fill={isActive ? "var(--brand-ink)" : "var(--brand)"} />
@@ -133,7 +133,7 @@ export default function LineupRounds({ rows, height = 240 }: { rows: LineupRound
               Jornada {rows[active].round}
             </div>
             <div className="tooltip-row">
-              <i className="legend-key" style={{ background: "var(--ink-3)" }} aria-hidden />
+              <i className="legend-key" style={{ background: "var(--mark)" }} aria-hidden />
               <strong className="num">{num(rows[active].projected)}</strong>
               <span className="muted">proyectado</span>
             </div>

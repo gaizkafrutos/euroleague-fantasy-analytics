@@ -361,13 +361,6 @@ export interface Team {
   colors?: ClubColors | null;
   allowed?: Allowed | null;
   upcoming?: Upcoming[];
-  quarters?: {
-    current: QuarterSplit | null;
-    prior: QuarterSplit | null;
-    currentSeason: string;
-    priorSeason: string;
-  };
-  lineups?: TeamLineup[];
 }
 
 /** Puntos fantasy por partido que sacan contra él los rivales de cada puesto,
@@ -386,25 +379,6 @@ export interface Upcoming {
   opponent: string;
   home: boolean;
   date: string | null;
-}
-
-export interface QuarterSplit {
-  games: number;
-  for: number[];
-  against: number[];
-  overtimes: number;
-}
-
-export interface TeamLineup {
-  players: string[];
-  names: string[];
-  ids: Array<number | null>;
-  minutes: number;
-  games: number;
-  pointsFor: number;
-  pointsAgainst: number;
-  possessions: number;
-  net: number | null;
 }
 
 export interface LineupPlayer {

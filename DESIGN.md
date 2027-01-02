@@ -105,9 +105,10 @@ Viven en `web/src/app/styles/01-tokens.css`. Cambiar de paleta es tocar ese bloq
 | Club | `--club`, `--sobre`, de `web/src/lib/club-colors.ts` |
 | Logotipo | `--logo`; el naranja no se usa para nada más |
 
-El color de la pantalla lo ponen los clubes. El fondo negro es **provisional**: a
-Gaizka le apaga la web, y se decide con las paletas (tarea 11). Todo
-texto cumple AA; lo comprueba `npm test`.
+El color de la pantalla lo ponen los clubes. El fondo está **por elegir** entre
+cinco paletas (`20-paletas.css`, botón «Pruebas» de la vista previa). Por eso
+ningún componente da por hecho que el fondo es oscuro: usa variables, también en
+los gráficos (`--mark` para lo que acompaña, `--brand` para el protagonista).
 
 ## Espacio, formas y sombra
 

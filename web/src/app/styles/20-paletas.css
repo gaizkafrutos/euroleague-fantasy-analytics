@@ -1,0 +1,179 @@
+/* --------------------------------------------------------------------------
+   Paletas a prueba (tarea 11). Se eligen con el botón «Pruebas» de la vista
+   previa; sin elegir manda la negra de 01-tokens.css. Cuando Gaizka decida, la
+   suya pasa a 01-tokens.css y este fichero se borra.
+   -------------------------------------------------------------------------- */
+
+/* Día: blanco de camiseta y tinta negra. Los clubes ponen todo el color. */
+:root[data-color="dia"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-raised: #f3f4f6;
+  --bg-sunken: #e6e8ed;
+  --line: #dadde4;
+  --line-strong: #868d9a;
+  --ink: #0c0d10;
+  --ink-2: #383c45;
+  --ink-3: #545a66;
+  --brand: #0c0d10;
+  --brand-ink: #0c0d10;
+  --on-brand: #ffffff;
+  --brand-soft: #e2e5ea;
+  --on-brand-mark: #ffffff;
+  --logo: #b84300;
+  --pos: #07703a;
+  --neg: #bd2217;
+  --slate: #666d7a;
+  --on-slate: #ffffff;
+  --seq-1: #eceef2;
+  --seq-2: #cbd0d9;
+  --seq-3: #98a0ae;
+  --seq-4: #565e6d;
+  --seq-5: #14161b;
+  --seq-ink-1: #0c0d10;
+  --seq-ink-2: #0c0d10;
+  --seq-ink-3: #0c0d10;
+  --seq-ink-4: #ffffff;
+  --seq-ink-5: #ffffff;
+  --noche: #0a0a0b;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23545a66' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Hielo: azul muy claro y acción en cobalto. Frío, limpio, de retransmisión. */
+:root[data-color="hielo"] {
+  color-scheme: light;
+  --bg: #dce9f7;
+  --bg-raised: #eef5fc;
+  --bg-sunken: #c6d8ec;
+  --line: #b7cce3;
+  --line-strong: #6a85a3;
+  --ink: #06172f;
+  --ink-2: #22385a;
+  --ink-3: #374e6c;
+  --brand: #0a37cc;
+  --brand-ink: #0a37cc;
+  --on-brand: #ffffff;
+  --brand-soft: #bcd1ee;
+  --on-brand-mark: #ffffff;
+  --logo: #a33700;
+  --pos: #045a31;
+  --neg: #a8150f;
+  --slate: #4b6280;
+  --on-slate: #ffffff;
+  --seq-1: #eaf2fb;
+  --seq-2: #b3cbec;
+  --seq-3: #7ba0de;
+  --seq-4: #2b55cf;
+  --seq-5: #06206e;
+  --seq-ink-1: #06172f;
+  --seq-ink-2: #06172f;
+  --seq-ink-3: #06172f;
+  --seq-ink-4: #ffffff;
+  --seq-ink-5: #ffffff;
+  --noche: #06172f;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23374e6c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Prensa: el rosa de los diarios deportivos, con tinta vino. */
+:root[data-color="prensa"] {
+  color-scheme: light;
+  --bg: #fbd3d6;
+  --bg-raised: #ffe6e6;
+  --bg-sunken: #f2b9bf;
+  --line: #eba9b1;
+  --line-strong: #b06674;
+  --ink: #25060e;
+  --ink-2: #4b1825;
+  --ink-3: #622735;
+  --brand: #25060e;
+  --brand-ink: #7a0a2c;
+  --on-brand: #ffe6e6;
+  --brand-soft: #f0b0b8;
+  --on-brand-mark: #ffffff;
+  --logo: #962d00;
+  --pos: #04522d;
+  --neg: #9c0f1a;
+  --slate: #7c4450;
+  --on-slate: #ffffff;
+  --seq-1: #ffe9e9;
+  --seq-2: #f3b6bd;
+  --seq-3: #dd7d8c;
+  --seq-4: #a02a47;
+  --seq-5: #3d0716;
+  --seq-ink-1: #25060e;
+  --seq-ink-2: #25060e;
+  --seq-ink-3: #25060e;
+  --seq-ink-4: #ffffff;
+  --seq-ink-5: #ffffff;
+  --noche: #25060e;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23622735' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Voltio: lima eléctrico y negro. La más atrevida: no se parece a ninguna. */
+:root[data-color="voltio"] {
+  color-scheme: light;
+  --bg: #d8f340;
+  --bg-raised: #e8fb86;
+  --bg-sunken: #c0dc24;
+  --line: #afca16;
+  --line-strong: #6f8208;
+  --ink: #10130a;
+  --ink-2: #272d11;
+  --ink-3: #3a4217;
+  --brand: #10130a;
+  --brand-ink: #10130a;
+  --on-brand: #d8f340;
+  --brand-soft: #bcd826;
+  --on-brand-mark: #ffffff;
+  --logo: #8c2900;
+  --pos: #05491f;
+  --neg: #960d0d;
+  --slate: #525c20;
+  --on-slate: #ffffff;
+  --seq-1: #eefca6;
+  --seq-2: #bcd62a;
+  --seq-3: #8ba31a;
+  --seq-4: #4b5a12;
+  --seq-5: #10130a;
+  --seq-ink-1: #10130a;
+  --seq-ink-2: #10130a;
+  --seq-ink-3: #10130a;
+  --seq-ink-4: #ffffff;
+  --seq-ink-5: #ffffff;
+  --noche: #10130a;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233a4217' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* En claro, el verde de lo bueno separa mejor lo fácil de lo difícil. */
+:root[data-color] {
+  --mark: var(--line-strong);
+  --div-m1: color-mix(in srgb, var(--slate) 32%, var(--bg-raised));
+  --div-0: var(--bg-sunken);
+  --div-p1: color-mix(in srgb, var(--pos) 28%, var(--bg-raised));
+  --div-p2: var(--pos);
+  --div-ink-p1: var(--ink);
+}
+
+/* La portada, en el móvil, va escrita sobre el vídeo: ahí el fondo es siempre
+   oscuro, con el tono de cada paleta. */
+@media (max-width: 899px) {
+  :root[data-color] .portada,
+  :root[data-color]:has(.pagina:not(.se-va) .portada) .masthead:not(.is-scrolled) {
+    --bg: var(--noche);
+    --ink: #ffffff;
+    --ink-2: #ffffff;
+    --ink-3: #ffffff;
+    --ink-muted: #ffffff;
+    --brand: #ffffff;
+    --accent: #ffffff;
+    --on-brand: var(--noche);
+    --accent-ink: var(--noche);
+    --focus: #ffffff;
+    color: #ffffff;
+  }
+
+  /* Si el vídeo no llega, el texto se sigue leyendo. */
+  :root[data-color] .portada {
+    background: var(--noche);
+  }
+}

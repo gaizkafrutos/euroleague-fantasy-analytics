@@ -93,7 +93,7 @@ function Decisions({ decisions }: { decisions: NonNullable<PublishedTotal["decis
 }
 
 const MODEL_COLOR = "var(--brand)";
-const BASE_COLOR = "var(--ink-3)";
+const BASE_COLOR = "var(--mark)";
 const FAIR_COLOR = "var(--slate)";
 
 export default function AccuracyPage() {

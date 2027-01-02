@@ -26,8 +26,6 @@ export function seasonsLabel(codes: string[] | null | undefined): string {
   return labels.length === 1 ? labels[0]! : `${labels.slice(0, -1).join(", ")} y ${labels.at(-1)}`;
 }
 
-export const CURRENT_SEASON = meta.season;
-
 /* ---------------------------------------------------------------- escalas */
 
 /** Divergente frente a una referencia: −2 … +2 (0 = en la media).

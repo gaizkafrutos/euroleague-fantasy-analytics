@@ -203,7 +203,7 @@ export default function ValueScatter({ players, height: baseHeight = 380, labelC
               cx={cx}
               cy={cy}
               r={active ? radius + 2 : radius}
-              fill={lit ? "var(--brand)" : "var(--ink-3)"}
+              fill={lit ? "var(--brand)" : "var(--mark)"}
               fillOpacity={lit || highlight === null ? 1 : 0.35}
               onMouseEnter={() => setHover({ player, x: cx, y: cy })}
               onFocus={() => setHover({ player, x: cx, y: cy })}

@@ -61,12 +61,15 @@
   /* Divergente "frente a la liga": pizarra = peor, gris = en la media,
      naranja = mejor. La pizarra lee casi gris a propósito (sin azul); se
      distingue por luminosidad y siempre va con la cifra escrita al lado. */
+  /* Lo que acompaña en un gráfico: barras y puntos que no son el protagonista. */
+  --mark: var(--ink-3);
   --div-m2: var(--slate);
   --div-m1: color-mix(in srgb, var(--slate) 55%, var(--line-strong));
   --div-0: var(--line-strong);
   --div-p1: color-mix(in srgb, var(--brand) 55%, var(--line-strong));
   --div-p2: var(--brand);
   --div-ink-m2: var(--on-slate);
+  --div-ink-p1: var(--on-brand-mark);
   --div-ink-p2: var(--on-brand-mark);
 
   /* Sombras: solo para lo que flota (menús, tooltips). */

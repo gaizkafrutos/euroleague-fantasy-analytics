@@ -85,13 +85,6 @@ export const POSITION_PLURAL: Record<string, string> = {
   C: "Pívots",
 };
 
-/** Inicial en castellano para columnas estrechas: B, A, P. Los datos vienen
- *  con las del inglés (G, F, C), que no casaban con la E del entrenador. */
-export function positionShort(position: string | null | undefined): string {
-  if (!position) return "—";
-  return ({ G: "B", F: "A", C: "P" } as Record<string, string>)[position] ?? position;
-}
-
 export function positionLabel(position: string | null | undefined): string {
   if (!position) return "—";
   return POSITION_LABEL[position] ?? position;

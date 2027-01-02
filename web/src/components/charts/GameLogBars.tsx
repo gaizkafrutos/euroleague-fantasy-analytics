@@ -109,7 +109,7 @@ export default function GameLogBars({ games, average, floor, height = 220 }: Pro
             x2={width - CHART_MARGIN.right}
             y1={y(floor)}
             y2={y(floor)}
-            stroke="var(--ink-3)"
+            stroke="var(--mark)"
             strokeWidth={1.5}
             strokeDasharray="1 4"
             strokeLinecap="round"
@@ -138,7 +138,7 @@ export default function GameLogBars({ games, average, floor, height = 220 }: Pro
                       ? "var(--ink)"
                       : index === games.length - 1
                         ? "var(--brand)"
-                        : "var(--ink-3)"
+                        : "var(--mark)"
                 }
                 onMouseEnter={() => setActive(index)}
               />
