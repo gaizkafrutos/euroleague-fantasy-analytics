@@ -1,6 +1,7 @@
 /** El Safari del simulador de iPhone, manejado con Appium (puerto 4723). */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { request } from "node:http";
 
 export const OUT = process.argv[2];
 export const BASE = process.env.BASE ?? "https://hoopiq-fantasy.vercel.app";
@@ -15,12 +16,22 @@ export const phone = devices[runtime].find((item) => item.name === MODEL) ?? dev
 console.log(runtime, phone.name, BASE);
 
 const A = "http://127.0.0.1:4723";
-export async function call(method, path, body) {
-  const response = await fetch(A + path, { method, headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
-  const { value } = await response.json();
-  if (!response.ok) throw new Error(`${path}: ${value?.message}`);
-  return value;
-}
+/** Con `node:http` y no `fetch`, que corta a los cinco minutos: la primera vez hay que
+ *  compilar el agente de Apple. */
+export const call = (method, path, body) => new Promise((done, fail) => {
+  const data = body ? JSON.stringify(body) : undefined;
+  const ask = request(A + path, { method, headers: { "content-type": "application/json", ...(data ? { "content-length": Buffer.byteLength(data) } : {}) } }, (answer) => {
+    const parts = [];
+    answer.on("data", (part) => parts.push(part));
+    answer.on("end", () => {
+      const { value } = JSON.parse(Buffer.concat(parts).toString());
+      if (answer.statusCode >= 400) fail(new Error(`${path}: ${value?.message}`));
+      else done(value);
+    });
+  });
+  ask.on("error", fail);
+  ask.end(data);
+});
 for (let k = 0; k < 60; k++) {
   if (await fetch(A + "/status").then((r) => r.ok, () => false)) break;
   await wait(1000);
