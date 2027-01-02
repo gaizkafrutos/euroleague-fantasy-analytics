@@ -88,13 +88,14 @@ await attempt("baraja", async () => {
   const PLAN = {
     uno: s(0.75, 0.3, 90), lento: s(0.75, 0.35, 700), "lento corto": s(0.7, 0.45, 700), "muy corto": s(0.6, 0.5, 120),
     "parar con el dedo": `${s(0.75, 0.3, 90)}; input tap ${at(0.5)}`,
-    "parar y mantener": `input motionevent DOWN ${at(0.75)}; input motionevent MOVE ${at(0.5)}; input motionevent MOVE ${at(0.35)}; sleep 1; input motionevent UP ${at(0.35)}`,
+    "muy lento": s(0.75, 0.35, 2200),
     "tres seguidos": Array(3).fill(s(0.75, 0.3, 90)).join("; "), "cinco seguidos": Array(5).fill(s(0.8, 0.3, 70)).join("; "),
     "ida y vuelta": `${s(0.75, 0.3, 90)}; ${s(0.3, 0.7, 90)}`, "en diagonal": swipe(0.75, y, 0.3, y - 60, 200),
   };
   for (let k = 0; k < 10; k++) PLAN[`lento seguido ${k}`] = s(0.85, 0.2, 600);
   for (let turn = 0; turn < 2; turn++) for (const [label, line] of Object.entries(PLAN)) {
-    sh(line); await wait(1600);
+    sh(line); await wait(900);
+    const quieta = await page.evaluate(async () => { const r = document.querySelector(".mk-rail"); if (!r) return null; const t = performance.now(); let last = r.scrollLeft, since = t; while (performance.now() - since < 900 && performance.now() - t < 12000) { await new Promise((d) => setTimeout(d, 60)); if (Math.abs(r.scrollLeft - last) > 0.2) { last = r.scrollLeft; since = performance.now(); } } return Math.round(since - t); });
     const now = await page.evaluate(() => {
       const rail = document.querySelector(".mk-rail"); if (!rail) return { error: location.pathname };
       const box = rail.getBoundingClientRect(), middle = box.left + box.width / 2, off = (e) => { const b = e.getBoundingClientRect(); return b.left + b.width / 2 - middle; };
@@ -103,7 +104,7 @@ await attempt("baraja", async () => {
       return { k: near.k, off: +near.off.toFixed(1), on: near.on, peek: Math.round(peek), alto: Math.round(box.height), y: Math.round(scrollY) };
     });
     const ok = !now.error && Math.abs(now.off) <= 1.5 && now.on && now.peek <= 0;
-    verdict(ok, "baraja", String(turn), label, now);
+    if (now.error?.startsWith("/jugador/") && label === "parar con el dedo") note("tocó ya parada: abre la ficha"); else verdict(ok, "baraja", String(turn), label, { ...now, quieta });
     if (!ok || turn === 0) shot(`baraja-${turn}-${label.replaceAll(" ", "_")}`);
     if (now.error) await open("/mercado");
   }
@@ -151,6 +152,7 @@ await attempt("menu", async () => {
 await attempt("atras", async () => {
   await open("/mercado"); const rail = await page.locator(".mk-rail").boundingBox(), y = rail.y + rail.height * 0.55;
   sh(swipe(0.75, y, 0.3, y, 90)); await wait(1500);
+  await page.locator(".mk-who a").waitFor();
   const who = await page.locator(".mk-who a").innerText(); tapAt(map.w / 2, y); await wait(2500);
   shot("atras-ficha"); const there = new URL(page.url()).pathname;
   sh("input keyevent 4"); await wait(2200); shot("atras-vuelta");

@@ -242,6 +242,18 @@ a.eq-row:focus-visible {
   }
 }
 
+/* En tableta no caben las ocho: el nombre del club se quedaba en una letra. Se
+   van ataque, defensa y ritmo, que también faltan en el móvil. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .eq-row {
+    grid-template-columns: 30px minmax(0, 1fr) 64px 124px 210px;
+  }
+
+  .eq-row > .eq-wide:is(:nth-child(5), :nth-child(6), :nth-child(7)) {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .eq-standings {
     margin-top: 18px;

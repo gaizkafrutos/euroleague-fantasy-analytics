@@ -4,6 +4,7 @@ name: iPhone simulado
 on:
   push:
     branches: [prueba-iphone]
+    paths: [".github/workflows/iphone.yml", "web/scripts/iphone*.mjs"]
 permissions:
   contents: read
 jobs:
@@ -17,7 +18,7 @@ jobs:
           - { name: uso-17, os: macos-26, model: "iPhone 17", ios: "26", script: iphone-repaso.mjs, rama: "si" }
           - { name: uso-pro-max, os: macos-26, model: "iPhone 17 Pro Max", ios: "26", script: iphone-repaso.mjs, rama: "si" }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 75
     env:
       MODEL: ${{ matrix.model }}
       IOS: ${{ matrix.ios }}

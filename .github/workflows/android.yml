@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: pixel, size: "", density: "" }
-          - { name: galaxy-360, size: "1080x2340", density: "480" }
-          - { name: pequeno, size: "720x1280", density: "320" }
+          - { name: pixel, size: "", density: "", api: 36 }
+          - { name: galaxy-360, size: "1080x2340", density: "480", api: 35 }
+          - { name: pequeno, size: "720x1280", density: "320", api: 35 }
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
@@ -37,7 +37,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_7

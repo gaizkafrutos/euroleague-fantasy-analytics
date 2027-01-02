@@ -44,6 +44,8 @@ export default function MercadoPage() {
 
   return (
     <>
+      {/* Antes de pintar: si el enlace es de otra vista, no se enseña la baraja. */}
+      <script dangerouslySetInnerHTML={{ __html: OTHER_VIEW }} />
       <h1 className="sr-only">Mercado, jornada {meta.currentRound}</h1>
       <Market
         players={universe.map(row)}
@@ -78,6 +80,9 @@ export default function MercadoPage() {
     </>
   );
 }
+
+/** Las mismas claves que lee `readUrl` en Market.tsx, que quita la clase. */
+const OTHER_VIEW = `if(/[?&](vista=(cromos|tabla|grafico)|(orden|club|cols|min|desde|alza|sinbajas)=)/.test(location.search))document.documentElement.classList.add("vista-aparte")`;
 
 /** Lo que Mercado necesita de cada jugador. Pasarle el registro entero
  *  serializaba unos 660 KB en el HTML de /mercado; esto lo deja en un tercio. */

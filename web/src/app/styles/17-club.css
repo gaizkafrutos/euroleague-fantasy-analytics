@@ -704,6 +704,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
   max-width: 560px;
   margin: 8px 0 18px;
 }
@@ -994,8 +995,8 @@
 
   .profile.is-answers {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 64px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(32px, 6vw, 64px);
   }
 
   .profile.is-answers h2 {

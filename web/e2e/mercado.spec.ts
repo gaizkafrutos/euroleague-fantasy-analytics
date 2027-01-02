@@ -134,6 +134,41 @@ test("mercado: la foto mide lo mismo con todos, también con nombres largos", as
   expect(heights.seen).toHaveLength(1);
 });
 
+test("mercado: pulsar la flecha varias veces seguidas avanza otras tantas", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/mercado");
+  const on = () => page.evaluate(() => [...document.querySelectorAll(".mk-rail > *")].findIndex((card) => card.classList.contains("is-on")));
+  await expect.poll(on).toBe(0);
+  const next = page.getByRole("button", { name: "Jugador siguiente" });
+  for (let k = 0; k < 5; k++) await next.click();
+  await expect.poll(on).toBe(5);
+});
+
+test("un enlace a otra vista no enseña antes la baraja ni su color", async ({ page }) => {
+  await page.addInitScript(() => {
+    const seen = new Set<string>();
+    Object.assign(window, { __seen: seen });
+    const look = () => {
+      const head = document.querySelector(".masthead");
+      const stage = document.querySelector(".mk-stage");
+      if (head) seen.add(getComputedStyle(head).backgroundColor);
+      if (stage && getComputedStyle(stage).visibility === "visible") seen.add("baraja");
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  for (const query of ["vista=cromos", "vista=tabla", "vista=grafico", "club=RED"]) {
+    await page.goto(`/mercado?${query}`);
+    await expect(page.locator(".mk-stage")).toHaveCount(0);
+    await page.waitForTimeout(400);
+    const seen = await page.evaluate(() => [...(window as unknown as { __seen: Set<string> }).__seen]);
+    expect(seen, query).toEqual(["rgb(255, 255, 255)"]);
+  }
+  // Y de vuelta a la baraja, se ve.
+  await page.getByRole("button", { name: "Uno a uno" }).click();
+  await expect(page.locator(".mk-stage")).toBeVisible();
+});
+
 test("la franja de la hora lleva el color de la cabecera en cada página", async ({ page }) => {
   const bar = () => page.evaluate(() => document.querySelector('meta[name="theme-color"]')?.getAttribute("content"));
   const head = () => page.locator(".masthead").evaluate((node) => getComputedStyle(node).backgroundColor);

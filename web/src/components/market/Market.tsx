@@ -187,6 +187,8 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
   useLayoutEffect(() => {
     readUrl();
     loaded.current = true;
+    // La puso la página mientras no se sabía la vista (`mercado/page.tsx`).
+    document.documentElement.classList.remove("vista-aparte");
   }, []);
 
   const write = useRef(() => {});

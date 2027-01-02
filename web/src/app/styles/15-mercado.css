@@ -15,7 +15,7 @@
 
 /* La cabecera de la web forma parte de la pista. El fundido, solo entre pistas:
    al salir, el texto cambia de golpe y sobre el color viejo no se leía. */
-:root:has(.pagina:not(.se-va) .is-pista) .masthead {
+:root:where(:not(.vista-aparte)):has(.pagina:not(.se-va) .is-pista) .masthead {
   --ink: var(--pista-tinta);
   --ink-2: var(--pista-tinta);
   --ink-3: var(--pista-tinta);
@@ -29,6 +29,12 @@
   backdrop-filter: none;
   border-bottom-color: transparent;
   color: var(--pista-tinta);
+}
+
+/* Se entra por un enlace a los cromos, la tabla o la nube: la baraja que trae el
+   HTML no se enseña, ni su color llega a la franja de la hora. */
+.vista-aparte .mk-stage {
+  visibility: hidden;
 }
 
 /* ------------------------------------------------------------- decisiones */

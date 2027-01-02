@@ -50,6 +50,14 @@ for (const [name, path, screens] of PAGES) await attempt(name, async () => {
   note(name, "al final", await js(`return { y: scrollY, errores: window.__bad }`));
 });
 
+await attempt("vistas", async () => {
+  await open("/mercado");
+  for (const label of ["Todos 345", "Tabla", "Nube", "Uno a uno"]) {
+    await js(`const b = [...document.querySelectorAll(".mk button")].find((x) => x.innerText.replace(/\\s+/g, " ").trim().startsWith("${label.split(" ")[0] === "Uno" ? "Uno a uno" : label.split(" ")[0]}")); b.click()`);
+    await wait(1800); await shot(`vista-${label.split(" ")[0]}`); await context(WEB);
+    note("vista", label, await js(`return [document.querySelector('meta[name="theme-color"]').content, getComputedStyle(document.querySelector(".masthead")).backgroundColor, location.search]`));
+  }
+});
 const SEARCHES = [["cabecera", "/equipos", "Buscar jugador o equipo"], ["mi-equipo", "/mi-equipo", "Buscar a quién fichar"], ["comparar", "/comparar", "Añadir jugador a la comparación"], ["tabla", "/mercado?vista=tabla", "Filtrar por jugador o equipo"]];
 const BOX = `const d = document.querySelector('[role="dialog"]'), l = d?.querySelector(".sb-scroll"), b = d?.getBoundingClientRect(), c = l?.getBoundingClientRect(); return { dialog: b && [b.top, b.bottom], list: c && [c.top, c.bottom], visible: [visualViewport.offsetTop, visualViewport.height], inner: innerHeight, zoom: visualViewport.scale, y: scrollY, options: d?.querySelectorAll('[role="option"]').length, focus: document.activeElement?.tagName };`;
 const SPYKEYS = `window.__keys = []; for (const n of ["keydown", "beforeinput", "input"]) document.addEventListener(n, (e) => __keys.push([n, e.key ?? e.data, e.target.value, e.target.closest("dialog") ? "hoja" : "fuera"]), true);`;

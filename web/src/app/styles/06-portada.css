@@ -247,6 +247,9 @@
   .portada .stage-frame {
     inset: calc(var(--header-height) + 24px) max(4vw, calc((100vw - var(--max-width)) / 2)) 24px auto;
     aspect-ratio: 496 / 864;
+    /* Con tope: en pantallas muy altas crecía hasta pisar el titular. */
+    max-height: calc(min(560px, 48vw) * 864 / 496);
+    margin-block: auto;
     border-radius: var(--radius);
     overflow: hidden;
   }
@@ -294,6 +297,7 @@
     --ink-muted: #ffffff;
     --brand: #ffffff;
     --accent: #ffffff;
+    --logo: #ffffff;
     --on-brand: var(--noche);
     --accent-ink: var(--noche);
     --focus: #ffffff;

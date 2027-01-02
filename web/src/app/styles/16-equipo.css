@@ -828,6 +828,10 @@
     align-items: flex-end;
   }
 
+  .once-stage h2 {
+    left: 32px;
+  }
+
   /* La cifra a un lado y lo que significa al otro: así cabe entera la cancha. */
   .once-head:not(:has(.once-start)) {
     grid-template-columns: auto minmax(0, 1fr);
