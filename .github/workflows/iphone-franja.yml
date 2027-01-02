@@ -14,7 +14,6 @@ jobs:
       matrix:
         include:
           - { name: franja-18, os: macos-15, model: "iPhone SE (3rd generation)", ios: "18", script: iphone-franja.mjs, rama: "si" }
-          - { name: franja-26, os: macos-26, model: "iPhone 17", ios: "26", script: iphone-franja.mjs, rama: "si" }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     env:

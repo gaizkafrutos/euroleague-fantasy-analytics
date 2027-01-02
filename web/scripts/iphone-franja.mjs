@@ -1,25 +1,28 @@
-/** Qué hace Safari con cada manera de volver al blanco, y si el teclado pierde letras en un campo sin nada. */
+/** Qué hace que Safari (iOS 18) no vuelva al blanco. */
 import { writeFileSync } from "node:fs";
-import { OUT, WEB, context, end, js, open, shot, tap, type, wait } from "./iphone-safari.mjs";
+import { OUT, S, WEB, call, context, end, js, open, shot, tap, wait } from "./iphone-safari.mjs";
 const notes = []; const note = (...w) => { notes.push(w.map((x) => typeof x === "string" ? x : JSON.stringify(x)).join(" ")); console.log(notes.at(-1)); writeFileSync(`${OUT}/notas.txt`, notes.join("\n")); };
-const SET = `const set = (c, h = c) => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", c); document.querySelector("header").style.background = h; };`;
-const WAYS = {
-  hex: `${SET} set("#ffffff")`, rgb: `${SET} set("rgb(255, 255, 255)")`, fefefe: `${SET} set("#fefefe")`, fdfdfd: `${SET} set("#fdfdfd")`, f8: `${SET} set("#f8f8f8")`,
-  quitar: `document.querySelector('meta[name="theme-color"]').remove(); document.querySelector("header").style.background = "#fff"`,
-  nueva: `const m = document.querySelector('meta[name="theme-color"]'), n = m.cloneNode(); n.content = "#ffffff"; m.replaceWith(n); document.querySelector("header").style.background = "#fff"`,
-  paso: `${SET} set("#fefefe"); setTimeout(() => set("#ffffff"), 600)`,
-  solometa: `${SET} set("#ffffff", "rgb(173, 15, 39)")`, verde: `${SET} set("rgb(0, 100, 60)")`,
+const SET = `const set = (c, h = c) => { document.querySelector('meta[name="theme-color"]').setAttribute("content", c); (document.querySelector(".masthead") ?? document.querySelector("header")).style.background = h; }; const W = "rgb(255, 255, 255)", url = (q) => history.replaceState(null, "", "?" + q);`;
+const SOLA = {
+  "url-despues": `set(W); setTimeout(() => url("a"), 200)`, "url-a-la-vez": `set(W); url("b")`, "url-antes": `url("c"); setTimeout(() => set(W), 60)`, "url-antes-300": `url("d"); setTimeout(() => set(W), 300)`,
+  "url-y-empujon": `set(W); setTimeout(() => url("e"), 200); setTimeout(() => set("rgb(254, 255, 255)"), 600); setTimeout(() => set(W), 900)`, "push": `set(W); history.pushState(null, "", "?f")`, "alto": `set(W); document.body.style.height = "900px"; scrollTo(0, 0)`,
 };
-if (process.env.IOS === "18") for (const [name, way] of Object.entries(WAYS)) {
+for (const [name, way] of Object.entries(SOLA)) {
   await open("/franja.html", 1200);
-  await js(`${SET} set("rgb(173, 15, 39)")`); await wait(1800); await shot(`${name}-a`);
-  await context(WEB); await js(way); await wait(2500); await shot(`${name}-b`);
-  note("hecho", name);
+  await js(`${SET} set("rgb(173, 15, 39)")`); await wait(1800);
+  await context(WEB); await js(`${SET} ${way}`); await wait(2800); await shot(`sola-${name}`);
 }
-let lost = 0;
-for (let k = 0; k < 20; k++) { await open("/franja.html", 700); await tap("campo"); await wait(1200); await type("real"); await wait(700); await context(WEB); const v = await js(`return document.querySelector("input").value`); if (v.toLowerCase() !== "real") lost++; note("campo solo", String(k), v); }
-note("PERDIDAS campo solo", String(lost));
-let slow = 0;
-for (let k = 0; k < 12; k++) { await open(k % 2 ? "/mi-equipo" : "/equipos", 1500); const l = k % 2 ? "Buscar a quién fichar" : "Buscar jugador o equipo"; await js(`document.querySelector('button[aria-label="${l}"]').scrollIntoView({ block: "center", behavior: "instant" })`); await wait(400); await tap(l); await wait(1300); for (const c of "real") { await type(c); await wait(60); } await wait(700); await context(WEB); const v = await js(`return document.querySelector("dialog.sb-sheet input").value`); if (v.toLowerCase() !== "real") slow++; note("web, letra a letra", String(k), v); }
-note("PERDIDAS web letra a letra", String(slow));
+const GO = `[...document.querySelectorAll(".mk button")].find((x) => x.innerText.trim().startsWith("Todos")).click();`;
+const WEBS = {
+  "tal-cual": GO, "sin-url": `history.replaceState = () => {}; ${GO}`, "sin-url-proto": `History.prototype.replaceState = () => {}; ${GO}`,
+  "empujon-600": `${GO} setTimeout(() => set("rgb(254, 254, 254)"), 600)`, "empujon-1500": `${GO} setTimeout(() => set("rgb(254, 254, 254)"), 1500)`,
+  "cabecera-sin-transicion": `document.querySelector(".masthead").style.transition = "none"; ${GO} setTimeout(() => set(W), 500)`,
+};
+for (const [name, way] of Object.entries(WEBS)) {
+  await open("/mercado", 2500);
+  await js(`window.__log = []; const t0 = performance.now(); new MutationObserver((l) => l.forEach((m) => __log.push([Math.round(performance.now() - t0), m.type, m.target.content ?? m.target.nodeName]))).observe(document.head, { childList: true, subtree: true, attributes: true }); ${SET} ${way}`);
+  await wait(3200); await shot(`web-${name}`); await context(WEB);
+  note(name, await js(`return [document.querySelector('meta[name="theme-color"]').content, location.search, window.__log]`));
+}
+await open("/mercado", 2500); await tap("Comparar", "Link"); await wait(3000); await shot("menu-comparar");
 await end();

@@ -4,7 +4,7 @@ name: iPhone simulado
 on:
   push:
     branches: [prueba-iphone]
-    paths: [".github/workflows/iphone.yml", "web/scripts/iphone*.mjs"]
+    paths: [".github/workflows/iphone.yml", "web/scripts/iphone-repaso.mjs"]
 permissions:
   contents: read
 jobs:
