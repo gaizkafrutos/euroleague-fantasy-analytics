@@ -22,6 +22,13 @@ interface Props {
   out?: boolean;
 }
 
+/** El letrero va centrado en su marca; cerca de un extremo se corre hacia dentro,
+ *  que en el móvil se salía de la pantalla. */
+function labelShift(place: string) {
+  const x = parseFloat(place);
+  return `${x > 80 || x < 20 ? -x : -50}% 0`;
+}
+
 export default function PriceOutlook({ outlook, projection, price, out = false }: Props) {
   const { breakEven, floor, ceiling, riseProb, expectedChange } = outlook;
   const lo = Math.min(0, floor, breakEven) - 2;
@@ -65,7 +72,7 @@ export default function PriceOutlook({ outlook, projection, price, out = false }
           />
           <span className="outlook-threshold" style={{ left: at(breakEven) }}>
             <b className="num">{num(breakEven)}</b>
-            <i>para no bajar</i>
+            <i style={{ translate: labelShift(at(breakEven)) }}>para no bajar</i>
           </span>
           <span
             className={`outlook-dot${out ? " is-out" : ""}`}

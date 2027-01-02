@@ -24,6 +24,36 @@ import { isSearching } from "@/lib/search";
 
 import { useVisibleViewport } from "./useVisibleViewport";
 
+/** Dónde tiene que quedar la página al cerrar la hoja. */
+let pageTop = 0;
+
+/** Para mover la página a propósito con la hoja abierta o cerrándose. */
+export function movePage(run: () => void) {
+  run();
+  pageTop = window.scrollY;
+}
+
+/** Al escribir, Safari mueve la página de detrás, y otra vez mientras se guarda el
+ *  teclado. Durante ese rato se la devuelve a su sitio, salvo que se toque la
+ *  pantalla o se haya cambiado de página. */
+function holdPage() {
+  const path = window.location.pathname;
+  const moves = ["touchstart", "wheel", "keydown"] as const;
+  const timer = window.setTimeout(done, 700);
+  function fix() {
+    if (window.location.pathname !== path) done();
+    else if (Math.abs(window.scrollY - pageTop) > 1) window.scrollTo({ top: pageTop, behavior: "instant" });
+  }
+  function done() {
+    window.clearTimeout(timer);
+    window.removeEventListener("scroll", fix);
+    for (const name of moves) window.removeEventListener(name, done);
+  }
+  window.addEventListener("scroll", fix, { passive: true });
+  for (const name of moves) window.addEventListener(name, done, { passive: true });
+  fix();
+}
+
 interface Props<T> {
   /** Qué hace: «Buscar jugador», «Fichar»… Es el nombre accesible del campo. */
   label: string;
@@ -99,9 +129,24 @@ export default function SearchBox<T>({
 
   useVisibleViewport(sheet, sheetOpen);
 
+  // Con el teclado fuera, el iPhone mueve la página de detrás aunque esté
+  // bloqueada: pasa al deslizar donde no hay nada que bajar.
+  useEffect(() => {
+    const box = sheet.current;
+    if (!sheetOpen || !box) return;
+    const hold = (event: TouchEvent) => {
+      const list = (event.target as Element).closest(".sb-scroll, .fichar-filters");
+      const moves = list && (list.scrollHeight > list.clientHeight || list.scrollWidth > list.clientWidth);
+      if (!moves && event.cancelable) event.preventDefault();
+    };
+    box.addEventListener("touchmove", hold, { passive: false });
+    return () => box.removeEventListener("touchmove", hold);
+  }, [sheetOpen]);
+
   function openSheet(typing = true) {
     // Todo dentro del mismo toque: el iPhone solo saca el teclado si el foco
     // llega mientras atiende el gesto. Por eso `flushSync` y no un efecto.
+    pageTop = window.scrollY;
     flushSync(() => setSheetOpen(true));
     sheet.current?.showModal();
     if (typing) sheetInput.current?.focus();
@@ -322,6 +367,7 @@ export default function SearchBox<T>({
           }}
           onClose={() => {
             setSheetOpen(false);
+            holdPage();
             onClosed?.();
             // Salvo donde buscar es filtrar, lo escrito no sobrevive a la hoja.
             if (desktop !== "field") onQuery("");

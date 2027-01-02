@@ -187,6 +187,8 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
   useLayoutEffect(() => {
     readUrl();
     loaded.current = true;
+    // La puso la página mientras no se sabía la vista (`mercado/page.tsx`).
+    document.documentElement.classList.remove("vista-aparte");
   }, []);
 
   const write = useRef(() => {});
@@ -216,6 +218,17 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
   function goTo(next: number, smooth = true) {
     const node = rail.current;
     node?.scrollTo({ left: stepOf(node) * next, behavior: smooth && !calm() ? "smooth" : "instant" });
+  }
+
+  /** Las flechas: cuentan desde el jugador al que se va, no desde el que pasa por
+   *  el centro; si no, pulsar cinco veces seguidas avanzaba dos. */
+  const aim = useRef<{ at: number; until: number } | null>(null);
+  function stepBy(by: number) {
+    const now = performance.now();
+    const from = aim.current && aim.current.until > now ? aim.current.at : index;
+    const next = Math.min(Math.max(0, from + by), deck.length - 1);
+    aim.current = { at: next, until: now + 600 };
+    goTo(next);
   }
 
   useLayoutEffect(() => {
@@ -492,10 +505,10 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
                 </button>
               </div>
               <div className="mk-arrows">
-                <button type="button" onClick={() => goTo(index - 1)} disabled={!index} aria-label="Jugador anterior">
+                <button type="button" onClick={() => stepBy(-1)} disabled={!index} aria-label="Jugador anterior">
                   <Arrow back />
                 </button>
-                <button type="button" onClick={() => goTo(index + 1)} disabled={index >= deck.length - 1} aria-label="Jugador siguiente">
+                <button type="button" onClick={() => stepBy(1)} disabled={index >= deck.length - 1} aria-label="Jugador siguiente">
                   <Arrow />
                 </button>
               </div>
