@@ -1,14 +1,14 @@
 {
  "season": "E2026",
  "seasonLabel": "Euroliga 2026-27",
- "generatedAt": "2027-01-02T06:46:30.133722+00:00",
+ "generatedAt": "2027-01-02T15:30:27.255195+00:00",
  "currentRound": 21,
  "totalRounds": 38,
  "hasPrices": true,
  "isDemo": false,
  "priceSnapshots": 118,
  "lastPriceCapture": "2026-12-31T09:36:07.612958+00:00",
- "lastPriceCheck": "2027-01-02T06:45:58.612206+00:00",
+ "lastPriceCheck": "2027-01-02T15:29:51.444979+00:00",
  "performanceSource": {
   "source": "E2026",
   "isBaseline": false,
@@ -25,7 +25,7 @@
   "marginSd": 12.96
  },
  "modelBacktest": {
-  "generatedAt": "2027-01-02T06:46:02.586593+00:00",
+  "generatedAt": "2027-01-02T15:29:55.436205+00:00",
   "params": {
    "rate_prior_minutes": 100.0,
    "minutes_half_life": 3.0,
@@ -1351,6 +1351,47 @@
       }
      }
     },
+    "decisions": {
+     "rounds": 19,
+     "sign": {
+      "rounds": 19,
+      "model": 2.18,
+      "baseline": 2.02,
+      "diff": 0.16,
+      "low": 0.05,
+      "high": 0.29,
+      "wins": 14,
+      "hit": 0.598
+     },
+     "captain": {
+      "rounds": 19,
+      "model": 20.57,
+      "baseline": 19.31,
+      "diff": 1.26,
+      "low": -0.2,
+      "high": 2.6,
+      "wins": 12
+     },
+     "coach": {
+      "rounds": 19,
+      "model": 11.11,
+      "baseline": 7.47,
+      "diff": 3.63,
+      "low": 1.16,
+      "high": 5.95,
+      "wins": 14
+     },
+     "sell": {
+      "low": {
+       "n": 796,
+       "fell": 0.809
+      },
+      "high": {
+       "n": 2436,
+       "fell": 0.486
+      }
+     }
+    },
     "lineupWins": {
      "rounds": 19,
      "model": 11,
@@ -1429,17 +1470,18 @@
   "n": 4233.0
  },
  "formulaCheck": {
-  "ok": false,
-  "checkedAt": "2027-01-02T06:46:26.234422+00:00",
+  "ok": true,
+  "checkedAt": "2027-01-02T15:30:22.462554+00:00",
   "capturedAt": "2026-12-31T09:36:07.612958+00:00",
   "players": 303,
   "exact": 259,
   "exactShare": 0.855,
+  "closeShare": 0.964,
   "meanAbsoluteError": 0.07,
   "correlation": 0.9967,
   "coaches": {
    "coaches": 20,
-   "maxAbsError": 0.1,
+   "maxAbsError": 0.05,
    "overtimeGames": 18
   },
   "foulGap": {
@@ -1459,10 +1501,10 @@
  "injuries": {
   "source": "BasketNews + RotoWire",
   "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-  "updatedAt": "2026-12-31T07:52:00",
-  "fetchedAt": "2027-01-02T06:45:57.559426+00:00",
-  "rows": 157,
-  "matched": 101,
+  "updatedAt": "2027-01-02T14:36:00",
+  "fetchedAt": "2027-01-02T15:29:50.353567+00:00",
+  "rows": 159,
+  "matched": 103,
   "unmatched": [
    "Jovan Bikic (Crvena zvezda Meridianbet)",
    "Vojin Medarevic (Crvena zvezda Meridianbet)",
@@ -1476,17 +1518,17 @@
    {
     "source": "BasketNews",
     "url": "https://basketnews.com/news-212393-euroleague-injury-report-updated.html",
-    "updatedAt": "2026-12-31T07:52:00",
-    "fetchedAt": "2027-01-02T06:45:57.375396+00:00",
-    "rows": 106,
-    "matched": 100,
-    "flagged": 100
+    "updatedAt": "2027-01-02T14:36:00",
+    "fetchedAt": "2027-01-02T15:29:50.195225+00:00",
+    "rows": 108,
+    "matched": 102,
+    "flagged": 102
    },
    {
     "source": "RotoWire",
     "url": "https://www.rotowire.com/euro/tables/injury-report.php?team=ALL&pos=ALL",
     "updatedAt": null,
-    "fetchedAt": "2027-01-02T06:45:57.559426+00:00",
+    "fetchedAt": "2027-01-02T15:29:50.353567+00:00",
     "rows": 51,
     "matched": 50,
     "flagged": 1
@@ -1496,7 +1538,7 @@
   "unregistered": 8,
   "flagged": {
    "out": 33,
-   "doubt": 67,
+   "doubt": 69,
    "probable": 9
   }
  },

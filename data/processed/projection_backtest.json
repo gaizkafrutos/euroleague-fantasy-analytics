@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T06:46:02.586593+00:00",
+ "generatedAt": "2027-01-02T15:29:55.436205+00:00",
  "params": {
   "rate_prior_minutes": 100.0,
   "minutes_half_life": 3.0,
@@ -1329,6 +1329,47 @@
       "diff": -0.222,
       "low": -0.28,
       "high": -0.161
+     }
+    }
+   },
+   "decisions": {
+    "rounds": 19,
+    "sign": {
+     "rounds": 19,
+     "model": 2.18,
+     "baseline": 2.02,
+     "diff": 0.16,
+     "low": 0.05,
+     "high": 0.29,
+     "wins": 14,
+     "hit": 0.598
+    },
+    "captain": {
+     "rounds": 19,
+     "model": 20.57,
+     "baseline": 19.31,
+     "diff": 1.26,
+     "low": -0.2,
+     "high": 2.6,
+     "wins": 12
+    },
+    "coach": {
+     "rounds": 19,
+     "model": 11.11,
+     "baseline": 7.47,
+     "diff": 3.63,
+     "low": 1.16,
+     "high": 5.95,
+     "wins": 14
+    },
+    "sell": {
+     "low": {
+      "n": 796,
+      "fell": 0.809
+     },
+     "high": {
+      "n": 2436,
+      "fell": 0.486
      }
     }
    },
