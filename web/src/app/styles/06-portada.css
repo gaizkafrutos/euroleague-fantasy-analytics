@@ -105,9 +105,6 @@
 }
 
 .portada .beat.is-hero h1 {
-  /* En em y no en ch: Safari medía la «ch» con la letra de reserva, antes de
-     cargar la buena, y partía el titular en siete líneas. */
-  max-width: 6.31em;
   font-family: var(--font-title);
   font-size: clamp(2.6rem, 11.6vw, 5.6rem);
   line-height: 0.92;
@@ -116,6 +113,7 @@
 
 .portada .hl-line {
   display: block;
+  white-space: nowrap;
 }
 
 /* La máscara: cada palabra sube desde debajo de su propia línea. */

@@ -752,6 +752,12 @@
     font-size: var(--t2);
   }
 
+  /* Aquí ocupa dos líneas: con el margen de siempre tocaba el botón. */
+  .mk-squad {
+    margin: -4px 0 0;
+    line-height: 1.25;
+  }
+
   .mk-arrows {
     display: none;
   }

@@ -43,38 +43,49 @@ for (const [name, path, screens] of PAGES) await attempt(name, async () => {
   await js(`window.__bad = []; addEventListener("error", (e) => __bad.push(e.message)); addEventListener("unhandledrejection", (e) => __bad.push(String(e.reason)));`);
   note(name, await js(LOOK));
   if (name === "portada") note("vídeo", await js(`const v = document.querySelector("video"); return v && { t: v.currentTime, paused: v.paused, ready: v.readyState, src: v.currentSrc }`));
+  note("franja", name, await js(`return [document.querySelector('meta[name="theme-color"]').content, getComputedStyle(document.querySelector(".masthead")).backgroundColor]`));
   await shot(`${name}-0`);
-  for (let k = 1; k <= screens; k++) { await up(); await wait(900); await shot(`${name}-${k}`); }
+  for (let k = 1; k <= (process.env.QUICK ? 0 : screens); k++) { await up(); await wait(900); await shot(`${name}-${k}`); }
   await context(WEB);
   note(name, "al final", await js(`return { y: scrollY, errores: window.__bad }`));
 });
 
 const SEARCHES = [["cabecera", "/equipos", "Buscar jugador o equipo"], ["mi-equipo", "/mi-equipo", "Buscar a quién fichar"], ["comparar", "/comparar", "Añadir jugador a la comparación"], ["tabla", "/mercado?vista=tabla", "Filtrar por jugador o equipo"]];
 const BOX = `const d = document.querySelector('[role="dialog"]'), l = d?.querySelector(".sb-scroll"), b = d?.getBoundingClientRect(), c = l?.getBoundingClientRect(); return { dialog: b && [b.top, b.bottom], list: c && [c.top, c.bottom], visible: [visualViewport.offsetTop, visualViewport.height], inner: innerHeight, zoom: visualViewport.scale, y: scrollY, options: d?.querySelectorAll('[role="option"]').length, focus: document.activeElement?.tagName };`;
+const SPYKEYS = `window.__keys = []; for (const n of ["keydown", "beforeinput", "input"]) document.addEventListener(n, (e) => __keys.push([n, e.key ?? e.data, e.target.value, e.target.closest("dialog") ? "hoja" : "fuera"]), true);`;
+const SHEET = `const d = document.querySelector("dialog.sb-sheet"), i = d?.querySelector("input"), l = d?.querySelector(".sb-scroll"), v = visualViewport, b = d?.getBoundingClientRect(); return { valor: i?.value, filas: d?.querySelectorAll("[role=option]").length, hoja: b && [Math.round(b.top), Math.round(b.height)], ve: [Math.round(v.offsetTop), Math.round(v.height)], lista: l && [Math.round(l.getBoundingClientRect().top), Math.round(l.getBoundingClientRect().bottom), Math.round(l.scrollTop)], y: Math.round(scrollY) }`;
 for (const [name, path, label] of SEARCHES) await attempt(`buscador-${name}`, async () => {
-  await open(path);
-  await js(`document.querySelector('button[aria-label="${label}"]')?.scrollIntoView({ block: "center", behavior: "instant" })`);
-  await wait(600);
-  await tap(label);
-  await wait(1500);
-  await shot(`buscador-${name}-1-abierto`);
-  await context(WEB); note("buscador", name, "abierto", await js(BOX));
-  await type("real");
-  await wait(1500);
-  await shot(`buscador-${name}-2-real`);
-  await context(WEB); note("buscador", name, "real", await js(BOX));
-  await finger([[size.w / 2, size.h * 0.45], [size.w / 2, size.h * 0.2, 200]]);
-  await wait(1200);
-  await shot(`buscador-${name}-3-bajado`);
-  await context(WEB); note("buscador", name, "bajado", await js(BOX));
+  for (let k = 0; k < 5; k++) {
+    await open(path, 2500);
+    await js(SPYKEYS);
+    await js(`document.querySelector('button[aria-label="${label}"]')?.scrollIntoView({ block: "center", behavior: "instant" })`);
+    await wait(500);
+    const y0 = await js("return Math.round(scrollY)");
+    await tap(label); await wait(1400);
+    const word = k === 4 ? "sako" : "real";
+    await type(word); await wait(1200);
+    await context(WEB);
+    const seen = await js(SHEET);
+    note(seen.valor?.toLowerCase() === word ? "bien" : "MAL ", "teclas", name, k, { y0 }, seen);
+    if (seen.valor?.toLowerCase() !== word) note("   teclas", await js("return window.__keys.slice(0, 14)"));
+    if (k < 3 && seen.valor?.toLowerCase() === word) continue;
+    await shot(`buscador-${name}-${k}-escrito`);
+    await finger([[size.w / 2, size.h * 0.42], [size.w / 2, size.h * 0.18, 200]]); await wait(1200);
+    await shot(`buscador-${name}-${k}-deslizado`);
+    await context(WEB); note("     deslizado", name, k, await js(SHEET));
+    await tap(name === "mi-equipo" ? "Listo" : "Cerrar"); await wait(1500);
+    await shot(`buscador-${name}-${k}-cerrado`);
+    await context(WEB); const y = await js("return Math.round(scrollY)");
+    note(Math.abs(y - y0) < 3 ? "bien" : "MAL ", "al cerrar", name, k, { y0, y });
+  }
 });
 
 const film = async (name, job) => {
   const file = `${OUT}/${name}.mp4`;
   const rec = spawn("xcrun", ["simctl", "io", phone.udid, "recordVideo", "--codec", "h264", "--force", file], { stdio: "ignore" });
   await wait(1500);
-  try { await job(); } finally { await wait(1500); rec.kill("SIGINT"); await new Promise((done) => rec.on("exit", done)); }
-  execFileSync("ffmpeg", ["-loglevel", "error", "-i", file, "-vf", "fps=12,scale=201:-1,tile=10x6", `${OUT}/${name}-%d.png`]);
+  try { await job(); } finally { await wait(1500); const gone = new Promise((done) => rec.on("exit", done)); rec.kill("SIGINT"); await Promise.race([gone, wait(10000)]); rec.kill("SIGKILL"); }
+  try { execFileSync("ffmpeg", ["-loglevel", "error", "-i", file, "-vf", "fps=12,scale=201:-1,tile=10x6", `${OUT}/${name}-%d.png`]); } catch { note("sin vídeo", name); }
 };
 await attempt("fichar", async () => {
   await open("/mercado");
@@ -82,8 +93,8 @@ await attempt("fichar", async () => {
   await context(WEB);
   const buttons = await js(`return [...document.querySelectorAll(".mk-sign button")].map((b) => b.getAttribute("aria-label") || b.innerText)`);
   note("botón de fichar", buttons);
-  await film("video-fichar", async () => { await tap(buttons[0], "Button"); });
-  await shot("fichar-1");
+  await film("video-fichar", async () => { await tap(buttons[0]); });
+  await shot("fichar-1"); await context(WEB); note("fichado", await js(`return [document.querySelector(".mk-sign button").innerText, document.querySelector(".mk-squad").innerText]`));
 });
 await attempt("tira", async () => {
   await open("/mercado");
@@ -145,11 +156,14 @@ await attempt("icono", async () => {
   for (const options of [["Share", "Compartir"], null]) {
     if (options) { try { await tap("Share", "Button"); } catch { await tap("More", "Button"); await wait(1200); await shot("icono-0"); await tap("Share", "Button"); } }
   }
-  await wait(2500); await shot("icono-1-compartir");
-  const add = async () => { try { await tap("Add to Home Screen"); return true; } catch { return false; } };
-  for (let k = 0; k < 4 && !(await add()); k++) {
-    try { await tap("View More", "Button"); } catch { await up(); }
-    await wait(1200);
+  await wait(6000); await shot("icono-1-compartir");
+  writeFileSync(`${OUT}/icono-1.xml`, String(await call("GET", `${S}/source`)));
+  const hit = async (...labels) => { for (const label of labels) { try { await tap(label); return label; } catch {} } return null; };
+  for (let k = 0; k < 6; k++) {
+    const got = await hit("Add to Home Screen", "View More", "More Actions");
+    note("compartir", k, got); await wait(2500); await shot(`icono-1-${k}`);
+    if (got === "Add to Home Screen") break;
+    if (!got) { await finger([[size.w / 2, size.h * 0.8], [size.w / 2, size.h * 0.55, 500]]); await wait(1500); }
   }
   await wait(2500); await shot("icono-2-nombre");
   await tap("Add", "Button"); await wait(3000);

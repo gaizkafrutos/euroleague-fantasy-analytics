@@ -39,11 +39,21 @@ export default function Header({ round, totalRounds, searchIndex }: Props) {
     if (tag && tag.getAttribute("content") !== see) tag.setAttribute("content", see);
   }
   useEffect(() => {
-    paintBar();
+    // Con un respiro: si se pintan dos colores casi a la vez (Mercado pasa del
+    // club a blanco al abrirse en la tabla), Safari se queda con el primero.
+    let timer = 0;
+    const soon = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(paintBar, 200);
+    };
+    soon();
     // Al cambiar de página, Next vuelve a escribir la etiqueta: se repasa.
-    const observer = new MutationObserver(paintBar);
+    const observer = new MutationObserver(soon);
     observer.observe(document.head, { childList: true, subtree: true, attributeFilter: ["content"] });
-    return () => observer.disconnect();
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
   }, []);
 
   return (

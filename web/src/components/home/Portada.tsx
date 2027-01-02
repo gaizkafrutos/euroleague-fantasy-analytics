@@ -12,16 +12,14 @@ import { Fragment, type CSSProperties } from "react";
 
 import HeroVideo from "./HeroVideo";
 
-/** Las palabras del titular entran una a una, enmascaradas desde abajo. */
-const HEADLINE: { text: string; soft?: boolean }[][] = [
-  [{ text: "Gana" }, { text: "la" }, { text: "jornada" }],
-  [
-    { text: "antes", soft: true },
-    { text: "de", soft: true },
-    { text: "que", soft: true },
-    { text: "se", soft: true },
-    { text: "juegue.", soft: true },
-  ],
+/** Las palabras del titular entran una a una, enmascaradas desde abajo. Las
+ *  líneas van puestas a mano: cada navegador lo partía por un sitio. */
+const HEADLINE = [
+  { words: ["Gana", "la"] },
+  { words: ["jornada"] },
+  { words: ["antes", "de"], soft: true },
+  { words: ["que", "se"], soft: true },
+  { words: ["juegue."], soft: true },
 ];
 
 /** Con los cortes de línea puestos a mano: a este tamaño, uno malo se nota. La
@@ -43,10 +41,10 @@ export default function Portada() {
           <h1 aria-label="Gana la jornada antes de que se juegue.">
             {HEADLINE.map((line, l) => (
               <span key={l} className="hl-line" aria-hidden>
-                {line.map((word, w) => (
+                {line.words.map((word, w) => (
                   <Fragment key={w}>
-                    <span className={word.soft ? "hl-w is-soft" : "hl-w"}>
-                      <span style={{ "--i": l * 3 + w } as CSSProperties}>{word.text}</span>
+                    <span className={line.soft ? "hl-w is-soft" : "hl-w"}>
+                      <span style={{ "--i": Math.round(l * 1.5) + w } as CSSProperties}>{word}</span>
                     </span>{" "}
                   </Fragment>
                 ))}

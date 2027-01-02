@@ -31,11 +31,12 @@ test("cada página tiene título, descripción y tarjeta propios, y se señala a
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(new URL(canonical ?? "").pathname, `${path}: canónica`).toBe(path);
     expect(canonical).not.toContain("utm_source");
-    // La barra del navegador va con el fondo; la portada es oscura, por el vídeo.
-    // Al compilar, «#ffffff» puede quedar en «#fff».
-    const bg = (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()))
-      .replace(/^#(.)(.)(.)$/, "#$1$1$2$2$3$3");
-    expect(await content('meta[name="theme-color"]'), `${path}: barra`).toBe(path === "/" ? "#0a1938" : bg);
+    // La barra del navegador va con la cabecera; donde es transparente, con el fondo.
+    const top = await page.evaluate(() => {
+      const color = (selector: string) => getComputedStyle(document.querySelector(selector)!).backgroundColor;
+      return color(".masthead") === "rgba(0, 0, 0, 0)" ? color("body") : color(".masthead");
+    });
+    await expect.poll(() => content('meta[name="theme-color"]'), `${path}: barra`).toBe(top);
   }
   expect(titles.size, "títulos repetidos").toBe(PAGES.length);
 });

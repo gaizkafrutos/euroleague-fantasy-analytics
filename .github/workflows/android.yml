@@ -1,0 +1,50 @@
+name: Android emulado
+on:
+  push:
+    branches: [prueba-iphone]
+permissions:
+  contents: read
+jobs:
+  android:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: pixel, size: "", density: "" }
+          - { name: galaxy-360, size: "1080x2340", density: "480" }
+          - { name: pequeno, size: "720x1280", density: "320" }
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      SIZE: ${{ matrix.size }}
+      DENSITY: ${{ matrix.density }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Web de la rama
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          npx playwright install android
+          (npx next start -p 3100 > "$RUNNER_TEMP/web.log" 2>&1 &)
+      - name: Aceleración
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          disable-animations: false
+          script: node web/scripts/android.mjs "$RUNNER_TEMP/android"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-${{ matrix.name }}
+          path: ${{ runner.temp }}/android

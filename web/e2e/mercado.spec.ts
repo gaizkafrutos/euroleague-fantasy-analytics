@@ -161,5 +161,6 @@ test("la franja de la hora lleva el color de la cabecera en cada página", async
   await page.waitForTimeout(600);
   expect(await same()).toBe(first);
   await page.locator(".wordmark").click();
+  // La portada en el móvil es oscura, por el vídeo.
   await expect.poll(bar).toBe("rgb(10, 25, 56)");
 });
