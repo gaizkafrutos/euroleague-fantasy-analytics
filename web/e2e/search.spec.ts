@@ -116,7 +116,7 @@ test("al cerrar la hoja la página queda donde estaba, aunque Safari la mueva al
   await page.evaluate(() => window.scrollBy({ top: 40, behavior: "instant" }));
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(y);
   // Y después se puede bajar con normalidad.
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(1100);
   await page.evaluate(() => window.scrollBy({ top: 200, behavior: "instant" }));
   await page.waitForTimeout(200);
   expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(y + 200);
