@@ -235,8 +235,8 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
   }, [placing]);
 
   // El jugador que queda en el centro es el elegido. El navegador debería dejarlo
-  // centrado, pero en el iPhone a veces se para a medias al pasar deprisa: si tras
-  // un toque lleva un momento quieto fuera de su sitio, se termina de colocar.
+  // centrado, pero en el iPhone a veces se para a medias: si tras un toque lleva
+  // un momento quieto fuera de su sitio, se termina de colocar.
   useEffect(() => {
     const node = rail.current;
     if (!node || !near) return;
@@ -452,7 +452,8 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
                 <Link href={`/jugador/${current.id}`}>{current.name}</Link>
                 <span>
                   {current.warning ? <b>{current.warning} · </b> : null}
-                  {current.line}
+                  <i>{current.club}</i>
+                  {current.line.slice(current.club.length)}
                 </span>
               </div>
               <dl>

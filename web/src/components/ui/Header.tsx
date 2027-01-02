@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { SearchEntry } from "@/lib/search";
 
@@ -28,8 +28,32 @@ export default function Header({ round, totalRounds, searchIndex }: Props) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // La franja de la hora (iPhone) y la barra del navegador (Android) siguen a la
+  // cabecera: se quedaban en blanco, o en el color del jugador anterior.
+  const bar = useRef<HTMLElement>(null);
+  function paintBar() {
+    if (!bar.current) return;
+    const own = getComputedStyle(bar.current).backgroundColor;
+    const see = own === "rgba(0, 0, 0, 0)" ? getComputedStyle(document.body).backgroundColor : own;
+    const tag = document.querySelector('meta[name="theme-color"]');
+    if (tag && tag.getAttribute("content") !== see) tag.setAttribute("content", see);
+  }
+  useEffect(() => {
+    paintBar();
+    // Al cambiar de página, Next vuelve a escribir la etiqueta: se repasa.
+    const observer = new MutationObserver(paintBar);
+    observer.observe(document.head, { childList: true, subtree: true, attributeFilter: ["content"] });
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className={`masthead${scrolled ? " is-scrolled" : ""}`}>
+    <header
+      className={`masthead${scrolled ? " is-scrolled" : ""}`}
+      ref={bar}
+      onTransitionEnd={(event) => {
+        if (event.target === event.currentTarget && event.propertyName === "background-color") paintBar();
+      }}
+    >
       <div className="shell masthead-inner">
         <Link href="/" className="wordmark" data-mueve="atras" aria-label="HoopIQ, inicio">
           {/* El símbolo del logotipo original, partido en dos máscaras (aro y

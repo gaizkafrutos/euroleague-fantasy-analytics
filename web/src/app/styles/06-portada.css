@@ -302,6 +302,11 @@
     color: #ffffff;
   }
 
+  /* De aquí saca Safari el color de la franja de la hora. */
+  :root:has(.pagina:not(.se-va) .portada) body {
+    background: var(--noche);
+  }
+
   /* Si el vídeo no llega, el texto se sigue leyendo. */
   :root:root .portada {
     background: var(--noche);

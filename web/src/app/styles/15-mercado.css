@@ -184,6 +184,8 @@
 }
 
 .mk-player a {
+  /* Dejar el dedo encima para frenar abría la vista previa del enlace. */
+  -webkit-touch-callout: none;
   position: relative;
   display: flex;
   align-items: flex-end;
@@ -233,12 +235,30 @@
   font-size: var(--t4);
   font-weight: 700;
   line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Siempre una línea: si al pasar de jugador la franja cambia de alto, la foto
+   también, y Safari en el iPhone deja la baraja parada a medias. Lo que se
+   recorta es el club, que ya lo dice el color. */
+.mk-who a,
+.mk-who span {
+  white-space: pre;
 }
 
 .mk-who span {
-  display: block;
+  display: flex;
+  overflow: hidden;
   font-size: var(--t2);
   color: var(--ink-2);
+}
+
+.mk-who i {
+  min-width: 2em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-style: normal;
 }
 
 .mk-band dl {
@@ -724,6 +744,14 @@
     white-space: nowrap;
   }
 
+  .mk-who a {
+    font-size: var(--t4);
+  }
+
+  .mk-who span {
+    font-size: var(--t2);
+  }
+
   .mk-arrows {
     display: none;
   }
@@ -736,8 +764,11 @@
 @media (prefers-reduced-motion: reduce) {
   .mk *,
   .mk *::before,
-  .mk-stage,
-  .masthead {
+  .mk-stage {
     transition: none !important;
+  }
+
+  .masthead {
+    transition: background-color 1ms !important;
   }
 }

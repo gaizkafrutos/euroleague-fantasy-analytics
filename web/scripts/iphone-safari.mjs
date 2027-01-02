@@ -98,11 +98,10 @@ export async function open(path, ms = 4500) {
 /** El globo de bienvenida de Safari 26 se queda con los toques. */
 let cleared = false;
 async function clear() {
-  if (cleared) return;
-  cleared = true;
+  if (cleared || !phone.name.includes("17")) return;
   await context("NATIVE_APP");
   const found = await call("POST", `${S}/element`, { using: "-ios predicate string", value: 'type == "XCUIElementTypeButton" AND label == "Close" AND visible == 1' }).catch(() => null);
-  if (found) { await call("POST", `${S}/element/${Object.values(found)[0]}/click`, {}); await wait(1200); }
+  if (found) { await call("POST", `${S}/element/${Object.values(found)[0]}/click`, {}); await wait(1200); cleared = true; }
   console.log("globo de Safari:", Boolean(found));
 }
 /** Busca por su nombre accesible, como VoiceOver, y devuelve el elemento nativo. */

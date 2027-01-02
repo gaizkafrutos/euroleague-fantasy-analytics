@@ -55,6 +55,8 @@ const PLAN = {
   "ida y vuelta": [[0.75, 0.3, 90, 100], [0.3, 0.7, 90, 0]],
   "ida, vuelta y parar": [[0.75, 0.3, 90, 100], [0.3, 0.7, 90, 100], [0.5, 0.5, 80, 0]],
 };
+// Los lentos son los que se quedaban a medias: diez seguidos, para pasar por nombres largos.
+for (let k = 0; k < 10; k++) PLAN[`lento seguido ${k}`] = [[0.85, 0.2, 450, 0, 120]];
 const report = [];
 const total = { bien: 0, mal: 0 };
 for (let turn = 0; turn < 2; turn++) {

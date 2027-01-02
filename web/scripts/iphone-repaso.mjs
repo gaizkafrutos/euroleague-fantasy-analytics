@@ -85,6 +85,13 @@ await attempt("fichar", async () => {
   await film("video-fichar", async () => { await tap(buttons[0], "Button"); });
   await shot("fichar-1");
 });
+await attempt("tira", async () => {
+  await open("/mercado");
+  await js(`const b = document.querySelectorAll(".mk-strip button")[4]; window.__ir = b.getAttribute("aria-label")`);
+  await tap(await js(`return window.__ir`));
+  for (const ms of [300, 1200, 3000]) { await wait(ms); await shot(`tira-${ms}`); }
+  await context(WEB); note("tira", await js(`const r = document.querySelector(".mk-rail"), on = r.querySelector(".is-on"), b = on.getBoundingClientRect(); return { ir: window.__ir, on: on.innerText, off: b.left + b.width / 2 - innerWidth / 2, name: document.querySelector(".mk-who a").innerText }`));
+});
 await attempt("menu", async () => {
   await open("/mercado");
   await film("video-menu", async () => {
