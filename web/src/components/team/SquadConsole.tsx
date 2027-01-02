@@ -23,6 +23,7 @@ import TradePlanPanel from "@/components/team/squad/TradePlanPanel";
 import { useCourtMotion } from "@/components/team/squad/useCourtMotion";
 import { useSolver } from "@/components/team/squad/useSolver";
 import { sdOf, squadRange } from "@/lib/advanced";
+import { movePage } from "@/components/search/SearchBox";
 import { AvailabilityTag } from "@/components/ui/primitives";
 import { clubColor } from "@/lib/club-colors";
 import { clubName } from "@/lib/clubs";
@@ -343,7 +344,7 @@ export default function SquadConsole({
   /** Lleva a la cancha cuando ya está pintada. */
   function showCourt() {
     afterPaint(() =>
-      document.getElementById("quinteto")?.scrollIntoView({ behavior: "instant", block: "start" }),
+      movePage(() => document.getElementById("quinteto")?.scrollIntoView({ behavior: "instant", block: "start" })),
     );
   }
 

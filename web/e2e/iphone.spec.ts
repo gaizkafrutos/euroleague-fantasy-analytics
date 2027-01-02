@@ -47,7 +47,9 @@ for (const { name, path, label } of SEARCHES) {
 
     await sheet.getByRole("combobox").fill("real");
     await expect(sheet.getByRole("option").nth(2)).toBeVisible();
-    const at = await sheet.evaluate((node) => {
+    const at = await sheet.evaluate(async (node) => {
+      // La lista entra subiendo 10 px: se mide donde se queda.
+      await Promise.all(node.querySelector(".sb-scroll")!.getAnimations().map((move) => move.finished));
       const box = node.getBoundingClientRect();
       const list = node.querySelector(".sb-scroll")!.getBoundingClientRect();
       return { top: box.top, bottom: box.bottom, list: list.bottom, screen: window.innerHeight };

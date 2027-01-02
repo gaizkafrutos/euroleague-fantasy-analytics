@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { SearchEntry } from "@/lib/search";
 
@@ -28,8 +28,44 @@ export default function Header({ round, totalRounds, searchIndex }: Props) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // La franja de la hora (iPhone) y la barra del navegador (Android) siguen a la
+  // cabecera: se quedaban en blanco, o en el color del jugador anterior.
+  const bar = useRef<HTMLElement>(null);
+  function paintBar() {
+    if (!bar.current) return;
+    const own = getComputedStyle(bar.current).backgroundColor;
+    const color = own === "rgba(0, 0, 0, 0)" ? getComputedStyle(document.body).backgroundColor : own;
+    // Un punto menos, que no se ve: Safari (iOS 18) no hace caso si se vuelve al
+    // color exacto con el que llegó la página, y la franja seguía del anterior.
+    const see = color.replace(/\d+/g, (part) => String(Math.max(0, Number(part) - 1)));
+    const tag = document.querySelector('meta[name="theme-color"]');
+    if (tag && tag.getAttribute("content") !== see) tag.setAttribute("content", see);
+  }
+  useEffect(() => {
+    // Con un respiro: al montar, Mercado aún puede estar cambiando de vista.
+    let timer = 0;
+    const soon = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(paintBar, 200);
+    };
+    soon();
+    // Al cambiar de página, Next vuelve a escribir la etiqueta: se repasa.
+    const observer = new MutationObserver(soon);
+    observer.observe(document.head, { childList: true, subtree: true, attributeFilter: ["content"] });
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, []);
+
   return (
-    <header className={`masthead${scrolled ? " is-scrolled" : ""}`}>
+    <header
+      className={`masthead${scrolled ? " is-scrolled" : ""}`}
+      ref={bar}
+      onTransitionEnd={(event) => {
+        if (event.target === event.currentTarget && event.propertyName === "background-color") paintBar();
+      }}
+    >
       <div className="shell masthead-inner">
         <Link href="/" className="wordmark" data-mueve="atras" aria-label="HoopIQ, inicio">
           {/* El símbolo del logotipo original, partido en dos máscaras (aro y

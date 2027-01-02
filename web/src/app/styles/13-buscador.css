@@ -408,6 +408,7 @@ html:has(.sb-sheet[open]) {
   flex: none;
   flex-wrap: nowrap;
   overflow-x: auto;
+  touch-action: pan-x;
   margin: 0;
   padding: 2px 16px 10px;
   background: var(--bg);

@@ -155,7 +155,7 @@
   width: 100%;
   max-width: 620px;
   margin-inline: auto;
-  padding: 20px 8px;
+  padding: 24px 8px 20px;
 }
 
 .court-lines {
@@ -383,7 +383,8 @@
 /* Elegido, y a quién se puede cambiar. */
 .tok.is-picked {
   outline: 3px solid currentColor;
-  outline-offset: 3px;
+  /* Por dentro: por fuera tachaba el rótulo del quinteto. */
+  outline-offset: -3px;
 }
 
 /* Se mueve lo de dentro: el botón se queda quieto bajo el dedo. */
@@ -825,6 +826,10 @@
     flex: 1;
     display: flex;
     align-items: flex-end;
+  }
+
+  .once-stage h2 {
+    left: 32px;
   }
 
   /* La cifra a un lado y lo que significa al otro: así cabe entera la cancha. */

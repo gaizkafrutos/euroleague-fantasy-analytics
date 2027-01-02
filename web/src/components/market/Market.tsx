@@ -116,6 +116,14 @@ interface Props {
   minGames: number;
 }
 
+/** Lo que hay que mover el carril para pasar de un jugador al siguiente. */
+function stepOf(rail: HTMLElement) {
+  const [first, second] = rail.children;
+  if (!first) return 0;
+  const box = first.getBoundingClientRect();
+  return second ? second.getBoundingClientRect().left - box.left : box.width;
+}
+
 export default function Market({ players, coaches, teams, details, hasPrices, minGames }: Props) {
   const [view, setView] = useState<View>("cerca");
   const [which, setWhich] = useState(0);
@@ -179,6 +187,8 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
   useLayoutEffect(() => {
     readUrl();
     loaded.current = true;
+    // La puso la página mientras no se sabía la vista (`mercado/page.tsx`).
+    document.documentElement.classList.remove("vista-aparte");
   }, []);
 
   const write = useRef(() => {});
@@ -207,8 +217,18 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
   /* ---------------------------------------------------------------- carril */
   function goTo(next: number, smooth = true) {
     const node = rail.current;
-    const width = node?.firstElementChild?.getBoundingClientRect().width ?? 0;
-    node?.scrollTo({ left: width * next, behavior: smooth && !calm() ? "smooth" : "instant" });
+    node?.scrollTo({ left: stepOf(node) * next, behavior: smooth && !calm() ? "smooth" : "instant" });
+  }
+
+  /** Las flechas: cuentan desde el jugador al que se va, no desde el que pasa por
+   *  el centro; si no, pulsar cinco veces seguidas avanzaba dos. */
+  const aim = useRef<{ at: number; until: number } | null>(null);
+  function stepBy(by: number) {
+    const now = performance.now();
+    const from = aim.current && aim.current.until > now ? aim.current.at : index;
+    const next = Math.min(Math.max(0, from + by), deck.length - 1);
+    aim.current = { at: next, until: now + 600 };
+    goTo(next);
   }
 
   useLayoutEffect(() => {
@@ -227,22 +247,47 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
     else if (view === "cromos" && index) showCard(index);
   }, [placing]);
 
-  // El jugador que queda en el centro es el elegido.
+  // El jugador que queda en el centro es el elegido. El navegador debería dejarlo
+  // centrado, pero en el iPhone a veces se para a medias: si tras un toque lleva
+  // un momento quieto fuera de su sitio, se termina de colocar.
   useEffect(() => {
     const node = rail.current;
     if (!node || !near) return;
     let frame = 0;
+    let still = 0;
+    let touched = false;
+    let held = false;
+    const settle = () => {
+      const step = stepOf(node);
+      if (!step || held) return;
+      const left = step * Math.min(Math.max(0, Math.round(node.scrollLeft / step)), deck.length - 1);
+      if (Math.abs(node.scrollLeft - left) > 1.5) node.scrollTo({ left, behavior: calm() ? "instant" : "smooth" });
+    };
+    const rest = () => {
+      window.clearTimeout(still);
+      if (touched && !held) still = window.setTimeout(settle, 140);
+    };
+    const onTouch = (event: TouchEvent) => {
+      touched = true;
+      held = event.touches.length > 0;
+      rest();
+    };
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const width = node.firstElementChild?.getBoundingClientRect().width ?? 0;
-        if (width) setAt(Math.max(0, Math.round(node.scrollLeft / width)));
+        const step = stepOf(node);
+        if (step) setAt(Math.max(0, Math.round(node.scrollLeft / step)));
       });
+      rest();
     };
+    const touches = ["touchstart", "touchend", "touchcancel"] as const;
     node.addEventListener("scroll", onScroll, { passive: true });
+    for (const name of touches) node.addEventListener(name, onTouch, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(still);
       node.removeEventListener("scroll", onScroll);
+      for (const name of touches) node.removeEventListener(name, onTouch);
     };
   }, [near, deck]);
 
@@ -420,7 +465,8 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
                 <Link href={`/jugador/${current.id}`}>{current.name}</Link>
                 <span>
                   {current.warning ? <b>{current.warning} · </b> : null}
-                  {current.line}
+                  <i>{current.club}</i>
+                  {current.line.slice(current.club.length)}
                 </span>
               </div>
               <dl>
@@ -459,10 +505,10 @@ export default function Market({ players, coaches, teams, details, hasPrices, mi
                 </button>
               </div>
               <div className="mk-arrows">
-                <button type="button" onClick={() => goTo(index - 1)} disabled={!index} aria-label="Jugador anterior">
+                <button type="button" onClick={() => stepBy(-1)} disabled={!index} aria-label="Jugador anterior">
                   <Arrow back />
                 </button>
-                <button type="button" onClick={() => goTo(index + 1)} disabled={index >= deck.length - 1} aria-label="Jugador siguiente">
+                <button type="button" onClick={() => stepBy(1)} disabled={index >= deck.length - 1} aria-label="Jugador siguiente">
                   <Arrow />
                 </button>
               </div>

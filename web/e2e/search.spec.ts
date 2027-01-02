@@ -104,6 +104,24 @@ test("mi equipo: al fichar al último se cierra la hoja y se ve la cancha", asyn
   await expect(page.getByRole("heading", { name: "Quinteto" })).toBeInViewport();
 });
 
+test("al cerrar la hoja la página queda donde estaba, aunque Safari la mueva al guardar el teclado", async ({ page }) => {
+  await page.goto("/equipos");
+  await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
+  const sheet = await open(page, "Buscar jugador o equipo");
+  const y = await page.evaluate(() => Math.round(window.scrollY));
+  await sheet.getByRole("combobox").fill("real");
+  await sheet.getByRole("button", { name: "Cerrar" }).tap();
+  await expect(sheet).toBeHidden();
+  // Lo que hace el iPhone: 40 px de más mientras baja el teclado.
+  await page.evaluate(() => window.scrollBy({ top: 40, behavior: "instant" }));
+  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(y);
+  // Y después se puede bajar con normalidad.
+  await page.waitForTimeout(1100);
+  await page.evaluate(() => window.scrollBy({ top: 200, behavior: "instant" }));
+  await page.waitForTimeout(200);
+  expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(y + 200);
+});
+
 test("la hoja se cierra con Escape a la primera, aunque haya texto", async ({ page }) => {
   await page.goto("/equipos");
   const sheet = await open(page, "Buscar jugador o equipo");
