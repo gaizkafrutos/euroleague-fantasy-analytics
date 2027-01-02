@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { BRAND_RASTER } from "@/lib/brand";
+import { BAR, BRAND_RASTER } from "@/lib/brand";
 
 /** Para que "Añadir a pantalla de inicio" en el móvil deje algo que parezca una
  *  app y no un marcador del navegador. */
@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     background_color: BRAND_RASTER.bg,
-    theme_color: BRAND_RASTER.bg,
+    theme_color: BAR.page,
     icons: [
       { src: "/iconos/192.png", type: "image/png", sizes: "192x192", purpose: "any" },
       { src: "/iconos/512.png", type: "image/png", sizes: "512x512", purpose: "any" },

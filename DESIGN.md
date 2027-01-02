@@ -100,16 +100,18 @@ Viven en `web/src/app/styles/01-tokens.css`. Cambiar de paleta es tocar ese bloq
 |---|---|
 | Fondo | `--bg`, `--bg-raised`, `--bg-sunken`, `--line`, `--line-strong` |
 | Texto | `--ink`, `--ink-2`, `--ink-3` |
-| Acción y dato destacado | `--brand`, `--on-brand` (en Día, negro con texto blanco) |
+| Acción y dato destacado | `--brand`, `--on-brand` (azul con texto blanco) |
 | Sube / baja | `--pos`, `--neg`, siempre con signo o palabra |
 | Club | `--club`, `--sobre`, de `web/src/lib/club-colors.ts` |
 | Logotipo | `--logo`, el color de la acción. El naranja no se usa en ningún sitio |
 
-El color de la pantalla lo ponen los clubes. El fondo está **por elegir** entre
-ocho paletas claras: Día, que es la base, y siete en `20-paletas.css` (botón «Pruebas» de la vista previa). Por eso
-ningún componente da por hecho que el fondo es oscuro: usa variables, también en
-los gráficos (`--mark` para lo que acompaña, `--brand` para el protagonista). Todo texto
-cumple AA; lo comprueba `npm test`.
+La paleta es **Día azul**, elegida por Gaizka el 2 de enero de 2027: blanco, tinta
+azul marino y acción en azul. El resto del color lo ponen los clubes. Ningún
+componente lleva colores sueltos: usa variables, también en los gráficos (`--mark`
+para lo que acompaña, `--brand` para el protagonista). Todo texto cumple AA; lo
+comprueba `npm test`. Iconos, tarjeta de compartir y barra del navegador repiten
+esos colores en `lib/brand.ts`. La portada, en el móvil, va en azul marino
+(`--noche`): el texto está escrito sobre el vídeo.
 
 ## Antes un dibujo que una frase
 

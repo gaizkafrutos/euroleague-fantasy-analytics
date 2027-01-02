@@ -112,7 +112,7 @@ export default function PriceHistory({ points, height = 220 }: Props) {
           strokeDasharray="4 4"
         />
 
-        {/* La serie, en tinta; el naranja marca el precio de hoy. */}
+        {/* La serie, en tinta; el azul marca el precio de hoy. */}
         <path className="series-line" d={path} stroke="var(--ink-2)" />
 
         {/* Con muchas capturas los puntos convertían la línea en un punteado:

@@ -281,3 +281,27 @@
     animation: none;
   }
 }
+
+/* La portada, en el móvil, va escrita sobre el vídeo: ahí el fondo es siempre
+   oscuro, en azul marino. */
+@media (max-width: 899px) {
+  :root:root .portada,
+  :root:root:has(.pagina:not(.se-va) .portada) .masthead:not(.is-scrolled) {
+    --bg: var(--noche);
+    --ink: #ffffff;
+    --ink-2: #ffffff;
+    --ink-3: #ffffff;
+    --ink-muted: #ffffff;
+    --brand: #ffffff;
+    --accent: #ffffff;
+    --on-brand: var(--noche);
+    --accent-ink: var(--noche);
+    --focus: #ffffff;
+    color: #ffffff;
+  }
+
+  /* Si el vídeo no llega, el texto se sigue leyendo. */
+  :root:root .portada {
+    background: var(--noche);
+  }
+}

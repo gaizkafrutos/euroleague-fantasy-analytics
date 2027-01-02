@@ -1,47 +1,47 @@
 /* ==========================================================================
    Sistema de diseño — HoopIQ
 
-   Manda DESIGN.md. Fondo claro, acción en negro y el color de cada club.
+   Manda DESIGN.md. Fondo blanco, acción en azul y el color de cada club.
    Los colores viven aquí, en tokens; los componentes no llevan colores sueltos.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Color por función. Día: blanco de camiseta y tinta negra; el color lo ponen los clubes
-   (`--club` y `--sobre`, de lib/club-colors.ts). Para cambiar de paleta se toca
+   Color por función. Blanco, tinta azul marino y acción en azul; el resto del
+   color lo ponen los clubes (`--club` y `--sobre`, de lib/club-colors.ts). Para cambiar de paleta se toca
    solo este bloque. Contraste comprobado en scripts/lib.test.cjs.
    -------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --bg-raised: #f3f4f6;
-  --bg-sunken: #e6e8ed;
-  --line: #dadde4;
-  --line-strong: #868d9a;
-  --ink: #0c0d10;
-  --ink-2: #383c45;
-  --ink-3: #545a66;
-  --brand: #0c0d10;
-  --brand-ink: #0c0d10;
+  --bg-raised: #f0f4fb;
+  --bg-sunken: #dfe7f4;
+  --line: #d2dbea;
+  --line-strong: #7587a6;
+  --ink: #0a1938;
+  --ink-2: #2b3a5b;
+  --ink-3: #495876;
+  --brand: #1543d6;
+  --brand-ink: #1543d6;
   --on-brand: #ffffff;
-  --brand-soft: #e2e5ea;
+  --brand-soft: #dbe5fb;
   --on-brand-mark: #ffffff;
-  --logo: #0c0d10;
+  --logo: #1543d6;
   --pos: #07703a;
   --neg: #bd2217;
-  --slate: #666d7a;
+  --slate: #5d6c88;
   --on-slate: #ffffff;
-  --seq-1: #eceef2;
-  --seq-2: #cbd0d9;
-  --seq-3: #98a0ae;
-  --seq-4: #565e6d;
-  --seq-5: #14161b;
-  --seq-ink-1: #0c0d10;
-  --seq-ink-2: #0c0d10;
-  --seq-ink-3: #0c0d10;
+  --seq-1: #e9effa;
+  --seq-2: #c0d0f0;
+  --seq-3: #86a2e4;
+  --seq-4: #2c57d6;
+  --seq-5: #0a1f66;
+  --seq-ink-1: #0a1938;
+  --seq-ink-2: #0a1938;
+  --seq-ink-3: #0a1938;
   --seq-ink-4: #ffffff;
   --seq-ink-5: #ffffff;
-  --noche: #0a0a0b;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23545a66' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --noche: #0a1938;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23495876'' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* --------------------------------------------------------------------------

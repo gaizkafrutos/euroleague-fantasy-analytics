@@ -129,7 +129,7 @@ export default function GameLogBars({ games, average, floor, height = 220 }: Pro
                 width={barWidth}
                 height={Math.max(barHeight, 1.5)}
                 rx={3}
-                // Los partidos, en tinta; el naranja se queda para el último,
+                // Los partidos, en tinta; el azul se queda para el último,
                 // que es el que cuenta la forma de ahora.
                 fill={
                   !game.played

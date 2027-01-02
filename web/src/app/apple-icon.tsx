@@ -11,7 +11,7 @@ export const contentType = "image/png";
 
 /** El símbolo del logotipo, leído del disco en el build y embebido. */
 const markSrc = `data:image/png;base64,${readFileSync(
-  join(process.cwd(), "public/brand/mark-on-dark.png"),
+  join(process.cwd(), "public/brand/mark-on-blue.png"),
 ).toString("base64")}`;
 
 export default function AppleIcon() {

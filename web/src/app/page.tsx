@@ -2,9 +2,9 @@
 import type { Viewport } from "next";
 
 import Portada from "@/components/home/Portada";
-import { BRAND_RASTER } from "@/lib/brand";
+import { BAR } from "@/lib/brand";
 
-export const viewport: Viewport = { themeColor: BRAND_RASTER.bg };
+export const viewport: Viewport = { themeColor: BAR.home };
 
 export default function HomePage() {
   return <Portada />;

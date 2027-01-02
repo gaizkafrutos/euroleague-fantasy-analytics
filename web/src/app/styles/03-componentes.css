@@ -400,7 +400,7 @@ table.data tbody tr.is-clickable {
 }
 
 /* Cifra con barra de magnitud al lado: barra fina desde cero, gris; en la
-   columna por la que se ordena, naranja. */
+   columna por la que se ordena, en azul. */
 .bar-cell {
   display: inline-flex;
   align-items: center;

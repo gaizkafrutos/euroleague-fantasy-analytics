@@ -24,7 +24,7 @@ export function generateStaticParams() {
 }
 
 const markSrc = `data:image/png;base64,${readFileSync(
-  join(process.cwd(), "public/brand/mark-on-dark.png"),
+  join(process.cwd(), "public/brand/mark-on-blue.png"),
 ).toString("base64")}`;
 
 export async function GET(_: Request, { params }: { params: Promise<{ nombre: string }> }) {

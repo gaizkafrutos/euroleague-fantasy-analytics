@@ -2,9 +2,9 @@
 
 /** El once óptimo de cada jornada: lo que proyectaba la web y lo que puntuó.
  *
- *  Dos columnas por jornada (proyectado en gris, real en naranja) y una raya
+ *  Dos columnas por jornada (proyectado en gris, real en azul) y una raya
  *  con el mejor once posible sabiendo ya los resultados, que da la escala: la
- *  distancia entre la columna naranja y la raya es lo que nadie podía saber.
+ *  distancia entre la columna azul y la raya es lo que nadie podía saber.
  */
 import { useState } from "react";
 

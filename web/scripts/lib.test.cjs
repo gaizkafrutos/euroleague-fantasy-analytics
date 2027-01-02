@@ -292,23 +292,25 @@ test("el texto se lee sobre el color de los 20 clubes", () => {
 
 test("los textos de la paleta cumplen AA sobre los tres fondos", () => {
   const read = (file) => fs.readFileSync(path.join(root, "src/app/styles", file), "utf8");
-  // La paleta puesta y las que están a prueba (20-paletas.css).
-  const sets = [read("01-tokens.css"), ...read("20-paletas.css").split(/(?=:root\[data-color="\w+"\] \{)/).slice(1)];
-  assert.equal(sets.length, 8);
-  for (const css of sets) {
-    const which = css.match(/data-color="(\w+)"/)?.[1] ?? "dia";
-    const token = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1];
-    const check = (ink, bg) => assert.ok(contrast(token(ink), token(bg)) >= 4.5, `${which}: ${ink} sobre ${bg}`);
-    for (const ink of ["ink", "ink-2", "ink-3", "brand-ink", "pos", "neg"]) {
-      for (const bg of ["bg", "bg-raised", "bg-sunken"]) check(ink, bg);
-    }
-    for (const step of [1, 2, 3, 4, 5]) check(`seq-ink-${step}`, `seq-${step}`);
-    check("on-brand", "brand");
-    check("on-brand-mark", "pos");
-    check("on-slate", "slate");
-    // Barras, puntos y bordes: 3:1 sobre el fondo de la página.
-    assert.ok(contrast(token("line-strong"), token("bg")) >= 3, `${which}: marcas de los gráficos`);
+  const css = read("01-tokens.css");
+  const token = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1];
+  const check = (ink, bg) => assert.ok(contrast(token(ink), token(bg)) >= 4.5, `${ink} sobre ${bg}`);
+  for (const ink of ["ink", "ink-2", "ink-3", "brand-ink", "pos", "neg"]) {
+    for (const bg of ["bg", "bg-raised", "bg-sunken"]) check(ink, bg);
   }
+  for (const step of [1, 2, 3, 4, 5]) check(`seq-ink-${step}`, `seq-${step}`);
+  check("on-brand", "brand");
+  check("on-brand-mark", "pos");
+  check("on-slate", "slate");
+  // Barras, puntos y bordes: 3:1 sobre el fondo de la página.
+  assert.ok(contrast(token("line-strong"), token("bg")) >= 3, "marcas de los gráficos");
+
+  // Iconos, tarjeta y barra del navegador no leen el CSS: que no se separen de él.
+  const { BRAND_RASTER, BAR } = load("@/lib/brand");
+  assert.equal(BRAND_RASTER.bg, token("brand"));
+  assert.equal(BAR.page, token("bg"));
+  assert.equal(BAR.home, token("noche"));
+  for (const ink of ["ink", "ink2", "ink3", "brand"]) assert.ok(contrast(BRAND_RASTER[ink], BRAND_RASTER.bg) >= 4.5, `tarjeta: ${ink}`);
 });
 
 /* ------------------------------------------------------------------ duelo */

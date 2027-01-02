@@ -3,7 +3,7 @@
 /** Una métrica jornada a jornada para dos o tres series (HoopIQ frente a la
  *  media simple, por ejemplo), con crosshair y tooltip.
  *
- *  La serie protagonista va en el naranja de la marca y las de contraste en
+ *  La serie protagonista va en el azul de la marca y las de contraste en
  *  gris: el gráfico cuenta una cosa, no compara marcas. Leyenda siempre (hay
  *  más de una serie) y la última cifra de cada línea escrita al final, salvo
  *  que choquen: entonces solo la protagonista.

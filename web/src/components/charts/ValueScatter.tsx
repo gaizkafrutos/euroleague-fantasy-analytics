@@ -8,7 +8,7 @@
  *
  *  La posición no lleva color propio: todo el mercado va en gris y la que se
  *  elige en la leyenda se resalta en el color de marca (énfasis, no tres
- *  series). Así el naranja sigue siendo el único color del sitio.
+ *  series). Así el azul sigue siendo el único color del sitio.
  */
 
 import { useMemo, useState } from "react";

@@ -35,7 +35,7 @@ test("cada página tiene título, descripción y tarjeta propios, y se señala a
     // Al compilar, «#ffffff» puede quedar en «#fff».
     const bg = (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--bg").trim()))
       .replace(/^#(.)(.)(.)$/, "#$1$1$2$2$3$3");
-    expect(await content('meta[name="theme-color"]'), `${path}: barra`).toBe(path === "/" ? "#0a0a0b" : bg);
+    expect(await content('meta[name="theme-color"]'), `${path}: barra`).toBe(path === "/" ? "#0a1938" : bg);
   }
   expect(titles.size, "títulos repetidos").toBe(PAGES.length);
 });
@@ -46,7 +46,9 @@ test("el manifiesto y el favicon sirven imágenes del tamaño que dicen", async 
   expect(png.map((icon: { sizes: string }) => icon.sizes)).toEqual(["192x192", "512x512", "512x512"]);
   expect(png.some((icon: { purpose: string }) => icon.purpose === "maskable")).toBe(true);
   await page.goto("/metodologia");
-  for (const { src, sizes } of [...png, { src: "/favicon.ico", sizes: "48x48" }]) {
+  // El de la pantalla de inicio del iPhone, que Safari busca en el HTML.
+  const apple = await page.locator('link[rel="apple-touch-icon"]').getAttribute("href");
+  for (const { src, sizes } of [...png, { src: "/favicon.ico", sizes: "48x48" }, { src: apple!, sizes: "180x180" }]) {
     const real = await page.evaluate(async (url) => {
       const image = new Image();
       image.src = url;

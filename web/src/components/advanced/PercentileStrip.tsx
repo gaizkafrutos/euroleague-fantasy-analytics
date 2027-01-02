@@ -2,7 +2,7 @@
  *
  *  Una fila por métrica, todas sobre la misma escala 0–100: el círculo cae en
  *  su percentil dentro de su puesto y lleva el número dentro. El color dice
- *  lo mismo que la posición (pizarra = por debajo, gris = en la media, naranja =
+ *  lo mismo que la posición (pizarra = por debajo, gris = en la media, verde =
  *  por encima), así que nunca es el único canal. En las métricas donde menos
  *  es mejor (pérdidas) el percentil ya viene dado la vuelta.
  *

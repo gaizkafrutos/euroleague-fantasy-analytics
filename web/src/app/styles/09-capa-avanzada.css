@@ -2,11 +2,11 @@
    Capa avanzada — escalas de color
 
    · Divergente "frente a la liga" (--div-*): pizarra = peor, gris = en la
-     media, naranja = mejor. Tiro, percentiles, cuartos y quintetos.
+     media, verde = mejor. Tiro, percentiles, cuartos y quintetos.
    · Secuencial de marca (--seq-1…5): más intenso = el rival concede más.
-     Rampa suave a propósito: llena celdas enteras, y un naranja saturado en
-     bloques grandes grita. Tinta legible (≥ 4,5:1) en los cinco pasos y las
-     cuatro paletas; el paso más claro no llega a 2:1 contra el fondo, así que
+     Rampa suave a propósito: llena celdas enteras, y un azul saturado en
+     bloques grandes grita. Tinta legible (≥ 4,5:1) en los cinco
+     pasos; el paso más claro no llega a 2:1 contra el fondo, así que
      las celdas llevan un filo fino y siempre su etiqueta.
 
    El color nunca va solo: posición, dirección o una cifra dicen lo mismo.
@@ -26,8 +26,8 @@
 
 /* La misma pieza con escala divergente, para medidas con signo ("concede un
    12 % más que la media" o "un 25 % menos"): pizarra = por debajo, gris = en
-   la media, naranja = por encima. Con la rampa de un solo tono, un −25 % y un
-   0 % solo se distinguían por lo claro del naranja. */
+   la media, verde = por encima. Con la rampa de un solo tono, un −25 % y un
+   0 % solo se distinguían por lo claro del tono. */
 .dv-1 { --seq: var(--div-m2); --seq-ink: var(--div-ink-m2); }
 .dv-2 { --seq: var(--div-m1); --seq-ink: var(--ink); }
 .dv-3 { --seq: var(--div-0); --seq-ink: var(--ink); }
@@ -219,7 +219,7 @@ h2.card-title {
 
 .is-plus .mix-bar {
   left: calc(50% + 1px);
-  /* Suma y resta se distinguen por el lado del eje: no hace falta el naranja. */
+  /* Suma y resta se distinguen por el lado del eje: no hace falta otro color. */
   background: var(--ink-2);
   border-radius: 0 4px 4px 0;
 }

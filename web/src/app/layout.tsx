@@ -3,14 +3,13 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 
 import Header from "@/components/ui/Header";
-import Lab from "@/components/ui/Lab";
 import MobileNav from "@/components/ui/MobileNav";
 import { meta } from "@/lib/data";
 import { checkedLater, dateTime } from "@/lib/format";
 import { searchIndex } from "@/lib/search-index";
 import PriceNotice from "@/components/ui/PriceNotice";
 import { body, display, poster } from "@/lib/fonts";
-import { LAB_EARLY } from "@/lib/lab";
+import { BAR } from "@/lib/brand";
 import { SITE_URL } from "@/lib/site";
 
 import "./globals.css";
@@ -35,6 +34,8 @@ export const metadata: Metadata = {
       { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
       { url: "/favicon.ico", sizes: "48x48" },
     ],
+    // Declarar `icon` anula el de Apple que Next pone solo: hay que nombrarlo.
+    apple: { url: "/apple-icon", sizes: "180x180", type: "image/png" },
   },
   appleWebApp: {
     capable: true,
@@ -66,13 +67,8 @@ export const viewport: Viewport = {
   // El contenido llega hasta los bordes del móvil; los huecos del notch y de la
   // barra de gestos se compensan luego con env(safe-area-inset-*).
   viewportFit: "cover",
-  // `--bg` de 01-tokens.css.
-  themeColor: "#ffffff",
+  themeColor: BAR.page,
 };
-
-/** El selector de pruebas sale en la vista previa de Vercel (y en local con
- *  `LAB=1`), nunca en la web publicada. */
-const LAB = process.env.VERCEL_ENV === "preview" || process.env.LAB === "1";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // `data-scroll-behavior`: el CSS pone `scroll-behavior: smooth` en <html>, y
@@ -86,7 +82,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body>
-        {LAB ? <script dangerouslySetInnerHTML={{ __html: LAB_EARLY }} /> : null}
         <a className="skip-link" href="#contenido">
           Saltar al contenido
         </a>
@@ -115,7 +110,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </footer>
         <MobileNav />
-        {LAB ? <Lab /> : null}
         {/* Solo en Vercel: el script sale de su propio dominio (/_vercel/…), que
             en local no existe y dejaba un 404 en la consola. */}
         {process.env.VERCEL ? <Analytics /> : null}
