@@ -213,6 +213,8 @@ table.data td.num,
   /* Opaca: con un 3 % de transparencia se leía lo que pasaba por detrás. */
   background: var(--plane);
   border-bottom: 1px solid var(--hairline);
+  /* De golpe, pero avisando: con cada cambio Header.tsx pinta la franja de la hora. */
+  transition: background-color 1ms;
 }
 
 .masthead-inner {
