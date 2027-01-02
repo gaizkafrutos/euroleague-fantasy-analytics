@@ -1,54 +1,7 @@
-/** Pasa jugadores en Mercado con el dedo, en el Safari del simulador de iPhone,
- *  y mide si el elegido queda en el centro. Necesita Appium en el puerto 4723. */
-import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+/** Pasa jugadores en Mercado con el dedo y mide si el elegido queda en el centro. */
+import { writeFileSync } from "node:fs";
 
-const OUT = process.argv[2];
-const BASE = process.env.BASE ?? "https://hoopiq-fantasy.vercel.app";
-mkdirSync(OUT, { recursive: true });
-const wait = (ms) => new Promise((done) => setTimeout(done, ms));
-
-const { devices } = JSON.parse(execFileSync("xcrun", ["simctl", "list", "devices", "available", "-j"]));
-const runtime = Object.keys(devices).filter((key) => key.includes("iOS") && devices[key].length).sort().at(-1);
-const MODEL = process.env.MODEL ?? "iPhone 17";
-const phone = devices[runtime].find((item) => item.name === MODEL) ?? devices[runtime].find((item) => item.name.startsWith("iPhone"));
-console.log(runtime, phone.name, BASE);
-
-const A = "http://127.0.0.1:4723";
-async function call(method, path, body) {
-  const response = await fetch(A + path, { method, headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
-  const { value } = await response.json();
-  if (!response.ok) throw new Error(`${path}: ${value?.message}`);
-  return value;
-}
-for (let k = 0; k < 60; k++) {
-  if (await fetch(A + "/status").then((r) => r.ok, () => false)) break;
-  await wait(1000);
-}
-const session = await call("POST", "/session", {
-  capabilities: {
-    alwaysMatch: {
-      platformName: "iOS",
-      browserName: "Safari",
-      "appium:automationName": "XCUITest",
-      "appium:udid": phone.udid,
-      "appium:wdaLaunchTimeout": 900000,
-      "appium:wdaConnectionTimeout": 900000,
-      "appium:simulatorStartupTimeout": 600000,
-      "appium:webviewConnectTimeout": 60000,
-      "appium:newCommandTimeout": 600,
-      "appium:safariInitialUrl": BASE + "/mercado",
-    },
-    firstMatch: [{}],
-  },
-});
-const S = `/session/${session.sessionId}`;
-const js = (script, args = []) => call("POST", `${S}/execute/sync`, { script, args });
-const context = (name) => call("POST", `${S}/context`, { name });
-await wait(8000);
-const contexts = await call("GET", `${S}/contexts`);
-console.log("contextos", contexts);
-const WEB = contexts.find((name) => name.startsWith("WEBVIEW"));
+import { BASE, OUT, S, WEB, call, context, end, finger, js, wait } from "./iphone-safari.mjs";
 
 const MEASURE = `
   const rail = document.querySelector(".mk-rail"); if (!rail) return { error: document.title };
@@ -63,14 +16,6 @@ const SPY = `
   const rail = document.querySelector(".mk-rail"); if (rail.__spied) return; rail.__spied = 1; window.__log = [];
   const t0 = performance.now(), put = (what) => window.__log.push([Math.round(performance.now() - t0), what, +rail.scrollLeft.toFixed(1)]);
   for (const name of ["scroll", "scrollend", "touchstart", "touchend", "touchcancel"]) rail.addEventListener(name, () => put(name), { passive: true });`;
-
-async function finger(points) {
-  // points: [x, y, ms que tarda en llegar]
-  const actions = [{ type: "pointerMove", duration: 0, x: points[0][0], y: points[0][1] }, { type: "pointerDown", button: 0 }];
-  for (const [x, y, ms] of points.slice(1)) actions.push(x === null ? { type: "pause", duration: ms } : { type: "pointerMove", duration: ms, x, y });
-  actions.push({ type: "pointerUp", button: 0 });
-  await call("POST", `${S}/actions`, { actions: [{ type: "pointer", id: "dedo", parameters: { pointerType: "touch" }, actions }] });
-}
 
 const G = {
   rapido: [[300, 330], [90, 330, 90]],
@@ -117,5 +62,5 @@ try {
   await round("capitan", "/mercado?ver=capitan");
 } finally {
   writeFileSync(`${OUT}/informe.json`, JSON.stringify(report));
-  await call("DELETE", S).catch(() => {});
+  await end();
 }

@@ -1,6 +1,6 @@
 name: iPhone simulado
-# Safari de verdad en el simulador de iPhone de Apple: el pase de jugadores con
-# el dedo y su inercia no los reproduce ningún otro motor.
+# Safari de verdad en el simulador de iPhone de Apple: el dedo con su inercia,
+# el teclado y las barras no los reproduce ningún otro motor.
 on:
   push:
     branches: [prueba-iphone]
@@ -8,8 +8,19 @@ permissions:
   contents: read
 jobs:
   iphone:
-    runs-on: macos-26
-    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: 17, os: macos-26, model: "iPhone 17", ios: "26", script: iphone-repaso.mjs }
+          - { name: 17-pro-max, os: macos-26, model: "iPhone 17 Pro Max", ios: "26", script: iphone-repaso.mjs }
+          - { name: se, os: macos-15, model: "iPhone SE (3rd generation)", ios: "18", script: iphone-repaso.mjs }
+          - { name: pase-se, os: macos-15, model: "iPhone SE (3rd generation)", ios: "18", script: iphone.mjs }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      MODEL: ${{ matrix.model }}
+      IOS: ${{ matrix.ios }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,15 +36,16 @@ jobs:
           echo "BASE=http://localhost:3100" >> "$GITHUB_ENV"
       - name: Appium
         run: |
+          which ffmpeg || brew install --quiet ffmpeg
           npm install -g appium@3
           appium driver install xcuitest
           (appium --log "$RUNNER_TEMP/appium.log" --log-level info > /dev/null 2>&1 &)
-      - name: Pasar jugadores
-        run: node web/scripts/iphone.mjs "$RUNNER_TEMP/iphone"
+      - name: Recorrido
+        run: node "web/scripts/${{ matrix.script }}" "$RUNNER_TEMP/iphone"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: iphone
+          name: iphone-${{ matrix.name }}
           path: |
             ${{ runner.temp }}/iphone
             ${{ runner.temp }}/appium.log
